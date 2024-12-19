@@ -10,12 +10,14 @@ header {
   }
   .logo {
     img {
+      width: 150px;
       @include mixins.smdevice {
         width: 120px;
       }
     }
   }
   .navigation-wrapper {
+    width: calc(100% - 190px);
     ul {
       margin: 0;
       padding: 0;

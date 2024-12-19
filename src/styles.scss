@@ -13,6 +13,14 @@ body {
   font-size: 10px;
 }
 
+textarea,
+input {
+  &:focus {
+    outline: none;
+    box-shadow: none;
+  }
+}
+
 body {
   margin: 0;
   padding: 0;
@@ -29,4 +37,8 @@ ul {
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+grammarly-extension {
+  display: none;
 }
