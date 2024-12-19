@@ -1,8 +1,11 @@
 @use "./assets/scss/helpers/spacing";
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&display=swap");
 
 :root {
   --primaryFont: "Inter", sans-serif;
+  --secondaryFont: "Sora", sans-serif;
+  --bodyColor: rgba(247, 248, 250, 1);
 }
 
 html,
@@ -13,7 +16,8 @@ body {
 body {
   margin: 0;
   padding: 0;
-  font-family: var(--secondaryFont);
+  font-family: var(--primaryFont);
+  background: var(--bodyColor);
   font-size: 1.6rem;
 }
 

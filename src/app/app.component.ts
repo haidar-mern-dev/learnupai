@@ -1,11 +1,10 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
-
+import { LlheaderComponent } from './shared/components/llheader/llheader.component';
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [LlheaderComponent],
   templateUrl: './app.component.html',
-  styleUrl: './app.component.scss'
+  styleUrl: './app.component.scss',
 })
 export class AppComponent {
   title = 'learnupai';
