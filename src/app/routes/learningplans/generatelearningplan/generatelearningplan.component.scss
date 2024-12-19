@@ -7,10 +7,19 @@
   background: #fff url(../../../../assets/images/create-learningplan-bg.png)
     center bottom no-repeat;
   background-size: contain;
+  &.hide-intial-prompt {
+    .initial-prompt-holder {
+      transition: top 0.8s ease-in-out, opacity 0.8s ease-in-out;
+      opacity: 0;
+      top: -120%;
+    }
+  }
   .initial-prompt-holder {
     width: 60%;
     @include mixins.positioning(absolute, $top: 50%, $left: 50%);
     @include mixins.translate(-50%, -50%, 0);
+    opacity: 1;
+    transition: top 0.8s ease-in-out, opacity 0.8s ease-in-out;
     .content {
       width: 70%;
       margin: auto;
