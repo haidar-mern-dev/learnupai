@@ -1,4 +1,4 @@
-<div class="create-learning-plan-wrapper position-relative">
+<div class="create-learning-plan-wrapper position-relative hide-intial-prompt">
     <div class="initial-prompt-holder text-center">
         <div class="content">
             <h1>Create a Learning Plan</h1>
@@ -31,7 +31,64 @@
             </li>
         </ul>
     </div>
-    <div class="conversation-holder">
+    <div class="conversation-holder d-flex flex-column justify-content-between">
+        <div class="chat-history">
+            <div class="chat user">
+                <div class="message-holder">
+                    <div class="message">
+                        <p>I want to learn about SEO Marketing</p>
+                    </div>
+                </div>
+            </div>
+            <div class="chat">
+                <div class="message-holder">
+                    <div class="icon">
+                        <svg width="18" height="22" viewBox="0 0 18 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M1 5H4.54953V21H1V5Z" fill="#242D34" />
+                            <path d="M1 20.9994L1 17.4438L10.7612 17.4438L10.7612 20.9994L1 20.9994Z" fill="#242D34" />
+                            <g filter="url(#filter0_d_4132_857)">
+                                <path d="M7.21484 5L10.7644 5L10.7644 13.8889H7.21484L7.21484 5Z" fill="#083DF6" />
+                            </g>
+                            <defs>
+                                <filter id="filter0_d_4132_857" x="0.814844" y="0.2" width="16.3496" height="21.6889"
+                                    filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+                                    <feFlood flood-opacity="0" result="BackgroundImageFix" />
+                                    <feColorMatrix in="SourceAlpha" type="matrix"
+                                        values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha" />
+                                    <feOffset dy="1.6" />
+                                    <feGaussianBlur stdDeviation="3.2" />
+                                    <feComposite in2="hardAlpha" operator="out" />
+                                    <feColorMatrix type="matrix"
+                                        values="0 0 0 0 0.176471 0 0 0 0 0.858824 0 0 0 0 1 0 0 0 0.2 0" />
+                                    <feBlend mode="normal" in2="BackgroundImageFix"
+                                        result="effect1_dropShadow_4132_857" />
+                                    <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_4132_857"
+                                        result="shape" />
+                                </filter>
+                            </defs>
+                        </svg>
 
+                    </div>
+                    <div class="message">
+                        <p>Enter a prompt such as “Latest updates and trends on Transformers, LLM’s and big AI
+                            Companies” or “Teaching about SEO
+                            for building a new E-Commerce from scratch in a niche like shoes, how do I go from start to
+                            finish?”</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="prompt-field-holder">
+            <form>
+                <textarea class="prompt-field" placeholder="Type your Learning Plan prompt here..."></textarea>
+                <button type="submit" class="d-flex align-items-center justify-content-center">
+                    <svg width="12" height="10" viewBox="0 0 12 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M0.7499 5C0.7499 5.11603 0.795993 5.22731 0.87804 5.30936C0.960087 5.39141 1.07137 5.4375 1.1874 5.4375H9.75638L6.56537 8.62797C6.52472 8.66862 6.49248 8.71687 6.47048 8.76998C6.44848 8.82309 6.43716 8.88001 6.43716 8.9375C6.43716 8.99498 6.44848 9.05191 6.47048 9.10502C6.49248 9.15813 6.52472 9.20638 6.56537 9.24703C6.60602 9.28768 6.65427 9.31992 6.70738 9.34192C6.76049 9.36392 6.81741 9.37524 6.8749 9.37524C6.93238 9.37524 6.98931 9.36392 7.04242 9.34192C7.09553 9.31992 7.14378 9.28768 7.18443 9.24703L11.1219 5.30953C11.1626 5.2689 11.1949 5.22065 11.2169 5.16754C11.2389 5.11442 11.2502 5.05749 11.2502 5C11.2502 4.9425 11.2389 4.88557 11.2169 4.83246C11.1949 4.77935 11.1626 4.7311 11.1219 4.69047L7.18443 0.752968C7.10234 0.670875 6.991 0.624756 6.8749 0.624756C6.7588 0.624756 6.64746 0.670875 6.56537 0.752968C6.48328 0.835061 6.43716 0.946402 6.43716 1.0625C6.43716 1.1786 6.48328 1.28994 6.56537 1.37203L9.75638 4.5625H1.1874C1.07137 4.5625 0.960087 4.60859 0.87804 4.69064C0.795993 4.77269 0.7499 4.88397 0.7499 5Z"
+                            fill="#242D34" />
+                    </svg>
+                </button>
+            </form>
+        </div>
     </div>
 </div>
