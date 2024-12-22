@@ -1,5 +1,14 @@
 import { isPlatformBrowser, NgClass } from '@angular/common';
-import { Component, inject, OnInit, PLATFORM_ID } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  inject,
+  OnInit,
+  PLATFORM_ID,
+  QueryList,
+  ViewChild,
+  ViewChildren,
+} from '@angular/core';
 import {
   FormControl,
   FormGroup,
@@ -15,15 +24,14 @@ import { ChatHistoryModel } from '../../../shared/models/chathistorymodel';
   styleUrl: './generatelearningplan.component.scss',
 })
 export class GeneratelearningplanComponent implements OnInit {
+  public availableSources = ['Articles', 'PDFs', 'Videos', 'Podcasts', 'Blogs'];
   public predefinedQuestions = [
     {
-      id: 1,
       text: 'What do you want to name this Learning Plan?',
       inputType: 'text',
       options: [],
     },
     {
-      id: 2,
       text: 'Do you want this content immediately or an ongoing Learning Plan?',
       inputType: 'radio',
       options: [
@@ -32,7 +40,6 @@ export class GeneratelearningplanComponent implements OnInit {
       ],
     },
     {
-      id: 3,
       text: 'If user selected "ongoing" above: How frequently you would like us to add content to your learning plan?',
       inputType: 'radio',
       options: [
@@ -43,25 +50,11 @@ export class GeneratelearningplanComponent implements OnInit {
       ],
     },
     {
-      id: 4,
       text: 'How much time per week do you want your team to spend upskilling with this Learning Plan?',
       inputType: 'text',
       options: [],
     },
     {
-      id: 5,
-      text: 'What content types do you want the Learning Plan to consist of?',
-      inputType: 'checkbox',
-      options: [
-        { value: 'Articles', isSelected: false },
-        { value: 'PDFs', isSelected: false },
-        { value: 'Videos', isSelected: false },
-        { value: 'Podcasts', isSelected: false },
-        { value: 'Blogs', isSelected: false },
-      ],
-    },
-    {
-      id: 6,
       text: 'Do you want AI Quizzes automatically generated for this learning plan?',
       inputType: 'radio',
       options: [
@@ -70,12 +63,22 @@ export class GeneratelearningplanComponent implements OnInit {
       ],
     },
     {
-      id: 7,
       text: 'How would you like to review and approve the Learning Plan?',
       inputType: 'radio',
       options: [
         { value: 'Auto approve content', isSelected: false },
         { value: 'Manually approve content', isSelected: false },
+      ],
+    },
+    {
+      text: 'What content types do you want the Learning Plan to consist of?',
+      inputType: 'checkbox',
+      options: [
+        { value: 'Articles', isSelected: false },
+        { value: 'PDFs', isSelected: false },
+        { value: 'Videos', isSelected: false },
+        { value: 'Podcasts', isSelected: false },
+        { value: 'Blogs', isSelected: false },
       ],
     },
   ];
@@ -88,6 +91,10 @@ export class GeneratelearningplanComponent implements OnInit {
   public botMessageIndex = 0;
   public isBotOptionsAvailable = false;
   public chatForm: FormGroup;
+  @ViewChild('chatHistoryScrollArerad')
+  private chatHistoryScrollArerad: ElementRef;
+  @ViewChildren('chatElements')
+  private chatElement: QueryList<ElementRef>;
 
   private platformId = inject(PLATFORM_ID);
 
@@ -123,20 +130,47 @@ export class GeneratelearningplanComponent implements OnInit {
     }
   }
 
-  onSelectOption(option: any) {
-    option.isSelected = true;
-    switch (option.value) {
-      case 'Immediate':
-        this.chatHistory.push({
-          type: 'user',
-          message: option.value,
-          option: this.predefinedQuestions[this.botMessageIndex].options,
-        });
-        this.botMessageIndex++;
-        this.onSendBotMessage();
-        break;
-      default:
-        break;
+  private scrollToLatestMessage() {
+    setTimeout(() => {
+      const lastMessageElement = this.chatElement.last.nativeElement;
+      lastMessageElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 1000);
+  }
+
+  onSelectOption(option: any, mainIndex: number) {
+    console.log(mainIndex);
+    if (this.availableSources.includes(option.value)) {
+      option.isSelected = !option.isSelected;
+    } else {
+      switch (option.value) {
+        case 'Immediate':
+          if (!option.isSelected) {
+            this.botMessageIndex = 4;
+            option.isSelected = true;
+            this.chatHistory.push({
+              type: 'user',
+              message: option.value,
+              option: this.predefinedQuestions[this.botMessageIndex].options,
+            });
+            this.onSendBotMessage();
+          }
+          break;
+        case 'Yes':
+        case 'No':
+          if (!option.isSelected) {
+            this.botMessageIndex++;
+            option.isSelected = true;
+            this.chatHistory.push({
+              type: 'user',
+              message: option.value,
+              option: this.predefinedQuestions[this.botMessageIndex].options,
+            });
+            this.onSendBotMessage();
+          }
+          break;
+        default:
+          break;
+      }
     }
   }
 }

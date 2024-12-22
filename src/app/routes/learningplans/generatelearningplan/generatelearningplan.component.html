@@ -33,68 +33,73 @@
     </div>
     <div class="conversation-holder d-flex flex-column justify-content-between">
         <div class="chat-history">
-            @for (chat of chatHistory; track $index) {
-            @if (chat.type === 'user') {
-            <div class="chat user">
-                <div class="message-holder">
-                    <div class="message">
-                        <p>{{ chat.message }}</p>
+            @for (chat of chatHistory; track $index; let mainIndex = $index;) {
+            <div #chatElements>
+                @if (chat.type === 'user') {
+                <div class="chat user">
+                    <div class="message-holder">
+                        <div class="message">
+                            <p>{{ chat.message }}</p>
+                        </div>
                     </div>
                 </div>
-            </div>
-            } @else {
-            <div class="chat">
-                <div class="message-holder">
-                    <div class="icon">
-                        <svg width="18" height="22" viewBox="0 0 18 22" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M1 5H4.54953V21H1V5Z" fill="#242D34" />
-                            <path d="M1 20.9994L1 17.4438L10.7612 17.4438L10.7612 20.9994L1 20.9994Z" fill="#242D34" />
-                            <g filter="url(#filter0_d_4132_857)">
-                                <path d="M7.21484 5L10.7644 5L10.7644 13.8889H7.21484L7.21484 5Z" fill="#083DF6" />
-                            </g>
-                            <defs>
-                                <filter id="filter0_d_4132_857" x="0.814844" y="0.2" width="16.3496" height="21.6889"
-                                    filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-                                    <feFlood flood-opacity="0" result="BackgroundImageFix" />
-                                    <feColorMatrix in="SourceAlpha" type="matrix"
-                                        values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha" />
-                                    <feOffset dy="1.6" />
-                                    <feGaussianBlur stdDeviation="3.2" />
-                                    <feComposite in2="hardAlpha" operator="out" />
-                                    <feColorMatrix type="matrix"
-                                        values="0 0 0 0 0.176471 0 0 0 0 0.858824 0 0 0 0 1 0 0 0 0.2 0" />
-                                    <feBlend mode="normal" in2="BackgroundImageFix"
-                                        result="effect1_dropShadow_4132_857" />
-                                    <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_4132_857"
-                                        result="shape" />
-                                </filter>
-                            </defs>
-                        </svg>
-
-                    </div>
-                    <div class="message">
-                        <p>{{ chat.message }}</p>
-                    </div>
-                </div>
-                @if (chat.option && chat.option.length > 0) {
-                <ul class="options d-flex flex-wrap">
-                    @for (option of chat.option; track $index) {
-                    <li [ngClass]="{'active': option.isSelected}" (click)="onSelectOption(option)">
-                        <span class="check">
-                            <svg width="12" height="10" viewBox="0 0 12 10" fill="none"
+                } @else {
+                <div class="chat">
+                    <div class="message-holder">
+                        <div class="icon">
+                            <svg width="18" height="22" viewBox="0 0 18 22" fill="none"
                                 xmlns="http://www.w3.org/2000/svg">
-                                <path
-                                    d="M0 5.38285L4.10933 9.50002L12 1.61714L10.8672 0.499969L4.10933 7.24996L1.11715 4.25781L0 5.38285Z"
-                                    fill="white" />
+                                <path d="M1 5H4.54953V21H1V5Z" fill="#242D34" />
+                                <path d="M1 20.9994L1 17.4438L10.7612 17.4438L10.7612 20.9994L1 20.9994Z"
+                                    fill="#242D34" />
+                                <g filter="url(#filter0_d_4132_857)">
+                                    <path d="M7.21484 5L10.7644 5L10.7644 13.8889H7.21484L7.21484 5Z" fill="#083DF6" />
+                                </g>
+                                <defs>
+                                    <filter id="filter0_d_4132_857" x="0.814844" y="0.2" width="16.3496"
+                                        height="21.6889" filterUnits="userSpaceOnUse"
+                                        color-interpolation-filters="sRGB">
+                                        <feFlood flood-opacity="0" result="BackgroundImageFix" />
+                                        <feColorMatrix in="SourceAlpha" type="matrix"
+                                            values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha" />
+                                        <feOffset dy="1.6" />
+                                        <feGaussianBlur stdDeviation="3.2" />
+                                        <feComposite in2="hardAlpha" operator="out" />
+                                        <feColorMatrix type="matrix"
+                                            values="0 0 0 0 0.176471 0 0 0 0 0.858824 0 0 0 0 1 0 0 0 0.2 0" />
+                                        <feBlend mode="normal" in2="BackgroundImageFix"
+                                            result="effect1_dropShadow_4132_857" />
+                                        <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_4132_857"
+                                            result="shape" />
+                                    </filter>
+                                </defs>
                             </svg>
-                        </span>
-                        <span class="label">{{ option.value }}</span>
-                    </li>
+
+                        </div>
+                        <div class="message">
+                            <p>{{ chat.message }}</p>
+                        </div>
+                    </div>
+                    @if (chat.option && chat.option.length > 0) {
+                    <ul class="options d-flex flex-wrap">
+                        @for (option of chat.option; track $index) {
+                        <li [ngClass]="{'active': option.isSelected}" (click)="onSelectOption(option, mainIndex)">
+                            <span class="check">
+                                <svg width="12" height="10" viewBox="0 0 12 10" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M0 5.38285L4.10933 9.50002L12 1.61714L10.8672 0.499969L4.10933 7.24996L1.11715 4.25781L0 5.38285Z"
+                                        fill="white" />
+                                </svg>
+                            </span>
+                            <span class="label">{{ option.value }}</span>
+                        </li>
+                        }
+                    </ul>
                     }
-                </ul>
+                </div>
                 }
             </div>
-            }
             }
         </div>
         <div class="prompt-field-holder" [ngClass]="{'disabled': isBotOptionsAvailable}">
