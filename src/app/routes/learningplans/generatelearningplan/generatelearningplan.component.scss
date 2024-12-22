@@ -134,6 +134,59 @@
             }
           }
         }
+        .options {
+          margin: 10px 0 0 0;
+          padding: 0 0 0 46px;
+          li {
+            border: 1px solid rgba(230, 230, 230, 1);
+            padding: 8px 10px;
+            display: flex;
+            align-items: center;
+            @include mixins.border-radius(8px);
+            background: #fff;
+            cursor: pointer;
+            margin-right: 10px;
+            transition: background-color 0.4s ease-in-out,
+              border-color 0.4s ease-in-out;
+            &.active {
+              background: rgba(242, 245, 254, 1);
+              border-color: rgba(8, 61, 246, 1);
+              transition: background-color 0.4s ease-in-out,
+                border-color 0.4s ease-in-out;
+              .check {
+                background: rgba(8, 61, 246, 1);
+                border-color: rgba(8, 61, 246, 1);
+                transition: background-color 0.4s ease-in-out,
+                  border-color 0.4s ease-in-out;
+                svg {
+                  opacity: 1;
+                  transition: opacity 0.4s ease-in-out;
+                }
+              }
+            }
+            .check {
+              width: 20px;
+              height: 20px;
+              border: 1px solid rgba(230, 230, 230, 1);
+              @include mixins.border-radius(4px);
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              background-color: #fff;
+              margin-right: 8px;
+              transition: background-color 0.4s ease-in-out,
+                border-color 0.4s ease-in-out;
+              svg {
+                opacity: 0;
+                transition: opacity 0.4s ease-in-out;
+              }
+            }
+            .label {
+              font-size: 1.4rem;
+              color: rgba(36, 45, 52, 1);
+            }
+          }
+        }
       }
     }
     .prompt-field-holder {
