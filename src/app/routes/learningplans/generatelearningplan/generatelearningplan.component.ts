@@ -124,12 +124,19 @@ export class GeneratelearningplanComponent implements OnInit {
   }
 
   onSelectOption(option: any) {
-    this.chatHistory.push({
-      type: 'user',
-      message: option.value,
-      option: this.predefinedQuestions[this.botMessageIndex].options,
-    });
-    this.botMessageIndex++;
-    this.onSendBotMessage();
+    option.isSelected = true;
+    switch (option.value) {
+      case 'Immediate':
+        this.chatHistory.push({
+          type: 'user',
+          message: option.value,
+          option: this.predefinedQuestions[this.botMessageIndex].options,
+        });
+        this.botMessageIndex++;
+        this.onSendBotMessage();
+        break;
+      default:
+        break;
+    }
   }
 }
