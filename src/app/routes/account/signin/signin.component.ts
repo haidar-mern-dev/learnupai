@@ -1,5 +1,5 @@
 import { NgClass } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import {
   FormControl,
   FormGroup,
@@ -7,6 +7,7 @@ import {
   Validators,
 } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { AccountService } from '../../../shared/http/account.service';
 
 @Component({
   selector: 'app-signin',
@@ -15,12 +16,13 @@ import { RouterLink } from '@angular/router';
   styleUrl: './signin.component.scss',
 })
 export class SigninComponent {
+  private accountSVC = inject(AccountService);
+
   public loginForm: FormGroup;
   public showPassword = false;
-
   constructor() {
     this.loginForm = new FormGroup({
-      username: new FormControl(null, [
+      email: new FormControl(null, [
         Validators.required,
         Validators.email,
         Validators.pattern(
@@ -35,8 +37,14 @@ export class SigninComponent {
   }
 
   onSignin() {
-    // const email = this.loginForm?.get('username').value;
-    // this.loginForm?.get('username').setValue(email?.toLowerCase(), { emitEvent: false });
-    console.log(this.loginForm.value);
+    const email = this.loginForm?.get('email').value;
+    this.loginForm
+      ?.get('email')
+      .setValue(email?.toLowerCase(), { emitEvent: false });
+    this.accountSVC.onSignin(this.loginForm.value).subscribe({
+      next: (res) => {
+        console.log(res);
+      },
+    });
   }
 }

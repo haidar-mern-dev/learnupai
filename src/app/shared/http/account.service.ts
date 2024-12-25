@@ -10,6 +10,10 @@ export class AccountService {
   private httpClient = inject(HttpClient);
   private userTokenSVC = inject(UsertokenService);
 
+  onSignin(payload: object) {
+    return this.httpClient.post('login', payload);
+  }
+
   onGetUpdatedToken(payload: object) {
     return this.httpClient.post('token', payload).pipe(
       tap((res: any) => {

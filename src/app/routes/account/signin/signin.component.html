@@ -14,11 +14,11 @@
                 <form [formGroup]="loginForm" (ngSubmit)="onSignin()">
                     <div class="lu-form-group">
                         <label for="">Your Email</label>
-                        <input type="text" formControlName="username" class="form-control"
-                            placeholder="Please enter your username">
-                        @if (loginForm.get('username')?.invalid && loginForm.get('username')?.touched) {
-                        @if (this.loginForm.get('username')?.errors?.['pattern'] ||
-                        this.loginForm.get('username')?.errors?.['required']) {
+                        <input type="text" formControlName="email" class="form-control"
+                            placeholder="Please enter your email">
+                        @if (loginForm.get('email')?.invalid && loginForm.get('email')?.touched) {
+                        @if (this.loginForm.get('email')?.errors?.['pattern'] ||
+                        this.loginForm.get('email')?.errors?.['required']) {
                         <span class="error">Please Enter a valid Email</span>
                         }
                         }

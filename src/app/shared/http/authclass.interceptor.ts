@@ -55,7 +55,7 @@ export class AuthorisationInterceptor implements HttpInterceptor {
       // to get new access token and refresh token pair
       this.accountSVC
         .onGetUpdatedToken({
-          refresh: this.currentUser.payload.refresh,
+          refresh: this.currentUser.payload.refreshToken,
         })
         .subscribe(this.refreshSubject);
     }
@@ -101,7 +101,7 @@ export class AuthorisationInterceptor implements HttpInterceptor {
         url: `${environment.baseAPIUrl}${req.url}`,
         headers: req.headers.set(
           'Authorization',
-          'Bearer ' + this.currentUser.payload.token
+          'Bearer ' + this.currentUser.payload.accessToken
         ),
       });
       return next.handle(cloned).pipe(
@@ -177,7 +177,7 @@ export class AuthorisationInterceptor implements HttpInterceptor {
   }
 
   updateHeader(req): any {
-    const authToken = this.currentUser.payload.token;
+    const authToken = this.currentUser.payload.accessToken;
     req = req.clone({
       url: `${environment.baseAPIUrl}${req.url}`,
       headers: req.headers.set('Authorization', `Bearer ${authToken}`),
