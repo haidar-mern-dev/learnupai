@@ -1,8 +1,13 @@
 import { Routes } from '@angular/router';
 import { LearningplanslistComponent } from './routes/learningplans/learningplanslist/learningplanslist.component';
 import { GeneratelearningplanComponent } from './routes/learningplans/generatelearningplan/generatelearningplan.component';
+import { SigninComponent } from './routes/account/signin/signin.component';
 
 export const routes: Routes = [
+  {
+    path: 'signin',
+    component: SigninComponent,
+  },
   {
     path: 'learning-plans',
     component: LearningplanslistComponent,

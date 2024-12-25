@@ -1,4 +1,8 @@
+@if (!location.path().includes('/signin')) {
 <app-llheader></app-llheader>
 <section class="router-scroll-wrapper">
     <router-outlet></router-outlet>
 </section>
+} @else {
+<router-outlet></router-outlet>
+}

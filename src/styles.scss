@@ -13,6 +13,13 @@ body {
   font-size: 10px;
 }
 
+a {
+  text-decoration: none;
+  cursor: pointer;
+  color: #2f82ff;
+  font-size: 1.4rem;
+}
+
 textarea,
 input {
   &:focus {
@@ -41,4 +48,82 @@ ul {
 
 grammarly-extension {
   display: none;
+}
+
+.lu-form-group {
+  margin-bottom: 20px;
+  label {
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--llagentColor2);
+    margin-bottom: 10px;
+  }
+  .form-control {
+    width: 100%;
+    height: 50px;
+    color: var(--llagentColor2);
+    border: 1px solid rgba(138, 147, 153, 1);
+    border-radius: 8px;
+    padding: 0 20px;
+    font-size: 1.4rem;
+    &:focus {
+      outline: none;
+      box-shadow: none;
+    }
+  }
+}
+
+@property --primaryBtnColor1 {
+  syntax: "<color>";
+  initial-value: #083df6;
+  inherits: false;
+}
+
+@property --primaryBtnColor2 {
+  syntax: "<color>";
+  initial-value: #2f82ff;
+  inherits: false;
+}
+
+.learn-theme-btn {
+  height: 2.7vw;
+  padding: 0 20px;
+  font-weight: 600;
+  font-size: 1vw;
+  cursor: pointer;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  box-shadow: none;
+  @media (max-width: 1024px) {
+    height: 40px;
+    padding: 0 10px;
+    font-size: 14px;
+    font-weight: 500;
+    justify-content: center;
+  }
+  @media (min-width: 1025px) and (max-width: 1200px) {
+    font-size: 16px;
+  }
+  &:disabled {
+    opacity: 0.4;
+    pointer-events: none;
+  }
+  &.primary {
+    background: linear-gradient(
+      90deg,
+      var(--primaryBtnColor1) -5.13%,
+      var(--primaryBtnColor2) 100%
+    );
+    color: #fff;
+    border: 0;
+    transition: --primaryBtnColor1 0.4s, --primaryBtnColor2 0.3s;
+    @media (max-width: 1300px) {
+      background: linear-gradient(90deg, #083df6 -5.13%, #2f82ff 100%);
+    }
+    &:hover {
+      --primaryBtnColor1: #2f82ff;
+      --primaryBtnColor2: #083df6;
+    }
+  }
 }

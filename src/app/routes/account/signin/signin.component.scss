@@ -1,0 +1,142 @@
+@use "../../../../assets/scss/helpers/mixins" as mixins;
+
+.login-wrapper {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  background: rgba(247, 248, 250, 1);
+  overflow-y: auto;
+  padding: 20px;
+  @include mixins.smdevice {
+    height: auto;
+  }
+  .form-container {
+    width: 100%;
+    background: rgba(255, 255, 255, 1);
+    background-size: contain;
+    box-shadow: 0px 4px 16px 0px rgba(0, 0, 0, 0.05);
+    @include mixins.border-radius(8px);
+    @include mixins.smdevice {
+      padding: 20px;
+    }
+  }
+  .form-bg-image-holder {
+    width: 21vw;
+    height: 100%;
+    margin: 0 auto;
+    @include mixins.customRes(1360px, 1600px) {
+      width: 25vw;
+    }
+    @include mixins.smdevice {
+      width: 100%;
+      height: auto;
+    }
+    @include mixins.tablet {
+      width: 70%;
+      height: auto;
+    }
+    .form-holder {
+      width: 100%;
+      height: 100%;
+      justify-content: center;
+      @include mixins.smdevice {
+        height: auto;
+        padding: 100px 0 50px;
+      }
+      @include mixins.tablet {
+        padding: 50px 0;
+        justify-content: flex-start !important;
+      }
+      .title-holder {
+        margin-bottom: 40px;
+        svg {
+          margin-right: 20px;
+        }
+        .header-ll-logo {
+          align-self: start;
+          margin-top: 7px;
+        }
+        .summary-listen-header {
+          font-size: 24px !important;
+        }
+      }
+      h2 {
+        font-size: 3.2rem;
+        font-weight: 600;
+        color: #242d34;
+        margin-bottom: 0;
+        line-height: 36px;
+        text-align: left;
+        span {
+          color: #083df6;
+        }
+        @include mixins.smdevice {
+          font-size: 32px;
+        }
+        svg {
+          position: relative;
+          top: -3px;
+        }
+      }
+      .header-with-span {
+        display: inline-block;
+        white-space: nowrap;
+        span {
+          margin-left: 3px;
+          display: inline-block;
+        }
+        @include mixins.smdevice {
+          white-space: initial;
+        }
+      }
+      .signin-link {
+        color: rgba(102, 116, 128, 1);
+        font-size: 1.6rem;
+        font-weight: 400;
+        margin: 40px 0 0 0;
+        a {
+          cursor: pointer;
+          color: rgba(102, 116, 128, 1);
+          border-bottom: 1px solid rgba(102, 116, 128, 1);
+        }
+      }
+      .show-hide-password {
+        cursor: pointer;
+        @include mixins.positioning(absolute, $top: 50px, $right: 20px);
+        &.dark-fill {
+          path {
+            stroke: #242d34;
+          }
+        }
+        path {
+          stroke: #999999;
+        }
+      }
+      .terms {
+        font-family: Inter;
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 14.52px;
+        text-align: left;
+        color: rgba(102, 116, 128, 1);
+        a {
+          text-decoration: underline;
+          font-size: 12px;
+          font-weight: 400;
+          line-height: 14.52px;
+          text-align: left;
+          color: rgba(102, 116, 128, 1);
+        }
+      }
+    }
+  }
+}
+
+.signup-header {
+  font-size: 24px !important;
+}
+
+.error {
+  color: red;
+  font-size: 12px;
+}
