@@ -1,0 +1,187 @@
+import {
+  HttpErrorResponse,
+  HttpEvent,
+  HttpHandler,
+  HttpInterceptor,
+  HttpRequest,
+  HttpResponse,
+} from '@angular/common/http';
+import { Inject, Injectable, PLATFORM_ID } from '@angular/core';
+import { UserInfo } from '../models/userinfo';
+// import { NgxUiLoaderService } from 'ngx-ui-loader';
+// import { MatSnackBar } from '@angular/material/snack-bar';
+import {
+  Observable,
+  Subject,
+  catchError,
+  switchMap,
+  tap,
+  throwError,
+} from 'rxjs';
+import { environment } from '../../../environments/environment';
+// import { CommonsnackbarComponent } from '../components/toastr/commonsnackbar/commonsnackbar.component';
+import { isPlatformBrowser } from '@angular/common';
+import { UsertokenService } from './usertoken.service';
+import { AccountService } from './account.service';
+
+@Injectable()
+export class AuthorisationInterceptor implements HttpInterceptor {
+  public token = '';
+  public currentUser: UserInfo;
+
+  constructor(
+    private userTokenSVC: UsertokenService,
+    // private ngxService: NgxUiLoaderService,
+    // private snackBar: MatSnackBar,
+    private accountSVC: AccountService,
+    @Inject(PLATFORM_ID) private platformId: Object
+  ) {
+    if (isPlatformBrowser(this.platformId)) {
+      this.userTokenSVC.currentUser.subscribe((x) => {
+        this.currentUser = x;
+      });
+    }
+  }
+
+  private refreshSubject: Subject<any> = new Subject<any>();
+  private ifTokenExpired() {
+    this.refreshSubject.subscribe({
+      complete: () => {
+        this.refreshSubject = new Subject<any>();
+      },
+    });
+    if (this.refreshSubject.observers.length === 1) {
+      // Hit refresh-token API passing the refresh token stored into the request
+      // to get new access token and refresh token pair
+      this.accountSVC
+        .onGetUpdatedToken({
+          refresh: this.currentUser.payload.refresh,
+        })
+        .subscribe(this.refreshSubject);
+    }
+    return this.refreshSubject;
+  }
+  private checkTokenExpiryErr(error: HttpErrorResponse): boolean {
+    return error.status === 401;
+  }
+
+  intercept(
+    req: HttpRequest<any>,
+    next: HttpHandler
+  ): Observable<HttpEvent<any>> {
+    const apiReq = req.clone({
+      url: `${environment.baseAPIUrl}${req.url}`,
+    });
+    if (
+      req.url !== 'content/summarize' &&
+      req.url !== 'content/summarize-dump' &&
+      req.url !== 'api/ai/query' &&
+      req.url !== 'api/user/visibility' &&
+      !(req.url === 'api/notebook' && req.body && req.body.priority) &&
+      req.url !== 'api/content/send-to-calendar' &&
+      req.url !== 'api/calendar/free-slots'
+    ) {
+      if (
+        req.url === 'api/content/list' ||
+        req.url === 'content/list' ||
+        req.url === 'api/content/archive/list' ||
+        req.url === 'bulkshare/view' ||
+        req.url === 'api/chat/list'
+      ) {
+        if (req.body['isLoader']) {
+          // this.ngxService.start();
+        }
+        delete req.body['isLoader'];
+      } else {
+        // this.ngxService.start();
+      }
+    }
+    if (this.currentUser) {
+      const cloned = req.clone({
+        url: `${environment.baseAPIUrl}${req.url}`,
+        headers: req.headers.set(
+          'Authorization',
+          'Bearer ' + this.currentUser.payload.token
+        ),
+      });
+      return next.handle(cloned).pipe(
+        tap(
+          (event) => {
+            if (event instanceof HttpResponse) {
+              // this.ngxService.stop();
+            }
+          },
+          (error: HttpErrorResponse) => {
+            // this.ngxService.stop();
+            throw error;
+          }
+        ),
+        catchError((error: HttpErrorResponse) => {
+          if (error instanceof HttpErrorResponse) {
+            if (this.checkTokenExpiryErr(error)) {
+              return this.ifTokenExpired().pipe(
+                switchMap(() => {
+                  // this.ngxService.stop();
+                  return next.handle(this.updateHeader(req));
+                })
+              );
+            }
+          }
+          if (error) {
+            // this.snackBar.openFromComponent(CommonsnackbarComponent, {
+            //   duration: 3000,
+            //   horizontalPosition: 'center',
+            //   verticalPosition: 'top',
+            //   data: {
+            //     message: error.error.error
+            //       ? error.error.error
+            //       : 'Something went wrong, please try again after sometime',
+            //     type: 'error',
+            //   },
+            //   panelClass: 'll-snackbar',
+            // });
+          }
+          return throwError(() => error);
+        })
+      );
+    } else {
+      return next.handle(apiReq).pipe(
+        tap(
+          (event) => {
+            if (event instanceof HttpResponse) {
+              // this.ngxService.stop();
+            }
+          },
+          (error: HttpErrorResponse) => {
+            // this.ngxService.stop();
+            throw error;
+          }
+        ),
+        catchError((error: HttpErrorResponse) => {
+          // this.snackBar.openFromComponent(CommonsnackbarComponent, {
+          //   duration: 3000,
+          //   horizontalPosition: 'center',
+          //   verticalPosition: 'top',
+          //   data: {
+          //     message: error?.error?.error
+          //       ? error?.error?.error
+          //       : 'Something went wrong, please try again after sometime',
+          //     type: 'error',
+          //   },
+          //   panelClass: 'll-snackbar',
+          // });
+          return throwError(() => error);
+        })
+      );
+    }
+  }
+
+  updateHeader(req): any {
+    const authToken = this.currentUser.payload.token;
+    req = req.clone({
+      url: `${environment.baseAPIUrl}${req.url}`,
+      headers: req.headers.set('Authorization', `Bearer ${authToken}`),
+    });
+    return req;
+  }
+}

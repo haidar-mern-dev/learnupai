@@ -1,0 +1,22 @@
+import { HttpClient } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
+import { UsertokenService } from './usertoken.service';
+import { tap } from 'rxjs';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class AccountService {
+  private httpClient = inject(HttpClient);
+  private userTokenSVC = inject(UsertokenService);
+
+  onGetUpdatedToken(payload: object) {
+    return this.httpClient.post('token', payload).pipe(
+      tap((res: any) => {
+        localStorage.removeItem('userInfo');
+        localStorage.setItem('userInfo', JSON.stringify(res));
+        this.userTokenSVC.currentUserSubject.next(res);
+      })
+    );
+  }
+}
