@@ -40,7 +40,7 @@ export class GeneratelearningplanComponent implements OnInit {
       ],
     },
     {
-      text: 'If user selected "ongoing" above: How frequently you would like us to add content to your learning plan?',
+      text: 'How frequently you would like us to add content to your learning plan?',
       inputType: 'radio',
       options: [
         { value: 'Daily', isSelected: false },
@@ -146,6 +146,18 @@ export class GeneratelearningplanComponent implements OnInit {
         case 'Immediate':
           if (!option.isSelected) {
             this.botMessageIndex = 4;
+            option.isSelected = true;
+            this.chatHistory.push({
+              type: 'user',
+              message: option.value,
+              option: this.predefinedQuestions[this.botMessageIndex].options,
+            });
+            this.onSendBotMessage();
+          }
+          break;
+        case 'Ongoing':
+          if (!option.isSelected) {
+            this.botMessageIndex = 2;
             option.isSelected = true;
             this.chatHistory.push({
               type: 'user',
