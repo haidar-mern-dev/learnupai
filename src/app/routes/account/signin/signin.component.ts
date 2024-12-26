@@ -52,6 +52,9 @@ export class SigninComponent {
           case 'SUPER_ADMIN':
             this.router.navigate(['manage-organisation/list']);
             break;
+          case 'ACCOUNT_OWNER':
+            this.router.navigate(['manage-organisation/dashboard']);
+            break;
           default:
             break;
         }
