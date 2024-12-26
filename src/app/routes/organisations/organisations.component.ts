@@ -43,6 +43,11 @@ export class OrganisationsComponent implements OnInit {
       ManageorganisationdialogComponent,
       dialogConfig
     );
-    dialogRef.afterClosed().subscribe((isModified) => {});
+    dialogRef.afterClosed().subscribe((status) => {
+      if (status !== null) {
+        this.organisationList = [];
+        this.onGetOrganisationList();
+      }
+    });
   }
 }

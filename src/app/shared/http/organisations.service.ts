@@ -10,4 +10,8 @@ export class OrganisationsService {
   onGetOrganisationList(payload: object) {
     return this.httpClient.post('api/organization/list', payload);
   }
+
+  onManageOrganisation(payload: object) {
+    return this.httpClient.post('api/organization', payload);
+  }
 }
