@@ -55,7 +55,8 @@ export class AuthorisationInterceptor implements HttpInterceptor {
       // to get new access token and refresh token pair
       this.accountSVC
         .onGetUpdatedToken({
-          refresh: this.currentUser.payload.refreshToken,
+          accessToken: this.currentUser.payload.accessToken,
+          refreshToken: this.currentUser.payload.refreshToken,
         })
         .subscribe(this.refreshSubject);
     }

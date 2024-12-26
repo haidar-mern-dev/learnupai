@@ -15,7 +15,7 @@ export class AccountService {
   }
 
   onGetUpdatedToken(payload: object) {
-    return this.httpClient.post('token', payload).pipe(
+    return this.httpClient.post('public/refresh-token', payload).pipe(
       tap((res: any) => {
         localStorage.removeItem('userInfo');
         localStorage.setItem('userInfo', JSON.stringify(res));
