@@ -1,8 +1,8 @@
 import { Component, inject, OnInit, PLATFORM_ID } from '@angular/core';
-import { OrganisationsService } from '../../shared/http/organisations.service';
 import { isPlatformBrowser } from '@angular/common';
 import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
-import { ManageorganisationdialogComponent } from '../../shared/components/matdialogs/manageorganisationdialog/manageorganisationdialog.component';
+import { OrganisationsService } from '../../../shared/http/organisations.service';
+import { ManageorganisationdialogComponent } from '../../../shared/components/matdialogs/manageorganisationdialog/manageorganisationdialog.component';
 
 @Component({
   selector: 'app-organisations',
