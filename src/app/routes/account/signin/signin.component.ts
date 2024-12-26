@@ -50,7 +50,7 @@ export class SigninComponent {
         this.userTokenSVC.currentUserSubject.next(data);
         switch (data['payload']['user']['role']) {
           case 'SUPER_ADMIN':
-            this.router.navigate(['/organisations']);
+            this.router.navigate(['manage-organisation/list']);
             break;
           default:
             break;

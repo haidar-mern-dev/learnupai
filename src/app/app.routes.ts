@@ -2,7 +2,9 @@ import { Routes } from '@angular/router';
 import { LearningplanslistComponent } from './routes/learningplans/learningplanslist/learningplanslist.component';
 import { GeneratelearningplanComponent } from './routes/learningplans/generatelearningplan/generatelearningplan.component';
 import { SigninComponent } from './routes/account/signin/signin.component';
-import { OrganisationsListComponent } from './routes/organisation/organisationslist/organisationslist.component';
+import { OrganisationsListComponent } from './routes/organisations/organisationslist/organisationslist.component';
+import { OrganisationsComponent } from './routes/organisations/organisations.component';
+import { OrgdashboardComponent } from './routes/organisations/orgdashboard/orgdashboard.component';
 
 export const routes: Routes = [
   {
@@ -18,7 +20,17 @@ export const routes: Routes = [
     component: GeneratelearningplanComponent,
   },
   {
-    path: 'organisations',
-    component: OrganisationsListComponent,
+    path: 'manage-organisation',
+    component: OrganisationsComponent,
+    children: [
+      {
+        path: 'dashboard',
+        component: OrgdashboardComponent,
+      },
+      {
+        path: 'list',
+        component: OrganisationsListComponent,
+      },
+    ],
   },
 ];
