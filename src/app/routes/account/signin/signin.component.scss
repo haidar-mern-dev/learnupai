@@ -102,7 +102,7 @@
       }
       .show-hide-password {
         cursor: pointer;
-        @include mixins.positioning(absolute, $top: 50px, $right: 20px);
+        @include mixins.positioning(absolute, $top: 40px, $right: 20px);
         &.dark-fill {
           path {
             stroke: #242d34;

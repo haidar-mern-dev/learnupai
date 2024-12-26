@@ -27,6 +27,32 @@
     </div>
     }
     <div class="profile-wrapper d-flex justify-content-end">
-        <button class="profile d-flex align-items-center justify-content-center cp">H</button>
+        <button class="profile d-flex align-items-center justify-content-center cp"
+            [matMenuTriggerFor]="menu">H</button>
+        <mat-menu #menu="matMenu" class="header-profile-menus">
+            <div class="profile-info" [routerLink]="['/profile']">
+                <p class="name">{{currentUser.payload.user.firstName}}</p>
+                <p class="email">{{currentUser.payload.user.email}}</p>
+            </div>
+            <hr class="divider">
+            <button mat-menu-item (click)="onLogout()">
+                <svg width="18" height="18" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g clip-path="url(#clip0_3468_2465)">
+                        <path
+                            d="M9.1875 8.75C8.925 8.75 8.75 8.925 8.75 9.1875V12.6875C8.75 12.95 8.575 13.125 8.3125 13.125H2.1875C1.925 13.125 1.75 12.95 1.75 12.6875V1.3125C1.75 1.05 1.925 0.875 2.1875 0.875H8.3125C8.575 0.875 8.75 1.05 8.75 1.3125V4.8125C8.75 5.075 8.925 5.25 9.1875 5.25C9.45 5.25 9.625 5.075 9.625 4.8125V1.3125C9.625 0.6125 9.0125 0 8.3125 0H2.1875C1.4875 0 0.875 0.6125 0.875 1.3125V12.6875C0.875 13.3875 1.4875 14 2.1875 14H8.3125C9.0125 14 9.625 13.3875 9.625 12.6875V9.1875C9.625 8.925 9.45 8.75 9.1875 8.75Z"
+                            fill="#52647C" />
+                        <path
+                            d="M12.95 6.38638L11.2875 4.46138C11.1125 4.28638 10.85 4.28638 10.675 4.37388C10.5 4.54888 10.5 4.81138 10.5875 4.98638L11.8125 6.47388H5.6875C5.425 6.56138 5.25 6.73638 5.25 6.99888C5.25 7.26138 5.425 7.43638 5.6875 7.43638H11.9L10.675 8.92388C10.5 9.09888 10.5 9.36138 10.7625 9.53638C10.85 9.62388 10.9375 9.62388 11.025 9.62388C11.1125 9.62388 11.2875 9.53638 11.375 9.44888L13.0375 7.52388C13.0375 7.43638 13.125 7.17388 13.125 6.99888C13.125 6.82388 13.0375 6.56138 12.95 6.38638Z"
+                            fill="#52647C" />
+                    </g>
+                    <defs>
+                        <clipPath id="clip0_3468_2465">
+                            <rect width="14" height="14" fill="white" />
+                        </clipPath>
+                    </defs>
+                </svg>
+                Sign out
+            </button>
+        </mat-menu>
     </div>
 </header>
