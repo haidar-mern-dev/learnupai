@@ -17,7 +17,7 @@ header {
     }
   }
   .navigation-wrapper {
-    width: calc(100% - 190px);
+    width: calc(100% - 300px);
     ul {
       margin: 0;
       padding: 0;
@@ -45,6 +45,7 @@ header {
     }
   }
   .profile-wrapper {
+    width: 150px;
     .profile {
       width: 40px;
       height: 40px;
