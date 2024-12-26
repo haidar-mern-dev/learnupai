@@ -1,6 +1,8 @@
 import { Component, inject, OnInit, PLATFORM_ID } from '@angular/core';
 import { OrganisationsService } from '../../shared/http/organisations.service';
 import { isPlatformBrowser } from '@angular/common';
+import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
+import { ManageorganisationdialogComponent } from '../../shared/components/matdialogs/manageorganisationdialog/manageorganisationdialog.component';
 
 @Component({
   selector: 'app-organisations',
@@ -11,6 +13,8 @@ import { isPlatformBrowser } from '@angular/common';
 export class OrganisationsComponent implements OnInit {
   private platformId = inject(PLATFORM_ID);
   private organisationSVC = inject(OrganisationsService);
+  public dialog = inject(MatDialog);
+
   public organisationPayload = {
     searchKey: null,
   };
@@ -30,5 +34,15 @@ export class OrganisationsComponent implements OnInit {
           this.organisationList = [...res['payload']];
         },
       });
+  }
+
+  onOpenManageOrgDialog() {
+    const dialogConfig = new MatDialogConfig();
+    dialogConfig.panelClass = 'manage-org-dialog';
+    const dialogRef = this.dialog.open(
+      ManageorganisationdialogComponent,
+      dialogConfig
+    );
+    dialogRef.afterClosed().subscribe((isModified) => {});
   }
 }

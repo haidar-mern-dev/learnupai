@@ -13,6 +13,7 @@ import {
   withInterceptorsFromDi,
 } from '@angular/common/http';
 import { AuthorisationInterceptor } from './shared/http/authclass.interceptor';
+import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -25,5 +26,6 @@ export const appConfig: ApplicationConfig = {
       useClass: AuthorisationInterceptor,
       multi: true,
     },
+    provideAnimationsAsync(),
   ],
 };
