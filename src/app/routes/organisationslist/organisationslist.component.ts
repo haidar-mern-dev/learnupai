@@ -7,10 +7,10 @@ import { ManageorganisationdialogComponent } from '../../shared/components/matdi
 @Component({
   selector: 'app-organisations',
   imports: [],
-  templateUrl: './organisations.component.html',
-  styleUrl: './organisations.component.scss',
+  templateUrl: './organisationslist.component.html',
+  styleUrl: './organisationslist.component.scss',
 })
-export class OrganisationsComponent implements OnInit {
+export class OrganisationsListComponent implements OnInit {
   private platformId = inject(PLATFORM_ID);
   private organisationSVC = inject(OrganisationsService);
   public dialog = inject(MatDialog);
@@ -44,7 +44,7 @@ export class OrganisationsComponent implements OnInit {
       dialogConfig
     );
     dialogRef.afterClosed().subscribe((status) => {
-      if (status !== null) {
+      if (status) {
         this.organisationList = [];
         this.onGetOrganisationList();
       }

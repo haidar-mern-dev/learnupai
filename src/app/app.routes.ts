@@ -2,7 +2,7 @@ import { Routes } from '@angular/router';
 import { LearningplanslistComponent } from './routes/learningplans/learningplanslist/learningplanslist.component';
 import { GeneratelearningplanComponent } from './routes/learningplans/generatelearningplan/generatelearningplan.component';
 import { SigninComponent } from './routes/account/signin/signin.component';
-import { OrganisationsComponent } from './routes/organisations/organisations.component';
+import { OrganisationsListComponent } from './routes/organisationslist/organisationslist.component';
 
 export const routes: Routes = [
   {
@@ -19,6 +19,6 @@ export const routes: Routes = [
   },
   {
     path: 'organisations',
-    component: OrganisationsComponent,
+    component: OrganisationsListComponent,
   },
 ];
