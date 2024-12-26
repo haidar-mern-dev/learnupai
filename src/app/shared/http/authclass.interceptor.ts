@@ -72,30 +72,7 @@ export class AuthorisationInterceptor implements HttpInterceptor {
     const apiReq = req.clone({
       url: `${environment.baseAPIUrl}${req.url}`,
     });
-    if (
-      req.url !== 'content/summarize' &&
-      req.url !== 'content/summarize-dump' &&
-      req.url !== 'api/ai/query' &&
-      req.url !== 'api/user/visibility' &&
-      !(req.url === 'api/notebook' && req.body && req.body.priority) &&
-      req.url !== 'api/content/send-to-calendar' &&
-      req.url !== 'api/calendar/free-slots'
-    ) {
-      if (
-        req.url === 'api/content/list' ||
-        req.url === 'content/list' ||
-        req.url === 'api/content/archive/list' ||
-        req.url === 'bulkshare/view' ||
-        req.url === 'api/chat/list'
-      ) {
-        if (req.body['isLoader']) {
-          // this.ngxService.start();
-        }
-        delete req.body['isLoader'];
-      } else {
-        // this.ngxService.start();
-      }
-    }
+    // this.ngxService.start();
     if (this.currentUser) {
       const cloned = req.clone({
         url: `${environment.baseAPIUrl}${req.url}`,

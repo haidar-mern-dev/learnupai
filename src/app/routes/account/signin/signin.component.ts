@@ -6,8 +6,9 @@ import {
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { AccountService } from '../../../shared/http/account.service';
+import { UsertokenService } from '../../../shared/http/usertoken.service';
 
 @Component({
   selector: 'app-signin',
@@ -17,6 +18,8 @@ import { AccountService } from '../../../shared/http/account.service';
 })
 export class SigninComponent {
   private accountSVC = inject(AccountService);
+  private userTokenSVC = inject(UsertokenService);
+  private router = inject(Router);
 
   public loginForm: FormGroup;
   public showPassword = false;
@@ -42,8 +45,16 @@ export class SigninComponent {
       ?.get('email')
       .setValue(email?.toLowerCase(), { emitEvent: false });
     this.accountSVC.onSignin(this.loginForm.value).subscribe({
-      next: (res) => {
-        console.log(res);
+      next: (data: any) => {
+        localStorage.setItem('userInfo', JSON.stringify(data));
+        this.userTokenSVC.currentUserSubject.next(data);
+        switch (data['payload']['user']['role']) {
+          case 'SUPER_ADMIN':
+            this.router.navigate(['/organisations']);
+            break;
+          default:
+            break;
+        }
       },
     });
   }
