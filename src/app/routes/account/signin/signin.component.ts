@@ -48,6 +48,7 @@ export class SigninComponent {
       next: (data: any) => {
         localStorage.setItem('userInfo', JSON.stringify(data));
         this.userTokenSVC.currentUserSubject.next(data);
+        this.onGetMyInfo();
         switch (data['payload']['user']['role']) {
           case 'SUPER_ADMIN':
             this.router.navigate(['manage-organisation/list']);
@@ -58,6 +59,17 @@ export class SigninComponent {
           default:
             break;
         }
+      },
+    });
+  }
+
+  onGetMyInfo() {
+    this.accountSVC.onGetMyInfo().subscribe({
+      next: (data) => {
+        localStorage.setItem(
+          'organisationDetails',
+          JSON.stringify(data['payload']['organization'])
+        );
       },
     });
   }
