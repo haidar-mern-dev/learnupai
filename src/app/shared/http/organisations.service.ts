@@ -30,4 +30,12 @@ export class OrganisationsService {
   onGetUserList(payload: object) {
     return this.httpClient.post('api/organization/users/paginated', payload);
   }
+
+  onGetUserListForDropdown(payload: object) {
+    return this.httpClient.post('api/organization/users/list', payload);
+  }
+
+  onManageTeam(payload: object) {
+    return this.httpClient.post('api/team/', payload);
+  }
 }

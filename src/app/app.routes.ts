@@ -6,6 +6,7 @@ import { OrganisationsListComponent } from './routes/organisations/organisations
 import { OrganisationsComponent } from './routes/organisations/organisations.component';
 import { OrgdashboardComponent } from './routes/organisations/orgdashboard/orgdashboard.component';
 import { UserslistComponent } from './routes/organisations/userslist/userslist.component';
+import { TeamslistComponent } from './routes/organisations/teamslist/teamslist.component';
 
 export const routes: Routes = [
   {
@@ -35,6 +36,10 @@ export const routes: Routes = [
       {
         path: 'users',
         component: UserslistComponent,
+      },
+      {
+        path: 'teams',
+        component: TeamslistComponent,
       },
     ],
   },

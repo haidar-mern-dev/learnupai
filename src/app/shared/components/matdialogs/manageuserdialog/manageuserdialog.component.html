@@ -19,19 +19,19 @@
     <form [formGroup]="manageUserForm" (ngSubmit)="onSubmitForm()">
         <div class="lu-form-group">
             <label>Firstname</label>
-            <input type="text" class="form-control" formControlName="firstName">
+            <input type="text" class="lu-form-control" formControlName="firstName">
         </div>
         <div class="lu-form-group">
             <label>Lastname</label>
-            <input type="text" class="form-control" formControlName="lastName">
+            <input type="text" class="lu-form-control" formControlName="lastName">
         </div>
         <div class="lu-form-group">
             <label>Email</label>
-            <input type="text" class="form-control" formControlName="email">
+            <input type="text" class="lu-form-control" formControlName="email">
         </div>
         <div class="lu-form-group">
             <label>Role</label>
-            <select formControlName="role" class="form-control">
+            <select formControlName="role" class="lu-form-control">
                 @for (item of availableRoles; track $index) {
                 <option [value]="item.value">{{ item.label }}</option>
                 }
