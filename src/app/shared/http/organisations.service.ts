@@ -26,4 +26,8 @@ export class OrganisationsService {
       return this.httpClient.post('api/user', payload);
     }
   }
+
+  onGetUserList(payload: object) {
+    return this.httpClient.post('api/organization/users/paginated', payload);
+  }
 }

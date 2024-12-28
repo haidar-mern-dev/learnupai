@@ -22,12 +22,12 @@
                 </tr>
             </thead>
             <tbody>
-                <!-- @for (org of organisationList; track $index) {
+                @for (user of usersList; track $index) {
                 <tr>
-                    <td>{{ org.name }}</td>
-                    <td>{{ org.owner.firstName }} {{ org.owner.lasttName }}</td>
-                    <td>{{ org.owner.email }}</td>
-                    <td>WIP</td>
+                    <td>{{ user.firstName }}</td>
+                    <td>{{ user.lastName }}</td>
+                    <td>{{ user.email }}</td>
+                    <td>{{ user.role }}</td>
                     <td>
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="15px" class="cp">
                             <path
@@ -35,7 +35,7 @@
                         </svg>
                     </td>
                 </tr>
-                } -->
+                }
             </tbody>
         </table>
     </div>

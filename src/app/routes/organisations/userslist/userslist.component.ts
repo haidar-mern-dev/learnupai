@@ -2,7 +2,7 @@ import { isPlatformBrowser } from '@angular/common';
 import { Component, inject, OnInit, PLATFORM_ID } from '@angular/core';
 import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { ManageuserdialogComponent } from '../../../shared/components/matdialogs/manageuserdialog/manageuserdialog.component';
-
+import { OrganisationsService } from '../../../shared/http/organisations.service';
 @Component({
   selector: 'app-userslist',
   imports: [],
@@ -12,13 +12,17 @@ import { ManageuserdialogComponent } from '../../../shared/components/matdialogs
 export class UserslistComponent implements OnInit {
   private platformId = inject(PLATFORM_ID);
   public dialog = inject(MatDialog);
+  private organisationSVC = inject(OrganisationsService);
 
   public organisationDetails = null;
   public userListPayload = {
     organizationId: null,
-    role: null,
+    roles: [],
     searchKey: null,
+    offset: 0,
+    pageSize: 100,
   };
+  public usersList = [];
 
   ngOnInit(): void {
     if (isPlatformBrowser(this.platformId)) {
@@ -26,7 +30,15 @@ export class UserslistComponent implements OnInit {
         localStorage.getItem('organisationDetails')
       );
       this.userListPayload.organizationId = this.organisationDetails.id;
+      this.onGetUsersList();
     }
+  }
+
+  onResetFiltersAndPagination() {
+    this.userListPayload.offset = 0;
+    this.userListPayload.pageSize = 100;
+    this.userListPayload.roles = [];
+    this.userListPayload.searchKey = null;
   }
 
   onOpenManageUserDialog(data) {
@@ -38,7 +50,18 @@ export class UserslistComponent implements OnInit {
     const dialogRef = this.dialog.open(ManageuserdialogComponent, dialogConfig);
     dialogRef.afterClosed().subscribe((status) => {
       if (status) {
+        this.onResetFiltersAndPagination();
+        this.usersList = [];
+        this.onGetUsersList();
       }
+    });
+  }
+
+  onGetUsersList() {
+    this.organisationSVC.onGetUserList(this.userListPayload).subscribe({
+      next: (data) => {
+        this.usersList = [...data['payload']['rows']];
+      },
     });
   }
 }
