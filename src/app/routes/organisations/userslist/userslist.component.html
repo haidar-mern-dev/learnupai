@@ -1,7 +1,8 @@
 <div class="userlist-wrapper">
     <div class="title d-flex justify-content-between align-items-center">
         <h1 class="m-b-0">Users</h1>
-        <button class="learn-theme-btn primary d-flex align-items-center" type="button">
+        <button class="learn-theme-btn primary d-flex align-items-center" type="button"
+            (click)="onOpenManageUserDialog(null)">
             <svg class="m-r-10" width="12" height="12" viewBox="0 0 12 12" fill="none"
                 xmlns="http://www.w3.org/2000/svg">
                 <path d="M5.25 6.75H0.75V5.25H5.25V0.75H6.75V5.25H11.25V6.75H6.75V11.25H5.25V6.75Z" fill="white" />
@@ -13,10 +14,10 @@
         <table class="table">
             <thead>
                 <tr>
-                    <th>Organisation Name</th>
-                    <th>Account Owner Name</th>
-                    <th>Account Owner Email</th>
-                    <th>Seats</th>
+                    <th>Firstname</th>
+                    <th>Lastname</th>
+                    <th>Email</th>
+                    <th>Role</th>
                     <th></th>
                 </tr>
             </thead>

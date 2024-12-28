@@ -18,4 +18,12 @@ export class OrganisationsService {
       return this.httpClient.post('api/organization', payload);
     }
   }
+
+  onManageUser(payload: object) {
+    if (payload['id']) {
+      return this.httpClient.patch('api/user', payload);
+    } else {
+      return this.httpClient.post('api/user', payload);
+    }
+  }
 }

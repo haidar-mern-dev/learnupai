@@ -1,5 +1,7 @@
 import { isPlatformBrowser } from '@angular/common';
 import { Component, inject, OnInit, PLATFORM_ID } from '@angular/core';
+import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
+import { ManageuserdialogComponent } from '../../../shared/components/matdialogs/manageuserdialog/manageuserdialog.component';
 
 @Component({
   selector: 'app-userslist',
@@ -9,6 +11,7 @@ import { Component, inject, OnInit, PLATFORM_ID } from '@angular/core';
 })
 export class UserslistComponent implements OnInit {
   private platformId = inject(PLATFORM_ID);
+  public dialog = inject(MatDialog);
 
   public organisationDetails = null;
   public userListPayload = {
@@ -24,5 +27,18 @@ export class UserslistComponent implements OnInit {
       );
       this.userListPayload.organizationId = this.organisationDetails.id;
     }
+  }
+
+  onOpenManageUserDialog(data) {
+    const dialogConfig = new MatDialogConfig();
+    dialogConfig.panelClass = 'manage-user-dialog';
+    if (data !== null) {
+      dialogConfig.data = data;
+    }
+    const dialogRef = this.dialog.open(ManageuserdialogComponent, dialogConfig);
+    dialogRef.afterClosed().subscribe((status) => {
+      if (status) {
+      }
+    });
   }
 }
