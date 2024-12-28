@@ -36,6 +36,14 @@ export class OrganisationsService {
   }
 
   onManageTeam(payload: object) {
-    return this.httpClient.post('api/team/', payload);
+    if (payload['id']) {
+      return this.httpClient.patch('api/team/', payload);
+    } else {
+      return this.httpClient.post('api/team/', payload);
+    }
+  }
+
+  onGetTeamList(payload: object) {
+    return this.httpClient.post('api/team/list', payload);
   }
 }

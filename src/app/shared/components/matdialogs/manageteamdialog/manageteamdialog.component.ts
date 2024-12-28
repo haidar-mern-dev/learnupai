@@ -30,12 +30,20 @@ export class ManageteamdialogComponent {
       localStorage.getItem('organisationDetails')
     );
     this.onGetUserListForDropdown();
+    this.recieveData = ReceivedData;
     this.manageTeamForm = new FormGroup({
       name: new FormControl(null, Validators.required),
       description: new FormControl(null, Validators.required),
       managerId: new FormControl(null, Validators.required),
       organizationId: new FormControl(this.organisationDetails['id']),
     });
+    if (this.recieveData !== null) {
+      this.manageTeamForm.patchValue({
+        name: this.recieveData['name'],
+        description: this.recieveData['description'],
+        managerId: this.recieveData['manager']['id'],
+      });
+    }
   }
 
   onCloseDialog(status: boolean) {
@@ -44,6 +52,10 @@ export class ManageteamdialogComponent {
 
   onSubmitForm() {
     let payload = this.manageTeamForm.value;
+    if (this.recieveData !== null) {
+      payload['id'] = this.recieveData['id'];
+      delete payload['organizationId'];
+    }
     this.organisationSVC.onManageTeam(payload).subscribe({
       next: (data) => {
         this.onCloseDialog(true);
