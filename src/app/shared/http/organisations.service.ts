@@ -12,6 +12,10 @@ export class OrganisationsService {
   }
 
   onManageOrganisation(payload: object) {
-    return this.httpClient.post('api/organization', payload);
+    if (payload['id']) {
+      return this.httpClient.patch('api/organization', payload);
+    } else {
+      return this.httpClient.post('api/organization', payload);
+    }
   }
 }
