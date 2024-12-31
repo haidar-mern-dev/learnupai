@@ -26,6 +26,7 @@
         </ul>
     </div>
     }
+    @if (currentUser !== null) {
     <div class="profile-wrapper d-flex justify-content-end">
         <button class="profile d-flex align-items-center justify-content-center cp"
             [matMenuTriggerFor]="menu">{{currentUser.payload.user.firstName.substring(0, 1)}}</button>
@@ -55,4 +56,5 @@
             </button>
         </mat-menu>
     </div>
+    }
 </header>

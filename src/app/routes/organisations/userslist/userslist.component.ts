@@ -64,4 +64,8 @@ export class UserslistComponent implements OnInit {
       },
     });
   }
+
+  onEditUser(user: object) {
+    this.onOpenManageUserDialog(user);
+  }
 }

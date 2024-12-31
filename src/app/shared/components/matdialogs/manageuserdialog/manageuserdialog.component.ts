@@ -27,20 +27,43 @@ export class ManageuserdialogComponent {
     private dialogRef: MatDialogRef<ManageuserdialogComponent>,
     @Inject(MAT_DIALOG_DATA) ReceivedData
   ) {
+    this.recieveData = ReceivedData;
     this.organisationDetails = JSON.parse(
       localStorage.getItem('organisationDetails')
     );
     this.manageUserForm = new FormGroup({
       firstName: new FormControl(null, Validators.required),
       lastName: new FormControl(null, Validators.required),
-      email: new FormControl(null, Validators.required),
-      role: new FormControl(null, Validators.required),
+      email: new FormControl(
+        { value: null, disabled: this.recieveData !== null },
+        Validators.required
+      ),
+      role: new FormControl(
+        { value: null, disabled: this.recieveData !== null },
+        Validators.required
+      ),
       organizationId: new FormControl(this.organisationDetails['id']),
     });
+    if (this.recieveData !== null) {
+      this.manageUserForm.patchValue({
+        firstName: this.recieveData['firstName'],
+        lastName: this.recieveData['lastName'],
+        email: this.recieveData['email'],
+        role: this.recieveData['role'],
+        organizationId: this.organisationDetails['id'],
+      });
+    }
   }
 
   onSubmitForm() {
-    this.organisationSVC.onManageUser(this.manageUserForm.value).subscribe({
+    let payload = this.manageUserForm.value;
+    if (this.recieveData['id']) {
+      payload['id'] = this.recieveData['id'];
+      delete payload['organizationId'];
+      delete payload['email'];
+      delete payload['role'];
+    }
+    this.organisationSVC.onManageUser(payload).subscribe({
       next: (res) => {
         this.onCloseDialog(true);
       },
