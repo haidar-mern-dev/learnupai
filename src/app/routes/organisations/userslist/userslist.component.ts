@@ -1,11 +1,71 @@
-import { Component } from '@angular/core';
-
+import { isPlatformBrowser } from '@angular/common';
+import { Component, inject, OnInit, PLATFORM_ID } from '@angular/core';
+import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
+import { ManageuserdialogComponent } from '../../../shared/components/matdialogs/manageuserdialog/manageuserdialog.component';
+import { OrganisationsService } from '../../../shared/http/organisations.service';
 @Component({
   selector: 'app-userslist',
   imports: [],
   templateUrl: './userslist.component.html',
   styleUrl: './userslist.component.scss',
 })
-export class UserslistComponent {
-  public organisationId = '676d5983de1649ee9fa4edd6';
+export class UserslistComponent implements OnInit {
+  private platformId = inject(PLATFORM_ID);
+  public dialog = inject(MatDialog);
+  private organisationSVC = inject(OrganisationsService);
+
+  public organisationDetails = null;
+  public userListPayload = {
+    organizationId: null,
+    roles: [],
+    searchKey: null,
+    offset: 0,
+    pageSize: 100,
+  };
+  public usersList = [];
+
+  ngOnInit(): void {
+    if (isPlatformBrowser(this.platformId)) {
+      this.organisationDetails = JSON.parse(
+        localStorage.getItem('organisationDetails')
+      );
+      this.userListPayload.organizationId = this.organisationDetails.id;
+      this.onGetUsersList();
+    }
+  }
+
+  onResetFiltersAndPagination() {
+    this.userListPayload.offset = 0;
+    this.userListPayload.pageSize = 100;
+    this.userListPayload.roles = [];
+    this.userListPayload.searchKey = null;
+  }
+
+  onOpenManageUserDialog(data) {
+    const dialogConfig = new MatDialogConfig();
+    dialogConfig.panelClass = 'manage-user-dialog';
+    if (data !== null) {
+      dialogConfig.data = data;
+    }
+    const dialogRef = this.dialog.open(ManageuserdialogComponent, dialogConfig);
+    dialogRef.afterClosed().subscribe((status) => {
+      if (status) {
+        this.onResetFiltersAndPagination();
+        this.usersList = [];
+        this.onGetUsersList();
+      }
+    });
+  }
+
+  onGetUsersList() {
+    this.organisationSVC.onGetUserList(this.userListPayload).subscribe({
+      next: (data) => {
+        this.usersList = [...data['payload']['rows']];
+      },
+    });
+  }
+
+  onEditUser(user: object) {
+    this.onOpenManageUserDialog(user);
+  }
 }

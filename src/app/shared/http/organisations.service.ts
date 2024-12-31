@@ -12,6 +12,38 @@ export class OrganisationsService {
   }
 
   onManageOrganisation(payload: object) {
-    return this.httpClient.post('api/organization', payload);
+    if (payload['id']) {
+      return this.httpClient.patch('api/organization', payload);
+    } else {
+      return this.httpClient.post('api/organization', payload);
+    }
+  }
+
+  onManageUser(payload: object) {
+    if (payload['id']) {
+      return this.httpClient.patch('api/user', payload);
+    } else {
+      return this.httpClient.post('api/user', payload);
+    }
+  }
+
+  onGetUserList(payload: object) {
+    return this.httpClient.post('api/organization/users/paginated', payload);
+  }
+
+  onGetUserListForDropdown(payload: object) {
+    return this.httpClient.post('api/organization/users/list', payload);
+  }
+
+  onManageTeam(payload: object) {
+    if (payload['id']) {
+      return this.httpClient.patch('api/team/', payload);
+    } else {
+      return this.httpClient.post('api/team/', payload);
+    }
+  }
+
+  onGetTeamList(payload: object) {
+    return this.httpClient.post('api/team/list', payload);
   }
 }

@@ -14,8 +14,12 @@ export class AccountService {
     return this.httpClient.post('login', payload);
   }
 
+  onGetMyInfo() {
+    return this.httpClient.get('api/me');
+  }
+
   onGetUpdatedToken(payload: object) {
-    return this.httpClient.post('public/refresh-token', payload).pipe(
+    return this.httpClient.post('refresh-token', payload).pipe(
       tap((res: any) => {
         localStorage.removeItem('userInfo');
         localStorage.setItem('userInfo', JSON.stringify(res));

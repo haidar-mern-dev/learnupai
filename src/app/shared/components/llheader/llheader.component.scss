@@ -50,7 +50,7 @@ header {
       width: 40px;
       height: 40px;
       @include mixins.border-radius(20px);
-      background: rgba(70, 180, 230, 1);
+      background: rgba(155, 70, 230, 1);
       color: #fff;
       font-family: var(--secondaryFont);
       font-weight: 600;

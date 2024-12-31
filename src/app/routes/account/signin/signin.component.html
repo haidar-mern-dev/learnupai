@@ -14,7 +14,7 @@
                 <form [formGroup]="loginForm" (ngSubmit)="onSignin()">
                     <div class="lu-form-group">
                         <label for="">Your Email</label>
-                        <input type="text" formControlName="email" class="form-control"
+                        <input type="text" formControlName="email" class="lu-form-control"
                             placeholder="Please enter your email">
                         @if (loginForm.get('email')?.invalid && loginForm.get('email')?.touched) {
                         @if (this.loginForm.get('email')?.errors?.['pattern'] ||
@@ -26,7 +26,7 @@
                     <div class="lu-form-group m-b-20 position-relative">
                         <label for="">Password</label>
                         <input [type]="showPassword ? 'text' : 'password'" formControlName="password"
-                            class="form-control" placeholder="Please enter your password">
+                            class="lu-form-control" placeholder="Please enter your password">
                         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none"
                             [ngClass]="{'dark-fill': showPassword}" class="show-hide-password"
                             (click)="showPassword = !showPassword">

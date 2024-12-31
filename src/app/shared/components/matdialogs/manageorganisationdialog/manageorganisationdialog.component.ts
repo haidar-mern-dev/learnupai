@@ -17,6 +17,7 @@ import { OrganisationsService } from '../../../http/organisations.service';
 export class ManageorganisationdialogComponent {
   public manageOrgForm: FormGroup;
   private organisationSVC = inject(OrganisationsService);
+  public recieveData = null;
   constructor(
     private dialogRef: MatDialogRef<ManageorganisationdialogComponent>,
     @Inject(MAT_DIALOG_DATA) ReceivedData
@@ -30,6 +31,18 @@ export class ManageorganisationdialogComponent {
       hrAdmins: new FormControl(0),
       employees: new FormControl(null, Validators.required),
     });
+    this.recieveData = ReceivedData;
+    if (this.recieveData !== null) {
+      this.manageOrgForm.patchValue({
+        name: this.recieveData['name'],
+        address: this.recieveData['address'],
+        firstName: this.recieveData['owner']['firstName'],
+        lastName: this.recieveData['owner']['lastName'],
+        email: this.recieveData['owner']['email'],
+        hrAdmins: 0,
+        employees: 5,
+      });
+    }
   }
 
   onCloseDialog(status: boolean) {
@@ -37,12 +50,14 @@ export class ManageorganisationdialogComponent {
   }
 
   onSubmitForm() {
-    this.organisationSVC
-      .onManageOrganisation(this.manageOrgForm.value)
-      .subscribe({
-        next: (res) => {
-          this.onCloseDialog(true);
-        },
-      });
+    let payload = this.manageOrgForm.value;
+    if (this.recieveData !== null) {
+      payload['id'] = this.recieveData['id'];
+    }
+    this.organisationSVC.onManageOrganisation(payload).subscribe({
+      next: (res) => {
+        this.onCloseDialog(true);
+      },
+    });
   }
 }

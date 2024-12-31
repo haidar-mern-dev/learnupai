@@ -36,9 +36,12 @@ export class OrganisationsListComponent implements OnInit {
       });
   }
 
-  onOpenManageOrgDialog() {
+  onOpenManageOrgDialog(data) {
     const dialogConfig = new MatDialogConfig();
     dialogConfig.panelClass = 'manage-org-dialog';
+    if (data !== null) {
+      dialogConfig.data = data;
+    }
     const dialogRef = this.dialog.open(
       ManageorganisationdialogComponent,
       dialogConfig
@@ -49,5 +52,9 @@ export class OrganisationsListComponent implements OnInit {
         this.onGetOrganisationList();
       }
     });
+  }
+
+  onEditOrg(org: object) {
+    this.onOpenManageOrgDialog(org);
   }
 }
