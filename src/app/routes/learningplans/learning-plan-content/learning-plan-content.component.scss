@@ -1,0 +1,99 @@
+@use "../../../../assets/scss/helpers/mixins" as mixins;
+.learning-content-wrapper{
+    padding: 20px;
+
+    .learning-content-header{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+
+        h2{
+            font-weight: 600;
+        }
+
+        .card-details {
+            display: flex;
+            gap: 16px;
+            margin: 12px 0;
+        
+            .detail {
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              background: rgba(247, 248, 250, 1);
+              padding: 5px;
+              border-radius: 4px;
+              
+        
+              span {
+                  font-size: 14px;
+                  font-weight: 400;
+                  margin-left: 8px;
+              }
+            }
+            .active-detail{
+              display: flex;
+              align-items: center;
+              border: 1px solid rgba(184, 239, 129, 1);
+              color:  rgba(57, 110, 31, 1);
+              background: rgba(217, 249, 186, 1);
+              font-size: 12px;
+              line-height: 14px;
+              padding: 2px 5px;
+              border-radius: 4px;
+            }
+          }
+          .learning-card-footer {
+            display: flex;
+            align-items: center;
+            background: rgba(247, 248, 250, 1);
+            padding: 5px;
+            border-radius: 4px;
+        
+            span {
+              font-size: 14px;
+              margin-left: 8px;
+              color: #555;
+            }
+          }
+          .button-wrapper{
+            button{
+                margin-left: 10px;
+            }
+            .users-button{
+                height: 40px;
+                align-items: center;
+                padding: 0 12px;
+                background: #FFF;
+                border: 1px solid #E6E6E6;
+                font-weight: 600;
+                font-size: 1.4rem;
+                @include mixins.border-radius(8px);
+                svg {
+                    margin-right: 8px;
+                }
+            }
+            .add-content-button{
+                height: 40px;
+                align-items: center;
+                padding: 0 12px;
+                background: #FFF;
+                border: 1px solid #E6E6E6;
+                color: rgba(8, 61, 246, 1);
+                font-weight: 600;
+                font-size: 1.4rem;
+                @include mixins.border-radius(8px);
+                svg {
+                margin-right: 8px;
+                }
+            }
+            .more-options-button{
+                border: none !important;
+                background-color: transparent !important;
+            }
+          }
+    }
+    
+    
+}
