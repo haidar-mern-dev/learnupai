@@ -53,20 +53,17 @@
                     </button>
                   </div>
                 <div class="cards">
+                  @for(item of learningplanslist; track $index){
+        
                   <app-learning-plan-card
-                    title="SEO Marketing"
-                    status="Active"
-                    timePerWeek="4h/week"
-                    [users]="2"
-                    dueDate="Jan 24, 2025"
+                    [title]="item.title"
+                    [status]="item.status"
+                    [timePerWeek]="item.timePerWeek"
+                    [users]="item.users"
+                    [dueDate]="item.dueDate"
+                    (click)="redirectTo(item)"
                   ></app-learning-plan-card>
-                  <app-learning-plan-card
-                    title="LLMs and big AI Companies"
-                    status="Active"
-                    timePerWeek="4h/week"
-                    [users]="2"
-                    dueDate="Jan 14, 2025"
-                  ></app-learning-plan-card>
+                  }
                 </div>
               </div>
               
