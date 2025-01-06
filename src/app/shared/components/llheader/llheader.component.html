@@ -1,10 +1,11 @@
+@if (isBrowser) {
 <header class="d-flex align-items-center justify-content-between flex-wrap">
     <div class="logo">
         <a [routerLink]="['/learning-plans']">
             <img src="assets/images/ll-logo.svg" class="img-fluid" alt="">
         </a>
     </div>
-    @if (location.path() === 'learning-plans' || location.path() === 'generate-learning-plan') {
+    @if (location.path() === 'learning-plans' || location.path() === 'generate') {
     <div class="navigation-wrapper d-flex justify-content-center">
         <ul class="d-flex align-items-center">
             <li class="active">
@@ -58,3 +59,4 @@
     </div>
     }
 </header>
+}

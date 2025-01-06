@@ -16,9 +16,11 @@ export class LlheaderComponent implements OnInit {
   private platformId = inject(PLATFORM_ID);
 
   public currentUser: UserInfo;
+  public isBrowser = false;
 
   ngOnInit(): void {
     if (isPlatformBrowser(this.platformId)) {
+      this.isBrowser = true;
       this.userTokenSVC.currentUser.subscribe((x) => {
         this.currentUser = x;
       });
