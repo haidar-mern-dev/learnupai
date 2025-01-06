@@ -6,6 +6,7 @@ import { OrganisationsListComponent } from './routes/organisations/organisations
 import { OrganisationsComponent } from './routes/organisations/organisations.component';
 import { OrgdashboardComponent } from './routes/organisations/orgdashboard/orgdashboard.component';
 import { UserslistComponent } from './routes/organisations/userslist/userslist.component';
+import { LearningPlanContentComponent } from './routes/learningplans/learning-plan-content/learning-plan-content.component';
 import { TeamslistComponent } from './routes/organisations/teamslist/teamslist.component';
 
 export const routes: Routes = [
@@ -16,6 +17,10 @@ export const routes: Routes = [
   {
     path: 'learning-plans',
     component: LearningplanslistComponent,
+  },
+  {
+    path: 'learning-plans/:id',
+    component: LearningPlanContentComponent
   },
   {
     path: 'generate-learning-plan',
