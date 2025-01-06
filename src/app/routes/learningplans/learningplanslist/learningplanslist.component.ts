@@ -28,6 +28,6 @@ export class LearningplanslistComponent implements OnInit {
     this.activeTab = tab;
   }
   redirectTo(item: any) {
-    this.router.navigate([`/learning-plans/${item.id}`]);
+    this.router.navigate([`/learning-plans/details/${item.id}`]);
   }
 }
