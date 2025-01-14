@@ -1,15 +1,20 @@
-<div class="card">
+<div class="card" (click)="redirectTo($event)">
     <div class="learning-card-header">
       <h3>{{ title }}</h3>
 
-      <button>
-        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M1.80001 10.8C2.79413 10.8 3.60003 9.99408 3.60003 8.99996C3.60003 8.00584 2.79413 7.19995 1.80001 7.19995C0.805893 7.19995 0 8.00584 0 8.99996C0 9.99408 0.805893 10.8 1.80001 10.8Z" fill="#4F5B64"/>
-            <path d="M8.99996 10.8C9.99408 10.8 10.8 9.99408 10.8 8.99996C10.8 8.00584 9.99408 7.19995 8.99996 7.19995C8.00584 7.19995 7.19995 8.00584 7.19995 8.99996C7.19995 9.99408 8.00584 10.8 8.99996 10.8Z" fill="#4F5B64"/>
-            <path d="M16.2 10.8C17.1942 10.8 18 9.99408 18 8.99996C18 8.00584 17.1942 7.19995 16.2 7.19995C15.2059 7.19995 14.4 8.00584 14.4 8.99996C14.4 9.99408 15.2059 10.8 16.2 10.8Z" fill="#4F5B64"/>
+      <button [matMenuTriggerFor]="learningCarmenu" class="menu-button">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" class="menu-button-svg">
+            <path class="menu-button-svg" d="M1.80001 10.8C2.79413 10.8 3.60003 9.99408 3.60003 8.99996C3.60003 8.00584 2.79413 7.19995 1.80001 7.19995C0.805893 7.19995 0 8.00584 0 8.99996C0 9.99408 0.805893 10.8 1.80001 10.8Z" fill="#4F5B64"/>
+            <path class="menu-button-svg" d="M8.99996 10.8C9.99408 10.8 10.8 9.99408 10.8 8.99996C10.8 8.00584 9.99408 7.19995 8.99996 7.19995C8.00584 7.19995 7.19995 8.00584 7.19995 8.99996C7.19995 9.99408 8.00584 10.8 8.99996 10.8Z" fill="#4F5B64"/>
+            <path class="menu-button-svg" d="M16.2 10.8C17.1942 10.8 18 9.99408 18 8.99996C18 8.00584 17.1942 7.19995 16.2 7.19995C15.2059 7.19995 14.4 8.00584 14.4 8.99996C14.4 9.99408 15.2059 10.8 16.2 10.8Z" fill="#4F5B64"/>
             </svg>
             
       </button>
+      <mat-menu #learningCarmenu class="learning-card-menus">
+        <div mat-menu-item class="menu-item">Delete</div>
+        <div mat-menu-item class="menu-item">Pause</div>
+        <div mat-menu-item class="menu-item">Add employees</div>
+      </mat-menu>
       <!-- <div class="status">
         <span class="status-icon"></span>
         <span class="status-text">{{ status }}</span>
