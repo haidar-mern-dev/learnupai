@@ -1,6 +1,6 @@
 import { Component, inject, OnInit, PLATFORM_ID } from '@angular/core';
 import { LlheaderComponent } from './shared/components/llheader/llheader.component';
-import { RouterOutlet } from '@angular/router';
+import { Router, RouterOutlet } from '@angular/router';
 import { isPlatformBrowser, Location } from '@angular/common';
 import { UsertokenService } from './shared/http/usertoken.service';
 import { UserInfo } from './shared/models/userinfo';
@@ -14,6 +14,7 @@ export class AppComponent implements OnInit {
   public location = inject(Location);
   private userTokenSVC = inject(UsertokenService);
   private platformId = inject(PLATFORM_ID);
+  private router = inject(Router);
 
   public currentUser: UserInfo;
 
@@ -21,7 +22,17 @@ export class AppComponent implements OnInit {
     if (isPlatformBrowser(this.platformId)) {
       this.userTokenSVC.currentUser.subscribe((x) => {
         this.currentUser = x;
-        console.log(this.currentUser);
+        console.log();
+        switch (this.currentUser['payload']['user']['role']) {
+          case 'SUPER_ADMIN':
+            this.router.navigate(['manage-organisation/list']);
+            break;
+          case 'ACCOUNT_OWNER':
+            this.router.navigate(['manage-organisation/dashboard']);
+            break;
+          default:
+            break;
+        }
       });
     }
   }

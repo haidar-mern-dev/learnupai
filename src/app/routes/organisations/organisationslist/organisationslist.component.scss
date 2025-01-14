@@ -1,3 +1,14 @@
+::ng-deep {
+  .custom-toggle {
+    .mat-slide-toggle-bar {
+      height: 30px;
+    }
+    .mat-slide-toggle-content {
+      line-height: 30px;
+    }
+  }
+}
+
 .organisations-wrapper {
   padding: 50px 0;
   .title {

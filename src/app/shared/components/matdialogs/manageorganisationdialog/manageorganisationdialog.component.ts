@@ -7,10 +7,11 @@ import {
 } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { OrganisationsService } from '../../../http/organisations.service';
+import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 
 @Component({
   selector: 'app-manageorganisationdialog',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, MatSlideToggleModule],
   templateUrl: './manageorganisationdialog.component.html',
   styleUrl: './manageorganisationdialog.component.scss',
 })
@@ -22,16 +23,20 @@ export class ManageorganisationdialogComponent {
     private dialogRef: MatDialogRef<ManageorganisationdialogComponent>,
     @Inject(MAT_DIALOG_DATA) ReceivedData
   ) {
+    this.recieveData = ReceivedData;
     this.manageOrgForm = new FormGroup({
       name: new FormControl(null, Validators.required),
       address: new FormControl('Some Dummy Address Can Goes Here'),
       firstName: new FormControl(null, Validators.required),
       lastName: new FormControl('NA'),
-      email: new FormControl(null, Validators.required),
+      email: new FormControl(
+        { value: null, disabled: this.recieveData !== null },
+        Validators.required
+      ),
       hrAdmins: new FormControl(0),
       employees: new FormControl(null, Validators.required),
+      status: new FormControl(true, Validators.required),
     });
-    this.recieveData = ReceivedData;
     if (this.recieveData !== null) {
       this.manageOrgForm.patchValue({
         name: this.recieveData['name'],
@@ -41,6 +46,7 @@ export class ManageorganisationdialogComponent {
         email: this.recieveData['owner']['email'],
         hrAdmins: 0,
         employees: 5,
+        status: true,
       });
     }
   }
