@@ -3,10 +3,11 @@ import { isPlatformBrowser } from '@angular/common';
 import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { OrganisationsService } from '../../../shared/http/organisations.service';
 import { ManageorganisationdialogComponent } from '../../../shared/components/matdialogs/manageorganisationdialog/manageorganisationdialog.component';
+import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
 
 @Component({
   selector: 'app-organisations',
-  imports: [],
+  imports: [NgxSkeletonLoaderModule],
   templateUrl: './organisationslist.component.html',
   styleUrl: './organisationslist.component.scss',
 })
@@ -19,6 +20,7 @@ export class OrganisationsListComponent implements OnInit {
     searchKey: null,
   };
   public organisationList = [];
+  public isListLoading = false;
 
   ngOnInit(): void {
     if (isPlatformBrowser(this.platformId)) {
@@ -27,12 +29,15 @@ export class OrganisationsListComponent implements OnInit {
   }
 
   onGetOrganisationList() {
+    this.isListLoading = true;
     this.organisationSVC
       .onGetOrganisationList(this.organisationPayload)
       .subscribe({
         next: (res) => {
           this.organisationList = [...res['payload']];
+          this.isListLoading = false;
         },
+        error: () => (this.isListLoading = false),
       });
   }
 

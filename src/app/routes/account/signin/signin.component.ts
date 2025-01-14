@@ -9,10 +9,11 @@ import {
 import { Router, RouterLink } from '@angular/router';
 import { AccountService } from '../../../shared/http/account.service';
 import { UsertokenService } from '../../../shared/http/usertoken.service';
+import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
 
 @Component({
   selector: 'app-signin',
-  imports: [RouterLink, NgClass, ReactiveFormsModule],
+  imports: [RouterLink, NgClass, ReactiveFormsModule, NgxSkeletonLoaderModule],
   templateUrl: './signin.component.html',
   styleUrl: './signin.component.scss',
 })
@@ -23,6 +24,7 @@ export class SigninComponent {
 
   public loginForm: FormGroup;
   public showPassword = false;
+  public isLoginProgress = false;
   constructor() {
     this.loginForm = new FormGroup({
       email: new FormControl(null, [
@@ -40,6 +42,7 @@ export class SigninComponent {
   }
 
   onSignin() {
+    this.isLoginProgress = true;
     const email = this.loginForm?.get('email').value;
     this.loginForm
       ?.get('email')
@@ -59,7 +62,9 @@ export class SigninComponent {
           default:
             break;
         }
+        this.isLoginProgress = false;
       },
+      error: () => (this.isLoginProgress = false),
     });
   }
 

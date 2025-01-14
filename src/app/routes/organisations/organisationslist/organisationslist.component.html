@@ -11,6 +11,10 @@
         </button>
     </div>
     <div class="listing-holder">
+        @if (isListLoading) {
+        <ngx-skeleton-loader count="5"
+            [theme]="{ height: '30px', 'background-color': '#c4dbfe', }"></ngx-skeleton-loader>
+        } @else {
         <table class="table">
             <thead>
                 <tr>
@@ -39,5 +43,6 @@
                 }
             </tbody>
         </table>
+        }
     </div>
 </div>

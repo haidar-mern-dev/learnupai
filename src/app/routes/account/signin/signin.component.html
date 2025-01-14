@@ -41,9 +41,16 @@
                     <div class="d-flex justify-content-end">
                         <a [routerLink]="['/forgot-password']">Forgot Password?</a>
                     </div>
+                    @if (isLoginProgress) {
+                    <div class="m-t-10">
+                        <ngx-skeleton-loader count="1"
+                            [theme]="{ height: '30px', 'background-color': '#2f82ff', }"></ngx-skeleton-loader>
+                    </div>
+                    } @else {
                     <button class="learn-theme-btn primary d-flex justify-content-center w-100 m-t-20" type="submit"
                         [disabled]="!loginForm.valid">Sign
                         In</button>
+                    }
                 </form>
                 }
             </div>
