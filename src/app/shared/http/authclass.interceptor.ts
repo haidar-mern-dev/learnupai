@@ -23,6 +23,8 @@ import { environment } from '../../../environments/environment';
 import { isPlatformBrowser } from '@angular/common';
 import { UsertokenService } from './usertoken.service';
 import { AccountService } from './account.service';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { CommonsnackbarComponent } from '../components/toastr/commonsnackbar/commonsnackbar.component';
 
 @Injectable()
 export class AuthorisationInterceptor implements HttpInterceptor {
@@ -32,7 +34,7 @@ export class AuthorisationInterceptor implements HttpInterceptor {
   constructor(
     private userTokenSVC: UsertokenService,
     // private ngxService: NgxUiLoaderService,
-    // private snackBar: MatSnackBar,
+    private snackBar: MatSnackBar,
     private accountSVC: AccountService,
     @Inject(PLATFORM_ID) private platformId: Object
   ) {
@@ -106,18 +108,18 @@ export class AuthorisationInterceptor implements HttpInterceptor {
             }
           }
           if (error) {
-            // this.snackBar.openFromComponent(CommonsnackbarComponent, {
-            //   duration: 3000,
-            //   horizontalPosition: 'center',
-            //   verticalPosition: 'top',
-            //   data: {
-            //     message: error.error.error
-            //       ? error.error.error
-            //       : 'Something went wrong, please try again after sometime',
-            //     type: 'error',
-            //   },
-            //   panelClass: 'll-snackbar',
-            // });
+            this.snackBar.openFromComponent(CommonsnackbarComponent, {
+              duration: 3000,
+              horizontalPosition: 'center',
+              verticalPosition: 'top',
+              data: {
+                message: error.error.error
+                  ? error.error.error
+                  : 'Something went wrong, please contact customer support',
+                type: 'error',
+              },
+              panelClass: 'll-snackbar',
+            });
           }
           return throwError(() => error);
         })

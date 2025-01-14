@@ -12,7 +12,14 @@ html {
         tertiary: mat.$blue-palette,
       ),
       // typography: Roboto,
-      density: 0,
+      // density: 0,,,,,,,,,,,,
+    )
+  );
+}
+:root {
+  @include mat.dialog-overrides(
+    (
+      container-color: #fff,
     )
   );
 }
@@ -132,5 +139,13 @@ grammarly-extension {
   }
   &.wide {
     padding: 0 25px;
+  }
+}
+
+.ll-snackbar {
+  .mdc-snackbar__surface {
+    border-radius: 16px !important;
+    background: #fff;
+    padding: 0;
   }
 }
