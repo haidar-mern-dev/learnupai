@@ -40,10 +40,10 @@
     }
   }
   .learning-plans {
-    align-self:flex-start;
+    align-self: flex-start;
     padding: 16px;
     width: 100%;
-    .learning-header{
+    .learning-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -53,7 +53,7 @@
         font-weight: 600;
         line-height: 54px;
       }
-      button{
+      button {
         height: 40px;
         display: flex;
         align-items: center;
@@ -69,13 +69,12 @@
         }
       }
     }
-  
-  
+
     .tabs {
       display: flex;
       border-bottom: 2px solid #e0e0e0;
       margin-bottom: 16px;
-  
+
       button {
         background: none;
         border: none;
@@ -84,7 +83,7 @@
         color: #555;
         cursor: pointer;
         position: relative;
-  
+
         &:hover {
           color: #000;
         }
@@ -93,23 +92,22 @@
           font-weight: 400;
 
           &::after {
-            content: '';
+            content: "";
             position: absolute;
             bottom: -2px;
             left: 0;
             right: 0;
             height: 1px;
-            border: 1px solid 
+            border: 1px solid;
           }
         }
       }
     }
-  
+
     .cards {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(405px, 1fr)); 
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
       gap: 15px;
     }
   }
-  
 }
