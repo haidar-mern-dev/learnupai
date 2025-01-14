@@ -24,6 +24,8 @@ export class ManageorganisationdialogComponent {
     @Inject(MAT_DIALOG_DATA) ReceivedData
   ) {
     this.recieveData = ReceivedData;
+    console.log(this.recieveData);
+
     this.manageOrgForm = new FormGroup({
       name: new FormControl(null, Validators.required),
       address: new FormControl('Some Dummy Address Can Goes Here'),
@@ -35,7 +37,7 @@ export class ManageorganisationdialogComponent {
       ),
       hrAdmins: new FormControl(0),
       employees: new FormControl(null, Validators.required),
-      status: new FormControl(true, Validators.required),
+      isActive: new FormControl(true, Validators.required),
     });
     if (this.recieveData !== null) {
       this.manageOrgForm.patchValue({
@@ -45,8 +47,8 @@ export class ManageorganisationdialogComponent {
         lastName: this.recieveData['owner']['lastName'],
         email: this.recieveData['owner']['email'],
         hrAdmins: 0,
-        employees: 5,
-        status: true,
+        employees: this.recieveData['seatCapacity']['seats'][2]['count'],
+        isActive: true,
       });
     }
   }
@@ -59,6 +61,11 @@ export class ManageorganisationdialogComponent {
     let payload = this.manageOrgForm.value;
     if (this.recieveData !== null) {
       payload['id'] = this.recieveData['id'];
+      // Need to fix this from Backend later
+      delete payload['firstName'];
+      delete payload['lastName'];
+      delete payload['hrAdmins'];
+      delete payload['employees'];
     }
     this.organisationSVC.onManageOrganisation(payload).subscribe({
       next: (res) => {
