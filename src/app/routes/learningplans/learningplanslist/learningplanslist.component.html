@@ -40,18 +40,24 @@
       </button>
     </div>
     <div class="tabs">
-      <button [class.active]="activeTab === 'in-progress'" (click)="setActiveTab('in-progress')">
-        In progress
+      <button [class.active]="activeTab === 'active'" (click)="setActiveTab('active')">
+        Active
+      </button>
+      <button [class.active]="activeTab === 'paused'" (click)="setActiveTab('paused')">
+        Paused
       </button>
       <button [class.active]="activeTab === 'completed'" (click)="setActiveTab('completed')">
         Completed
       </button>
     </div>
     <div class="cards">
-      @for(item of learningplanslist; track $index){
-
-      <app-learning-plan-card [title]="item.title" [status]="item.status" [timePerWeek]="item.timePerWeek"
-        [users]="item.users" [dueDate]="item.dueDate" (click)="redirectTo(item)"></app-learning-plan-card>
+      @if(filteredLearningPlans.length > 0){
+        @for(item of filteredLearningPlans; track $index){
+  
+        <app-learning-plan-card [planDetails]="item"></app-learning-plan-card>
+        }
+      }@else {
+        <div class="no-data">No {{activeTab}} plans</div>
       }
     </div>
   </div>

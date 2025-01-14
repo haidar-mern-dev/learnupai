@@ -11,7 +11,8 @@ import { CommonModule } from '@angular/common';
 })
 export class LearningplanslistComponent implements OnInit {
   learningplanslist: any = [];
-  activeTab: string = 'in-progress';
+  activeTab: string = 'active';
+  filteredLearningPlans: any;
   constructor(private router: Router) {}
   ngOnInit(): void {
     for (let i = 0; i < 5; i++)
@@ -23,11 +24,10 @@ export class LearningplanslistComponent implements OnInit {
         dueDate: 'Jan 24, 2025',
         users: 2,
       });
+      this.filteredLearningPlans=this.learningplanslist;
   }
   setActiveTab(tab: string) {
+    this.filteredLearningPlans = this.learningplanslist.filter(plan => plan.status === tab)
     this.activeTab = tab;
-  }
-  redirectTo(item: any) {
-    this.router.navigate([`/learning-plans/details/${item.id}`]);
   }
 }

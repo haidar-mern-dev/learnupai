@@ -17,6 +17,7 @@ export class LlheaderComponent implements OnInit {
 
   public currentUser: UserInfo;
   public isBrowser = false;
+  public userRole: string;
 
   ngOnInit(): void {
     if (isPlatformBrowser(this.platformId)) {
@@ -25,6 +26,7 @@ export class LlheaderComponent implements OnInit {
         this.currentUser = x;
       });
     }
+   // this.userRole='EMP';
   }
 
   onLogout() {
