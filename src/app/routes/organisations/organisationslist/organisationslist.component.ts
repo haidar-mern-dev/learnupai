@@ -20,7 +20,7 @@ export class OrganisationsListComponent implements OnInit {
     searchKey: null,
   };
   public organisationList = [];
-  public isListLoading = false;
+  public isListLoading = true;
 
   ngOnInit(): void {
     if (isPlatformBrowser(this.platformId)) {
