@@ -19,11 +19,11 @@
 
         </a>
     </div>
-    @if (location.path().includes('/learning-plans')) {
+    @if (location.path().includes('/learning-plans')||location.path().includes('/inbox')||location.path().includes('/library')) {
     <div class="navigation-wrapper d-flex justify-content-center">
         <ul class="d-flex align-items-center">
             @if(userRole == "EMP"){
-            <li>
+            <li [routerLink]="['/inbox']">
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path
                         d="M11.0833 1.75H2.91667C2.275 1.75 1.75 2.275 1.75 2.91667V11.0833C1.75 11.725 2.275 12.25 2.91667 12.25H11.0833C11.725 12.25 12.25 11.725 12.25 11.0833V2.91667C12.25 2.275 11.725 1.75 11.0833 1.75ZM11.0833 2.91667V8.16667H9.00667C8.79667 8.16667 8.61 8.2775 8.505 8.45833C8.20167 8.98333 7.6475 9.33333 7 9.33333C6.3525 9.33333 5.79833 8.98333 5.495 8.45833C5.4441 8.37017 5.37102 8.29686 5.28301 8.24569C5.195 8.19453 5.09513 8.16728 4.99333 8.16667H2.91667V2.91667H11.0833Z"
@@ -32,7 +32,7 @@
 
                 <span>Inbox</span>
             </li>
-            <li>
+            <li [routerLink]="['/library']">
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path
                         d="M4.0835 1.75H5.25016V12.25H4.0835V1.75ZM2.3335 1.75H3.50016V12.25H2.3335V1.75ZM5.8335 1.75H7.00016V12.25H5.8335V1.75ZM11.1197 12.1287L7.48958 2.27617L8.5845 1.8725L12.2146 11.725L11.1197 12.1287Z"

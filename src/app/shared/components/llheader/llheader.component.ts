@@ -26,7 +26,7 @@ export class LlheaderComponent implements OnInit {
         this.currentUser = x;
       });
     }
-   // this.userRole='EMP';
+   this.userRole='EMP';
   }
 
   onLogout() {

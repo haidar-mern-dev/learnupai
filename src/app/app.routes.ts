@@ -9,6 +9,8 @@ import { UserslistComponent } from './routes/organisations/userslist/userslist.c
 import { LearningPlanContentComponent } from './routes/learningplans/learning-plan-content/learning-plan-content.component';
 import { TeamslistComponent } from './routes/organisations/teamslist/teamslist.component';
 import { LearningplansComponent } from './routes/learningplans/learningplans.component';
+import { InboxComponent } from './routes/inbox/inbox.component';
+import { LibraryComponent } from './routes/library/library.component';
 
 export const routes: Routes = [
   {
@@ -32,6 +34,14 @@ export const routes: Routes = [
         component: LearningPlanContentComponent,
       },
     ],
+  },
+  {
+    path: 'inbox',
+    component: InboxComponent,
+  },
+  {
+    path: 'library',
+    component: LibraryComponent,
   },
   {
     path: 'manage-organisation',
