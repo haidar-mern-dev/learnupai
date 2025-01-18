@@ -31,7 +31,13 @@
                     <td>{{ org.name }}</td>
                     <td>{{ org.owner.firstName }} {{ org.owner.lasttName }}</td>
                     <td>{{ org.owner.email }}</td>
-                    <td>WIP</td>
+                    <td>
+                        <ul>
+                            @for (seat of org.seatCapacity['seats']; track $index) {
+                            <li>{{ seat.role }}: {{ seat.count }}</li>
+                            }
+                        </ul>
+                    </td>
                     <td>
                         <div class="d-flex">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="15px" class="cp m-r-15"

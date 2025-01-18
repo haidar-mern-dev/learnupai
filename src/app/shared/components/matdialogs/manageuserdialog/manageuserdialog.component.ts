@@ -57,7 +57,7 @@ export class ManageuserdialogComponent {
 
   onSubmitForm() {
     let payload = this.manageUserForm.value;
-    if (this.recieveData['id']) {
+    if (this.recieveData !== null && this.recieveData['id']) {
       payload['id'] = this.recieveData['id'];
       delete payload['organizationId'];
       delete payload['email'];
