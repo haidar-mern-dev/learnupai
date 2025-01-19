@@ -1,6 +1,6 @@
 <div class="organisations-wrapper">
     <div class="title d-flex justify-content-between align-items-center">
-        <h1 class="m-b-0">Organisations</h1>
+        <h1 class="m-b-0">Organizations</h1>
         <button class="learn-theme-btn primary d-flex align-items-center" type="button"
             (click)="onOpenManageOrgDialog(null)">
             <svg class="m-r-10" width="12" height="12" viewBox="0 0 12 12" fill="none"
@@ -18,10 +18,11 @@
         <table class="table">
             <thead>
                 <tr>
-                    <th>Organisation Name</th>
+                    <th>Organization Name</th>
                     <th>Account Owner Name</th>
                     <th>Account Owner Email</th>
                     <th>Seats</th>
+                    <th>Status</th>
                     <th></th>
                 </tr>
             </thead>
@@ -37,6 +38,9 @@
                             <li>{{ seat.role }}: {{ seat.count }}</li>
                             }
                         </ul>
+                    </td>
+                    <td>
+                        {{ org.isActive ? 'Active' : 'Inactive' }}
                     </td>
                     <td>
                         <div class="d-flex">

@@ -24,8 +24,6 @@ export class ManageorganisationdialogComponent {
     @Inject(MAT_DIALOG_DATA) ReceivedData
   ) {
     this.recieveData = ReceivedData;
-    console.log(this.recieveData);
-
     this.manageOrgForm = new FormGroup({
       name: new FormControl(null, Validators.required),
       address: new FormControl('Some Dummy Address Can Goes Here'),
@@ -66,6 +64,8 @@ export class ManageorganisationdialogComponent {
       delete payload['lastName'];
       delete payload['hrAdmins'];
       delete payload['employees'];
+    } else {
+      delete payload['isActive'];
     }
     this.organisationSVC.onManageOrganisation(payload).subscribe({
       next: (res) => {
