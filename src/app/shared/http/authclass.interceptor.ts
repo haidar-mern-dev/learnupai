@@ -138,18 +138,18 @@ export class AuthorisationInterceptor implements HttpInterceptor {
           }
         ),
         catchError((error: HttpErrorResponse) => {
-          // this.snackBar.openFromComponent(CommonsnackbarComponent, {
-          //   duration: 3000,
-          //   horizontalPosition: 'center',
-          //   verticalPosition: 'top',
-          //   data: {
-          //     message: error?.error?.error
-          //       ? error?.error?.error
-          //       : 'Something went wrong, please try again after sometime',
-          //     type: 'error',
-          //   },
-          //   panelClass: 'll-snackbar',
-          // });
+          this.snackBar.openFromComponent(CommonsnackbarComponent, {
+            duration: 3000,
+            horizontalPosition: 'center',
+            verticalPosition: 'top',
+            data: {
+              message: error?.error?.error
+                ? error?.error?.error
+                : 'Something went wrong, please try again after sometime',
+              type: 'error',
+            },
+            panelClass: 'll-snackbar',
+          });
           return throwError(() => error);
         })
       );

@@ -34,8 +34,12 @@ export class AccountService {
     });
     let url = 'api/user/onboard';
     if (from !== 'onboard') {
-      url = 'reset-password';
+      url = 'api/user/reset-password';
     }
     return this.httpClient.patch(url, payload, { headers });
+  }
+
+  onRequestPasswordReset(payload: object) {
+    return this.httpClient.post('/reset-password', payload);
   }
 }

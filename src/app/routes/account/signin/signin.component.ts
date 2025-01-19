@@ -68,8 +68,6 @@ export class SigninComponent {
         this.isLoginProgress = false;
       },
       error: (error) => {
-        console.log(error);
-
         this.isLoginProgress = false;
         this.snackBar.openFromComponent(CommonsnackbarComponent, {
           duration: 3000,

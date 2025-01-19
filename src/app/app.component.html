@@ -1,5 +1,5 @@
 @if (!location.path().includes('/signin') && !location.path().includes('/user-onboard') &&
-!location.path().includes('/reset-password')) {
+!location.path().includes('/reset-password') && !location.path().includes('/forgot-password')) {
 <app-llheader></app-llheader>
 <section class="router-scroll-wrapper">
     <router-outlet></router-outlet>

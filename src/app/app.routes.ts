@@ -13,6 +13,7 @@ import { InboxComponent } from './routes/inbox/inbox.component';
 import { LibraryComponent } from './routes/library/library.component';
 import { UseronboardComponent } from './routes/account/useronboard/useronboard.component';
 import { ForgotpasswordComponent } from './routes/account/forgotpassword/forgotpassword.component';
+import { RequestpasswordresetComponent } from './routes/account/requestpasswordreset/requestpasswordreset.component';
 
 export const routes: Routes = [
   {
@@ -26,6 +27,10 @@ export const routes: Routes = [
   {
     path: 'reset-password',
     component: ForgotpasswordComponent,
+  },
+  {
+    path: 'forgot-password',
+    component: RequestpasswordresetComponent,
   },
   {
     path: 'learning-plans',
