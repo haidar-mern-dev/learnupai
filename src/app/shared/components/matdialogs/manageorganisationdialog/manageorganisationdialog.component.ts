@@ -35,7 +35,7 @@ export class ManageorganisationdialogComponent {
       ),
       hrAdmins: new FormControl(0),
       employees: new FormControl(null, Validators.required),
-      isActive: new FormControl(true, Validators.required),
+      isActive: new FormControl(false, Validators.required),
     });
     if (this.recieveData !== null) {
       this.manageOrgForm.patchValue({
@@ -46,7 +46,7 @@ export class ManageorganisationdialogComponent {
         email: this.recieveData['owner']['email'],
         hrAdmins: 0,
         employees: this.recieveData['seatCapacity']['seats'][2]['count'],
-        isActive: true,
+        isActive: this.recieveData['isActive'],
       });
     }
   }
