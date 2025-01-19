@@ -21,7 +21,9 @@ export class ManageuserdialogComponent {
   public manageUserForm: FormGroup;
   public recieveData = null;
   public organisationDetails = null;
-  public availableRoles = ROLES;
+  public availableRoles = ROLES.filter(
+    (item) => item.value !== 'ACCOUNT_OWNER'
+  );
 
   constructor(
     private dialogRef: MatDialogRef<ManageuserdialogComponent>,

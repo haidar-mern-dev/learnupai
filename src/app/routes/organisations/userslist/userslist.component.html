@@ -27,7 +27,7 @@
                     <td>{{ user.firstName }}</td>
                     <td>{{ user.lastName }}</td>
                     <td>{{ user.email }}</td>
-                    <td>{{ user.role }}</td>
+                    <td>{{ utilitySVC.getRoleLabel(user.role) }}</td>
                     <td>
                         @if (user.role !== 'ACCOUNT_OWNER') {
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="15px" class="cp"

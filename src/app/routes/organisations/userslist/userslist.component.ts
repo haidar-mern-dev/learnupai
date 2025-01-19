@@ -3,6 +3,7 @@ import { Component, inject, OnInit, PLATFORM_ID } from '@angular/core';
 import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { ManageuserdialogComponent } from '../../../shared/components/matdialogs/manageuserdialog/manageuserdialog.component';
 import { OrganisationsService } from '../../../shared/http/organisations.service';
+import { UtilityService } from '../../../shared/non-http/utility.service';
 @Component({
   selector: 'app-userslist',
   imports: [],
@@ -13,6 +14,7 @@ export class UserslistComponent implements OnInit {
   private platformId = inject(PLATFORM_ID);
   public dialog = inject(MatDialog);
   private organisationSVC = inject(OrganisationsService);
+  public utilitySVC = inject(UtilityService);
 
   public organisationDetails = null;
   public userListPayload = {
