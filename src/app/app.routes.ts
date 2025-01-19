@@ -12,6 +12,7 @@ import { LearningplansComponent } from './routes/learningplans/learningplans.com
 import { InboxComponent } from './routes/inbox/inbox.component';
 import { LibraryComponent } from './routes/library/library.component';
 import { UseronboardComponent } from './routes/account/useronboard/useronboard.component';
+import { ForgotpasswordComponent } from './routes/account/forgotpassword/forgotpassword.component';
 
 export const routes: Routes = [
   {
@@ -21,6 +22,10 @@ export const routes: Routes = [
   {
     path: 'user-onboard',
     component: UseronboardComponent,
+  },
+  {
+    path: 'reset-password',
+    component: ForgotpasswordComponent,
   },
   {
     path: 'learning-plans',
