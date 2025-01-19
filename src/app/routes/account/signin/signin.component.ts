@@ -10,6 +10,8 @@ import { Router, RouterLink } from '@angular/router';
 import { AccountService } from '../../../shared/http/account.service';
 import { UsertokenService } from '../../../shared/http/usertoken.service';
 import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { CommonsnackbarComponent } from '../../../shared/components/toastr/commonsnackbar/commonsnackbar.component';
 
 @Component({
   selector: 'app-signin',
@@ -21,6 +23,7 @@ export class SigninComponent {
   private accountSVC = inject(AccountService);
   private userTokenSVC = inject(UsertokenService);
   private router = inject(Router);
+  private snackBar = inject(MatSnackBar);
 
   public loginForm: FormGroup;
   public showPassword = false;
@@ -64,7 +67,21 @@ export class SigninComponent {
         }
         this.isLoginProgress = false;
       },
-      error: () => (this.isLoginProgress = false),
+      error: (error) => {
+        console.log(error);
+
+        this.isLoginProgress = false;
+        this.snackBar.openFromComponent(CommonsnackbarComponent, {
+          duration: 3000,
+          horizontalPosition: 'center',
+          verticalPosition: 'top',
+          data: {
+            message: error.error.message,
+            type: 'error',
+          },
+          panelClass: 'll-snackbar',
+        });
+      },
     });
   }
 

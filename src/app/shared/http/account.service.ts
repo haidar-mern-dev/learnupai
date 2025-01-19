@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { UsertokenService } from './usertoken.service';
 import { tap } from 'rxjs';
@@ -26,5 +26,16 @@ export class AccountService {
         this.userTokenSVC.currentUserSubject.next(res);
       })
     );
+  }
+
+  onResetPassword(payload: object, token: string, from: string) {
+    const headers = new HttpHeaders({
+      Authorization: `Bearer ${token}`,
+    });
+    let url = 'api/user/onboard';
+    if (from !== 'onboard') {
+      url = 'reset-password';
+    }
+    return this.httpClient.patch(url, payload, { headers });
   }
 }

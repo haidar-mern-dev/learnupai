@@ -1,4 +1,4 @@
-@if (!location.path().includes('/signin')) {
+@if (!location.path().includes('/signin') && !location.path().includes('/user-onboard')) {
 <app-llheader></app-llheader>
 <section class="router-scroll-wrapper">
     <router-outlet></router-outlet>

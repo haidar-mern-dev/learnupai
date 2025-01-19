@@ -10,6 +10,10 @@
   @include mixins.smdevice {
     height: auto;
   }
+  .brand-logo {
+    width: 200px;
+    @include mixins.positioning(absolute, $left: 40px, $top: 10px);
+  }
   .form-container {
     width: 100%;
     background: rgba(255, 255, 255, 1);

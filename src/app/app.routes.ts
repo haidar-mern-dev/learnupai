@@ -11,11 +11,16 @@ import { TeamslistComponent } from './routes/organisations/teamslist/teamslist.c
 import { LearningplansComponent } from './routes/learningplans/learningplans.component';
 import { InboxComponent } from './routes/inbox/inbox.component';
 import { LibraryComponent } from './routes/library/library.component';
+import { UseronboardComponent } from './routes/account/useronboard/useronboard.component';
 
 export const routes: Routes = [
   {
     path: 'signin',
     component: SigninComponent,
+  },
+  {
+    path: 'user-onboard',
+    component: UseronboardComponent,
   },
   {
     path: 'learning-plans',

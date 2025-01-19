@@ -22,16 +22,17 @@ export class AppComponent implements OnInit {
     if (isPlatformBrowser(this.platformId)) {
       this.userTokenSVC.currentUser.subscribe((x) => {
         this.currentUser = x;
-        console.log();
-        switch (this.currentUser['payload']['user']['role']) {
-          case 'SUPER_ADMIN':
-            this.router.navigate(['manage-organisation/list']);
-            break;
-          case 'ACCOUNT_OWNER':
-            this.router.navigate(['manage-organisation/dashboard']);
-            break;
-          default:
-            break;
+        if (this.currentUser !== null) {
+          switch (this.currentUser['payload']['user']['role']) {
+            case 'SUPER_ADMIN':
+              this.router.navigate(['manage-organisation/list']);
+              break;
+            case 'ACCOUNT_OWNER':
+              this.router.navigate(['manage-organisation/dashboard']);
+              break;
+            default:
+              break;
+          }
         }
       });
     }
