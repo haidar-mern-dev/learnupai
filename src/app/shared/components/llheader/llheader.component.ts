@@ -1,12 +1,12 @@
 import { isPlatformBrowser, Location } from '@angular/common';
 import { Component, inject, OnInit, PLATFORM_ID } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 import { MatMenuModule } from '@angular/material/menu';
 import { UserInfo } from '../../models/userinfo';
 import { UsertokenService } from '../../http/usertoken.service';
 @Component({
   selector: 'app-llheader',
-  imports: [RouterLink, MatMenuModule],
+  imports: [RouterLink, MatMenuModule, RouterLinkActive],
   templateUrl: './llheader.component.html',
   styleUrl: './llheader.component.scss',
 })
@@ -26,7 +26,7 @@ export class LlheaderComponent implements OnInit {
         this.currentUser = x;
       });
     }
-   this.userRole='EMP';
+    this.userRole = 'EMP';
   }
 
   onLogout() {

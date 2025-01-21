@@ -62,6 +62,9 @@ export class SigninComponent {
           case 'ACCOUNT_OWNER':
             this.router.navigate(['manage-organisation/dashboard']);
             break;
+          case 'EMPLOYEE':
+            this.router.navigate(['inbox']);
+            break;
           default:
             break;
         }

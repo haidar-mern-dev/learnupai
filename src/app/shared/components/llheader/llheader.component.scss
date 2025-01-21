@@ -9,15 +9,15 @@ header {
     height: auto;
   }
   .logo {
-    img {
-      width: 150px;
+    svg {
+      width: 180px;
       @include mixins.smdevice {
         width: 120px;
       }
     }
   }
   .navigation-wrapper {
-    width: calc(100% - 300px);
+    width: calc(100% - 330px);
     ul {
       margin: 0;
       padding: 0;
