@@ -26,6 +26,6 @@ export const appConfig: ApplicationConfig = {
       useClass: AuthorisationInterceptor,
       multi: true,
     },
-    provideAnimationsAsync(),
+    provideAnimationsAsync(), provideAnimationsAsync(),
   ],
 };

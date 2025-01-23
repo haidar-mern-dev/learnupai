@@ -14,6 +14,7 @@ import { LibraryComponent } from './routes/library/library.component';
 import { UseronboardComponent } from './routes/account/useronboard/useronboard.component';
 import { ForgotpasswordComponent } from './routes/account/forgotpassword/forgotpassword.component';
 import { RequestpasswordresetComponent } from './routes/account/requestpasswordreset/requestpasswordreset.component';
+import { ListbookComponent } from './shared/components/listbook/listbook.component';
 
 export const routes: Routes = [
   {
@@ -79,6 +80,10 @@ export const routes: Routes = [
         component: TeamslistComponent,
       },
     ],
+  },
+  {
+    path: 'listbook',
+    component: ListbookComponent
   },
   {
     path: '**',

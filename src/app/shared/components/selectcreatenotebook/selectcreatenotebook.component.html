@@ -1,0 +1,36 @@
+<div class="main-content">
+	<div class="above-content">
+		<div class="header-top">
+				<div class="left-header">
+					<span class="text">Add to notes</span>
+				</div>
+			<div (click)="closeDialog()" class="right-header">
+				<span class="material-symbols-outlined">close</span>
+			</div>
+		</div>
+		<div class="search-box">
+			<input type="text" [(ngModel)]="inputValue" placeholder="Select list or create new one by typing" (keydown.enter)="onKeyDown($event)" (ngModelChange)="filterNotbooklist($event)">
+		</div>
+	</div>
+	@if (filteredNotebookList?.length > 0) {
+		<div class="below-content">
+			@for (notes of filteredNotebookList;track notes?.name; let index = $index) {
+				<div class="inner-command" (mouseenter)="hover=index;" (mouseleave)="hover=null;" [ngClass]="{'ishover': hover === index || selectedCommandIndex === index}" (click)="onSelectNotebook(notes); onAssigntoNotebook()">
+					<div class="left-command">
+						<div class="text-div">
+							{{notes?.name}}
+						</div>
+					</div>
+				</div>
+			}
+		</div>
+	} @else if (filteredNotebookList?.length === 0) {
+		<div class="below-content" (click)="onAddNewNotebook(inputValue)">
+			<div class="inner-command" (mouseenter)="hover=true;" (mouseleave)="hover=null;" [ngClass]="{'ishover': hover === true || selectedCommandBool === true}">
+				<div class="text-div">
+					Create a new list "{{inputValue}}"
+				</div>
+			</div>
+		</div>
+	}
+</div>
