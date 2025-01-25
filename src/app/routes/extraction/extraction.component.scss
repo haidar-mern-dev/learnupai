@@ -76,6 +76,43 @@
           }
         }
       }
+      .received-content {
+        ::ng-deep {
+          table {
+            border: 1px solid #eee;
+            td,
+            th {
+              border-bottom: 1px solid #eee;
+              padding: 10px;
+            }
+          }
+          .modal {
+            display: none;
+          }
+          img {
+            max-width: 100%;
+            height: auto;
+          }
+          p {
+            color: rgba(36, 45, 52, 1);
+            font-size: 1.6rem;
+            line-height: 30px;
+            margin-bottom: 20px;
+            font-weight: 400;
+            a {
+              font-size: 1.6rem;
+            }
+          }
+          ul {
+            list-style: disc;
+            padding-left: 40px;
+            margin-bottom: 15px;
+            li {
+              display: list-item !important;
+            }
+          }
+        }
+      }
     }
   }
 }
