@@ -1,12 +1,19 @@
-import { Component, inject, OnInit, PLATFORM_ID } from '@angular/core';
+import {
+  Component,
+  HostListener,
+  inject,
+  OnInit,
+  PLATFORM_ID,
+} from '@angular/core';
 import { ContentService } from '../../shared/http/content.service';
 import { DatePipe, isPlatformBrowser } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
 import { UtilityService } from '../../shared/non-http/utility.service';
+import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
 
 @Component({
   selector: 'app-extraction',
-  imports: [DatePipe],
+  imports: [DatePipe, NgxSkeletonLoaderModule],
   templateUrl: './extraction.component.html',
   styleUrl: './extraction.component.scss',
 })
@@ -18,6 +25,14 @@ export class ExtractionComponent implements OnInit {
 
   public referenceId = null;
   public receivedContent = null;
+
+  @HostListener('click', ['$event'])
+  onClick(event: MouseEvent) {
+    const targetElement = event.target as HTMLAnchorElement;
+    if (targetElement.host !== window.location.host) {
+      targetElement.setAttribute('target', '_blank');
+    }
+  }
 
   ngOnInit(): void {
     if (isPlatformBrowser(this.platformId)) {
@@ -35,5 +50,40 @@ export class ExtractionComponent implements OnInit {
         this.receivedContent = payload;
       },
     });
+  }
+
+  truncateHtml(html: string, maxLength: number): string {
+    const tempDiv = document.createElement('div');
+    tempDiv.innerHTML = html;
+
+    let charCount = 0;
+
+    const truncateNodes = (node: Node): boolean => {
+      if (node.nodeType === Node.TEXT_NODE) {
+        const nodeText = node.nodeValue || '';
+        if (charCount + nodeText.length > maxLength) {
+          const remaining = maxLength - charCount;
+          node.nodeValue = nodeText.substring(0, remaining) + '...';
+          return true; // Stop further traversal
+        } else {
+          charCount += nodeText.length;
+        }
+      } else if (node.nodeType === Node.ELEMENT_NODE) {
+        for (const child of Array.from(node.childNodes)) {
+          if (truncateNodes(child)) {
+            // Remove remaining siblings if truncation happens
+            while (child.nextSibling) {
+              child.parentNode!.removeChild(child.nextSibling);
+            }
+            return true;
+          }
+        }
+      }
+      return false;
+    };
+
+    truncateNodes(tempDiv);
+
+    return tempDiv.innerHTML;
   }
 }
