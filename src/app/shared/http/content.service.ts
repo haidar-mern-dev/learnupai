@@ -12,4 +12,8 @@ export class ContentService {
   onExtractContent(payload: object) {
     return this.httpClient.patch('api/content/parse', payload);
   }
+
+  onGetExtractedContent(refId: string) {
+    return this.httpClient.get(`api/content/referenceId/${refId}`);
+  }
 }

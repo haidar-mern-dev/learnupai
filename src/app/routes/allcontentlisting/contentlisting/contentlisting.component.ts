@@ -6,7 +6,7 @@ import {
   Validators,
 } from '@angular/forms';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { CommonsnackbarComponent } from '../../../shared/components/toastr/commonsnackbar/commonsnackbar.component';
 import { ContentService } from '../../../shared/http/content.service';
 import { isPlatformBrowser } from '@angular/common';
@@ -21,6 +21,7 @@ export class ContentlistingComponent implements OnInit {
   private snackBar = inject(MatSnackBar);
   private contentSVC = inject(ContentService);
   private platformId = inject(PLATFORM_ID);
+  private router = inject(Router);
 
   @Input() triggerFrom = null;
   isHovered: boolean = false;
@@ -47,12 +48,15 @@ export class ContentlistingComponent implements OnInit {
       if (!url.includes('http:') && !url.includes('https:')) {
         url = 'http://' + url;
       }
-      // sessionStorage.setItem('urlForExtraction', url);
       this.urlForm.reset();
-      // this.router.navigate(['/content/preview/tempurl']);
       this.contentSVC.onExtractContent({ url }).subscribe({
         next: (res) => {
-          console.log(res);
+          let receivedTitle = res['payload']['title']
+            .toLowerCase()
+            .replaceAll(' ', '-')
+            .replace(/[^\w\-]/g, '');
+          let receivedRefId = res['payload']['referenceId'];
+          this.router.navigate([`/content/${receivedRefId}/${receivedTitle}`]);
         },
       });
     } else {
