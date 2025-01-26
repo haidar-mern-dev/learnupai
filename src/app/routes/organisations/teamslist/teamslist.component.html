@@ -10,6 +10,7 @@
         </button>
     </div>
     <div class="listing-holder">
+        @if (!isTeamListLoading) {
         <table class="table">
             <thead>
                 <tr>
@@ -36,5 +37,10 @@
                 }
             </tbody>
         </table>
+        } @else {
+        <br>
+        <ngx-skeleton-loader count="1"
+            [theme]="{ height: '50px', 'background-color': '#c4dbfe', }"></ngx-skeleton-loader>
+        }
     </div>
 </div>

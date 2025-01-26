@@ -3,10 +3,11 @@ import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { ManageteamdialogComponent } from '../../../shared/components/matdialogs/manageteamdialog/manageteamdialog.component';
 import { isPlatformBrowser } from '@angular/common';
 import { OrganisationsService } from '../../../shared/http/organisations.service';
+import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
 
 @Component({
   selector: 'app-teamslist',
-  imports: [],
+  imports: [NgxSkeletonLoaderModule],
   templateUrl: './teamslist.component.html',
   styleUrl: './teamslist.component.scss',
 })
@@ -21,6 +22,7 @@ export class TeamslistComponent implements OnInit {
   };
   public organisationDetails = null;
   public teamList = [];
+  public isTeamListLoading = true;
 
   ngOnInit(): void {
     if (isPlatformBrowser(this.platformId)) {
@@ -48,10 +50,13 @@ export class TeamslistComponent implements OnInit {
   }
 
   onGetTeamList() {
+    this.isTeamListLoading = true;
     this.organisationSVC.onGetTeamList(this.teamListPayload).subscribe({
       next: (data) => {
+        this.isTeamListLoading = false;
         this.teamList = [...data['payload']];
       },
+      error: (error) => (this.isTeamListLoading = false),
     });
   }
 
