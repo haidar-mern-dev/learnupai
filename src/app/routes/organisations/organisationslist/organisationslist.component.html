@@ -29,13 +29,15 @@
             <tbody>
                 @for (org of organisationList; track $index) {
                 <tr>
-                    <td>{{ org.name }}</td>
+                    <td><b (click)="onNavigateToManageOrgTeam(org)" class="cp">{{ org.name }}</b></td>
                     <td>{{ org.owner.firstName }} {{ org.owner.lasttName }}</td>
                     <td>{{ org.owner.email }}</td>
                     <td>
                         <ul>
                             @for (seat of org.seatCapacity['seats']; track $index) {
+                            @if (seat.role === 'EMPLOYEE') {
                             <li>{{ utilitySVC.getRoleLabel(seat.role) }}: {{ seat.count }}</li>
+                            }
                             }
                         </ul>
                     </td>
