@@ -1,4 +1,4 @@
-<section class="content-listing-wrapper">
+<section class="content-listing-wrapper" (scroll)="onScroll($event)">
     <div class="sticky-header">
         <div class="content-header">
             <h2>
@@ -8,8 +8,7 @@
                 @if(triggerFrom=='inbox'){
                 Inbox
                 }
-                <span class="count">(1)</span>
-
+                <span class="count">({{ totalRows }})</span>
             </h2>
             <button class="new-learning" type="button" [routerLink]="['/generate']">
                 <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -57,12 +56,11 @@
         </div>
         }
     </div>
-    @if (!isContentListLoading) {
     @for (data of allListingData; track $index) {
     <div class="list-item" (click)="onRouteToExtractionPage(data['title'], data['referenceId'])">
         <div class="list-item-header">
             <div class="title">{{ data['title'] }}</div>
-            <div class="content-tag">SEO Marketing</div>
+            <div class="content-tag">Learning Plan Name WIP</div>
         </div>
         <div class="meta">
             <div class="contents">
@@ -156,8 +154,8 @@
         </div>
     </div>
     }
-    } @else {
-    <ngx-skeleton-loader count="3" [theme]="{ height: '50px', 'background-color': '#c4dbfe', }"></ngx-skeleton-loader>
+    @if (isContentListLoading) {
+    <ngx-skeleton-loader count="1" [theme]="{ height: '50px', 'background-color': '#c4dbfe', }"></ngx-skeleton-loader>
     }
     <div class="footer-item-short d-flex">
         <div class="shortcuts">

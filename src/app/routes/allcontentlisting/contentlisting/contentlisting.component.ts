@@ -36,7 +36,7 @@ export class ContentlistingComponent implements OnInit {
     fetchOnlySelf: false,
     searchKey: null,
     offset: 0,
-    pageSize: 10,
+    pageSize: 20,
   };
   public totalRows = 0;
   public allListingData = [];
@@ -99,10 +99,26 @@ export class ContentlistingComponent implements OnInit {
     this.contentSVC.onGetContentListing(this.listingPayload).subscribe({
       next: (res) => {
         this.totalRows = res['payload']['total_rows'];
-        this.allListingData = [...res['payload']['rows']];
+        this.allListingData = [
+          ...this.allListingData,
+          ...res['payload']['rows'],
+        ];
         this.isContentListLoading = false;
+        this.listingPayload.offset = this.listingPayload.offset + 10;
       },
       error: (error) => (this.isContentListLoading = false),
     });
+  }
+
+  onScroll(event) {
+    if (this.totalRows > this.allListingData.length) {
+      const element = event.target as HTMLElement;
+      if (
+        element.scrollHeight - element.scrollTop <=
+        element.clientHeight + 50
+      ) {
+        this.onGetContentListing();
+      }
+    }
   }
 }
