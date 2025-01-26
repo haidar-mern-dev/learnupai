@@ -9,11 +9,13 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { Router, RouterLink } from '@angular/router';
 import { CommonsnackbarComponent } from '../../../shared/components/toastr/commonsnackbar/commonsnackbar.component';
 import { ContentService } from '../../../shared/http/content.service';
-import { isPlatformBrowser } from '@angular/common';
+import { DatePipe, isPlatformBrowser } from '@angular/common';
+import { UtilityService } from '../../../shared/non-http/utility.service';
+import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
 
 @Component({
   selector: 'app-contentlisting',
-  imports: [RouterLink, ReactiveFormsModule],
+  imports: [RouterLink, ReactiveFormsModule, DatePipe, NgxSkeletonLoaderModule],
   templateUrl: './contentlisting.component.html',
   styleUrl: './contentlisting.component.scss',
 })
@@ -22,24 +24,44 @@ export class ContentlistingComponent implements OnInit {
   private contentSVC = inject(ContentService);
   private platformId = inject(PLATFORM_ID);
   private router = inject(Router);
+  public utilitySVC = inject(UtilityService);
 
   @Input() triggerFrom = null;
-  isHovered: boolean = false;
-  platform = 'windows';
-  urlForm = new FormGroup({
+  public isHovered: boolean = false;
+  public platform = 'windows';
+  public urlForm = new FormGroup({
     url: new FormControl(null, Validators.required),
   });
+  public listingPayload = {
+    fetchOnlySelf: false,
+    searchKey: null,
+    offset: 0,
+    pageSize: 10,
+  };
+  public totalRows = 0;
+  public allListingData = [];
+  public isContentListLoading = true;
 
   ngOnInit(): void {
     if (isPlatformBrowser(this.platformId)) {
       this.platform = navigator?.userAgent?.toLowerCase()?.includes('mac')
         ? 'mac'
         : 'windows';
+      this.onGetContentListing();
     }
   }
 
   toggleHover(state: boolean) {
     this.isHovered = state;
+  }
+
+  onRouteToExtractionPage(title: string, refId: string) {
+    let receivedTitle = title
+      .toLowerCase()
+      .replaceAll(' ', '-')
+      .replace(/[^\w\-]/g, '');
+    let receivedRefId = refId;
+    this.router.navigate([`/content/${receivedRefId}/${receivedTitle}`]);
   }
 
   onNavigateToContentExtraction() {
@@ -51,12 +73,10 @@ export class ContentlistingComponent implements OnInit {
       this.urlForm.reset();
       this.contentSVC.onExtractContent({ url }).subscribe({
         next: (res) => {
-          let receivedTitle = res['payload']['title']
-            .toLowerCase()
-            .replaceAll(' ', '-')
-            .replace(/[^\w\-]/g, '');
-          let receivedRefId = res['payload']['referenceId'];
-          this.router.navigate([`/content/${receivedRefId}/${receivedTitle}`]);
+          this.onRouteToExtractionPage(
+            res['payload']['title'],
+            res['payload']['referenceId']
+          );
         },
       });
     } else {
@@ -72,5 +92,17 @@ export class ContentlistingComponent implements OnInit {
         panelClass: 'll-snackbar',
       });
     }
+  }
+
+  onGetContentListing() {
+    this.isContentListLoading = true;
+    this.contentSVC.onGetContentListing(this.listingPayload).subscribe({
+      next: (res) => {
+        this.totalRows = res['payload']['total_rows'];
+        this.allListingData = [...res['payload']['rows']];
+        this.isContentListLoading = false;
+      },
+      error: (error) => (this.isContentListLoading = false),
+    });
   }
 }

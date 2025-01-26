@@ -16,4 +16,8 @@ export class ContentService {
   onGetExtractedContent(refId: string) {
     return this.httpClient.get(`api/content/referenceId/${refId}`);
   }
+
+  onGetContentListing(payload: object) {
+    return this.httpClient.post('api/content/list/paginated', payload);
+  }
 }
