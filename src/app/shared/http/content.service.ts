@@ -1,0 +1,23 @@
+import { HttpClient } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class ContentService {
+  private httpClient = inject(HttpClient);
+
+  constructor() {}
+
+  onExtractContent(payload: object) {
+    return this.httpClient.patch('api/content/parse', payload);
+  }
+
+  onGetExtractedContent(refId: string) {
+    return this.httpClient.get(`api/content/referenceId/${refId}`);
+  }
+
+  onGetContentListing(payload: object) {
+    return this.httpClient.post('api/content/list/paginated', payload);
+  }
+}

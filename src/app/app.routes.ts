@@ -15,6 +15,7 @@ import { UseronboardComponent } from './routes/account/useronboard/useronboard.c
 import { ForgotpasswordComponent } from './routes/account/forgotpassword/forgotpassword.component';
 import { RequestpasswordresetComponent } from './routes/account/requestpasswordreset/requestpasswordreset.component';
 import { ListbookComponent } from './shared/components/listbook/listbook.component';
+import { ExtractionComponent } from './routes/extraction/extraction.component';
 
 export const routes: Routes = [
   {
@@ -58,6 +59,10 @@ export const routes: Routes = [
   {
     path: 'library',
     component: LibraryComponent,
+  },
+  {
+    path: 'content/:id/:apiRouteName',
+    component: ExtractionComponent,
   },
   {
     path: 'manage-organisation',

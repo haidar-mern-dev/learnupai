@@ -1,23 +1,108 @@
-import { Component, Input } from '@angular/core';
-import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { Component, inject, Input, OnInit, PLATFORM_ID } from '@angular/core';
+import {
+  FormControl,
+  FormGroup,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { Router, RouterLink } from '@angular/router';
+import { CommonsnackbarComponent } from '../../../shared/components/toastr/commonsnackbar/commonsnackbar.component';
+import { ContentService } from '../../../shared/http/content.service';
+import { DatePipe, isPlatformBrowser } from '@angular/common';
+import { UtilityService } from '../../../shared/non-http/utility.service';
+import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
 
 @Component({
   selector: 'app-contentlisting',
-  imports: [RouterLink,ReactiveFormsModule],
+  imports: [RouterLink, ReactiveFormsModule, DatePipe, NgxSkeletonLoaderModule],
   templateUrl: './contentlisting.component.html',
-  styleUrl: './contentlisting.component.scss'
+  styleUrl: './contentlisting.component.scss',
 })
-export class ContentlistingComponent {
-  @Input() triggerFrom = null;
-  isHovered:boolean = false;
-  platform='windows'
-  urlForm = new FormGroup({
-    uri: new FormControl(null, Validators.required),
-  });
+export class ContentlistingComponent implements OnInit {
+  private snackBar = inject(MatSnackBar);
+  private contentSVC = inject(ContentService);
+  private platformId = inject(PLATFORM_ID);
+  private router = inject(Router);
+  public utilitySVC = inject(UtilityService);
 
+  @Input() triggerFrom = null;
+  public isHovered: boolean = false;
+  public platform = 'windows';
+  public urlForm = new FormGroup({
+    url: new FormControl(null, Validators.required),
+  });
+  public listingPayload = {
+    fetchOnlySelf: false,
+    searchKey: null,
+    offset: 0,
+    pageSize: 10,
+  };
+  public totalRows = 0;
+  public allListingData = [];
+  public isContentListLoading = true;
+
+  ngOnInit(): void {
+    if (isPlatformBrowser(this.platformId)) {
+      this.platform = navigator?.userAgent?.toLowerCase()?.includes('mac')
+        ? 'mac'
+        : 'windows';
+      this.onGetContentListing();
+    }
+  }
 
   toggleHover(state: boolean) {
     this.isHovered = state;
+  }
+
+  onRouteToExtractionPage(title: string, refId: string) {
+    let receivedTitle = title
+      .toLowerCase()
+      .replaceAll(' ', '-')
+      .replace(/[^\w\-]/g, '');
+    let receivedRefId = refId;
+    this.router.navigate([`/content/${receivedRefId}/${receivedTitle}`]);
+  }
+
+  onNavigateToContentExtraction() {
+    if (this.urlForm.valid) {
+      let url = this.urlForm?.get('url').value;
+      if (!url.includes('http:') && !url.includes('https:')) {
+        url = 'http://' + url;
+      }
+      this.urlForm.reset();
+      this.contentSVC.onExtractContent({ url }).subscribe({
+        next: (res) => {
+          this.onRouteToExtractionPage(
+            res['payload']['title'],
+            res['payload']['referenceId']
+          );
+        },
+      });
+    } else {
+      this.snackBar.openFromComponent(CommonsnackbarComponent, {
+        duration: 3000,
+        horizontalPosition: 'center',
+        verticalPosition: 'top',
+        data: {
+          message:
+            'Please provide a valid URL to start summarizing your content!',
+          type: 'error',
+        },
+        panelClass: 'll-snackbar',
+      });
+    }
+  }
+
+  onGetContentListing() {
+    this.isContentListLoading = true;
+    this.contentSVC.onGetContentListing(this.listingPayload).subscribe({
+      next: (res) => {
+        this.totalRows = res['payload']['total_rows'];
+        this.allListingData = [...res['payload']['rows']];
+        this.isContentListLoading = false;
+      },
+      error: (error) => (this.isContentListLoading = false),
+    });
   }
 }
