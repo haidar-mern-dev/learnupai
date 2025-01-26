@@ -29,6 +29,8 @@ export class OrganisationsListComponent implements OnInit {
   ngOnInit(): void {
     if (isPlatformBrowser(this.platformId)) {
       this.onGetOrganisationList();
+      localStorage.removeItem('organisationDetails');
+      this.utilitySVC.organisationDetailsSubject.next(null);
     }
   }
 
@@ -74,6 +76,7 @@ export class OrganisationsListComponent implements OnInit {
       name: org['name'],
     };
     localStorage.setItem('organisationDetails', JSON.stringify(orgDetails));
+    this.utilitySVC.organisationDetailsSubject.next(orgDetails);
     this.router.navigate(['/manage-organisation/teams']);
   }
 }

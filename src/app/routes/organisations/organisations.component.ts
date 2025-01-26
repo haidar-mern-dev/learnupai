@@ -1,8 +1,9 @@
-import { isPlatformBrowser } from '@angular/common';
+import { isPlatformBrowser, Location } from '@angular/common';
 import { Component, inject, OnInit, PLATFORM_ID } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { UserInfo } from '../../shared/models/userinfo';
 import { UsertokenService } from '../../shared/http/usertoken.service';
+import { UtilityService } from '../../shared/non-http/utility.service';
 
 @Component({
   selector: 'app-organisations',
@@ -14,6 +15,8 @@ import { UsertokenService } from '../../shared/http/usertoken.service';
 export class OrganisationsComponent implements OnInit {
   private platformId = inject(PLATFORM_ID);
   private userTokenSVC = inject(UsertokenService);
+  public location = inject(Location);
+  private utilitySVC = inject(UtilityService);
 
   public organisationDetails = null;
   public activeTab = 0;
@@ -24,11 +27,11 @@ export class OrganisationsComponent implements OnInit {
       this.userTokenSVC.currentUser.subscribe((x) => {
         this.currentUser = x;
       });
-      if (localStorage.getItem('organisationDetails') !== null) {
-        this.organisationDetails = JSON.parse(
-          localStorage.getItem('organisationDetails')
-        );
-      }
+      this.utilitySVC.organisationDetails.subscribe({
+        next: (org) => {
+          this.organisationDetails = org;
+        },
+      });
     }
   }
 }
