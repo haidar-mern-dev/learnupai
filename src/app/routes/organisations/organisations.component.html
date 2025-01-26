@@ -1,3 +1,6 @@
+@if (currentUser && currentUser.payload.user.role === 'SUPER_ADMIN') {
+<router-outlet></router-outlet>
+} @else {
 @if (organisationDetails !== null) {
 <div class="organisation-dashboard-wrapper">
     <div class="title d-flex justify-content-between">
@@ -21,4 +24,5 @@
         </div>
     </div>
 </div>
+}
 }
