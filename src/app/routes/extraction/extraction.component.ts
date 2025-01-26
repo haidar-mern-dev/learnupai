@@ -6,14 +6,14 @@ import {
   PLATFORM_ID,
 } from '@angular/core';
 import { ContentService } from '../../shared/http/content.service';
-import { DatePipe, isPlatformBrowser } from '@angular/common';
+import { DatePipe, isPlatformBrowser, NgClass } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
 import { UtilityService } from '../../shared/non-http/utility.service';
 import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
 
 @Component({
   selector: 'app-extraction',
-  imports: [DatePipe, NgxSkeletonLoaderModule],
+  imports: [DatePipe, NgxSkeletonLoaderModule, NgClass],
   templateUrl: './extraction.component.html',
   styleUrl: './extraction.component.scss',
 })
@@ -25,6 +25,7 @@ export class ExtractionComponent implements OnInit {
 
   public referenceId = null;
   public receivedContent = null;
+  public isExtractionFullscreen = false;
 
   @HostListener('click', ['$event'])
   onClick(event: MouseEvent) {
@@ -85,5 +86,9 @@ export class ExtractionComponent implements OnInit {
     truncateNodes(tempDiv);
 
     return tempDiv.innerHTML;
+  }
+
+  onExitFullScreenExtractedSummaryContents() {
+    this.isExtractionFullscreen = false;
   }
 }
