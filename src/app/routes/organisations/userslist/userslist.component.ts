@@ -4,9 +4,10 @@ import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { ManageuserdialogComponent } from '../../../shared/components/matdialogs/manageuserdialog/manageuserdialog.component';
 import { OrganisationsService } from '../../../shared/http/organisations.service';
 import { UtilityService } from '../../../shared/non-http/utility.service';
+import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
 @Component({
   selector: 'app-userslist',
-  imports: [],
+  imports: [NgxSkeletonLoaderModule],
   templateUrl: './userslist.component.html',
   styleUrl: './userslist.component.scss',
 })
@@ -25,6 +26,7 @@ export class UserslistComponent implements OnInit {
     pageSize: 100,
   };
   public usersList = [];
+  public isUserListLoading = true;
 
   ngOnInit(): void {
     if (isPlatformBrowser(this.platformId)) {
@@ -60,10 +62,13 @@ export class UserslistComponent implements OnInit {
   }
 
   onGetUsersList() {
+    this.isUserListLoading = true;
     this.organisationSVC.onGetUserList(this.userListPayload).subscribe({
       next: (data) => {
         this.usersList = [...data['payload']['rows']];
+        this.isUserListLoading = false;
       },
+      error: (error) => (this.isUserListLoading = false),
     });
   }
 
