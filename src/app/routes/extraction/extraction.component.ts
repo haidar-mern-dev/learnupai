@@ -26,6 +26,7 @@ export class ExtractionComponent implements OnInit {
   public referenceId = null;
   public receivedContent = null;
   public isExtractionFullscreen = false;
+  public isSummaryFullscreen = false;
 
   @HostListener('click', ['$event'])
   onClick(event: MouseEvent) {
@@ -90,5 +91,6 @@ export class ExtractionComponent implements OnInit {
 
   onExitFullScreenExtractedSummaryContents() {
     this.isExtractionFullscreen = false;
+    this.isSummaryFullscreen = false;
   }
 }
