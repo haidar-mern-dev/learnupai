@@ -1,0 +1,46 @@
+.organisation-dashboard-wrapper {
+  padding: 50px 0;
+  h1 {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    svg {
+      width: 25px;
+      margin-right: 10px;
+      fill: rgb(8, 61, 246);
+    }
+  }
+  .teams-users-tab-wrapper {
+    .header {
+      border-bottom: 1px solid rgba(230, 230, 230, 1);
+      margin-top: 20px;
+      ul {
+        li {
+          color: rgba(89, 111, 128, 1);
+          font-size: 1.4rem;
+          margin-right: 20px;
+          padding-bottom: 10px;
+          position: relative;
+          cursor: pointer;
+          &.active {
+            &:before {
+              opacity: 1;
+              transition: opacity 0.3s ease-in-out;
+            }
+          }
+          &:before {
+            content: "";
+            width: 100%;
+            height: 1px;
+            position: absolute;
+            left: 0;
+            bottom: -1px;
+            background: rgba(36, 45, 52, 1);
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+          }
+        }
+      }
+    }
+  }
+}

@@ -4,6 +4,7 @@ import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { OrganisationsService } from '../../../shared/http/organisations.service';
 import { ManageorganisationdialogComponent } from '../../../shared/components/matdialogs/manageorganisationdialog/manageorganisationdialog.component';
 import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
+import { UtilityService } from '../../../shared/non-http/utility.service';
 
 @Component({
   selector: 'app-organisations',
@@ -15,6 +16,7 @@ export class OrganisationsListComponent implements OnInit {
   private platformId = inject(PLATFORM_ID);
   private organisationSVC = inject(OrganisationsService);
   public dialog = inject(MatDialog);
+  public utilitySVC = inject(UtilityService);
 
   public organisationPayload = {
     searchKey: null,

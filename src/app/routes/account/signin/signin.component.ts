@@ -60,7 +60,7 @@ export class SigninComponent {
             this.router.navigate(['manage-organisation/list']);
             break;
           case 'ACCOUNT_OWNER':
-            this.router.navigate(['manage-organisation/dashboard']);
+            this.router.navigate(['manage-organisation/teams']);
             break;
           case 'EMPLOYEE':
             this.router.navigate(['inbox']);

@@ -35,7 +35,7 @@
                     <td>
                         <ul>
                             @for (seat of org.seatCapacity['seats']; track $index) {
-                            <li>{{ seat.role }}: {{ seat.count }}</li>
+                            <li>{{ utilitySVC.getRoleLabel(seat.role) }}: {{ seat.count }}</li>
                             }
                         </ul>
                     </td>

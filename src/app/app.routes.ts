@@ -68,10 +68,6 @@ export const routes: Routes = [
     component: OrganisationsComponent,
     children: [
       {
-        path: 'dashboard',
-        component: OrgdashboardComponent,
-      },
-      {
         path: 'list',
         component: OrganisationsListComponent,
       },
