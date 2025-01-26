@@ -41,6 +41,7 @@ export class ContentlistingComponent implements OnInit {
   public totalRows = 0;
   public allListingData = [];
   public isContentListLoading = true;
+  public isExtractionInProgress = false;
 
   ngOnInit(): void {
     if (isPlatformBrowser(this.platformId)) {
@@ -66,6 +67,7 @@ export class ContentlistingComponent implements OnInit {
 
   onNavigateToContentExtraction() {
     if (this.urlForm.valid) {
+      this.isExtractionInProgress = true;
       let url = this.urlForm?.get('url').value;
       if (!url.includes('http:') && !url.includes('https:')) {
         url = 'http://' + url;
@@ -73,11 +75,13 @@ export class ContentlistingComponent implements OnInit {
       this.urlForm.reset();
       this.contentSVC.onExtractContent({ url }).subscribe({
         next: (res) => {
+          this.isExtractionInProgress = false;
           this.onRouteToExtractionPage(
             res['payload']['title'],
             res['payload']['referenceId']
           );
         },
+        error: (error) => (this.isExtractionInProgress = false),
       });
     } else {
       this.snackBar.openFromComponent(CommonsnackbarComponent, {
