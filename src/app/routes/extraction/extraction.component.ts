@@ -10,10 +10,12 @@ import { DatePipe, isPlatformBrowser, NgClass } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
 import { UtilityService } from '../../shared/non-http/utility.service';
 import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
+import { HighlightsComponent } from '../../shared/components/highlights/highlights.component';
+import { Subject } from 'rxjs';
 
 @Component({
   selector: 'app-extraction',
-  imports: [DatePipe, NgxSkeletonLoaderModule, NgClass],
+  imports: [DatePipe, NgxSkeletonLoaderModule, NgClass, HighlightsComponent],
   templateUrl: './extraction.component.html',
   styleUrl: './extraction.component.scss',
 })
@@ -22,6 +24,7 @@ export class ExtractionComponent implements OnInit {
   private platformId = inject(PLATFORM_ID);
   private activatedRoute = inject(ActivatedRoute);
   public utilitySVC = inject(UtilityService);
+  parentClickEvent: Subject<any> = new Subject<any>();
 
   public referenceId = null;
   public receivedContent = null;
@@ -31,6 +34,7 @@ export class ExtractionComponent implements OnInit {
   @HostListener('click', ['$event'])
   onClick(event: MouseEvent) {
     const targetElement = event.target as HTMLAnchorElement;
+    this.parentClickEvent.next(event)
     if (targetElement.host !== window.location.host) {
       targetElement.setAttribute('target', '_blank');
     }

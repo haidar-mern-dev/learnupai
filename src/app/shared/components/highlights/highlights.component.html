@@ -1,6 +1,6 @@
 <div>
   <p class="highlight-content" (mouseup)="!isHighlightGettingAdded ? showTooltip($event) : $event.stopPropagation()" [innerHTML]="mainContent"></p>
-  <div #tooltip *ngIf="tooltipVisible" [ngStyle]="{ 'top.px': 0, 'left.px': tooltipPosition.x }"
+  <div #tooltip *ngIf="tooltipVisible" [ngStyle]="{ 'top.px': tooltipPosition.y, 'left.px': tooltipPosition.x }"
     class="tooltip" [ngClass]="{
       'tooltip-highlight': hoveredHighlight,
       show: isTooltipPositionSet

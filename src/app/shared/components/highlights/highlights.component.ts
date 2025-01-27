@@ -1,8 +1,10 @@
 import {
+  AfterViewInit,
   Component,
   ElementRef,
   EventEmitter,
   Input,
+  OnInit,
   Output,
   Renderer2,
   SimpleChanges,
@@ -23,7 +25,7 @@ import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
   templateUrl: './highlights.component.html',
   styleUrl: './highlights.component.scss',
 })
-export class HighlightsComponent {
+export class HighlightsComponent implements AfterViewInit, OnInit {
   @Input() content;
   @Input() recivedContent;
   @Input() id;
@@ -32,7 +34,7 @@ export class HighlightsComponent {
   @Input() isSummaryFullscreen = false;
   @Input() parentClickEvent: Subject<any>;
   @Output() newContent: EventEmitter<any> = new EventEmitter();
-  mainContent: SafeHtml;
+  mainContent;
   tooltipVisible: boolean = false;
   tooltipPosition: { x: number; y: number } = { x: 0, y: 0 };
   selectedText: string = '';
@@ -85,7 +87,7 @@ export class HighlightsComponent {
   ) {}
 
   ngOnInit(): void {
-    this.updateMainContent();
+    this.mainContent = this.content;
     this.currentHighlightColor = this.colors[6];
     this.parentClickEvent
       .pipe(takeUntil(this.unsubscribe$))
@@ -117,24 +119,6 @@ export class HighlightsComponent {
           this.tooltipVisible = false;
         }
       });
-  }
-
-  ngOnChanges(changes: SimpleChanges): void {
-    if (changes['content']) {
-      // this.updateMainContent();
-    }
-  }
-
-  private updateMainContent(): void {
-    const tempDiv = this.renderer.createElement('div');
-    tempDiv.innerHTML = this.content;
-    const styleTags = tempDiv.querySelectorAll('style');
-    styleTags.forEach((styleTag) => {
-      styleTag.remove();
-    });
-    this.mainContent = this.sanitizer.bypassSecurityTrustHtml(
-      tempDiv.innerHTML
-    );
   }
 
   ngAfterViewInit(): void {
@@ -244,13 +228,13 @@ export class HighlightsComponent {
           const tooltipElement = this.tooltipRef.nativeElement as HTMLElement;
           const tooltipHeight = tooltipElement.offsetHeight;
           const tooltipWidth = tooltipElement.offsetWidth;
-          let top = rect.top + window.scrollY - tooltipHeight - 210;
+          let top = rect.top + window.scrollY - tooltipHeight - 65;
           let left =
             rect.left +
             window.scrollX +
             rect.width / 2 -
             tooltipWidth / 2 -
-            300;
+            20;
           this.tooltipPosition = {
             x: left,
             y: top,
