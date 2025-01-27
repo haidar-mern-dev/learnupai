@@ -15,8 +15,13 @@ import { UseronboardComponent } from './routes/account/useronboard/useronboard.c
 import { ForgotpasswordComponent } from './routes/account/forgotpassword/forgotpassword.component';
 import { RequestpasswordresetComponent } from './routes/account/requestpasswordreset/requestpasswordreset.component';
 import { ExtractionComponent } from './routes/extraction/extraction.component';
+import { HomeComponent } from './home/home.component';
 
 export const routes: Routes = [
+  {
+    path: '',
+    component: HomeComponent,
+  },
   {
     path: 'signin',
     component: SigninComponent,

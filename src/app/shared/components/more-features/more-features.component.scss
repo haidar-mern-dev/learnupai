@@ -1,0 +1,45 @@
+.more-section-wrapper{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 80px 0;
+    h2{
+        font-family: Inter;
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 40px;
+        letter-spacing: -0.02em;
+        margin-bottom: 50px;
+    }
+    .features{
+        width: calc(100% - 100px);
+        display: flex;
+        gap: 30px;
+
+        .feature-box{
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            gap: 20px;
+            h3{
+                font-size: 18px;
+                font-weight: 600;
+            }
+            p{
+                //styleName: Text L/Regular;
+                font-family: Inter;
+                font-size: 16px;
+                font-weight: 400;
+                line-height: 24px;
+                letter-spacing: -0.10000000149011612px;
+                text-align: center;
+                text-underline-position: from-font;
+                text-decoration-skip-ink: none;
+                color: #4F5B64;
+
+
+            }
+        }
+
+    }
+}
