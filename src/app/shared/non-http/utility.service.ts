@@ -1,11 +1,25 @@
-import { Injectable } from '@angular/core';
+import { Inject, Injectable, PLATFORM_ID } from '@angular/core';
 import { ROLES } from '../constants/roles';
+import { BehaviorSubject, Observable } from 'rxjs';
+import { isPlatformBrowser } from '@angular/common';
 
 @Injectable({
   providedIn: 'root',
 })
 export class UtilityService {
-  constructor() {}
+  public organisationDetailsSubject: BehaviorSubject<any>;
+  public organisationDetails: Observable<any>;
+
+  constructor(@Inject(PLATFORM_ID) private platformId: Object) {
+    if (isPlatformBrowser(this.platformId)) {
+      this.organisationDetailsSubject = new BehaviorSubject<any>(
+        JSON.parse(localStorage.getItem('organisationDetails'))
+      );
+    }
+    if (isPlatformBrowser(this.platformId)) {
+      this.organisationDetails = this.organisationDetailsSubject.asObservable();
+    }
+  }
 
   getRoleLabel(value: string): string {
     const role = ROLES.find((role) => role.value === value);

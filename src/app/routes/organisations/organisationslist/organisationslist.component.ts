@@ -4,6 +4,8 @@ import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { OrganisationsService } from '../../../shared/http/organisations.service';
 import { ManageorganisationdialogComponent } from '../../../shared/components/matdialogs/manageorganisationdialog/manageorganisationdialog.component';
 import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
+import { UtilityService } from '../../../shared/non-http/utility.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-organisations',
@@ -15,6 +17,8 @@ export class OrganisationsListComponent implements OnInit {
   private platformId = inject(PLATFORM_ID);
   private organisationSVC = inject(OrganisationsService);
   public dialog = inject(MatDialog);
+  public utilitySVC = inject(UtilityService);
+  private router = inject(Router);
 
   public organisationPayload = {
     searchKey: null,
@@ -25,6 +29,8 @@ export class OrganisationsListComponent implements OnInit {
   ngOnInit(): void {
     if (isPlatformBrowser(this.platformId)) {
       this.onGetOrganisationList();
+      localStorage.removeItem('organisationDetails');
+      this.utilitySVC.organisationDetailsSubject.next(null);
     }
   }
 
@@ -61,5 +67,16 @@ export class OrganisationsListComponent implements OnInit {
 
   onEditOrg(org: object) {
     this.onOpenManageOrgDialog(org);
+  }
+
+  onNavigateToManageOrgTeam(org: object) {
+    let orgDetails = {
+      address: org['address'],
+      id: org['id'],
+      name: org['name'],
+    };
+    localStorage.setItem('organisationDetails', JSON.stringify(orgDetails));
+    this.utilitySVC.organisationDetailsSubject.next(orgDetails);
+    this.router.navigate(['/manage-organisation/teams']);
   }
 }

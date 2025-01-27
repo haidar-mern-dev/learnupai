@@ -7,10 +7,11 @@ import {
   Validators,
 } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import { MatSelectModule } from '@angular/material/select';
 
 @Component({
   selector: 'app-manageteamdialog',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, MatSelectModule],
   templateUrl: './manageteamdialog.component.html',
   styleUrl: './manageteamdialog.component.scss',
 })
@@ -21,6 +22,7 @@ export class ManageteamdialogComponent {
   public recieveData = null;
   public organisationDetails = null;
   public availableManagers = [];
+  public availableEmployees = [];
 
   constructor(
     private dialogRef: MatDialogRef<ManageteamdialogComponent>,
@@ -29,13 +31,14 @@ export class ManageteamdialogComponent {
     this.organisationDetails = JSON.parse(
       localStorage.getItem('organisationDetails')
     );
-    this.onGetUserListForDropdown();
+    this.onGetManagerListForDropdown();
     this.recieveData = ReceivedData;
     this.manageTeamForm = new FormGroup({
       name: new FormControl(null, Validators.required),
       description: new FormControl(null, Validators.required),
       managerId: new FormControl(null, Validators.required),
       organizationId: new FormControl(this.organisationDetails['id']),
+      employees: new FormControl([]),
     });
     if (this.recieveData !== null) {
       this.manageTeamForm.patchValue({
@@ -52,18 +55,23 @@ export class ManageteamdialogComponent {
 
   onSubmitForm() {
     let payload = this.manageTeamForm.value;
+    delete payload['employees'];
     if (this.recieveData !== null) {
       payload['id'] = this.recieveData['id'];
       delete payload['organizationId'];
     }
     this.organisationSVC.onManageTeam(payload).subscribe({
       next: (data) => {
-        this.onCloseDialog(true);
+        let payload = {
+          teamId: data['payload']['id'],
+          userIds: this.manageTeamForm.get('employees').value,
+        };
+        this.onAddUsersToTeam(payload);
       },
     });
   }
 
-  onGetUserListForDropdown() {
+  onGetManagerListForDropdown() {
     let payload = {
       organizationId: this.organisationDetails['id'],
       role: 'MANAGER',
@@ -72,6 +80,28 @@ export class ManageteamdialogComponent {
     this.organisationSVC.onGetUserListForDropdown(payload).subscribe({
       next: (data) => {
         this.availableManagers = [...data['payload']];
+        this.onGetEmployeeListForDropdown();
+      },
+    });
+  }
+
+  onGetEmployeeListForDropdown() {
+    let payload = {
+      organizationId: this.organisationDetails['id'],
+      role: 'EMPLOYEE',
+      searchKey: null,
+    };
+    this.organisationSVC.onGetUserListForDropdown(payload).subscribe({
+      next: (data) => {
+        this.availableEmployees = [...data['payload']];
+      },
+    });
+  }
+
+  onAddUsersToTeam(payload: object) {
+    this.organisationSVC.onAddUsersToTeam(payload).subscribe({
+      next: (res) => {
+        this.onCloseDialog(true);
       },
     });
   }

@@ -1,6 +1,5 @@
 <div class="teamslist-wrapper">
-    <div class="title d-flex justify-content-between align-items-center">
-        <h1 class="m-b-0">Teams</h1>
+    <div class="title d-flex justify-content-end align-items-center">
         <button class="learn-theme-btn primary d-flex align-items-center" type="button"
             (click)="onOpenManageTeamDialog(null)">
             <svg class="m-r-10" width="12" height="12" viewBox="0 0 12 12" fill="none"
@@ -11,6 +10,7 @@
         </button>
     </div>
     <div class="listing-holder">
+        @if (!isTeamListLoading) {
         <table class="table">
             <thead>
                 <tr>
@@ -37,5 +37,10 @@
                 }
             </tbody>
         </table>
+        } @else {
+        <br>
+        <ngx-skeleton-loader count="1"
+            [theme]="{ height: '50px', 'background-color': '#c4dbfe', }"></ngx-skeleton-loader>
+        }
     </div>
 </div>

@@ -1,1 +1,55 @@
+<!-- @if (currentUser && currentUser.payload.user.role === 'SUPER_ADMIN') {
 <router-outlet></router-outlet>
+} @else {
+@if (organisationDetails !== null) {
+<div class="organisation-dashboard-wrapper">
+    <div class="title d-flex justify-content-between">
+        <h1>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512">
+                <path
+                    d="M208 80c0-26.5 21.5-48 48-48l64 0c26.5 0 48 21.5 48 48l0 64c0 26.5-21.5 48-48 48l-8 0 0 40 152 0c30.9 0 56 25.1 56 56l0 32 8 0c26.5 0 48 21.5 48 48l0 64c0 26.5-21.5 48-48 48l-64 0c-26.5 0-48-21.5-48-48l0-64c0-26.5 21.5-48 48-48l8 0 0-32c0-4.4-3.6-8-8-8l-152 0 0 40 8 0c26.5 0 48 21.5 48 48l0 64c0 26.5-21.5 48-48 48l-64 0c-26.5 0-48-21.5-48-48l0-64c0-26.5 21.5-48 48-48l8 0 0-40-152 0c-4.4 0-8 3.6-8 8l0 32 8 0c26.5 0 48 21.5 48 48l0 64c0 26.5-21.5 48-48 48l-64 0c-26.5 0-48-21.5-48-48l0-64c0-26.5 21.5-48 48-48l8 0 0-32c0-30.9 25.1-56 56-56l152 0 0-40-8 0c-26.5 0-48-21.5-48-48l0-64z" />
+            </svg>
+            {{ organisationDetails.name }}
+        </h1>
+    </div>
+    <div class="teams-users-tab-wrapper">
+        <div class="header">
+            <ul class="d-flex">
+                <li [routerLink]="['/manage-organisation/teams']" [routerLinkActive]="'active'">Teams</li>
+                <li [routerLink]="['/manage-organisation/users']" [routerLinkActive]="'active'">Users</li>
+            </ul>
+        </div>
+        <div class="routes-holder">
+            <router-outlet></router-outlet>
+        </div>
+    </div>
+</div>
+}
+} -->
+
+<div class="organisation-dashboard-wrapper">
+    @if (organisationDetails !== null) {
+    <div class="title d-flex justify-content-between">
+        <h1>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512">
+                <path
+                    d="M208 80c0-26.5 21.5-48 48-48l64 0c26.5 0 48 21.5 48 48l0 64c0 26.5-21.5 48-48 48l-8 0 0 40 152 0c30.9 0 56 25.1 56 56l0 32 8 0c26.5 0 48 21.5 48 48l0 64c0 26.5-21.5 48-48 48l-64 0c-26.5 0-48-21.5-48-48l0-64c0-26.5 21.5-48 48-48l8 0 0-32c0-4.4-3.6-8-8-8l-152 0 0 40 8 0c26.5 0 48 21.5 48 48l0 64c0 26.5-21.5 48-48 48l-64 0c-26.5 0-48-21.5-48-48l0-64c0-26.5 21.5-48 48-48l8 0 0-40-152 0c-4.4 0-8 3.6-8 8l0 32 8 0c26.5 0 48 21.5 48 48l0 64c0 26.5-21.5 48-48 48l-64 0c-26.5 0-48-21.5-48-48l0-64c0-26.5 21.5-48 48-48l8 0 0-32c0-30.9 25.1-56 56-56l152 0 0-40-8 0c-26.5 0-48-21.5-48-48l0-64z" />
+            </svg>
+            {{ organisationDetails.name }}
+        </h1>
+    </div>
+    }
+    <div class="teams-users-tab-wrapper">
+        @if (organisationDetails !== null) {
+        <div class="header">
+            <ul class="d-flex">
+                <li [routerLink]="['/manage-organisation/teams']" [routerLinkActive]="'active'">Teams</li>
+                <li [routerLink]="['/manage-organisation/users']" [routerLinkActive]="'active'">Users</li>
+            </ul>
+        </div>
+        }
+        <div class="routes-holder">
+            <router-outlet></router-outlet>
+        </div>
+    </div>
+</div>
