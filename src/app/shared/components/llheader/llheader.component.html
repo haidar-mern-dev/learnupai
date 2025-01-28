@@ -1,6 +1,6 @@
 @if (isBrowser) {
     @if(currentUser==null && location.path()==''){
-        <header class="d-flex align-items-center justify-content-between flex-wrap">
+        <header class="d-flex align-items-center justify-content-between flex-wrap extra-padding">
             <div class=" d-flex align-items-center">
                 <div class="logo">
                     <a>
@@ -38,7 +38,7 @@
                 <a [routerLink]="['/sign-in']">
                     Sign in
                 </a>
-                <button class="demo-btn m-l-20" type="button">
+                <button class="demo-btn m-l-20" type="button" (click)="redirectToDemo()">
                     Get a demo
                   </button>
             </div>

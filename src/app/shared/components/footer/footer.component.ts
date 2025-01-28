@@ -8,4 +8,7 @@ import { Component } from '@angular/core';
 })
 export class FooterComponent {
 
+  redirectToDemo(): void {
+    window.open('https://meetings.hubspot.com/edward-daniel', '_blank');
+  }
 }

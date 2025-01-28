@@ -5,6 +5,7 @@ import { PricingPlanComponent } from '../shared/components/pricing-plan/pricing-
 import { MoreFeaturesComponent } from '../shared/components/more-features/more-features.component';
 import { MatExpansionModule } from '@angular/material/expansion';
 
+
 @Component({
   selector: 'app-home',
   imports: [FaqComponent,FooterComponent,PricingPlanComponent,MoreFeaturesComponent,MatExpansionModule],
@@ -13,4 +14,7 @@ import { MatExpansionModule } from '@angular/material/expansion';
 })
 export class HomeComponent {
 
+  redirectToDemo(): void {
+    window.open('https://meetings.hubspot.com/edward-daniel', '_blank');
+  }
 }
