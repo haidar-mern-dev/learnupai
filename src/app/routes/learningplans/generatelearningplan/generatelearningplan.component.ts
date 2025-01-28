@@ -67,7 +67,7 @@ export class GeneratelearningplanComponent implements OnInit {
         { value: 'Yes', isSelected: false },
         { value: 'No', isSelected: false },
       ],
-      dataType: 'isQuizrequired',
+      dataType: 'isQuizRequired',
     },
     {
       text: 'How would you like to review and approve the Learning Plan?',
@@ -88,7 +88,7 @@ export class GeneratelearningplanComponent implements OnInit {
         { value: 'Podcasts', isSelected: false },
         { value: 'Blogs', isSelected: false },
       ],
-      dataType: 'contentkind',
+      dataType: 'contentKind',
     },
   ];
   public chatHistory: ChatHistoryModel[] = [];
@@ -101,6 +101,18 @@ export class GeneratelearningplanComponent implements OnInit {
   private chatElement: QueryList<ElementRef>;
   public chatActiveStep = 1;
   public initialPromptForm: FormGroup;
+  public createLearningPlanPayload = {
+    prompt: '',
+    title: '',
+    kind: '',
+    frequency: '',
+    duration: '',
+    isQuizRequired: false,
+    aprovalType: '',
+    contentKind: '',
+    userIds: [],
+    planType: '',
+  };
 
   ngOnInit(): void {
     this.chatForm = new FormGroup({
@@ -117,10 +129,12 @@ export class GeneratelearningplanComponent implements OnInit {
       message: this.initialPromptForm.get('prompt').value,
       dataType: 'prompt',
     });
+    this.createLearningPlanPayload.prompt =
+      this.initialPromptForm.get('prompt').value;
     this.chatActiveStep = 3;
     setTimeout(() => {
       this.onSendBotMessage();
-    }, 1000);
+    }, 100);
   }
 
   onSendBotMessage() {
@@ -128,6 +142,7 @@ export class GeneratelearningplanComponent implements OnInit {
       type: 'bot',
       message: this.predefinedQuestions[this.botMessageIndex].text,
       option: this.predefinedQuestions[this.botMessageIndex].options,
+      dataType: this.predefinedQuestions[this.botMessageIndex].dataType,
     });
     this.isBotOptionsAvailable =
       this.predefinedQuestions[this.botMessageIndex].options.length > 1;
@@ -141,8 +156,18 @@ export class GeneratelearningplanComponent implements OnInit {
         message: this.chatForm.get('message')?.value,
         option: this.predefinedQuestions[this.botMessageIndex].options,
       });
+      console.log(this.botMessageIndex);
+      switch (this.botMessageIndex) {
+        case 1:
+          this.createLearningPlanPayload.title =
+            this.chatForm.get('message')?.value;
+          break;
+        default:
+          break;
+      }
       this.chatForm.reset();
       this.onSendBotMessage();
+      console.log(this.createLearningPlanPayload);
     }
   }
 
@@ -154,12 +179,12 @@ export class GeneratelearningplanComponent implements OnInit {
   }
 
   onSelectOption(option: any, mainIndex: number) {
-    console.log(mainIndex);
     if (this.availableSources.includes(option.value)) {
       option.isSelected = !option.isSelected;
     } else {
       switch (option.value) {
         case 'Immediate':
+          this.createLearningPlanPayload.kind = 'immediate';
           if (!option.isSelected) {
             this.botMessageIndex = 4;
             option.isSelected = true;
@@ -172,6 +197,7 @@ export class GeneratelearningplanComponent implements OnInit {
           }
           break;
         case 'Ongoing':
+          this.createLearningPlanPayload.kind = 'ongoing';
           if (!option.isSelected) {
             this.botMessageIndex = 2;
             option.isSelected = true;
@@ -185,6 +211,11 @@ export class GeneratelearningplanComponent implements OnInit {
           break;
         case 'Yes':
         case 'No':
+          if (option.value === 'Yes') {
+            this.createLearningPlanPayload.isQuizRequired = true;
+          } else {
+            this.createLearningPlanPayload.isQuizRequired = false;
+          }
           if (!option.isSelected) {
             this.botMessageIndex++;
             option.isSelected = true;
@@ -200,5 +231,13 @@ export class GeneratelearningplanComponent implements OnInit {
           break;
       }
     }
+    console.log(this.createLearningPlanPayload);
+  }
+
+  onProceedWithSelectedContentTypes(mainIndex: number) {
+    let contentTypes = this.chatHistory[mainIndex].option
+      .filter((item) => item.isSelected)
+      .map((item) => item.value);
+    console.log(contentTypes);
   }
 }
