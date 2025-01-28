@@ -83,7 +83,6 @@
                                     </filter>
                                 </defs>
                             </svg>
-
                         </div>
                         <div class="message">
                             <p>{{ chat.message }}</p>
@@ -112,6 +111,63 @@
                         }
                     </ul>
                     }
+                </div>
+                }
+                @if (canStartLearningPlanCreation && chatHistory.length - 1 === mainIndex) {
+                <div class="chat">
+                    <div class="message-holder">
+                        <div class="icon">
+                            <svg width="18" height="22" viewBox="0 0 18 22" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M1 5H4.54953V21H1V5Z" fill="#242D34" />
+                                <path d="M1 20.9994L1 17.4438L10.7612 17.4438L10.7612 20.9994L1 20.9994Z"
+                                    fill="#242D34" />
+                                <g filter="url(#filter0_d_4132_857)">
+                                    <path d="M7.21484 5L10.7644 5L10.7644 13.8889H7.21484L7.21484 5Z" fill="#083DF6" />
+                                </g>
+                                <defs>
+                                    <filter id="filter0_d_4132_857" x="0.814844" y="0.2" width="16.3496"
+                                        height="21.6889" filterUnits="userSpaceOnUse"
+                                        color-interpolation-filters="sRGB">
+                                        <feFlood flood-opacity="0" result="BackgroundImageFix" />
+                                        <feColorMatrix in="SourceAlpha" type="matrix"
+                                            values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha" />
+                                        <feOffset dy="1.6" />
+                                        <feGaussianBlur stdDeviation="3.2" />
+                                        <feComposite in2="hardAlpha" operator="out" />
+                                        <feColorMatrix type="matrix"
+                                            values="0 0 0 0 0.176471 0 0 0 0 0.858824 0 0 0 0 1 0 0 0 0.2 0" />
+                                        <feBlend mode="normal" in2="BackgroundImageFix"
+                                            result="effect1_dropShadow_4132_857" />
+                                        <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_4132_857"
+                                            result="shape" />
+                                    </filter>
+                                </defs>
+                            </svg>
+                        </div>
+                        <div class="message">
+                            <p>Here is a Learning Plan to achieve your goals:</p>
+                            <div class="create-lp-card d-flex justify-content-between m-t-20">
+                                <div class="title-meta">
+                                    <h2>Some title can goes here</h2>
+                                    <ul class="d-flex">
+                                        <li>2 Users</li>
+                                        <li>Weekly 4 hours</li>
+                                    </ul>
+                                </div>
+                                <button class="learn-theme-btn primary d-flex align-items-center" type="button"
+                                    (click)="onStartCreatingLearningPlan()">
+                                    Create learning plan
+                                    <svg width="14" height="12" viewBox="0 0 14 12" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path
+                                            d="M0.841477 6.98234C0.898762 6.99164 0.956735 6.99593 1.01474 6.99517H10.8915L10.6761 7.09534C10.4656 7.19498 10.2741 7.33059 10.1101 7.49602L7.34046 10.2657C6.97569 10.6139 6.91439 11.1741 7.19521 11.5929C7.52205 12.0393 8.14882 12.1362 8.5952 11.8094C8.63126 11.783 8.66554 11.7542 8.69775 11.7232L13.7062 6.7147C14.0976 6.32373 14.098 5.6895 13.707 5.29809C13.7067 5.29784 13.7065 5.29756 13.7062 5.29731L8.69775 0.288844C8.30603 -0.101785 7.6718 -0.100909 7.28114 0.290815C7.2504 0.321649 7.2217 0.354454 7.19521 0.389012C6.91439 0.807877 6.97569 1.36804 7.34046 1.71626L10.1051 4.49094C10.2521 4.63807 10.4211 4.76143 10.606 4.85656L10.9065 4.99179H1.06986C0.558155 4.97279 0.109209 5.33024 0.0130777 5.83321C-0.0754786 6.37929 0.295399 6.89375 0.841477 6.98234Z"
+                                            fill="white" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
                 </div>
                 }
             </div>

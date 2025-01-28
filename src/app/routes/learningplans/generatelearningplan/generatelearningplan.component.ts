@@ -27,6 +27,7 @@ export class GeneratelearningplanComponent implements OnInit {
   private platformId = inject(PLATFORM_ID);
 
   public availableSources = ['Articles', 'PDFs', 'Videos', 'Podcasts', 'Blogs'];
+  public availableFrequencies = ['Daily', 'Weekly', 'Monthly', 'Quarterly'];
   public predefinedQuestions = [
     {
       text: 'What do you want to name this Learning Plan?',
@@ -90,6 +91,15 @@ export class GeneratelearningplanComponent implements OnInit {
       ],
       dataType: 'contentKind',
     },
+    {
+      text: 'How would you like to review and approve the Learning Plan?',
+      inputType: 'radio',
+      options: [
+        { value: 'Auto approve content', isSelected: false },
+        { value: 'Manually approve content', isSelected: false },
+      ],
+      dataType: 'aprovalType',
+    },
   ];
   public chatHistory: ChatHistoryModel[] = [];
   public botMessageIndex = 0;
@@ -109,10 +119,11 @@ export class GeneratelearningplanComponent implements OnInit {
     duration: '',
     isQuizRequired: false,
     aprovalType: '',
-    contentKind: '',
+    contentKind: [],
     userIds: [],
     planType: '',
   };
+  public canStartLearningPlanCreation = false;
 
   ngOnInit(): void {
     this.chatForm = new FormGroup({
@@ -162,12 +173,15 @@ export class GeneratelearningplanComponent implements OnInit {
           this.createLearningPlanPayload.title =
             this.chatForm.get('message')?.value;
           break;
+        case 4:
+          this.createLearningPlanPayload.duration =
+            this.chatForm.get('message')?.value;
+          break;
         default:
           break;
       }
       this.chatForm.reset();
       this.onSendBotMessage();
-      console.log(this.createLearningPlanPayload);
     }
   }
 
@@ -179,7 +193,38 @@ export class GeneratelearningplanComponent implements OnInit {
   }
 
   onSelectOption(option: any, mainIndex: number) {
-    if (this.availableSources.includes(option.value)) {
+    if (this.availableFrequencies.includes(option.value)) {
+      option.isSelected = true;
+      this.botMessageIndex = 3;
+      let selectedFreq = 'week';
+      switch (option.value) {
+        case 'Daily':
+          selectedFreq = 'day';
+          break;
+        case 'Weekly':
+          selectedFreq = 'week';
+          break;
+        case 'Monthly':
+          selectedFreq = 'month';
+          break;
+        case 'Quarterly':
+          selectedFreq = 'quarter';
+          break;
+        default:
+          selectedFreq = 'week';
+          break;
+      }
+      this.predefinedQuestions[
+        this.botMessageIndex
+      ].text = `How much time per ${selectedFreq} do you want your team to spend upskilling with this Learning Plan?`;
+      this.chatHistory.push({
+        type: 'user',
+        message: option.value,
+        // option: this.predefinedQuestions[this.botMessageIndex].options,
+      });
+      this.createLearningPlanPayload.frequency = selectedFreq;
+      this.onSendBotMessage();
+    } else if (this.availableSources.includes(option.value)) {
       option.isSelected = !option.isSelected;
     } else {
       switch (option.value) {
@@ -191,7 +236,7 @@ export class GeneratelearningplanComponent implements OnInit {
             this.chatHistory.push({
               type: 'user',
               message: option.value,
-              option: this.predefinedQuestions[this.botMessageIndex].options,
+              // option: this.predefinedQuestions[this.botMessageIndex].options,
             });
             this.onSendBotMessage();
           }
@@ -204,7 +249,7 @@ export class GeneratelearningplanComponent implements OnInit {
             this.chatHistory.push({
               type: 'user',
               message: option.value,
-              option: this.predefinedQuestions[this.botMessageIndex].options,
+              // option: this.predefinedQuestions[this.botMessageIndex].options,
             });
             this.onSendBotMessage();
           }
@@ -222,22 +267,41 @@ export class GeneratelearningplanComponent implements OnInit {
             this.chatHistory.push({
               type: 'user',
               message: option.value,
-              option: this.predefinedQuestions[this.botMessageIndex].options,
+              // option: this.predefinedQuestions[this.botMessageIndex].options,
             });
             this.onSendBotMessage();
           }
+          break;
+        case 'Auto approve content':
+        case 'Manually approve content':
+          option.isSelected = true;
+          this.chatHistory.push({
+            type: 'user',
+            message: option.value,
+          });
+          this.createLearningPlanPayload.aprovalType = option.value;
+          this.canStartLearningPlanCreation = true;
           break;
         default:
           break;
       }
     }
-    console.log(this.createLearningPlanPayload);
   }
 
   onProceedWithSelectedContentTypes(mainIndex: number) {
     let contentTypes = this.chatHistory[mainIndex].option
       .filter((item) => item.isSelected)
       .map((item) => item.value);
-    console.log(contentTypes);
+    this.createLearningPlanPayload.contentKind = contentTypes;
+    this.botMessageIndex = 7;
+    this.chatHistory.push({
+      type: 'user',
+      message: 'Proceed',
+    });
+    this.onSendBotMessage();
+  }
+
+  onStartCreatingLearningPlan() {
+    console.log(this.createLearningPlanPayload);
   }
 }
