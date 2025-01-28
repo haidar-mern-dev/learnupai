@@ -16,11 +16,13 @@ import { ForgotpasswordComponent } from './routes/account/forgotpassword/forgotp
 import { RequestpasswordresetComponent } from './routes/account/requestpasswordreset/requestpasswordreset.component';
 import { ExtractionComponent } from './routes/extraction/extraction.component';
 import { HomeComponent } from './home/home.component';
+import { guestGuard } from './shared/guards/guest.guard';
 
 export const routes: Routes = [
   {
     path: '',
     component: HomeComponent,
+    canActivate: [guestGuard],
   },
   {
     path: 'signin',
@@ -88,6 +90,6 @@ export const routes: Routes = [
   },
   {
     path: '**',
-    redirectTo: '/signin',
+    redirectTo: '',
   },
 ];

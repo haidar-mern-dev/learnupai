@@ -24,12 +24,15 @@ import { ChatHistoryModel } from '../../../shared/models/chathistorymodel';
   styleUrl: './generatelearningplan.component.scss',
 })
 export class GeneratelearningplanComponent implements OnInit {
+  private platformId = inject(PLATFORM_ID);
+
   public availableSources = ['Articles', 'PDFs', 'Videos', 'Podcasts', 'Blogs'];
   public predefinedQuestions = [
     {
       text: 'What do you want to name this Learning Plan?',
       inputType: 'text',
       options: [],
+      dataType: 'title',
     },
     {
       text: 'Do you want this content immediately or an ongoing Learning Plan?',
@@ -38,6 +41,7 @@ export class GeneratelearningplanComponent implements OnInit {
         { value: 'Immediate', isSelected: false },
         { value: 'Ongoing', isSelected: false },
       ],
+      dataType: 'kind',
     },
     {
       text: 'How frequently you would like us to add content to your learning plan?',
@@ -48,11 +52,13 @@ export class GeneratelearningplanComponent implements OnInit {
         { value: 'Monthly', isSelected: false },
         { value: 'Quarterly', isSelected: false },
       ],
+      dataType: 'frequency',
     },
     {
       text: 'How much time per week do you want your team to spend upskilling with this Learning Plan?',
       inputType: 'text',
       options: [],
+      dataType: 'duration',
     },
     {
       text: 'Do you want AI Quizzes automatically generated for this learning plan?',
@@ -61,6 +67,7 @@ export class GeneratelearningplanComponent implements OnInit {
         { value: 'Yes', isSelected: false },
         { value: 'No', isSelected: false },
       ],
+      dataType: 'isQuizrequired',
     },
     {
       text: 'How would you like to review and approve the Learning Plan?',
@@ -69,6 +76,7 @@ export class GeneratelearningplanComponent implements OnInit {
         { value: 'Auto approve content', isSelected: false },
         { value: 'Manually approve content', isSelected: false },
       ],
+      dataType: 'aprovalType',
     },
     {
       text: 'What content types do you want the Learning Plan to consist of?',
@@ -80,14 +88,10 @@ export class GeneratelearningplanComponent implements OnInit {
         { value: 'Podcasts', isSelected: false },
         { value: 'Blogs', isSelected: false },
       ],
+      dataType: 'contentkind',
     },
   ];
-  public chatHistory: ChatHistoryModel[] = [
-    {
-      type: 'user',
-      message: 'I want to learn more about SEO and Digital marketing',
-    },
-  ];
+  public chatHistory: ChatHistoryModel[] = [];
   public botMessageIndex = 0;
   public isBotOptionsAvailable = false;
   public chatForm: FormGroup;
@@ -95,16 +99,28 @@ export class GeneratelearningplanComponent implements OnInit {
   private chatHistoryScrollArerad: ElementRef;
   @ViewChildren('chatElements')
   private chatElement: QueryList<ElementRef>;
-
-  private platformId = inject(PLATFORM_ID);
+  public chatActiveStep = 1;
+  public initialPromptForm: FormGroup;
 
   ngOnInit(): void {
     this.chatForm = new FormGroup({
       message: new FormControl(null, Validators.required),
     });
+    this.initialPromptForm = new FormGroup({
+      prompt: new FormControl(null, Validators.required),
+    });
+  }
+
+  onSubmitInitialPrompt() {
+    this.chatHistory.push({
+      type: 'user',
+      message: this.initialPromptForm.get('prompt').value,
+      dataType: 'prompt',
+    });
+    this.chatActiveStep = 3;
     setTimeout(() => {
       this.onSendBotMessage();
-    }, 2000);
+    }, 1000);
   }
 
   onSendBotMessage() {

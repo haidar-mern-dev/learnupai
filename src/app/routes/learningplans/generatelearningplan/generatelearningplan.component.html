@@ -1,4 +1,5 @@
 <div class="create-learning-plan-wrapper position-relative">
+    @if (chatActiveStep === 1) {
     <div class="initial-prompt-holder text-center">
         <div class="content">
             <h1>Create a Learning Plan</h1>
@@ -7,8 +8,9 @@
                 for building a new E-Commerce from scratch in a niche like shoes, how do I go from start to finish?”</p>
         </div>
         <div class="prompt-field-holder">
-            <form>
-                <textarea class="prompt-field" placeholder="Type your Learning Plan prompt here..."></textarea>
+            <form [formGroup]="initialPromptForm" (ngSubmit)="onSubmitInitialPrompt()">
+                <textarea formControlName="prompt" class="prompt-field"
+                    placeholder="Type your Learning Plan prompt here..."></textarea>
                 <button type="submit" class="d-flex align-items-center justify-content-center">
                     <svg width="12" height="10" viewBox="0 0 12 10" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path
@@ -31,6 +33,11 @@
             </li>
         </ul>
     </div>
+    }
+    @if (chatActiveStep === 2) {
+    <p>Step 2</p>
+    }
+    @if (chatActiveStep === 3) {
     <div class="conversation-holder d-flex flex-column justify-content-between">
         <div class="chat-history">
             @for (chat of chatHistory; track $index; let mainIndex = $index;) {
@@ -95,6 +102,7 @@
                             <span class="label">{{ option.value }}</span>
                         </li>
                         }
+
                     </ul>
                     }
                 </div>
@@ -117,4 +125,5 @@
             </form>
         </div>
     </div>
+    }
 </div>
