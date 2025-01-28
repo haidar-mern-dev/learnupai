@@ -6,7 +6,7 @@
     align-items: center;
     justify-content: space-between;
     border-top: 1px solid #EAEBF0;
-    padding: 0px 0px 0px 180px;
+    padding: 0px 0px 0px 7.7vw;
     background-color: #f9fafc;
   
     .container {
@@ -97,7 +97,7 @@
   .upskilling-section {
     display: flex;
     flex-direction: column;
-    padding: 80px 180px;
+    padding: 80px 7.7vw;
     // background-color: #f9fafc;
     h1{
         align-self: center;
@@ -141,13 +141,15 @@
         display: flex;
         flex-direction: column;
         gap: 10px;
-  
+        
         .accordion-pane-item {
+          border-radius: 0;
           box-shadow: none !important;
           border-bottom: 1px solid #DAE0E6;
         //   border-radius: 8px;
           background-color: #fff;
-          padding: 5px;
+          padding: 5px 0;
+          
   
           mat-expansion-panel-header {
             font-size: 16px;
@@ -155,6 +157,7 @@
             display: flex;
             align-items: center;
             gap: 10px;
+            padding: 0 10px 0 4px;
             svg{
                 margin-right: 10px;
             }
@@ -167,6 +170,7 @@
         }
         .accordion-pane-item.mat-expanded{
             border: 1px solid #DAE0E6;
+            border-radius: 8px;
         }
       }
     }
@@ -179,7 +183,7 @@
   .improve-upskilling-section{
     display: flex;
     justify-content: space-between;
-    padding: 80px 180px;
+    padding: 80px 7.7vw;
     .text-content{
         display: flex;
         flex-direction: column;
@@ -222,7 +226,7 @@
   .why-learnup-section{
     display: flex;
     justify-content: space-between;
-    padding: 80px 180px;
+    padding: 80px 7.7vw;
     .text-content{
         
         width: 40%;

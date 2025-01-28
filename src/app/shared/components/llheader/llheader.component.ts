@@ -35,4 +35,7 @@ export class LlheaderComponent implements OnInit {
     localStorage.clear();
     window.location.href = '/signin';
   }
+  redirectToDemo(): void {
+    window.open('https://meetings.hubspot.com/edward-daniel', '_blank');
+  }
 }
