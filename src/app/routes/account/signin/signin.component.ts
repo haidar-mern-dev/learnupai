@@ -91,6 +91,9 @@ export class SigninComponent {
           case 'EMPLOYEE':
             this.router.navigate(['inbox']);
             break;
+          case 'MANAGER':
+            this.router.navigate(['learning-plans/list']);
+            break;
           default:
             break;
         }

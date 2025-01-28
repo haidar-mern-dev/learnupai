@@ -1,7 +1,6 @@
 <div class="learningplans-wrapper d-flex align-items-center"
   [ngClass]="{'justify-content-center':learningplanslist.length==0}">
   @if (learningplanslist.length==0) {
-
   <div class="no-content text-center d-flex justify-content-center align-items-center flex-column">
     <span class="icon d-flex align-items-center justify-content-center">
       <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -21,7 +20,7 @@
     </span>
     <h2>No learning plans</h2>
     <p>Looks like you haven't created any learning plans yet, Click on the button to add the first one.</p>
-    <button class="new-learning" type="button" [routerLink]="['/generate']">
+    <button class="new-learning" type="button" [routerLink]="['/learning-plans/generate']">
       <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M5.25 6.75H0.75V5.25H5.25V0.75H6.75V5.25H11.25V6.75H6.75V11.25H5.25V6.75Z" fill="white" />
       </svg>
@@ -32,7 +31,7 @@
   <div class="learning-plans">
     <div class="learning-header">
       <h2>Learning Plans</h2>
-      <button class="new-learning" type="button" [routerLink]="['/generate']">
+      <button class="new-learning" type="button" [routerLink]="['/learning-plans/generate']">
         <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M5.25 6.75H0.75V5.25H5.25V0.75H6.75V5.25H11.25V6.75H6.75V11.25H5.25V6.75Z" fill="white" />
         </svg>
@@ -52,12 +51,12 @@
     </div>
     <div class="cards">
       @if(filteredLearningPlans.length > 0){
-        @for(item of filteredLearningPlans; track $index){
-  
-        <app-learning-plan-card [planDetails]="item"></app-learning-plan-card>
-        }
+      @for(item of filteredLearningPlans; track $index){
+
+      <app-learning-plan-card [planDetails]="item"></app-learning-plan-card>
+      }
       }@else {
-        <div class="no-data">No {{activeTab}} plans</div>
+      <div class="no-data">No {{activeTab}} plans</div>
       }
     </div>
   </div>

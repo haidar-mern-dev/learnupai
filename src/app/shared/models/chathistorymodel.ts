@@ -5,4 +5,5 @@ export interface ChatHistoryModel {
     value: string;
     isSelected: boolean;
   }[];
+  dataType?: string;
 }
