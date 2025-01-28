@@ -1,12 +1,12 @@
 import { Component, inject, OnInit, PLATFORM_ID } from '@angular/core';
 import { LlheaderComponent } from './shared/components/llheader/llheader.component';
 import { Router, RouterOutlet } from '@angular/router';
-import { isPlatformBrowser, Location } from '@angular/common';
+import { CommonModule, isPlatformBrowser, Location } from '@angular/common';
 import { UsertokenService } from './shared/http/usertoken.service';
 import { UserInfo } from './shared/models/userinfo';
 @Component({
   selector: 'app-root',
-  imports: [LlheaderComponent, RouterOutlet],
+  imports: [LlheaderComponent, RouterOutlet, CommonModule],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
 })

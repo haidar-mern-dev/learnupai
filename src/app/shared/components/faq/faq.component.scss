@@ -1,0 +1,64 @@
+// @import "../../../../assets/scss/helpers/mixins";
+
+.faqs-holder {
+  padding-top: 20px;
+  padding-bottom: 5.25vw;
+  background: #fff;
+//   @include smdevice {
+//     padding-top: 50px;
+//     padding-bottom: 30px;
+//   }
+  h2 {
+    font-weight: 700;
+    font-size: 1.6vw;
+    color:  #272D37;
+
+    margin-bottom: 3.5vw;
+    // @include smdevice {
+    //   font-size: 24px;
+    //   margin-bottom: 30px;
+    // }
+    // @include tablet {
+    //   font-size: 2.4rem;
+    // }
+  }
+  .accordion-container {
+    width: 80%;
+    // @include mobTablet {
+    //   width: 100%;
+    // }
+    .accordion-pane-item {
+
+    background-color: #fff;
+      margin-bottom: 20px;
+    //   @include border-radius(16px);
+      border-radius: 16px;
+      box-shadow: none;
+      border: 1px solid #dfdfdf;
+      .accordion-pane-header {
+        // @include smdevice {
+        //   padding: 24px 20px;
+        //   height: auto;
+        // }
+        &:hover {
+          background-color: #fff;
+        }
+        .accordion-pane-title {
+          font-weight: 600;
+          font-size: 16px;
+          color: var(--llagentColor2);
+          font-family: var(--primaryFont);
+
+          line-height: 24px;
+        }
+      }
+      p {
+        font-size: 16px;
+        line-height: 24px;
+        color: #667480;
+        font-weight: 400;
+        font-family: var(--secondaryFont);
+      }
+    }
+  }
+}

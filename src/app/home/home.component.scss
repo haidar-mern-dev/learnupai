@@ -1,0 +1,273 @@
+.router-scroll-wrapper{
+    width: 100%;
+}
+.hero-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid #EAEBF0;
+    padding: 0px 0px 0px 7.7vw;
+    background-color: #f9fafc;
+  
+    .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      max-width: 100%;
+      margin: 0 auto;
+    }
+  
+    .text-content {
+      max-width: 500px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+  
+      h1 {
+        font-family: Inter;
+        font-size: 38px;
+        font-weight: 700;
+        line-height: 60px;
+        letter-spacing: -0.01em;
+        text-align: left;
+        text-underline-position: from-font;
+        text-decoration-skip-ink: none;
+
+      }
+  
+      p {
+        margin-top: 10px;
+        font-family: Inter;
+        color: #242D34;
+        font-size: 15px;
+        font-weight: 400;
+        line-height: 30px;
+        letter-spacing: -0.10000000149011612px;
+        text-align: left;
+        text-underline-position: from-font;
+        text-decoration-skip-ink: none;
+
+      }
+    }
+  
+    .trusted-logos {
+      margin-top: 60px;
+  
+      p {
+        //styleName: Text S/Medium;
+        font-family: Inter;
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 20px;
+        letter-spacing: -0.10000000149011612px;
+        text-align: left;
+        text-underline-position: from-font;
+        text-decoration-skip-ink: none;
+
+      }
+  
+      .logos {
+        display: flex;
+        gap: 15px;
+  
+        img {
+          height: 30px;
+          filter: grayscale(1);
+          transition: filter 0.3s ease;
+  
+          &:hover {
+            filter: grayscale(0);
+          }
+        }
+      }
+    }
+  
+    .visual-content {
+      text-align: end;
+    
+      img {
+        max-width: 100%;
+        height: auto;
+        // border-radius: 10px;
+        // box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      }
+    }
+  }
+  .upskilling-section {
+    display: flex;
+    flex-direction: column;
+    padding: 80px 7.7vw;
+    // background-color: #f9fafc;
+    h1{
+        align-self: center;
+        font-family: Inter;
+        font-size: 32px;
+        font-weight: 700;
+        line-height: 40px;
+        letter-spacing: -0.02em;
+        text-align: center;
+        text-underline-position: from-font;
+        text-decoration-skip-ink: none;
+
+    }
+  
+    .content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 100%;
+        padding-right: 20px;
+        margin-top: 40px;
+
+        .text-content{
+            width: 40%;
+        }
+  
+      h2 {
+        font-family: Inter;
+        font-size: 32px;
+        font-weight: 600;
+        line-height: 42px;
+        letter-spacing: -0.01em;
+        text-align: left;
+        text-underline-position: from-font;
+        text-decoration-skip-ink: none;
+        margin-bottom: 30px;
+
+      }
+  
+      .accordion-containerr {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        
+        .accordion-pane-item {
+          border-radius: 0;
+          box-shadow: none !important;
+          border-bottom: 1px solid #DAE0E6;
+        //   border-radius: 8px;
+          background-color: #fff;
+          padding: 5px 0;
+          
+  
+          mat-expansion-panel-header {
+            font-size: 16px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0 10px 0 4px;
+            svg{
+                margin-right: 10px;
+            }
+          }
+  
+          p {
+            color: #4F5B64;
+            padding: 10px 15px;
+          }
+        }
+        .accordion-pane-item.mat-expanded{
+            border: 1px solid #DAE0E6;
+            border-radius: 8px;
+        }
+      }
+    }
+  
+    .image-placeholder {
+      max-width: 40%;
+      text-align: center;
+    }
+  }
+  .improve-upskilling-section{
+    display: flex;
+    justify-content: space-between;
+    padding: 80px 7.7vw;
+    .text-content{
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+        h2{
+            font-family: Inter;
+            font-size: 32px;
+            font-weight: 600;
+            line-height: 42px;
+            letter-spacing: -0.01em;
+            text-align: left;
+            text-underline-position: from-font;
+            text-decoration-skip-ink: none;
+        }
+        p{
+            font-size: 16px;
+            font-weight: 400;
+            color: #4F5B64;
+        }
+        .checklist{
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+
+            h3{
+                font-weight: 600;
+            }
+            p{
+                font-weight: 400;
+                color: #4F5B64;
+            }
+        }
+    }
+    .image-placeholder {
+        max-width: 40%;
+        text-align: center;
+      }
+  }
+  .why-learnup-section{
+    display: flex;
+    justify-content: space-between;
+    padding: 80px 7.7vw;
+    .text-content{
+        
+        width: 40%;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        
+        gap: 20px;
+        h2{
+            font-family: Inter;
+            font-size: 32px;
+            font-weight: 600;
+            line-height: 42px;
+            letter-spacing: -0.01em;
+            text-align: left;
+            text-underline-position: from-font;
+            text-decoration-skip-ink: none;
+        }
+        p{
+            color: #4F5B64;
+
+        }
+    }
+
+    .image-placeholder {
+        max-width: 40%;
+        text-align: center;
+      }
+
+  }
+  .btn-primary {
+    margin-top: 10px;
+    height: 40px;
+    padding: 0 12px;
+    background: rgba(8, 61, 246, 1);
+    border: 0;
+    color: #fff;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  
+  

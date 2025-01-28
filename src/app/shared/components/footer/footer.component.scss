@@ -1,0 +1,107 @@
+
+.footer-section {
+    padding: 40px 7.7vw 20px 7.7vw;
+    text-align: center;
+    color: #333;
+  
+    .cta-section {
+      
+      padding: 64px 0;
+      border-radius: 32px;
+      background: #F8F9FB;
+
+  
+      .subtitle {
+        font-size: 12px;
+        font-weight: 600;
+        color: #083DF6;
+
+        margin-bottom: 10px;
+      }
+  
+      h2 {
+        font-size: 30px;
+        font-weight: 600;
+        margin-bottom: 25px;
+      }
+  
+      .btn-primary {
+        height: 40px;
+        padding: 0 12px;
+        background: rgba(8, 61, 246, 1);
+        border: 0;
+        color: #fff;
+        border-radius: 8px;
+        font-size: 15px;
+        font-weight: 600;
+        margin-bottom: 25px;
+      }
+  
+      .features {
+        margin-top: 20px;
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        flex-wrap: wrap;
+  
+        span {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          font-size: 14px;
+          font-weight: 500;
+        }
+      }
+    }
+  
+    .footer-bottom {
+      border-bottom: 1px solid #EAEBF0;
+      width: calc(100% - 60px);
+      margin-left: 30px;
+      margin-top: 40px;
+      padding: 20px 0px;
+      display: flex;
+      justify-content: space-between;
+      align-self: center;
+
+      .footer-links{
+        display: flex;
+        gap: 25px;
+        a{
+            font-size: 16px;
+            font-weight: 500;
+            line-height: 24px;
+            letter-spacing: -0.10000000149011612px;
+            color: #242D34;
+        }
+      }   
+    }
+    .bottom-part{
+        width: calc(100% - 60px);
+        margin-left: 30px;
+        margin-top: 20px;
+        padding-top: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-self: center;
+        p{
+            color: #4F5B64;
+            font-size: 16px;
+        }
+        .footer-info{
+            a{
+                font-size: 14px;
+                font-weight: 500;
+                line-height: 24px;
+                letter-spacing: -0.10000000149011612px;
+                text-align: left;
+                text-underline-position: from-font;
+                text-decoration-skip-ink: none;
+
+                color: #4F5B64;
+            }
+
+        }
+    }
+  }
+  
