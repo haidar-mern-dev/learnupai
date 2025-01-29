@@ -42,4 +42,8 @@ export class AccountService {
   onRequestPasswordReset(payload: object) {
     return this.httpClient.post('/reset-password', payload);
   }
+
+  onGetOrgHierarchy() {
+    return this.httpClient.get('api/user/org-hierarchy');
+  }
 }
