@@ -257,9 +257,9 @@ export class HighlightsComponent implements AfterViewInit, OnInit {
         const tooltipElement = this.tooltipRef.nativeElement as HTMLElement;
         const tooltipHeight = tooltipElement.offsetHeight;
         const tooltipWidth = tooltipElement.offsetWidth;
-        let top = rect.top + window.scrollY - tooltipHeight - 210;
+        let top = rect.top + window.scrollY - tooltipHeight - 65;
         let left =
-          rect.left + window.scrollX + rect.width / 2 - tooltipWidth / 2 - 300;
+          rect.left + window.scrollX + rect.width / 2 - tooltipWidth / 2 - 10;
         this.tooltipPosition = { x: left, y: top };
         this.commentTooltipPosition = { x: left, y: top + 40 };
         this.isTooltipPositionSet = true;
@@ -738,13 +738,13 @@ export class HighlightsComponent implements AfterViewInit, OnInit {
             .nativeElement as HTMLElement;
           const colorPickerHeight = colorPickerElement.offsetHeight;
           const colorPickerWidth = colorPickerElement.offsetWidth;
-          const top = rect.top + window.scrollY - colorPickerHeight - 100;
+          const top = rect.top + window.scrollY - colorPickerHeight + 40;
           const left =
             rect.left +
             window.scrollX +
             rect.width / 2 -
             colorPickerWidth / 2 -
-            300;
+            10;
           this.colorPickerPosition = {
             x: left,
             y: top,
