@@ -18,6 +18,7 @@ import {
 import { ChatHistoryModel } from '../../../shared/models/chathistorymodel';
 import { CapitalizePipe } from '../../../shared/pipes/capitalize.pipe';
 import { UtilityService } from '../../../shared/non-http/utility.service';
+import { LearningplanService } from '../../../shared/http/learningplan.service';
 
 @Component({
   selector: 'app-generatelearningplan',
@@ -28,6 +29,7 @@ import { UtilityService } from '../../../shared/non-http/utility.service';
 export class GeneratelearningplanComponent implements OnInit {
   private platformId = inject(PLATFORM_ID);
   private utilitySVC = inject(UtilityService);
+  private learningPlanSVC = inject(LearningplanService);
 
   public availableSources = ['Articles', 'PDFs', 'Videos', 'Podcasts', 'Blogs'];
   public availableFrequencies = ['DAILY', 'WEEKLY', 'MONTHLY', 'QUARTERLY'];
@@ -112,7 +114,7 @@ export class GeneratelearningplanComponent implements OnInit {
   private chatHistoryScrollArerad: ElementRef;
   @ViewChildren('chatElements')
   private chatElement: QueryList<ElementRef>;
-  public chatActiveStep = 1;
+  public chatActiveStep = 2;
   public initialPromptForm: FormGroup;
   public createLearningPlanPayload = {
     prompt: '',
@@ -133,6 +135,7 @@ export class GeneratelearningplanComponent implements OnInit {
     organizationId: null,
     teamIds: ['679664f930f412245b4170a8'],
   };
+  public learningPlanCandidates = [];
 
   ngOnInit(): void {
     this.chatForm = new FormGroup({
@@ -149,7 +152,7 @@ export class GeneratelearningplanComponent implements OnInit {
             this.organisationDetails.id;
         },
       });
-      console.log(this.getTeamMembersPayload);
+      this.onGetLearningPlanCandidates();
     }
   }
 
@@ -161,7 +164,7 @@ export class GeneratelearningplanComponent implements OnInit {
     });
     this.createLearningPlanPayload.prompt =
       this.initialPromptForm.get('prompt').value;
-    this.chatActiveStep = 3;
+    this.chatActiveStep = 2;
     setTimeout(() => {
       this.onSendBotMessage();
     }, 100);
@@ -319,6 +322,16 @@ export class GeneratelearningplanComponent implements OnInit {
       message: 'Proceed',
     });
     this.onSendBotMessage();
+  }
+
+  onGetLearningPlanCandidates() {
+    this.learningPlanSVC
+      .onGetLearningPlanCandidates(this.getTeamMembersPayload)
+      .subscribe({
+        next: (res) => {
+          this.learningPlanCandidates = res['payload'];
+        },
+      });
   }
 
   onStartCreatingLearningPlan() {

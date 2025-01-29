@@ -62,8 +62,14 @@ export class ManageteamdialogComponent {
     }
     this.organisationSVC.onManageTeam(payload).subscribe({
       next: (data) => {
+        let teamId = null;
+        if (this.recieveData !== null) {
+          teamId = data['payload']['team']['id'];
+        } else {
+          teamId = data['payload']['id'];
+        }
         let payload = {
-          teamId: data['payload']['id'],
+          teamId,
           userIds: this.manageTeamForm.get('employees').value,
         };
         this.onAddUsersToTeam(payload);
