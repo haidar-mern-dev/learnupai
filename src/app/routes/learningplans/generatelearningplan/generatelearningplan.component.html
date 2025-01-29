@@ -37,7 +37,14 @@
     </div>
     }
     @if (chatActiveStep === 2) {
-    <p>Step 2</p>
+    @for (data of learningPlanCandidates; track $index) {
+    <p>{{ data.team.name }}</p>
+    <ul>
+        @for (user of data.users; track $index) {
+        <li>{{ user.firstName }} {{ user.lastName }}</li>
+        }
+    </ul>
+    }
     }
     @if (chatActiveStep === 3) {
     <div class="conversation-holder d-flex flex-column justify-content-between">
@@ -100,7 +107,7 @@
                                         fill="white" />
                                 </svg>
                             </span>
-                            <span class="label">{{ option.value }}</span>
+                            <span class="label">{{ option.value |capitalize }}</span>
                         </li>
                         }
                         @if (chat.dataType === 'contentKind') {
