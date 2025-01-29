@@ -62,9 +62,7 @@ export class ExtractionComponent implements OnInit, OnDestroy {
   truncateHtml(html: string, maxLength: number): string {
     const tempDiv = document.createElement('div');
     tempDiv.innerHTML = html;
-
     let charCount = 0;
-
     const truncateNodes = (node: Node): boolean => {
       if (node.nodeType === Node.TEXT_NODE) {
         const nodeText = node.nodeValue || '';
@@ -88,9 +86,7 @@ export class ExtractionComponent implements OnInit, OnDestroy {
       }
       return false;
     };
-
     truncateNodes(tempDiv);
-
     return tempDiv.innerHTML;
   }
 

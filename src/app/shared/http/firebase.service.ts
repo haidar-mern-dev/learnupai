@@ -11,7 +11,6 @@ export class FirebaseService {
   private db: Database | null = null;
   private dataSubject = new BehaviorSubject<any>(null);
   data$: Observable<any> = this.dataSubject.asObservable();
-  private dbRef: any;
   private listeners = new Map<string, any>();
 
   constructor() {
@@ -20,23 +19,15 @@ export class FirebaseService {
     }
   }
 
-  async readData(path: string): Promise<any> {
-    if (!this.db) return null;
-    const snapshot = await get(ref(this.db, path));
-    return snapshot.exists() ? snapshot.val() : null;
-  }
-
   subscribeToData(path: string) {
     if (this.listeners.has(path)) {
       console.warn(`Already subscribed to ${path}`);
       return;
     }
-
     const dbRef = ref(this.db, path);
     const unsubscribe = onValue(dbRef, (snapshot) => {
       this.dataSubject.next(snapshot.val());
     });
-
     this.listeners.set(path, { ref: dbRef, unsubscribe });
   }
 
