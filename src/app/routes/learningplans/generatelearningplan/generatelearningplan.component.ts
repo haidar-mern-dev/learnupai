@@ -34,7 +34,7 @@ export class GeneratelearningplanComponent implements OnInit {
   private learningPlanSVC = inject(LearningplanService);
   private accountSVC = inject(AccountService);
 
-  public availableSources = ['Articles', 'PDFs', 'Videos', 'Podcasts', 'Blogs'];
+  public availableSources = ['ARTICLE', 'PDF', 'VIDEO'];
   public availableFrequencies = ['DAILY', 'WEEKLY', 'MONTHLY', 'QUARTERLY'];
   public predefinedQuestions = [
     {
@@ -91,11 +91,9 @@ export class GeneratelearningplanComponent implements OnInit {
       text: 'What content types do you want the Learning Plan to consist of?',
       inputType: 'checkbox',
       options: [
-        { value: 'Articles', isSelected: false },
-        { value: 'PDFs', isSelected: false },
-        { value: 'Videos', isSelected: false },
-        { value: 'Podcasts', isSelected: false },
-        { value: 'Blogs', isSelected: false },
+        { value: 'ARTICLE', isSelected: false },
+        { value: 'PDF', isSelected: false },
+        { value: 'VIDEO', isSelected: false },
       ],
       dataType: 'contentKind',
     },
@@ -117,7 +115,7 @@ export class GeneratelearningplanComponent implements OnInit {
   private chatHistoryScrollArerad: ElementRef;
   @ViewChildren('chatElements')
   private chatElement: QueryList<ElementRef>;
-  public chatActiveStep = 2;
+  public chatActiveStep = 1;
   public initialPromptForm: FormGroup;
   public createLearningPlanPayload = {
     prompt: '',
@@ -139,7 +137,7 @@ export class GeneratelearningplanComponent implements OnInit {
     teamIds: [],
   };
   public learningPlanCandidates = [];
-  public selectedUserIds: Set<number> = new Set();
+  public selectedUserIds: Set<any> = new Set();
 
   ngOnInit(): void {
     this.chatForm = new FormGroup({
@@ -169,9 +167,6 @@ export class GeneratelearningplanComponent implements OnInit {
     this.createLearningPlanPayload.prompt =
       this.initialPromptForm.get('prompt').value;
     this.chatActiveStep = 2;
-    setTimeout(() => {
-      this.onSendBotMessage();
-    }, 100);
   }
 
   onSendBotMessage() {
@@ -355,11 +350,18 @@ export class GeneratelearningplanComponent implements OnInit {
     } else {
       this.selectedUserIds.add(user.id);
     }
-    console.log(this.selectedUserIds);
+    this.createLearningPlanPayload.userIds = [...this.selectedUserIds];
   }
 
   isUserSelected(user: any): boolean {
     return this.selectedUserIds.has(user.id);
+  }
+
+  onContinueFromUserSelection() {
+    this.chatActiveStep = 3;
+    setTimeout(() => {
+      this.onSendBotMessage();
+    }, 100);
   }
 
   onStartCreatingLearningPlan() {
