@@ -19,10 +19,12 @@ import { ChatHistoryModel } from '../../../shared/models/chathistorymodel';
 import { CapitalizePipe } from '../../../shared/pipes/capitalize.pipe';
 import { UtilityService } from '../../../shared/non-http/utility.service';
 import { LearningplanService } from '../../../shared/http/learningplan.service';
+import { MatExpansionModule } from '@angular/material/expansion';
+import { AccountService } from '../../../shared/http/account.service';
 
 @Component({
   selector: 'app-generatelearningplan',
-  imports: [NgClass, ReactiveFormsModule, CapitalizePipe],
+  imports: [NgClass, ReactiveFormsModule, CapitalizePipe, MatExpansionModule],
   templateUrl: './generatelearningplan.component.html',
   styleUrl: './generatelearningplan.component.scss',
 })
@@ -30,6 +32,7 @@ export class GeneratelearningplanComponent implements OnInit {
   private platformId = inject(PLATFORM_ID);
   private utilitySVC = inject(UtilityService);
   private learningPlanSVC = inject(LearningplanService);
+  private accountSVC = inject(AccountService);
 
   public availableSources = ['Articles', 'PDFs', 'Videos', 'Podcasts', 'Blogs'];
   public availableFrequencies = ['DAILY', 'WEEKLY', 'MONTHLY', 'QUARTERLY'];
@@ -121,8 +124,8 @@ export class GeneratelearningplanComponent implements OnInit {
     title: '',
     description: '',
     kind: '',
-    frequency: '',
-    duration: '',
+    frequency: null,
+    duration: null,
     isQuizRequired: false,
     aprovalType: '',
     contentKind: [],
@@ -133,9 +136,10 @@ export class GeneratelearningplanComponent implements OnInit {
   public organisationDetails = null;
   public getTeamMembersPayload = {
     organizationId: null,
-    teamIds: ['679664f930f412245b4170a8'],
+    teamIds: [],
   };
   public learningPlanCandidates = [];
+  public selectedUserIds: Set<number> = new Set();
 
   ngOnInit(): void {
     this.chatForm = new FormGroup({
@@ -152,7 +156,7 @@ export class GeneratelearningplanComponent implements OnInit {
             this.organisationDetails.id;
         },
       });
-      this.onGetLearningPlanCandidates();
+      this.onGetOrgHierarchy();
     }
   }
 
@@ -324,6 +328,17 @@ export class GeneratelearningplanComponent implements OnInit {
     this.onSendBotMessage();
   }
 
+  onGetOrgHierarchy() {
+    this.accountSVC.onGetOrgHierarchy().subscribe({
+      next: (res) => {
+        this.getTeamMembersPayload.teamIds = res['payload']['teams'].map(
+          (id) => id._id
+        );
+        this.onGetLearningPlanCandidates();
+      },
+    });
+  }
+
   onGetLearningPlanCandidates() {
     this.learningPlanSVC
       .onGetLearningPlanCandidates(this.getTeamMembersPayload)
@@ -332,6 +347,19 @@ export class GeneratelearningplanComponent implements OnInit {
           this.learningPlanCandidates = res['payload'];
         },
       });
+  }
+
+  toggleUserSelection(user: any): void {
+    if (this.selectedUserIds.has(user.id)) {
+      this.selectedUserIds.delete(user.id);
+    } else {
+      this.selectedUserIds.add(user.id);
+    }
+    console.log(this.selectedUserIds);
+  }
+
+  isUserSelected(user: any): boolean {
+    return this.selectedUserIds.has(user.id);
   }
 
   onStartCreatingLearningPlan() {

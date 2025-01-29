@@ -8,7 +8,7 @@
     center bottom no-repeat;
   background-size: contain;
   .initial-prompt-holder {
-    width: 60%;
+    width: 50%;
     @include mixins.positioning(absolute, $top: 50%, $left: 50%);
     @include mixins.translate(-50%, -50%, 0);
     opacity: 1;
@@ -75,8 +75,115 @@
       }
     }
   }
+  .accordion-users-container {
+    width: 30%;
+    height: 60%;
+    box-shadow: 0px 16px 32px 0px rgba(0, 0, 0, 0.1);
+    box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.1);
+    box-shadow: 0px 4px 8px 0px rgba(0, 0, 0, 0.1);
+    background: linear-gradient(0deg, #16181b, #16181b),
+      linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.1) 25.43%,
+        rgba(36, 39, 42, 0.1) 100%
+      );
+    @include mixins.border-radius(8px);
+    padding: 30px;
+    @include mixins.positioning(absolute, $top: 50%, $left: 50%);
+    transform: translate3d(-50%, -50%, 0);
+    overflow-y: auto;
+    .title-plan-holder {
+      margin-bottom: 20px;
+      h2 {
+        color: rgba(248, 248, 248, 1);
+        font-size: 1.4rem;
+        font-weight: 400;
+        margin: 0;
+        svg {
+          margin-right: 8px;
+        }
+      }
+    }
+    .sub-title {
+      color: rgba(248, 248, 248, 1);
+      font-size: 1.4rem;
+      font-weight: 400;
+      margin: 0 0 15px 0;
+    }
+    .accordion-pane-item {
+      margin-bottom: 0;
+      border-radius: 0;
+      background: transparent;
+      color: #fff;
+      border: 0;
+      box-shadow: none;
+      .accordion-pane-header {
+        height: auto;
+        padding: 0 10px 10px 0;
+        border-bottom: 1px solid #383838;
+        .accordion-pane-title {
+          color: rgba(248, 248, 248, 1);
+          font-size: 1.4rem;
+        }
+      }
+      ::ng-deep {
+        .mat-expansion-indicator svg {
+          fill: #fff;
+        }
+        .mat-expansion-panel-body {
+          padding: 0;
+        }
+      }
+      .userlist-holder {
+        margin-top: 10px;
+        ul {
+          margin: 0;
+          padding: 0;
+          li {
+            margin-bottom: 15px;
+            .checkbox {
+              width: 18px;
+              height: 18px;
+              @include mixins.border-radius(4px);
+              border: 1px solid rgba(102, 106, 112, 1);
+              background: rgba($color: #fff, $alpha: 0);
+              transition: background 0.3s ease-in-out;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              margin-right: 10px;
+              cursor: pointer;
+              &.active {
+                background: rgba($color: #fff, $alpha: 1);
+                transition: background 0.3s ease-in-out;
+                border-color: #fff;
+                svg {
+                  opacity: 1;
+                  transition: opacity 0.3s ease-in-out;
+                }
+              }
+              svg {
+                opacity: 0;
+                transition: opacity 0.3s ease-in-out;
+              }
+            }
+            .label {
+              color: rgba(248, 248, 248, 1);
+              font-size: 1.4rem;
+              display: flex;
+              flex-direction: column;
+              .mail {
+                color: rgba(160, 162, 164, 1);
+                font-size: 1.2rem;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
   .conversation-holder {
-    width: 60%;
+    width: 50%;
     height: 100%;
     @include mixins.positioning(absolute, $top: 0, $left: 50%);
     @include mixins.translate(-50%, 0, 0);
