@@ -12,4 +12,8 @@ export class LearningplanService {
   onGetLearningPlanCandidates(payload: object) {
     return this.httpClient.post('api/learning-plan/candidates', payload);
   }
+
+  onCreateLearningPlan(payload: object) {
+    return this.httpClient.post('api/learning-plan', payload);
+  }
 }

@@ -76,7 +76,7 @@ export class GeneratelearningplanComponent implements OnInit {
         { value: 'Yes', isSelected: false },
         { value: 'No', isSelected: false },
       ],
-      dataType: 'isQuizRequired',
+      dataType: 'IsQuizeRequired',
     },
     {
       text: 'How would you like to review and approve the Learning Plan?',
@@ -120,11 +120,11 @@ export class GeneratelearningplanComponent implements OnInit {
   public createLearningPlanPayload = {
     prompt: '',
     title: '',
-    description: '',
+    description: 'NA',
     kind: '',
     frequency: null,
     duration: null,
-    isQuizRequired: false,
+    IsQuizeRequired: false,
     aprovalType: '',
     contentKind: [],
     userIds: [],
@@ -278,9 +278,9 @@ export class GeneratelearningplanComponent implements OnInit {
         case 'Yes':
         case 'No':
           if (option.value === 'Yes') {
-            this.createLearningPlanPayload.isQuizRequired = true;
+            this.createLearningPlanPayload.IsQuizeRequired = true;
           } else {
-            this.createLearningPlanPayload.isQuizRequired = false;
+            this.createLearningPlanPayload.IsQuizeRequired = false;
           }
           if (!option.isSelected) {
             this.botMessageIndex++;
@@ -366,5 +366,12 @@ export class GeneratelearningplanComponent implements OnInit {
 
   onStartCreatingLearningPlan() {
     console.log(this.createLearningPlanPayload);
+    this.learningPlanSVC
+      .onCreateLearningPlan(this.createLearningPlanPayload)
+      .subscribe({
+        next: (res) => {
+          console.log(res);
+        },
+      });
   }
 }
