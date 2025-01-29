@@ -76,7 +76,7 @@ export class GeneratelearningplanComponent implements OnInit {
         { value: 'Yes', isSelected: false },
         { value: 'No', isSelected: false },
       ],
-      dataType: 'IsQuizeRequired',
+      dataType: 'isQuizeRequired',
     },
     {
       text: 'How would you like to review and approve the Learning Plan?',
@@ -85,7 +85,7 @@ export class GeneratelearningplanComponent implements OnInit {
         { value: 'Auto approve content', isSelected: false },
         { value: 'Manually approve content', isSelected: false },
       ],
-      dataType: 'aprovalType',
+      dataType: 'approvalType',
     },
     {
       text: 'What content types do you want the Learning Plan to consist of?',
@@ -104,7 +104,7 @@ export class GeneratelearningplanComponent implements OnInit {
         { value: 'Auto approve content', isSelected: false },
         { value: 'Manually approve content', isSelected: false },
       ],
-      dataType: 'aprovalType',
+      dataType: 'approvalType',
     },
   ];
   public chatHistory: ChatHistoryModel[] = [];
@@ -124,8 +124,8 @@ export class GeneratelearningplanComponent implements OnInit {
     kind: '',
     frequency: null,
     duration: null,
-    IsQuizeRequired: false,
-    aprovalType: '',
+    isQuizeRequired: false,
+    approvalType: '',
     contentKind: [],
     userIds: [],
     planType: '',
@@ -278,9 +278,9 @@ export class GeneratelearningplanComponent implements OnInit {
         case 'Yes':
         case 'No':
           if (option.value === 'Yes') {
-            this.createLearningPlanPayload.IsQuizeRequired = true;
+            this.createLearningPlanPayload.isQuizeRequired = true;
           } else {
-            this.createLearningPlanPayload.IsQuizeRequired = false;
+            this.createLearningPlanPayload.isQuizeRequired = false;
           }
           if (!option.isSelected) {
             this.botMessageIndex++;
@@ -300,7 +300,7 @@ export class GeneratelearningplanComponent implements OnInit {
             type: 'user',
             message: option.value,
           });
-          this.createLearningPlanPayload.aprovalType =
+          this.createLearningPlanPayload.approvalType =
             option.value === 'Manually approve content' ? 'MANUAL' : 'AUTO';
           this.canStartLearningPlanCreation = true;
           break;
@@ -365,7 +365,9 @@ export class GeneratelearningplanComponent implements OnInit {
   }
 
   onStartCreatingLearningPlan() {
-    console.log(this.createLearningPlanPayload);
+    let payload = this.createLearningPlanPayload;
+    delete payload['userIds'];
+    delete payload['planType'];
     this.learningPlanSVC
       .onCreateLearningPlan(this.createLearningPlanPayload)
       .subscribe({

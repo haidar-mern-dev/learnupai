@@ -211,10 +211,12 @@
                             <p>Here is a Learning Plan to achieve your goals:</p>
                             <div class="create-lp-card d-flex justify-content-between m-t-20">
                                 <div class="title-meta">
-                                    <h2>Some title can goes here</h2>
+                                    <h2>{{ createLearningPlanPayload.title }}</h2>
                                     <ul class="d-flex">
-                                        <li>2 Users</li>
-                                        <li>Weekly 4 hours</li>
+                                        <li>{{ createLearningPlanPayload.userIds.length }} Users</li>
+                                        @if (createLearningPlanPayload.frequency !== null) {
+                                        <li>{{ createLearningPlanPayload.frequency }} 4 hours</li>
+                                        }
                                     </ul>
                                 </div>
                                 <button class="learn-theme-btn primary d-flex align-items-center" type="button"
