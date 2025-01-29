@@ -25,12 +25,22 @@
 			}
 		</div>
 	} @else if (filteredNotebookList?.length === 0) {
-		<div class="below-content" (click)="onAddNewNotebook(inputValue)">
-			<div class="inner-command" (mouseenter)="hover=true;" (mouseleave)="hover=null;" [ngClass]="{'ishover': hover === true || selectedCommandBool === true}">
-				<div class="text-div">
-					Create a new list "{{inputValue}}"
+		@if (!inputValue) {
+			<div class="below-content">
+				<div class="inner-command">
+					<div class="text-div">
+						Type to create new Notepad
+					</div>
 				</div>
 			</div>
-		</div>
+		} @else {
+			<div class="below-content" (click)="onAddNewNotebook(inputValue)">
+				<div class="inner-command" (mouseenter)="hover=true;" (mouseleave)="hover=null;" [ngClass]="{'ishover': hover === true || selectedCommandBool === true}">
+					<div class="text-div">
+						Create a new list "{{inputValue}}"
+					</div>
+				</div>
+			</div>
+		}
 	}
 </div>

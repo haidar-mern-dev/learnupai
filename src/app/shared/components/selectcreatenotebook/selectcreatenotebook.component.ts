@@ -4,6 +4,7 @@ import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { UserInfo } from 'os';
 import { UsertokenService } from '../../http/usertoken.service';
 import { CommonModule } from '@angular/common';
+import { ContentService } from '../../http/content.service';
 
 @Component({
   selector: 'app-selectcreatenotebook',
@@ -35,7 +36,7 @@ export class SelectcreatenotebookComponent {
     public dialogRef: MatDialogRef<SelectcreatenotebookComponent>,
     @Inject(MAT_DIALOG_DATA) ReceivedData,
     private userTokenSVC: UsertokenService,
-    // private contentSVC: ContentService
+    private contentSVC: ContentService
   ) {
     this.receivedData = ReceivedData;
     this.userTokenSVC.currentUser.subscribe((x) => {
@@ -120,28 +121,29 @@ export class SelectcreatenotebookComponent {
         name: val
       }
     }
-    // this.contentSVC
-    //   .onCreateNotebook(this.newNotebookForm.value?.name !== null ? this.newNotebookForm.value : payload)
-    //   .subscribe((res) => {
-    //     this.filteredNotebookList.push(res['payload']);
-    //     this.newNotebookForm.setValue({
-    //       name: ''
-    //     });
-    //     this.selectedNotebookObj.id =  res['payload']['_id'];
-    //     this.selectedNotebookObj.name = res['payload']['name'];
-    //     this.isNewNotebookFormVisible = false;
-    //     this.onAssigntoNotebook();
-    //   });
+    this.contentSVC
+      .onAddNewNotepad(this.newNotebookForm.value?.name !== null ? this.newNotebookForm.value : payload)
+      .subscribe((res) => {
+        this.filteredNotebookList.push(res['payload']);
+        this.newNotebookForm.setValue({
+          name: ''
+        });
+        this.selectedNotebookObj.id =  res['payload']['_id'];
+        this.selectedNotebookObj.name = res['payload']['name'];
+        this.isNewNotebookFormVisible = false;
+        this.onAssigntoNotebook();
+        this.dialogRef.close(true);
+      });
   }
 
   onGetNotebookList() {
     let payload = {
-      include_archived: false,
+      searchKey: null
     };
-    // this.contentSVC.onGetNotebookList(payload).subscribe((res) => {
-    //   this.notebookList = res['payload'];
-    //   this.filteredNotebookList = res['payload'];
-    // });
+    this.contentSVC.onGetNotepadList(payload).subscribe((res) => {
+      this.notebookList = res['payload'];
+      this.filteredNotebookList = res['payload'];
+    });
   }
 
   setPosition(): void {

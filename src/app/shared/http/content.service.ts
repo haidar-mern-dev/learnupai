@@ -20,4 +20,16 @@ export class ContentService {
   onGetContentListing(payload: object) {
     return this.httpClient.post('api/content/list/paginated', payload);
   }
+
+  onGetNotepadList(payload: object) {
+    return this.httpClient.post('api/notepad/list', payload);
+  }
+
+  onAddNewNotepad(payload: object) {
+    return this.httpClient.post("api/notepad", payload);
+  }
+
+  onUpdateNotepad(payload: object) {
+    return this.httpClient.patch('api/notepad', payload);
+  }
 }

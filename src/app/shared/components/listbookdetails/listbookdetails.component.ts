@@ -69,6 +69,7 @@ export class ListbookdetailsComponent {
   public apiUrl;
   isMenuOpen: string | null = null; // Track which menu is open
   hoveredOption: string | null = null;
+  hasContent = false;
 
   @HostListener('click', ['$event'])
   onClick(event: any) {
@@ -102,7 +103,8 @@ export class ListbookdetailsComponent {
     private el: ElementRef, private renderer: Renderer2,
     private highlightSVC: HighlightService,
     private cdr: ChangeDetectorRef,
-    private router: Router
+    private router: Router,
+    private cdRef: ChangeDetectorRef
   ) {
     if (isPlatformBrowser(this.platformId)) {
       this.apiUrl = window.location.origin;
@@ -520,6 +522,49 @@ export class ListbookdetailsComponent {
       }),
     };
     // this.contentSVC.onUpdateNotebook(payload).subscribe((res) => {});
+  }
+
+  updateComment(noteId: string, commentIndex: number, text: string) {
+    const note = this.notebookDetailsData.notes.find(n => n.item_id === noteId);
+    if (note && text.trim() !== '') {
+      note.comments[commentIndex] = text;
+    }
+  }
+
+  // Save a new comment
+  saveCommentn(noteId: string, text: string) {
+    if (text.trim() !== '') {
+      const note = this.notebookDetailsData.notes.find(n => n.item_id === noteId);
+      if (note) {
+        note.comments.push(text);
+      }
+    }
+  }
+
+  // Save new note when user types
+  saveNewNote(text: string) {
+    if (text.trim() !== '') {
+      this.notebookDetailsData.notes.push({
+        item_id: Date.now().toString(),
+        item_type: 'scribble',
+        main: text,
+        comments: [],
+        style: '',
+      });
+    }
+  }
+
+  // Clear placeholder text
+  clearPlaceholder(event: any) {
+    if (event.target.innerText === 'Start typing to add a note') {
+      event.target.innerText = '';
+    }
+  }
+
+  onKeyPress(event: any) {
+    const noteText = (event.target as HTMLElement).innerText.trim();
+    this.hasContent = noteText.length > 0; // Check if there's content as the user types
+    this.cdRef.detectChanges();
   }
 
 }

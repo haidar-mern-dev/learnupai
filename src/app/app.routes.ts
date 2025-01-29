@@ -18,6 +18,7 @@ import { ListbookComponent } from './shared/components/listbook/listbook.compone
 import { ExtractionComponent } from './routes/extraction/extraction.component';
 import { HomeComponent } from './home/home.component';
 import { guestGuard } from './shared/guards/guest.guard';
+import { ListbookdetailsComponent } from './shared/components/listbookdetails/listbookdetails.component';
 
 export const routes: Routes = [
   {
@@ -64,6 +65,14 @@ export const routes: Routes = [
     component: InboxComponent,
   },
   {
+    path: 'notepad',
+    component: ListbookComponent
+  },
+  {
+    path: 'notepad/:id',
+    component: ListbookdetailsComponent
+  },
+  {
     path: 'library',
     component: LibraryComponent,
   },
@@ -88,10 +97,6 @@ export const routes: Routes = [
         component: TeamslistComponent,
       },
     ],
-  },
-  {
-    path: 'listbook',
-    component: ListbookComponent
   },
   {
     path: '**',

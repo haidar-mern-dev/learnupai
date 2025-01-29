@@ -48,8 +48,23 @@ export class ContentlistingComponent implements OnInit {
       this.platform = navigator?.userAgent?.toLowerCase()?.includes('mac')
         ? 'mac'
         : 'windows';
-      this.onGetContentListing();
+        if (this.triggerFrom !== 'notepad') {
+          this .onGetContentListing();
+        } else {
+          this.getNotebook();
+        }
     }
+  }
+
+  getNotebook() {
+    this.contentSVC.onGetNotepadList({searchKey: null}).subscribe((res) => {
+      this.allListingData = [
+        ...this.allListingData,
+        ...res['payload']
+      ];
+      this.isContentListLoading = false;
+      console.log(this.allListingData)
+    })
   }
 
   toggleHover(state: boolean) {
@@ -62,7 +77,11 @@ export class ContentlistingComponent implements OnInit {
       .replaceAll(' ', '-')
       .replace(/[^\w\-]/g, '');
     let receivedRefId = refId;
-    this.router.navigate([`/content/${receivedRefId}/${receivedTitle}`]);
+    if (this.triggerFrom !== 'notepad') {
+      this.router.navigate([`/content/${receivedRefId}/${receivedTitle}`]);
+    } else {
+      this.router.navigate([`/notepad/${receivedRefId}`]);
+    }
   }
 
   onNavigateToContentExtraction() {
