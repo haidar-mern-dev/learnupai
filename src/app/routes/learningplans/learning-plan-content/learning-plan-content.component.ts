@@ -1,25 +1,43 @@
-import { Component } from '@angular/core';
+import { Component, inject, OnInit, PLATFORM_ID } from '@angular/core';
 import { LearningPlanContentListCardComponent } from '../../../shared/components/learning-plan-content-list-card/learning-plan-content-list-card.component';
+import { LearningplanService } from '../../../shared/http/learningplan.service';
+import { isPlatformBrowser } from '@angular/common';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-learning-plan-content',
   imports: [LearningPlanContentListCardComponent],
   templateUrl: './learning-plan-content.component.html',
-  styleUrl: './learning-plan-content.component.scss'
+  styleUrl: './learning-plan-content.component.scss',
 })
-export class LearningPlanContentComponent {
-  users=2;
-  dueDate='Jan 14, 2025';
-  timePerWeek='4h/week';
-  items = [
-    { title: 'SEO Marketing title 1', duration: '4 min read', contentType: 'Content type', dueDate: 'Due date Jan 24, 2024' },
-    { title: 'SEO Marketing title 2', duration: '4 min read', contentType: 'Content type', dueDate: 'Due date Jan 24, 2024' },
-    { title: 'SEO Marketing title 3', duration: '4 min read', contentType: 'Content type', dueDate: 'Due date Jan 24, 2024' },
-    { title: 'SEO Marketing title 4', duration: '4 min read', contentType: 'Content type', dueDate: 'Due date Jan 24, 2024' }
-  ];
+export class LearningPlanContentComponent implements OnInit {
+  private platformId = inject(PLATFORM_ID);
+  private learningPlanSVC = inject(LearningplanService);
+  private activatedRoute = inject(ActivatedRoute);
 
-  handleDelete(item: any) {
-    
+  public learningPlanId = null;
+  public learningPlan = null;
+  public contents = [];
+
+  ngOnInit(): void {
+    if (isPlatformBrowser(this.platformId)) {
+      this.activatedRoute.params.subscribe((params) => {
+        this.learningPlanId = params['id'];
+        this.onGetLearningPlanDetails();
+      });
+    }
   }
-  
+
+  handleDelete(item: any) {}
+
+  onGetLearningPlanDetails() {
+    this.learningPlanSVC
+      .onGetLearningPlanDetails(this.learningPlanId)
+      .subscribe({
+        next: (res) => {
+          this.learningPlan = res['payload']['learningPlan'];
+          this.contents = res['payload']['contents'];
+        },
+      });
+  }
 }

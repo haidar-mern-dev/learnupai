@@ -32,7 +32,9 @@ export class LearningPlanCardComponent implements OnInit {
         event.target?.classList.contains('menu-button-svg')
       )
     ) {
-      this.router.navigate([`/learning-plans/details/${this.planDetails.id}`]);
+      this.router.navigate([
+        `/learning-plans/details/${this.planDetails.learningPlanId}`,
+      ]);
     }
   }
 }

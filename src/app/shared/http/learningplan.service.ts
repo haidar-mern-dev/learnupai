@@ -20,4 +20,8 @@ export class LearningplanService {
   onGetLearningPlans(payload: object) {
     return this.httpClient.post('api/learning-plan/list/paginated', payload);
   }
+
+  onGetLearningPlanDetails(learningPlanId: string) {
+    return this.httpClient.get(`/api/learning-plan/id/${learningPlanId}`);
+  }
 }
