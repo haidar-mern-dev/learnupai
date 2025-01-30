@@ -101,6 +101,14 @@ header {
 .extra-padding{
   padding: 0 7.7vw;
 }
+::ng-deep .productMenu{
+  min-width: 200px !important;
+  background: #ffffff !important;
+  border-radius: 12px !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
 
 ::ng-deep .header-profile-menus {
   min-width: 280px !important;
