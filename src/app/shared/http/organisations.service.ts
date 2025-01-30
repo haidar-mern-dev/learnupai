@@ -50,4 +50,8 @@ export class OrganisationsService {
   onAddUsersToTeam(payload: object) {
     return this.httpClient.post('api/team/user', payload);
   }
+
+  onGetTeamDetailsById(teamId) {
+    return this.httpClient.get(`api/team/id/${teamId}`);
+  }
 }
