@@ -201,7 +201,11 @@
             </div>
             }
             @if (!isSummaryFullscreen) {
+            @if (!receivedContent['summary']) {
+            <p>Summary generation in progress...</p>
+            } @else {
             <div class="received-content" [innerHTML]="truncateHtml(receivedContent['summary'], 600)"></div>
+            }
             } @else {
             <div class="received-content p-b-50" [innerHTML]="receivedContent['summary']"></div>
             }
