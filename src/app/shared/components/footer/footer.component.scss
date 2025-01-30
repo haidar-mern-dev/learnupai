@@ -1,149 +1,146 @@
-@import "../../../../assets/scss/helpers/mixins";
+@use "../../../../assets/scss/helpers/mixins" as mixins;
 
 .footer-section {
-    padding: 40px 7.7vw 20px 7.7vw;
-    text-align: center;
-    color: #333;
-  
-    .cta-section {
-      padding: 64px 0;
-      border-radius: 32px;
-      background: #F8F9FB;
-      @include smdevice{
-        margin: 0 -7.7vw;
-        border-radius: 0;
-        padding: 64px 10px;
-        display: flex;
-        flex-direction: column;
-      }
+  padding: 40px 7.7vw 20px 7.7vw;
+  text-align: center;
+  color: #333;
 
-  
-      .subtitle {
-        font-size: 12px;
-        font-weight: 600;
-        color: #083DF6;
-        margin-bottom: 10px;
-        @include smdevice{
-            font-size: 14px;
-        }
-      }
-  
-      h2 {
-        font-size: 30px;
-        font-weight: 600;
-        margin-bottom: 25px;
-      }
-  
-      .btn-primary {
-        height: 40px;
-        padding: 0 12px;
-        background: rgba(8, 61, 246, 1);
-        border: 0;
-        color: #fff;
-        border-radius: 8px;
-        font-size: 15px;
-        font-weight: 600;
-        margin-bottom: 25px;
-      }
-  
-      .features {
-        margin-top: 20px;
-        display: flex;
-        justify-content: center;
-        gap: 40px;
-        flex-wrap: wrap;
-        @include smdevice {
-          flex-direction: column;
-          gap: 10px;
-        }
-  
-        span {
-          display: flex;
-          align-items: center;
-          gap: 10px;
-          font-size: 14px;
-          font-weight: 500;
-        }
-      }
-    }
-  
-    .footer-bottom {
-      border-bottom: 1px solid #EAEBF0;
-      width: calc(100% - 60px);
-      margin-left: 30px;
-      margin-top: 40px;
-      padding: 20px 0px;
+  .cta-section {
+    padding: 64px 0;
+    border-radius: 32px;
+    background: #f8f9fb;
+    @include mixins.smdevice {
+      margin: 0 -7.7vw;
+      border-radius: 0;
+      padding: 64px 10px;
       display: flex;
-      justify-content: space-between;
-      align-self: center;
+      flex-direction: column;
+    }
 
-      @include smdevice {
-        flex-direction: column;
-        width: 100%;
-        margin-left: 0;
-        gap: 30px;
-      }
-
-      .footer-links{
-        display: flex;
-        gap: 25px;
-        a{
-            font-size: 16px;
-            font-weight: 500;
-            line-height: 24px;
-            letter-spacing: -0.10000000149011612px;
-            color: #242D34;
-            @include smdevice{
-                white-space: nowrap;
-            }
-        }
-      }
-      .social-icons{
-        svg{
-            @include smdevice{
-                margin: 0 40px;
-            }
-        }
+    .subtitle {
+      font-size: 12px;
+      font-weight: 600;
+      color: #083df6;
+      margin-bottom: 10px;
+      @include mixins.smdevice {
+        font-size: 14px;
       }
     }
-    .bottom-part{
-        width: calc(100% - 60px);
-        margin-left: 30px;
-        margin-top: 20px;
-        padding-top: 20px;
-        display: flex;
-        justify-content: space-between;
-        align-self: center;
-        @include smdevice{
-            flex-direction: column-reverse;
-            gap: 20px;
-            width: 100%;
-            margin-left: 0;
-        }
-        p{
-            color: #4F5B64;
-            font-size: 16px;
-        }
-        .footer-info{
-            @include smdevice{
-                display: flex;
-                justify-content: space-between;
-            }
-            a{
-                font-size: 14px;
-                font-weight: 500;
-                line-height: 24px;
-                letter-spacing: -0.10000000149011612px;
-                text-align: left;
-                text-underline-position: from-font;
-                text-decoration-skip-ink: none;
-                color: #4F5B64;
-                @include smdevice{
-                    font-size: 16px;
-                }
-            }
 
-        }
+    h2 {
+      font-size: 30px;
+      font-weight: 600;
+      margin-bottom: 25px;
+    }
+
+    .btn-primary {
+      height: 40px;
+      padding: 0 12px;
+      background: rgba(8, 61, 246, 1);
+      border: 0;
+      color: #fff;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 25px;
+    }
+
+    .features {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+      @include mixins.smdevice {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      span {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 14px;
+        font-weight: 500;
+      }
     }
   }
-  
+
+  .footer-bottom {
+    border-bottom: 1px solid #eaebf0;
+    width: calc(100% - 60px);
+    margin-left: 30px;
+    margin-top: 40px;
+    padding: 20px 0px;
+    display: flex;
+    justify-content: space-between;
+    align-self: center;
+
+    @include mixins.smdevice {
+      flex-direction: column;
+      width: 100%;
+      margin-left: 0;
+      gap: 30px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 25px;
+      a {
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 24px;
+        letter-spacing: -0.10000000149011612px;
+        color: #242d34;
+        @include mixins.smdevice {
+          white-space: nowrap;
+        }
+      }
+    }
+    .social-icons {
+      svg {
+        @include mixins.smdevice {
+          margin: 0 40px;
+        }
+      }
+    }
+  }
+  .bottom-part {
+    width: calc(100% - 60px);
+    margin-left: 30px;
+    margin-top: 20px;
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-self: center;
+    @include mixins.smdevice {
+      flex-direction: column-reverse;
+      gap: 20px;
+      width: 100%;
+      margin-left: 0;
+    }
+    p {
+      color: #4f5b64;
+      font-size: 16px;
+    }
+    .footer-info {
+      @include mixins.smdevice {
+        display: flex;
+        justify-content: space-between;
+      }
+      a {
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 24px;
+        letter-spacing: -0.10000000149011612px;
+        text-align: left;
+        text-underline-position: from-font;
+        text-decoration-skip-ink: none;
+        color: #4f5b64;
+        @include mixins.smdevice {
+          font-size: 16px;
+        }
+      }
+    }
+  }
+}
