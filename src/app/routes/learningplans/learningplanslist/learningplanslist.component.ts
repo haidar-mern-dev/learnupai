@@ -1,7 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, inject, OnInit, PLATFORM_ID } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { LearningPlanCardComponent } from '../../../shared/components/learning-plan-card/learning-plan-card.component';
-import { CommonModule } from '@angular/common';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { LearningplanService } from '../../../shared/http/learningplan.service';
+import { AccountService } from '../../../shared/http/account.service';
+import { UserInfo } from '../../../shared/models/userinfo';
+import { UsertokenService } from '../../../shared/http/usertoken.service';
 
 @Component({
   selector: 'app-learningplanslist',
@@ -10,24 +14,54 @@ import { CommonModule } from '@angular/common';
   styleUrl: './learningplanslist.component.scss',
 })
 export class LearningplanslistComponent implements OnInit {
-  learningplanslist: any = [];
-  activeTab: string = 'active';
-  filteredLearningPlans: any;
+  private learningSVC = inject(LearningplanService);
+  private accountSVC = inject(AccountService);
+  private platformId = inject(PLATFORM_ID);
+  private userTokenSVC = inject(UsertokenService);
+
+  public learningplanslist: any = [];
+  public activeTab: string = 'active';
+  public filteredLearningPlans = [];
+  public learningPlanListPayload = {
+    status: ['APPROVED'],
+    teamIds: [],
+    userIds: [],
+    searchKey: null,
+  };
+  public currentUser: UserInfo;
+
   constructor(private router: Router) {}
+
   ngOnInit(): void {
-    for (let i = 0; i < 5; i++)
-      this.learningplanslist.push({
-        title: 'SEO Marketing',
-        id: 2,
-        status: 'active',
-        timePerWeek: '4h/week',
-        dueDate: 'Jan 24, 2025',
-        users: 2,
+    if (isPlatformBrowser(this.platformId)) {
+      this.userTokenSVC.currentUser.subscribe((x) => {
+        this.currentUser = x;
+        this.onGetOrgHierarchy();
       });
-      this.filteredLearningPlans=this.learningplanslist;
+    }
   }
-  setActiveTab(tab: string) {
-    this.filteredLearningPlans = this.learningplanslist.filter(plan => plan.status === tab)
+
+  onSwitchLPList(tab: string) {
     this.activeTab = tab;
+  }
+
+  onGetOrgHierarchy() {
+    this.accountSVC.onGetOrgHierarchy().subscribe({
+      next: (res) => {
+        this.learningPlanListPayload.teamIds = res['payload']['teams'].map(
+          (id) => id._id
+        );
+        this.onGetLearningPlans();
+      },
+    });
+  }
+
+  onGetLearningPlans() {
+    let payload = this.learningPlanListPayload;
+    this.learningSVC.onGetLearningPlans(payload).subscribe({
+      next: (res) => {
+        this.filteredLearningPlans = res['payload'];
+      },
+    });
   }
 }

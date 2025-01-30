@@ -128,6 +128,7 @@ export class GeneratelearningplanComponent implements OnInit {
     approvalType: '',
     contentKind: [],
     userIds: [],
+    teamIds: [],
     planType: '',
   };
   public canStartLearningPlanCreation = false;
@@ -138,6 +139,7 @@ export class GeneratelearningplanComponent implements OnInit {
   };
   public learningPlanCandidates = [];
   public selectedUserIds: Set<any> = new Set();
+  public selectedteamIds: Set<any> = new Set();
 
   ngOnInit(): void {
     this.chatForm = new FormGroup({
@@ -344,11 +346,14 @@ export class GeneratelearningplanComponent implements OnInit {
       });
   }
 
-  toggleUserSelection(user: any): void {
+  toggleUserSelection(user: any, teamid: string): void {
     if (this.selectedUserIds.has(user.id)) {
       this.selectedUserIds.delete(user.id);
     } else {
       this.selectedUserIds.add(user.id);
+    }
+    if (!this.createLearningPlanPayload.teamIds.includes(teamid)) {
+      this.createLearningPlanPayload.teamIds.push(teamid);
     }
     this.createLearningPlanPayload.userIds = [...this.selectedUserIds];
   }
@@ -366,7 +371,7 @@ export class GeneratelearningplanComponent implements OnInit {
 
   onStartCreatingLearningPlan() {
     let payload = this.createLearningPlanPayload;
-    delete payload['userIds'];
+    // delete payload['userIds'];
     delete payload['planType'];
     this.learningPlanSVC
       .onCreateLearningPlan(this.createLearningPlanPayload)

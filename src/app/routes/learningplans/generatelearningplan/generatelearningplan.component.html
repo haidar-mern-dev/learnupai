@@ -72,7 +72,7 @@
                             @for (user of data.users; track $index) {
                             @if (user.role !== 'MANAGER') {
                             <li class="d-flex align-items-center">
-                                <span class="checkbox" (click)="toggleUserSelection(user)"
+                                <span class="checkbox" (click)="toggleUserSelection(user, data.team.id)"
                                     [ngClass]="{'active': isUserSelected(user)}">
                                     <svg width="10" height="8" viewBox="0 0 10 8" fill="none"
                                         xmlns="http://www.w3.org/2000/svg">
