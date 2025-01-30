@@ -12,6 +12,8 @@ import { ActivatedRoute } from '@angular/router';
 import { UtilityService } from '../../shared/non-http/utility.service';
 import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
 import { FirebaseService } from '../../shared/http/firebase.service';
+import { UserInfo } from '../../shared/models/userinfo';
+import { UsertokenService } from '../../shared/http/usertoken.service';
 
 @Component({
   selector: 'app-extraction',
@@ -25,6 +27,8 @@ export class ExtractionComponent implements OnInit, OnDestroy {
   private activatedRoute = inject(ActivatedRoute);
   public utilitySVC = inject(UtilityService);
   private firebaseSVC = inject(FirebaseService);
+  public currentUser: UserInfo;
+  private userTokenSVC = inject(UsertokenService);
 
   public referenceId = null;
   public receivedContent = null;
@@ -42,6 +46,9 @@ export class ExtractionComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     if (isPlatformBrowser(this.platformId)) {
+      this.userTokenSVC.currentUser.subscribe((x) => {
+        this.currentUser = x;
+      });
       this.activatedRoute.params.subscribe((params) => {
         this.referenceId = params['id'];
         this.onGetExtractedContent(this.referenceId);
@@ -54,7 +61,9 @@ export class ExtractionComponent implements OnInit, OnDestroy {
       next: (res: any) => {
         let { payload } = res;
         this.receivedContent = payload;
-        this.onGetStatusofSummaryGeneration();
+        if (!this.receivedContent.summary) {
+          this.onGetStatusofSummaryGeneration();
+        }
       },
     });
   }
@@ -98,12 +107,22 @@ export class ExtractionComponent implements OnInit, OnDestroy {
   onGetStatusofSummaryGeneration() {
     this.firebaseSVC.data$.subscribe((updatedData) => {
       this.firebaseSummaryData = updatedData;
-      console.log(updatedData);
+      if (
+        this.firebaseSummaryData &&
+        this.firebaseSummaryData.value &&
+        this.firebaseSummaryData.value.event_type === 'summary_generated'
+      ) {
+        this.onGetExtractedContent(this.referenceId);
+      }
     });
-    this.firebaseSVC.subscribeToData('users/679a3efd2bbbda5180c33f27');
+    this.firebaseSVC.subscribeToData(
+      `users/${this.currentUser.payload.user.id}/contents/${this.receivedContent['id']}`
+    );
   }
 
   ngOnDestroy(): void {
-    this.firebaseSVC.unsubscribeFromData('users/679a3efd2bbbda5180c33f27');
+    this.firebaseSVC.unsubscribeFromData(
+      `users/${this.currentUser.payload.user.id}/contents/${this.receivedContent['id']}`
+    );
   }
 }
