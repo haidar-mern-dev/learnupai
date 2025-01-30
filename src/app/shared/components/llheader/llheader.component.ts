@@ -4,6 +4,7 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
 import { MatMenuModule } from '@angular/material/menu';
 import { UserInfo } from '../../models/userinfo';
 import { UsertokenService } from '../../http/usertoken.service';
+import { DevicetypesService } from '../../device-types.service';
 @Component({
   selector: 'app-llheader',
   imports: [RouterLink, MatMenuModule, RouterLinkActive],
@@ -11,6 +12,9 @@ import { UsertokenService } from '../../http/usertoken.service';
   styleUrl: './llheader.component.scss',
 })
 export class LlheaderComponent implements OnInit {
+
+  public deviceType = '';
+  private deviceTypeSVC = inject(DevicetypesService);
   public location = inject(Location);
   private userTokenSVC = inject(UsertokenService);
   private platformId = inject(PLATFORM_ID);
@@ -25,8 +29,12 @@ export class LlheaderComponent implements OnInit {
       this.userTokenSVC.currentUser.subscribe((x) => {
         this.currentUser = x;
       });
+      this.deviceType = this.deviceTypeSVC.getDeviceType();
     }
     this.userRole = 'EMP';
+  }
+  onScrollToFeature(sectionId) {
+    document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
   }
 
   onLogout() {
