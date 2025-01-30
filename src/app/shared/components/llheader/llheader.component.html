@@ -23,13 +23,18 @@
                     </a>
                 </div>
                 <div class="navigation-bar d-flex justify-content-center">
-                    <li>Product
+                    <li [matMenuTriggerFor]="productMenu">Product
                         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M15 8.3335L10.5893 12.7442C10.2638 13.0697 9.73618 13.0697 9.41074 12.7442L5 8.3335"
                                 stroke="#272D37" stroke-width="1.67" stroke-linecap="round" />
                         </svg>
         
                     </li>
+                    <mat-menu #productMenu="matMenu" class="productMenu">
+                        
+                        <div mat-menu-item class="menu-item" (click)="onScrollToFeature('learning-plans')">Learning Plans</div>
+                        <div mat-menu-item class="menu-item">KnowAll</div>
+                    </mat-menu>
                     <!-- <li>KnowAll </li> -->
                     <li (click)="onScrollToFeature('more-features')">Features </li>
                     <li (click)="onScrollToFeature('pricing-plan')">Pricing </li>
@@ -69,7 +74,7 @@
                     </a>
                 </div>
             </div>
-            <button class="hamburger-menu">
+            <button class="hamburger-menu" [matMenuTriggerFor]="mobileMenu">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <g clip-path="url(#clip0_4804_27742)">
                     <path d="M6 8H18M6 12H18M6 16H18" stroke="#242D34" stroke-width="2" stroke-linecap="round"/>
@@ -82,6 +87,16 @@
                     </svg>
                     
             </button>
+            <mat-menu #mobileMenu="matMenu" class="productMenu">
+                        
+                <div mat-menu-item class="menu-item" (click)="onScrollToFeature('learning-plans')">Learning Plans</div>
+                <div mat-menu-item class="menu-item">KnowAll</div>
+                <div mat-menu-item class="menu-item" (click)="onScrollToFeature('more-features')">Features</div>
+                <div mat-menu-item class="menu-item" (click)="onScrollToFeature('pricing-plan')">Pricing</div>
+                <a  mat-menu-item class="menu-item" [routerLink]="['/signin']">
+                    Sign in
+                </a>
+            </mat-menu>
         </header>
     }
 }
