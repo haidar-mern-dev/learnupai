@@ -6,10 +6,16 @@ import { LearningplanService } from '../../../shared/http/learningplan.service';
 import { AccountService } from '../../../shared/http/account.service';
 import { UserInfo } from '../../../shared/models/userinfo';
 import { UsertokenService } from '../../../shared/http/usertoken.service';
+import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
 
 @Component({
   selector: 'app-learningplanslist',
-  imports: [RouterLink, LearningPlanCardComponent, CommonModule],
+  imports: [
+    RouterLink,
+    LearningPlanCardComponent,
+    CommonModule,
+    NgxSkeletonLoaderModule,
+  ],
   templateUrl: './learningplanslist.component.html',
   styleUrl: './learningplanslist.component.scss',
 })
@@ -29,6 +35,7 @@ export class LearningplanslistComponent implements OnInit {
     searchKey: null,
   };
   public currentUser: UserInfo;
+  public isLearningPlanListingLoading = true;
 
   constructor(private router: Router) {}
 
@@ -43,6 +50,29 @@ export class LearningplanslistComponent implements OnInit {
 
   onSwitchLPList(tab: string) {
     this.activeTab = tab;
+    this.isLearningPlanListingLoading = true;
+    switch (tab) {
+      case 'active':
+        this.learningPlanListPayload.status = [];
+        this.learningPlanListPayload.status.push('APPROVED');
+        break;
+      case 'paused':
+        this.learningPlanListPayload.status = [];
+        this.learningPlanListPayload.status.push('PAUSED');
+        break;
+      case 'completed':
+        this.learningPlanListPayload.status = [];
+        this.learningPlanListPayload.status.push('COMPLETED');
+        break;
+      case 'draft':
+        this.learningPlanListPayload.status = [];
+        this.learningPlanListPayload.status.push('DRAFT', 'PENDING_APPROVAL');
+        break;
+      default:
+        break;
+    }
+    this.filteredLearningPlans = [];
+    this.onGetLearningPlans();
   }
 
   onGetOrgHierarchy() {
@@ -57,10 +87,15 @@ export class LearningplanslistComponent implements OnInit {
   }
 
   onGetLearningPlans() {
+    this.isLearningPlanListingLoading = true;
     let payload = this.learningPlanListPayload;
     this.learningSVC.onGetLearningPlans(payload).subscribe({
       next: (res) => {
         this.filteredLearningPlans = res['payload'];
+        this.isLearningPlanListingLoading = false;
+      },
+      error: (error) => {
+        this.isLearningPlanListingLoading = false;
       },
     });
   }

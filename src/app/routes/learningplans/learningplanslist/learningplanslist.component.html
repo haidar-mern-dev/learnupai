@@ -1,6 +1,6 @@
 <div class="learningplans-wrapper d-flex align-items-center"
   [ngClass]="{'justify-content-center':filteredLearningPlans.length==0}">
-  @if (filteredLearningPlans.length==0) {
+  <!-- @if (filteredLearningPlans.length==0) {
   <div class="no-content text-center d-flex justify-content-center align-items-center flex-column">
     <span class="icon d-flex align-items-center justify-content-center">
       <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -27,7 +27,7 @@
       New Learning Plan
     </button>
   </div>
-  }@else{
+  }@else{ -->
   <div class="learning-plans">
     <div class="learning-header">
       <h2>Learning Plans</h2>
@@ -53,14 +53,18 @@
       </button>
     </div>
     <div class="cards">
-      @if(filteredLearningPlans.length > 0){
+      @if(!isLearningPlanListingLoading){
       @for(item of filteredLearningPlans; track $index){
       <app-learning-plan-card [planDetails]="item"></app-learning-plan-card>
       }
-      }@else {
+      } @else {
+      <ngx-skeleton-loader count="1"
+        [theme]="{ height: '150px', 'background-color': '#c4dbfe', }"></ngx-skeleton-loader>
+      }
+      @if (!isLearningPlanListingLoading && filteredLearningPlans.length === 0) {
       <div class="no-data">No {{activeTab}} plans</div>
       }
     </div>
   </div>
-  }
+  <!-- } -->
 </div>
