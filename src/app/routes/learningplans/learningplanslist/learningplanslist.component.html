@@ -1,6 +1,6 @@
 <div class="learningplans-wrapper d-flex align-items-center"
-  [ngClass]="{'justify-content-center':learningplanslist.length==0}">
-  @if (learningplanslist.length==0) {
+  [ngClass]="{'justify-content-center':filteredLearningPlans.length==0}">
+  @if (filteredLearningPlans.length==0) {
   <div class="no-content text-center d-flex justify-content-center align-items-center flex-column">
     <span class="icon d-flex align-items-center justify-content-center">
       <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -39,20 +39,22 @@
       </button>
     </div>
     <div class="tabs">
-      <button [class.active]="activeTab === 'active'" (click)="setActiveTab('active')">
+      <button [class.active]="activeTab === 'active'" (click)="onSwitchLPList('active')">
         Active
       </button>
-      <button [class.active]="activeTab === 'paused'" (click)="setActiveTab('paused')">
+      <button [class.active]="activeTab === 'paused'" (click)="onSwitchLPList('paused')">
         Paused
       </button>
-      <button [class.active]="activeTab === 'completed'" (click)="setActiveTab('completed')">
+      <button [class.active]="activeTab === 'completed'" (click)="onSwitchLPList('completed')">
         Completed
+      </button>
+      <button [class.active]="activeTab === 'draft'" (click)="onSwitchLPList('draft')">
+        Draft
       </button>
     </div>
     <div class="cards">
       @if(filteredLearningPlans.length > 0){
       @for(item of filteredLearningPlans; track $index){
-
       <app-learning-plan-card [planDetails]="item"></app-learning-plan-card>
       }
       }@else {
@@ -60,6 +62,5 @@
       }
     </div>
   </div>
-
   }
 </div>

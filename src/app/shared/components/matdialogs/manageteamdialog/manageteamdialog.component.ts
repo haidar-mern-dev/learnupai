@@ -46,6 +46,7 @@ export class ManageteamdialogComponent {
         description: this.recieveData['description'],
         managerId: this.recieveData['manager']['id'],
       });
+      this.onGetTeamDetailsById(this.recieveData['id']);
     }
   }
 
@@ -100,6 +101,17 @@ export class ManageteamdialogComponent {
     this.organisationSVC.onGetUserListForDropdown(payload).subscribe({
       next: (data) => {
         this.availableEmployees = [...data['payload']];
+      },
+    });
+  }
+
+  onGetTeamDetailsById(teamId: string) {
+    this.organisationSVC.onGetTeamDetailsById(teamId).subscribe({
+      next: (res) => {
+        let users = res['payload']['users'].map((user) => user.id);
+        this.manageTeamForm.patchValue({
+          employees: users,
+        });
       },
     });
   }

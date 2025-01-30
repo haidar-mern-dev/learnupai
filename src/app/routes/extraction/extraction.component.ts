@@ -2,6 +2,7 @@ import {
   Component,
   HostListener,
   inject,
+  OnDestroy,
   OnInit,
   PLATFORM_ID,
 } from '@angular/core';
@@ -10,6 +11,7 @@ import { DatePipe, isPlatformBrowser, NgClass } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
 import { UtilityService } from '../../shared/non-http/utility.service';
 import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
+import { FirebaseService } from '../../shared/http/firebase.service';
 
 @Component({
   selector: 'app-extraction',
@@ -17,16 +19,18 @@ import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
   templateUrl: './extraction.component.html',
   styleUrl: './extraction.component.scss',
 })
-export class ExtractionComponent implements OnInit {
+export class ExtractionComponent implements OnInit, OnDestroy {
   private contentSVC = inject(ContentService);
   private platformId = inject(PLATFORM_ID);
   private activatedRoute = inject(ActivatedRoute);
   public utilitySVC = inject(UtilityService);
+  private firebaseSVC = inject(FirebaseService);
 
   public referenceId = null;
   public receivedContent = null;
   public isExtractionFullscreen = false;
   public isSummaryFullscreen = false;
+  public firebaseSummaryData: any;
 
   @HostListener('click', ['$event'])
   onClick(event: MouseEvent) {
@@ -50,6 +54,7 @@ export class ExtractionComponent implements OnInit {
       next: (res: any) => {
         let { payload } = res;
         this.receivedContent = payload;
+        this.onGetStatusofSummaryGeneration();
       },
     });
   }
@@ -57,9 +62,7 @@ export class ExtractionComponent implements OnInit {
   truncateHtml(html: string, maxLength: number): string {
     const tempDiv = document.createElement('div');
     tempDiv.innerHTML = html;
-
     let charCount = 0;
-
     const truncateNodes = (node: Node): boolean => {
       if (node.nodeType === Node.TEXT_NODE) {
         const nodeText = node.nodeValue || '';
@@ -83,14 +86,24 @@ export class ExtractionComponent implements OnInit {
       }
       return false;
     };
-
     truncateNodes(tempDiv);
-
     return tempDiv.innerHTML;
   }
 
   onExitFullScreenExtractedSummaryContents() {
     this.isExtractionFullscreen = false;
     this.isSummaryFullscreen = false;
+  }
+
+  onGetStatusofSummaryGeneration() {
+    this.firebaseSVC.data$.subscribe((updatedData) => {
+      this.firebaseSummaryData = updatedData;
+      console.log(updatedData);
+    });
+    this.firebaseSVC.subscribeToData('users/679a3efd2bbbda5180c33f27');
+  }
+
+  ngOnDestroy(): void {
+    this.firebaseSVC.unsubscribeFromData('users/679a3efd2bbbda5180c33f27');
   }
 }

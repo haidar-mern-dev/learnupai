@@ -34,7 +34,7 @@ export class GeneratelearningplanComponent implements OnInit {
   private learningPlanSVC = inject(LearningplanService);
   private accountSVC = inject(AccountService);
 
-  public availableSources = ['Articles', 'PDFs', 'Videos', 'Podcasts', 'Blogs'];
+  public availableSources = ['ARTICLE', 'PDF', 'VIDEO'];
   public availableFrequencies = ['DAILY', 'WEEKLY', 'MONTHLY', 'QUARTERLY'];
   public predefinedQuestions = [
     {
@@ -76,7 +76,7 @@ export class GeneratelearningplanComponent implements OnInit {
         { value: 'Yes', isSelected: false },
         { value: 'No', isSelected: false },
       ],
-      dataType: 'isQuizRequired',
+      dataType: 'isQuizeRequired',
     },
     {
       text: 'How would you like to review and approve the Learning Plan?',
@@ -85,17 +85,15 @@ export class GeneratelearningplanComponent implements OnInit {
         { value: 'Auto approve content', isSelected: false },
         { value: 'Manually approve content', isSelected: false },
       ],
-      dataType: 'aprovalType',
+      dataType: 'approvalType',
     },
     {
       text: 'What content types do you want the Learning Plan to consist of?',
       inputType: 'checkbox',
       options: [
-        { value: 'Articles', isSelected: false },
-        { value: 'PDFs', isSelected: false },
-        { value: 'Videos', isSelected: false },
-        { value: 'Podcasts', isSelected: false },
-        { value: 'Blogs', isSelected: false },
+        { value: 'ARTICLE', isSelected: false },
+        { value: 'PDF', isSelected: false },
+        { value: 'VIDEO', isSelected: false },
       ],
       dataType: 'contentKind',
     },
@@ -106,7 +104,7 @@ export class GeneratelearningplanComponent implements OnInit {
         { value: 'Auto approve content', isSelected: false },
         { value: 'Manually approve content', isSelected: false },
       ],
-      dataType: 'aprovalType',
+      dataType: 'approvalType',
     },
   ];
   public chatHistory: ChatHistoryModel[] = [];
@@ -117,19 +115,20 @@ export class GeneratelearningplanComponent implements OnInit {
   private chatHistoryScrollArerad: ElementRef;
   @ViewChildren('chatElements')
   private chatElement: QueryList<ElementRef>;
-  public chatActiveStep = 2;
+  public chatActiveStep = 1;
   public initialPromptForm: FormGroup;
   public createLearningPlanPayload = {
     prompt: '',
     title: '',
-    description: '',
+    description: 'NA',
     kind: '',
     frequency: null,
     duration: null,
-    isQuizRequired: false,
-    aprovalType: '',
+    isQuizeRequired: false,
+    approvalType: '',
     contentKind: [],
     userIds: [],
+    teamIds: [],
     planType: '',
   };
   public canStartLearningPlanCreation = false;
@@ -139,7 +138,8 @@ export class GeneratelearningplanComponent implements OnInit {
     teamIds: [],
   };
   public learningPlanCandidates = [];
-  public selectedUserIds: Set<number> = new Set();
+  public selectedUserIds: Set<any> = new Set();
+  public selectedteamIds: Set<any> = new Set();
 
   ngOnInit(): void {
     this.chatForm = new FormGroup({
@@ -169,9 +169,6 @@ export class GeneratelearningplanComponent implements OnInit {
     this.createLearningPlanPayload.prompt =
       this.initialPromptForm.get('prompt').value;
     this.chatActiveStep = 2;
-    setTimeout(() => {
-      this.onSendBotMessage();
-    }, 100);
   }
 
   onSendBotMessage() {
@@ -283,9 +280,9 @@ export class GeneratelearningplanComponent implements OnInit {
         case 'Yes':
         case 'No':
           if (option.value === 'Yes') {
-            this.createLearningPlanPayload.isQuizRequired = true;
+            this.createLearningPlanPayload.isQuizeRequired = true;
           } else {
-            this.createLearningPlanPayload.isQuizRequired = false;
+            this.createLearningPlanPayload.isQuizeRequired = false;
           }
           if (!option.isSelected) {
             this.botMessageIndex++;
@@ -305,7 +302,7 @@ export class GeneratelearningplanComponent implements OnInit {
             type: 'user',
             message: option.value,
           });
-          this.createLearningPlanPayload.aprovalType =
+          this.createLearningPlanPayload.approvalType =
             option.value === 'Manually approve content' ? 'MANUAL' : 'AUTO';
           this.canStartLearningPlanCreation = true;
           break;
@@ -349,20 +346,39 @@ export class GeneratelearningplanComponent implements OnInit {
       });
   }
 
-  toggleUserSelection(user: any): void {
+  toggleUserSelection(user: any, teamid: string): void {
     if (this.selectedUserIds.has(user.id)) {
       this.selectedUserIds.delete(user.id);
     } else {
       this.selectedUserIds.add(user.id);
     }
-    console.log(this.selectedUserIds);
+    if (!this.createLearningPlanPayload.teamIds.includes(teamid)) {
+      this.createLearningPlanPayload.teamIds.push(teamid);
+    }
+    this.createLearningPlanPayload.userIds = [...this.selectedUserIds];
   }
 
   isUserSelected(user: any): boolean {
     return this.selectedUserIds.has(user.id);
   }
 
+  onContinueFromUserSelection() {
+    this.chatActiveStep = 3;
+    setTimeout(() => {
+      this.onSendBotMessage();
+    }, 100);
+  }
+
   onStartCreatingLearningPlan() {
-    console.log(this.createLearningPlanPayload);
+    let payload = this.createLearningPlanPayload;
+    // delete payload['userIds'];
+    delete payload['planType'];
+    this.learningPlanSVC
+      .onCreateLearningPlan(this.createLearningPlanPayload)
+      .subscribe({
+        next: (res) => {
+          console.log(res);
+        },
+      });
   }
 }
