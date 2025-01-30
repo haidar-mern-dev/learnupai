@@ -22,7 +22,7 @@
                 </button>
             </form>
         </div>
-        <ul class="d-flex justify-content-center flex-wrap align-items-center">
+        <!-- <ul class="d-flex justify-content-center flex-wrap align-items-center">
             <li class="cp">I want to learn about SEO Marketing</li>
             <li class="cp">LLM's and big AI Companies</li>
             <li class="cp">Latest updates and trends on Transformers</li>
@@ -33,7 +33,7 @@
                         stroke="#23262F" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
             </li>
-        </ul>
+        </ul> -->
     </div>
     }
     @if (chatActiveStep === 2) {
@@ -103,7 +103,7 @@
     }
     @if (chatActiveStep === 3) {
     <div class="conversation-holder d-flex flex-column justify-content-between">
-        <div class="chat-history">
+        <div class="chat-history" [ngClass]="{'fullheight': canStartLearningPlanCreation}">
             @for (chat of chatHistory; track $index; let mainIndex = $index;) {
             <div #chatElements>
                 @if (chat.type === 'user') {
@@ -207,9 +207,8 @@
                                 </defs>
                             </svg>
                         </div>
-                        <div class="message">
-                            <p>Here is a Learning Plan to achieve your goals:</p>
-                            <div class="create-lp-card d-flex justify-content-between m-t-20">
+                        <div class="message width-holder">
+                            <div class="create-lp-card d-flex justify-content-between">
                                 <div class="title-meta">
                                     <h2>{{ createLearningPlanPayload.title }}</h2>
                                     <ul class="d-flex">
@@ -237,6 +236,7 @@
             </div>
             }
         </div>
+        @if (!canStartLearningPlanCreation) {
         <div class="prompt-field-holder" [ngClass]="{'disabled': isBotOptionsAvailable}">
             <form [formGroup]="chatForm" (ngSubmit)="onUserSendResponse()">
                 <textarea class="prompt-field" placeholder="Type your Learning Plan prompt here..."
@@ -251,6 +251,7 @@
                 </button>
             </form>
         </div>
+        }
     </div>
     }
 </div>

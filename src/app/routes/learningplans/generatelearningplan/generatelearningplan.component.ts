@@ -21,6 +21,7 @@ import { UtilityService } from '../../../shared/non-http/utility.service';
 import { LearningplanService } from '../../../shared/http/learningplan.service';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { AccountService } from '../../../shared/http/account.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-generatelearningplan',
@@ -33,6 +34,7 @@ export class GeneratelearningplanComponent implements OnInit {
   private utilitySVC = inject(UtilityService);
   private learningPlanSVC = inject(LearningplanService);
   private accountSVC = inject(AccountService);
+  private router = inject(Router);
 
   public availableSources = ['ARTICLE', 'PDF', 'VIDEO'];
   public availableFrequencies = ['DAILY', 'WEEKLY', 'MONTHLY', 'QUARTERLY'];
@@ -377,7 +379,9 @@ export class GeneratelearningplanComponent implements OnInit {
       .onCreateLearningPlan(this.createLearningPlanPayload)
       .subscribe({
         next: (res) => {
-          console.log(res);
+          this.router.navigate([
+            `/learning-plans/details/${res['payload']['id']}`,
+          ]);
         },
       });
   }

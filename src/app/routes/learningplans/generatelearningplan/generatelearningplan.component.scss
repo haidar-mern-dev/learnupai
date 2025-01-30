@@ -216,6 +216,9 @@
       width: 100%;
       height: calc(100% - 140px);
       overflow-y: auto;
+      &.fullheight {
+        height: 100%;
+      }
       .chat {
         margin-bottom: 10px;
         &.user {
@@ -248,6 +251,9 @@
             padding: 20px;
             background: rgba(247, 248, 250, 1);
             @include mixins.border-radius(16px);
+            &.width-holder {
+              width: calc(100% - 36px);
+            }
             p {
               margin: 0;
               color: rgba(36, 45, 52, 1);
