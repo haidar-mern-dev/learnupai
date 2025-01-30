@@ -2,7 +2,7 @@
     <div class="container">
       <!-- Text Section -->
       <div class="text-content">
-        <h1>AI-generate personalized learning paths in minutes</h1>
+        <h1>Generate personalized learning paths in minutes with AI</h1>
         <p>
           Transform prompts into upskilling programs that increase skill adoption
           10x faster.
@@ -24,8 +24,9 @@
                 </defs>
                 </svg>
                 
+                
                   
-                <svg width="116" height="28" viewBox="0 0 116 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <svg class="m-r-20" width="116" height="28" viewBox="0 0 116 28" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <g clip-path="url(#clip0_4813_1488)">
                     <path d="M16.4983 0.296638L12.4058 7.22426C12.209 7.55692 12.3755 7.97795 12.7425 8.07574L24.0998 11.0995L17.4991 0.270865C17.2724 -0.101479 16.725 -0.0871568 16.4983 0.296638Z" fill="#FBBA00"/>
                     <path d="M10.2273 11.4609L24.0989 11.0996L1.52878 27.8088C1.01364 28.1901 0.363466 27.6067 0.689171 27.0555L9.72686 11.7572C9.83242 11.5788 10.0223 11.4662 10.2273 11.4609Z" fill="#E84E0F"/>
@@ -73,7 +74,11 @@
   
       <!-- Image Section -->
       <div class="visual-content">
-        <img src="assets/images/dashboard.png" alt="Dashboard Visualization" />
+        @if(deviceType == "mobile"){
+            <img src="assets/images/hero-svg.svg" alt="Placeholder" />
+        }@else{
+            <img src="assets/images/homepage-hero-imgx2.webp" alt="Dashboard Visualization" />
+        }
       </div>
     </div>
   </section>
@@ -140,14 +145,22 @@
         </div>
       <!-- Placeholder Image Section -->
       <div class="image-placeholder">
-        <img src="../../assets/images/checker.png" alt="Placeholder" />
+        @if(deviceType == "mobile"){
+            <img src="../../assets/images/homepage-img1-supercharge-your-team-mobile.svg" alt="Placeholder" />
+        }@else{
+            <img src="../../assets/images/homepage-img1-supercharge-your-team.svg" alt="Placeholder" />
+        }
       </div>
     </div>
   
   </section>
   <section class="improve-upskilling-section">
     <div class="image-placeholder">
-        <img src="../../assets/images/checker.png" alt="Placeholder" />
+        @if(deviceType == "mobile"){
+            <img src="../../assets/images/homepage-img2-how-learnup-ai-improves-upskilling-mobile.svg" alt="Placeholder" />
+        }@else{
+            <img src="../../assets/images/homepage-img2-how-learnup-ai-improves-upskilling.svg" alt="Placeholder" />
+        }
       </div>
       <div class="text-content">
         <h2>How LearnUp AI Improves Upskilling?</h2>
@@ -188,7 +201,35 @@
     </div>
     
 </section>
+<section class="learning-plans">
+    <div class="text-content">
+        <h2>
+            Learning Plans
+        </h2>
+        <h4>AI-Powered Course Creation for Efficient Upskilling</h4>
+        <p>With LearningPlans, creating structured, AI-curated courses is effortless. Simply enter a topic, choose content formats - X Threads, Blogs, Podcasts, Videos, PDFs and set the course update frequency (daily, weekly, bi-weekly, or monthly).
+             Our AI selects the most relevant content, ensuring employees get high-quality, tailored learning experiences. Courses are then assigned to teams, while real-time tracking provides insights into progress and engagement, making upskilling seamless and results-driven.</p>
+        <p> Whether you're scaling teams or enhancing skills, our platform delivers measurable results with ease.</p>
+        <button class="btn-primary" (click)="redirectToDemo()">Get a demo</button>
+    </div>
+    <div class="image-placeholder">
+        @if(deviceType == "mobile"){
+            <img src="../../assets/images/img3-learningplans-mobile.svg" alt="Placeholder" />
+        }@else{
+            <img src="../../assets/images/img3-learningplans.svg" alt="Placeholder" />
+        }
+    </div>
+
+</section>
 <section class="why-learnup-section">
+
+    <div class="image-placeholder">
+        @if(deviceType == "mobile"){
+            <img src="../../assets/images/homepage-img4-why-choose-learnup-ai-mobile.svg" alt="Placeholder" />
+        }@else{
+                <img src="../../assets/images/homepage-img4-why-choose-learnup-ai.svg" alt="Placeholder" />
+            }
+    </div>
     <div class="text-content">
         <h2>
             Why Choose LearnUp AI?
@@ -197,10 +238,6 @@
         <p> Whether you're scaling teams or enhancing skills, our platform delivers measurable results with ease.</p>
         <button class="btn-primary" (click)="redirectToDemo()">Get a demo</button>
     </div>
-
-    <div class="image-placeholder">
-        <img src="../../assets/images/checker.png" alt="Placeholder" />
-      </div>
   </section>
   
   <app-more-features></app-more-features>

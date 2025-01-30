@@ -1,3 +1,4 @@
+@import "../../../../assets/scss/helpers/mixins";
 
 .footer-section {
     padding: 40px 7.7vw 20px 7.7vw;
@@ -5,18 +6,26 @@
     color: #333;
   
     .cta-section {
-      
       padding: 64px 0;
       border-radius: 32px;
       background: #F8F9FB;
+      @include smdevice{
+        margin: 0 -7.7vw;
+        border-radius: 0;
+        padding: 64px 10px;
+        display: flex;
+        flex-direction: column;
+      }
 
   
       .subtitle {
         font-size: 12px;
         font-weight: 600;
         color: #083DF6;
-
         margin-bottom: 10px;
+        @include smdevice{
+            font-size: 14px;
+        }
       }
   
       h2 {
@@ -43,6 +52,10 @@
         justify-content: center;
         gap: 40px;
         flex-wrap: wrap;
+        @include smdevice {
+          flex-direction: column;
+          gap: 10px;
+        }
   
         span {
           display: flex;
@@ -64,6 +77,13 @@
       justify-content: space-between;
       align-self: center;
 
+      @include smdevice {
+        flex-direction: column;
+        width: 100%;
+        margin-left: 0;
+        gap: 30px;
+      }
+
       .footer-links{
         display: flex;
         gap: 25px;
@@ -73,8 +93,18 @@
             line-height: 24px;
             letter-spacing: -0.10000000149011612px;
             color: #242D34;
+            @include smdevice{
+                white-space: nowrap;
+            }
         }
-      }   
+      }
+      .social-icons{
+        svg{
+            @include smdevice{
+                margin: 0 40px;
+            }
+        }
+      }
     }
     .bottom-part{
         width: calc(100% - 60px);
@@ -84,11 +114,21 @@
         display: flex;
         justify-content: space-between;
         align-self: center;
+        @include smdevice{
+            flex-direction: column-reverse;
+            gap: 20px;
+            width: 100%;
+            margin-left: 0;
+        }
         p{
             color: #4F5B64;
             font-size: 16px;
         }
         .footer-info{
+            @include smdevice{
+                display: flex;
+                justify-content: space-between;
+            }
             a{
                 font-size: 14px;
                 font-weight: 500;
@@ -97,8 +137,10 @@
                 text-align: left;
                 text-underline-position: from-font;
                 text-decoration-skip-ink: none;
-
                 color: #4F5B64;
+                @include smdevice{
+                    font-size: 16px;
+                }
             }
 
         }

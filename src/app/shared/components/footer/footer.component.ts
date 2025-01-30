@@ -11,4 +11,7 @@ export class FooterComponent {
   redirectToDemo(): void {
     window.open('https://meetings.hubspot.com/edward-daniel', '_blank');
   }
+  onScrollToFeature(sectionId) {
+    document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
+  }
 }

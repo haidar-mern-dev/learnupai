@@ -8,4 +8,8 @@ import { Component } from '@angular/core';
 })
 export class PricingPlanComponent {
 
+  redirectToDemo(): void {
+    window.open('https://meetings.hubspot.com/edward-daniel', '_blank');
+  }
+
 }
