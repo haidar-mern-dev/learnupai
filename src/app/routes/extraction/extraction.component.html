@@ -91,7 +91,7 @@
             }
         </ul>
     </div>
-    @if (receivedContent.kind === 'ARTICLE') {
+    @if (receivedContent.kind === 'ARTICLE' || receivedContent.kind === 'PDF') {
     <div class="extracted-content-summary-holder d-flex justify-content-between"
         [ngClass]="{'is-extracted-fullscreen': isExtractionFullscreen, 'is-summary-fullscreen': isSummaryFullscreen}">
         <div class="extracted-content">

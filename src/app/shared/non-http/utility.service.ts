@@ -27,15 +27,17 @@ export class UtilityService {
   }
 
   onGetReadTime(wordsCount: number) {
-    return Math.ceil(wordsCount / 200) + ' min';
+    return Math.ceil(wordsCount / 200) + ' min' + (wordsCount > 1 ? 's' : '');
   }
 
   onGetFormattedContentType(type: string) {
     switch (type) {
       case 'ARTICLE':
         return 'Article';
+      case 'YOUTUBE_VIDEO':
+        return 'Youtube Video';
       default:
-        return 'Articlet';
+        return 'Article';
     }
   }
 }
