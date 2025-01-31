@@ -22,6 +22,8 @@ import { LearningplanService } from '../../../shared/http/learningplan.service';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { AccountService } from '../../../shared/http/account.service';
 import { Router } from '@angular/router';
+import { UsertokenService } from '../../../shared/http/usertoken.service';
+import { UserInfo } from '../../../shared/models/userinfo';
 
 @Component({
   selector: 'app-generatelearningplan',
@@ -35,7 +37,9 @@ export class GeneratelearningplanComponent implements OnInit {
   private learningPlanSVC = inject(LearningplanService);
   private accountSVC = inject(AccountService);
   private router = inject(Router);
+  private userTokenSVC = inject(UsertokenService);
 
+  public currentUser: UserInfo;
   public availableSources = ['ARTICLE', 'PDF', 'VIDEO'];
   public availableFrequencies = ['DAILY', 'WEEKLY', 'MONTHLY', 'QUARTERLY'];
   public predefinedQuestions = [
@@ -151,6 +155,9 @@ export class GeneratelearningplanComponent implements OnInit {
       prompt: new FormControl(null, Validators.required),
     });
     if (isPlatformBrowser(this.platformId)) {
+      this.userTokenSVC.currentUser.subscribe((x) => {
+        this.currentUser = x;
+      });
       this.utilitySVC.organisationDetails.subscribe({
         next: (org) => {
           this.organisationDetails = org;
@@ -158,7 +165,14 @@ export class GeneratelearningplanComponent implements OnInit {
             this.organisationDetails.id;
         },
       });
-      this.onGetOrgHierarchy();
+      if (this.currentUser.payload.user.role !== 'SUPER_ADMIN') {
+        this.onGetOrgHierarchy();
+      } else {
+        this.getTeamMembersPayload.teamIds = [
+          localStorage.getItem('selectedTeamIdForLPGenerationForAdmins'),
+        ];
+        this.onGetLearningPlanCandidates();
+      }
     }
   }
 
@@ -330,10 +344,12 @@ export class GeneratelearningplanComponent implements OnInit {
   onGetOrgHierarchy() {
     this.accountSVC.onGetOrgHierarchy().subscribe({
       next: (res) => {
-        this.getTeamMembersPayload.teamIds = res['payload']['teams'].map(
-          (id) => id._id
-        );
-        this.onGetLearningPlanCandidates();
+        if (res['payload'] !== null) {
+          this.getTeamMembersPayload.teamIds = res['payload']['teams'].map(
+            (id) => id._id
+          );
+          this.onGetLearningPlanCandidates();
+        }
       },
     });
   }

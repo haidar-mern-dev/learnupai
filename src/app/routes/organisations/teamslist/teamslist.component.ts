@@ -4,6 +4,7 @@ import { ManageteamdialogComponent } from '../../../shared/components/matdialogs
 import { isPlatformBrowser } from '@angular/common';
 import { OrganisationsService } from '../../../shared/http/organisations.service';
 import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
+import { Router, RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-teamslist',
@@ -12,10 +13,11 @@ import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
   styleUrl: './teamslist.component.scss',
 })
 export class TeamslistComponent implements OnInit {
-  public dialog = inject(MatDialog);
   private platformId = inject(PLATFORM_ID);
   private organisationSVC = inject(OrganisationsService);
+  private router = inject(Router);
 
+  public dialog = inject(MatDialog);
   public teamListPayload = {
     organizationId: null,
     searchKey: null,
@@ -62,5 +64,10 @@ export class TeamslistComponent implements OnInit {
 
   onEditTeam(team: object) {
     this.onOpenManageTeamDialog(team);
+  }
+
+  onNavigateToLPGeneration(teamid: string) {
+    localStorage.setItem('selectedTeamIdForLPGenerationForAdmins', teamid);
+    this.router.navigate(['/learning-plans/generate']);
   }
 }

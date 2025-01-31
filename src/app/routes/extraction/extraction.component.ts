@@ -14,6 +14,7 @@ import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
 import { FirebaseService } from '../../shared/http/firebase.service';
 import { UserInfo } from '../../shared/models/userinfo';
 import { UsertokenService } from '../../shared/http/usertoken.service';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-extraction',
@@ -29,12 +30,14 @@ export class ExtractionComponent implements OnInit, OnDestroy {
   private firebaseSVC = inject(FirebaseService);
   public currentUser: UserInfo;
   private userTokenSVC = inject(UsertokenService);
+  private sanitizer = inject(DomSanitizer);
 
   public referenceId = null;
   public receivedContent = null;
   public isExtractionFullscreen = false;
   public isSummaryFullscreen = false;
   public firebaseSummaryData: any;
+  public sanitizedIframeUrl: SafeResourceUrl;
 
   @HostListener('click', ['$event'])
   onClick(event: MouseEvent) {
@@ -61,6 +64,17 @@ export class ExtractionComponent implements OnInit, OnDestroy {
       next: (res: any) => {
         let { payload } = res;
         this.receivedContent = payload;
+        switch (this.receivedContent.kind) {
+          case 'YOUTUBE_VIDEO':
+            this.sanitizedIframeUrl =
+              this.sanitizer.bypassSecurityTrustResourceUrl(
+                'https://www.youtube.com/embed/' +
+                  this.receivedContent.additionalInfo.videoId
+              );
+            break;
+          default:
+            break;
+        }
         if (!this.receivedContent.summary) {
           this.onGetStatusofSummaryGeneration();
         }

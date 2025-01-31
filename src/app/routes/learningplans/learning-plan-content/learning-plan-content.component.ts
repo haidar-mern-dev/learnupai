@@ -53,9 +53,9 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
         next: (res) => {
           this.learningPlan = res['payload']['learningPlan'];
           this.contents = res['payload']['contents'];
-          // if (this.contents.length === 0) {
-          //   this.onGetStatusofLearningPlanContentStatus();
-          // }
+          if (this.contents.length === 0) {
+            this.onGetStatusofLearningPlanContentStatus();
+          }
         },
       });
   }

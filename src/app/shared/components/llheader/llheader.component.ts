@@ -5,6 +5,7 @@ import { MatMenuModule } from '@angular/material/menu';
 import { UserInfo } from '../../models/userinfo';
 import { UsertokenService } from '../../http/usertoken.service';
 import { DevicetypesService } from '../../device-types.service';
+import { UtilityService } from '../../non-http/utility.service';
 @Component({
   selector: 'app-llheader',
   imports: [RouterLink, MatMenuModule, RouterLinkActive],
@@ -12,13 +13,13 @@ import { DevicetypesService } from '../../device-types.service';
   styleUrl: './llheader.component.scss',
 })
 export class LlheaderComponent implements OnInit {
-
-  public deviceType = '';
   private deviceTypeSVC = inject(DevicetypesService);
   public location = inject(Location);
   private userTokenSVC = inject(UsertokenService);
   private platformId = inject(PLATFORM_ID);
+  public utilitySVC = inject(UtilityService);
 
+  public deviceType = '';
   public currentUser: UserInfo;
   public isBrowser = false;
   public userRole: string;
