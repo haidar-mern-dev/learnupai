@@ -1,5 +1,6 @@
 import { Component, EventEmitter, inject, Input, Output } from '@angular/core';
 import { Router } from '@angular/router';
+import { UtilityService } from '../../non-http/utility.service';
 
 @Component({
   selector: 'app-learning-plan-content-list-card',
@@ -9,6 +10,7 @@ import { Router } from '@angular/router';
 })
 export class LearningPlanContentListCardComponent {
   private router = inject(Router);
+  public utilitySVC = inject(UtilityService);
 
   @Input() index: number = 0;
   @Input() title: string = '';

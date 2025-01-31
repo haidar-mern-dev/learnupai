@@ -12,7 +12,7 @@ html {
         tertiary: mat.$blue-palette,
       ),
       // typography: Roboto,
-      // density: 0,,,,,,,,,,,,,,,,,,,
+      // density: 0,,,,,,,,,,,,,,,,,,,,
     )
   );
 }
@@ -56,7 +56,7 @@ body {
   margin: 0;
   padding: 0;
   font-family: var(--primaryFont);
-  // background: var(--bodyColor);
+  background: rgba(247, 248, 250, 1);
   font-size: 1.6rem;
 }
 
