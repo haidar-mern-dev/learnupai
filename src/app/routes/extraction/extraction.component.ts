@@ -14,11 +14,21 @@ import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
 import { FirebaseService } from '../../shared/http/firebase.service';
 import { UserInfo } from '../../shared/models/userinfo';
 import { UsertokenService } from '../../shared/http/usertoken.service';
-import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+import {
+  DomSanitizer,
+  SafeHtml,
+  SafeResourceUrl,
+} from '@angular/platform-browser';
+import { OpenlinkinnewtabDirective } from '../../shared/directives/openlinkinnewtab.directive';
 
 @Component({
   selector: 'app-extraction',
-  imports: [DatePipe, NgxSkeletonLoaderModule, NgClass],
+  imports: [
+    DatePipe,
+    NgxSkeletonLoaderModule,
+    NgClass,
+    OpenlinkinnewtabDirective,
+  ],
   templateUrl: './extraction.component.html',
   styleUrl: './extraction.component.scss',
 })
@@ -38,6 +48,8 @@ export class ExtractionComponent implements OnInit, OnDestroy {
   public isSummaryFullscreen = false;
   public firebaseSummaryData: any;
   public sanitizedIframeUrl: SafeResourceUrl;
+  public isBrowser = false;
+  public twitterEmbedHTML: SafeHtml;
 
   @HostListener('click', ['$event'])
   onClick(event: MouseEvent) {
@@ -49,6 +61,7 @@ export class ExtractionComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     if (isPlatformBrowser(this.platformId)) {
+      this.isBrowser = true;
       this.userTokenSVC.currentUser.subscribe((x) => {
         this.currentUser = x;
       });
@@ -72,6 +85,14 @@ export class ExtractionComponent implements OnInit, OnDestroy {
                   this.receivedContent.additionalInfo.videoId
               );
             break;
+          case 'X_THREAD':
+            this.twitterEmbedHTML = this.sanitizer.bypassSecurityTrustHtml(
+              this.receivedContent['additionalInfo']['oEmbed']['html']
+            );
+            setTimeout(() => {
+              this.loadTwitterWidgets();
+            }, 500);
+            return;
           default:
             break;
         }
@@ -132,6 +153,13 @@ export class ExtractionComponent implements OnInit, OnDestroy {
     this.firebaseSVC.subscribeToData(
       `users/${this.currentUser.payload.user.id}/contents/${this.receivedContent['id']}`
     );
+  }
+
+  loadTwitterWidgets() {
+    const script = document.createElement('script');
+    script.src = 'https://platform.twitter.com/widgets.js';
+    script.async = true;
+    document.body.appendChild(script);
   }
 
   ngOnDestroy(): void {

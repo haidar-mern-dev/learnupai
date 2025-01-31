@@ -36,6 +36,8 @@ export class UtilityService {
         return 'Article';
       case 'YOUTUBE_VIDEO':
         return 'Youtube Video';
+      case 'X_THREAD':
+        return 'Twitter Thread';
       default:
         return 'Article';
     }

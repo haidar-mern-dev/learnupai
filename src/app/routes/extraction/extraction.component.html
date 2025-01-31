@@ -215,6 +215,26 @@
         </div>
     </div>
     }
+    @if (receivedContent.kind === 'X_THREAD') {
+    <div class="extracted-content-summary-holder w-100 d-flex justify-content-center"
+        [ngClass]="{'full' : isExtractionFullscreen}" style="height: auto">
+        @if (receivedContent['additionalInfo'] &&
+        receivedContent['additionalInfo']['oEmbed'] &&
+        receivedContent['additionalInfo']['oEmbed']['html']) {
+        <div class="extracted-content m-b-20" style="height: auto;" appOpenlinkinnewtab [innerHTML]="twitterEmbedHTML">
+        </div>
+        } @else {
+        <div class="dummy-content">
+            <p>
+                Unfortunately we are unable to extract the content, please use
+                this
+                <a [href]="receivedContent['source_uri']" target="_blank">link</a>
+                to access the source content
+            </p>
+        </div>
+        }
+    </div>
+    }
     @if (receivedContent.kind === 'YOUTUBE_VIDEO') {
     @if (!isExtractionFullscreen && !isSummaryFullscreen) {
     <iframe width="100%" style="height: 60vh" [src]="sanitizedIframeUrl" [title]="receivedContent['title']"
