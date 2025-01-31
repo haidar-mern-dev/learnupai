@@ -42,7 +42,7 @@ export class LlheaderComponent implements OnInit {
     this.userTokenSVC.currentUserSubject.next(null);
     sessionStorage.clear();
     localStorage.clear();
-    window.location.href = '/signin';
+    window.location.href = '';
   }
   redirectToDemo(): void {
     window.open('https://meetings.hubspot.com/edward-daniel', '_blank');
