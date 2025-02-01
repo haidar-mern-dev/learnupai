@@ -1,6 +1,6 @@
 import { isPlatformBrowser, Location } from '@angular/common';
 import { Component, inject, OnInit, PLATFORM_ID } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { MatMenuModule } from '@angular/material/menu';
 import { UserInfo } from '../../models/userinfo';
 import { UsertokenService } from '../../http/usertoken.service';
@@ -18,7 +18,7 @@ export class LlheaderComponent implements OnInit {
   public location = inject(Location);
   private userTokenSVC = inject(UsertokenService);
   private platformId = inject(PLATFORM_ID);
-
+  private router = inject(Router);
   public currentUser: UserInfo;
   public isBrowser = false;
   public userRole: string;
@@ -45,5 +45,8 @@ export class LlheaderComponent implements OnInit {
   }
   redirectToDemo(): void {
     window.open('https://meetings.hubspot.com/edward-daniel', '_blank');
+  }
+  redirectTo(path){
+    this.router.navigate([path]);
   }
 }

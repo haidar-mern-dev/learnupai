@@ -1,0 +1,61 @@
+.how-it-works {
+    text-align: center;
+    padding: 7.7vh 7.7vw;
+  
+    h2 {
+        font-family: Inter;
+        font-size: 32px;
+        font-weight: 700;
+        line-height: 40px;
+        letter-spacing: -0.02em;
+        text-align: center;
+        text-underline-position: from-font;
+        text-decoration-skip-ink: none;
+        margin-bottom: 40px;
+
+    }
+  
+    .steps {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+  
+      .step {
+        display: flex;
+
+        // max-width: 300px;
+        text-align: center;
+        padding: 1rem;
+        .step-text{
+            display: flex;
+            align-items: start;
+            flex-direction: column;
+            margin-left: 20px;
+            margin-top: 7px;
+            h3 {
+              font-size: 16px;
+              font-weight: 600;
+              margin-bottom: 0.5rem;
+            }
+      
+            p {
+              font-size: 14px;
+              line-height: 1.5;
+              font-family: Inter;
+              font-size: 16px;
+              font-weight: 400;
+              line-height: 24px;
+              letter-spacing: -0.10000000149011612px;
+              text-align: left;
+              text-underline-position: from-font;
+              text-decoration-skip-ink: none;
+              
+              color: #4F5B64;
+
+            }
+        }
+  
+      }
+    }
+  }
+  

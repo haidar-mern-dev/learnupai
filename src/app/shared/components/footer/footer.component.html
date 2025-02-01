@@ -2,34 +2,41 @@
     <!-- Top Section -->
     <div class="cta-section">
       <p class="subtitle">Making teams better</p>
-      <h2>Making smart teams smarter</h2>
+      <h2>{{isKnowAll?'Be the First to Know. Always.':'Making smart teams smarter'}}</h2>
+      @if(isKnowAll){
+        <p class="know-all-message">
+            Start using KnowAll and stay ahead of the curve.
+        </p>
+      }
       <button class="btn-primary" (click)="redirectToDemo()">Get a demo</button>
-      <div class="features">
-        <span>
-            <svg width="21" height="24" viewBox="0 0 21 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="0.5" y="2" width="20" height="20" rx="10" fill="#083DF6"/>
-                <path d="M14.5 10L9.35355 15.1464C9.15829 15.3417 8.84171 15.3417 8.64645 15.1464L6.5 13" stroke="white" stroke-width="1.67" stroke-linecap="round"/>
-                </svg>
-                
-          Enterprise-level security
-        </span>
-        <span>
-            <svg width="21" height="24" viewBox="0 0 21 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="0.5" y="2" width="20" height="20" rx="10" fill="#083DF6"/>
-                <path d="M14.5 10L9.35355 15.1464C9.15829 15.3417 8.84171 15.3417 8.64645 15.1464L6.5 13" stroke="white" stroke-width="1.67" stroke-linecap="round"/>
-                </svg>
-                
-          24/7 Support
-        </span>
-        <span>
-            <svg width="21" height="24" viewBox="0 0 21 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="0.5" y="2" width="20" height="20" rx="10" fill="#083DF6"/>
-                <path d="M14.5 10L9.35355 15.1464C9.15829 15.3417 8.84171 15.3417 8.64645 15.1464L6.5 13" stroke="white" stroke-width="1.67" stroke-linecap="round"/>
-                </svg>
-                
-          Role based access controls (RBAC)
-        </span>
-      </div>
+      @if(!isKnowAll){
+          <div class="features" >
+            <span>
+                <svg width="21" height="24" viewBox="0 0 21 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="0.5" y="2" width="20" height="20" rx="10" fill="#083DF6"/>
+                    <path d="M14.5 10L9.35355 15.1464C9.15829 15.3417 8.84171 15.3417 8.64645 15.1464L6.5 13" stroke="white" stroke-width="1.67" stroke-linecap="round"/>
+                    </svg>
+                    
+              Enterprise-level security
+            </span>
+            <span>
+                <svg width="21" height="24" viewBox="0 0 21 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="0.5" y="2" width="20" height="20" rx="10" fill="#083DF6"/>
+                    <path d="M14.5 10L9.35355 15.1464C9.15829 15.3417 8.84171 15.3417 8.64645 15.1464L6.5 13" stroke="white" stroke-width="1.67" stroke-linecap="round"/>
+                    </svg>
+                    
+              24/7 Support
+            </span>
+            <span>
+                <svg width="21" height="24" viewBox="0 0 21 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="0.5" y="2" width="20" height="20" rx="10" fill="#083DF6"/>
+                    <path d="M14.5 10L9.35355 15.1464C9.15829 15.3417 8.84171 15.3417 8.64645 15.1464L6.5 13" stroke="white" stroke-width="1.67" stroke-linecap="round"/>
+                    </svg>
+                    
+              Role based access controls (RBAC)
+            </span>
+          </div>
+      }
     </div>
   
     <!-- Bottom Section -->

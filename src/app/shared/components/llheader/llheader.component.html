@@ -1,5 +1,5 @@
 @if (isBrowser) {
-@if(currentUser==null && location.path()==''){
+@if(currentUser==null && (location.path()==''||location.path().includes('know-all'))){
     @if(deviceType === 'desktop'||deviceType === 'tablet'){
         <header class="d-flex align-items-center justify-content-between flex-wrap  extra-padding">
             <div class=" d-flex align-items-center">
@@ -33,7 +33,7 @@
                     <mat-menu #productMenu="matMenu" class="productMenu">
                         
                         <div mat-menu-item class="menu-item" (click)="onScrollToFeature('learning-plans')">Learning Plans</div>
-                        <div mat-menu-item class="menu-item">KnowAll</div>
+                        <div mat-menu-item class="menu-item" (click)="redirectTo('know-all')">KnowAll</div>
                     </mat-menu>
                     <!-- <li>KnowAll </li> -->
                     <li (click)="onScrollToFeature('more-features')">Features </li>
