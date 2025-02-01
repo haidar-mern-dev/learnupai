@@ -17,12 +17,17 @@ import { RequestpasswordresetComponent } from './routes/account/requestpasswordr
 import { ExtractionComponent } from './routes/extraction/extraction.component';
 import { HomeComponent } from './home/home.component';
 import { guestGuard } from './shared/guards/guest.guard';
+import { KnowAllComponent } from './know-all/know-all.component';
 
 export const routes: Routes = [
   {
     path: '',
     component: HomeComponent,
     canActivate: [guestGuard],
+  },
+  {
+    path: 'know-all',
+    component: KnowAllComponent,
   },
   {
     path: 'signin',
