@@ -1,3 +1,6 @@
+@use "../../../../assets/scss/helpers/mixins" as mixins;
+
+
 .how-it-works {
     text-align: center;
     padding: 7.7vh 7.7vw 15vh 7.7vw;
@@ -21,6 +24,9 @@
       display: flex;
       justify-content: center;
       gap: 2rem;
+      @include mixins.smdevice{
+        flex-direction: column;
+      }
   
       .step {
         display: flex;
