@@ -33,7 +33,12 @@
       align-items: stretch;
       padding: 0 7.7vw 0 0;
     }
-
+    span{
+        color:  #083DF6;
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 30px;
+    }
     h1 {
       font-family: Inter;
       font-size: 48px;
@@ -115,7 +120,8 @@
   display: flex;
   justify-content: space-between;
   padding: 80px 7.7vw;
-//   background: rgba(248, 249, 251, 1);
+  background: #FFFFFF;
+
   @include mixins.smdevice {
     flex-direction: column-reverse;
     align-items: stretch;
