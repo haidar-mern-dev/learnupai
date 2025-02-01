@@ -1,5 +1,5 @@
-@if (learningPlan !== null) {
 <div class="learning-content-wrapper">
+    @if (learningPlan !== null) {
     <div class="learning-content-header">
         <div>
             <h2>
@@ -83,9 +83,16 @@
             </button>
         </div>
     </div>
+    }
     <div class="list-container">
-        @if (contents.length === 0) {
+        @if(isLearningPlanContentLoading) {
+        <ngx-skeleton-loader count="1"
+            [theme]="{ height: '150px', 'background-color': '#c4dbfe', }"></ngx-skeleton-loader>
+        } @else {
+        @if (contents.length === 0 && canListenFirebase) {
         <p>Learning plan generation in progress...</p>
+        } @else if (contents.length === 0 && !canListenFirebase) {
+        <p>Learning plan generation failed, please contact system support!</p>
         } @else {
         @for(content of contents; track $index){
         <app-learning-plan-content-list-card [index]="$index+1" [title]="content.title" [duration]="content.duration"
@@ -93,6 +100,6 @@
             [refId]="content.referenceId"></app-learning-plan-content-list-card>
         }
         }
+        }
     </div>
 </div>
-}

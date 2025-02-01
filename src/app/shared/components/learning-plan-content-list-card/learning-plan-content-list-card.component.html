@@ -6,8 +6,8 @@
     </div>
     <div class="meta">
         <div class="contents">
-            <span class="duration">{{ duration }}</span>
-            <span class="content-type">{{ contentType }}</span>
+            <!-- <span class="duration">{{ duration }}</span> -->
+            <span class="content-type">{{ utilitySVC.onGetFormattedContentType(contentType) }}</span>
             @if (dueDate) {
             <span class="due-date">
                 <svg width="14" height="15" viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg">

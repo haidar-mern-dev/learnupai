@@ -12,10 +12,11 @@ import { ActivatedRoute } from '@angular/router';
 import { FirebaseService } from '../../../shared/http/firebase.service';
 import { UserInfo } from '../../../shared/models/userinfo';
 import { UsertokenService } from '../../../shared/http/usertoken.service';
+import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
 
 @Component({
   selector: 'app-learning-plan-content',
-  imports: [LearningPlanContentListCardComponent],
+  imports: [LearningPlanContentListCardComponent, NgxSkeletonLoaderModule],
   templateUrl: './learning-plan-content.component.html',
   styleUrl: './learning-plan-content.component.scss',
 })
@@ -31,6 +32,8 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
   public contents = [];
   public firebaseLearningPlanContentData: any;
   public currentUser: UserInfo;
+  public canListenFirebase = false;
+  public isLearningPlanContentLoading = true;
 
   ngOnInit(): void {
     if (isPlatformBrowser(this.platformId)) {
@@ -41,22 +44,28 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
         this.learningPlanId = params['id'];
         this.onGetLearningPlanDetails();
       });
+      this.activatedRoute.queryParams.subscribe((queryParams) => {
+        this.canListenFirebase = queryParams['canListenFirebase'];
+      });
     }
   }
 
   handleDelete(item: any) {}
 
   onGetLearningPlanDetails() {
+    this.isLearningPlanContentLoading = true;
     this.learningPlanSVC
       .onGetLearningPlanDetails(this.learningPlanId)
       .subscribe({
         next: (res) => {
           this.learningPlan = res['payload']['learningPlan'];
           this.contents = res['payload']['contents'];
-          // if (this.contents.length === 0) {
-          //   this.onGetStatusofLearningPlanContentStatus();
-          // }
+          if (this.canListenFirebase) {
+            this.onGetStatusofLearningPlanContentStatus();
+          }
+          this.isLearningPlanContentLoading = false;
         },
+        error: () => (this.isLearningPlanContentLoading = false),
       });
   }
 
@@ -69,6 +78,7 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
         this.firebaseLearningPlanContentData.value.event_type ===
           'learningplan_content_populated'
       ) {
+        this.canListenFirebase = false;
         this.onGetLearningPlanDetails();
       }
     });
