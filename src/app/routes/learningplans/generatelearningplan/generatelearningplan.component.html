@@ -118,32 +118,12 @@
                 <div class="chat">
                     <div class="message-holder">
                         <div class="icon">
-                            <svg width="18" height="22" viewBox="0 0 18 22" fill="none"
+                            <svg width="240" height="240" viewBox="0 0 240 240" fill="none"
                                 xmlns="http://www.w3.org/2000/svg">
-                                <path d="M1 5H4.54953V21H1V5Z" fill="#242D34" />
-                                <path d="M1 20.9994L1 17.4438L10.7612 17.4438L10.7612 20.9994L1 20.9994Z"
-                                    fill="#242D34" />
-                                <g filter="url(#filter0_d_4132_857)">
-                                    <path d="M7.21484 5L10.7644 5L10.7644 13.8889H7.21484L7.21484 5Z" fill="#083DF6" />
-                                </g>
-                                <defs>
-                                    <filter id="filter0_d_4132_857" x="0.814844" y="0.2" width="16.3496"
-                                        height="21.6889" filterUnits="userSpaceOnUse"
-                                        color-interpolation-filters="sRGB">
-                                        <feFlood flood-opacity="0" result="BackgroundImageFix" />
-                                        <feColorMatrix in="SourceAlpha" type="matrix"
-                                            values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha" />
-                                        <feOffset dy="1.6" />
-                                        <feGaussianBlur stdDeviation="3.2" />
-                                        <feComposite in2="hardAlpha" operator="out" />
-                                        <feColorMatrix type="matrix"
-                                            values="0 0 0 0 0.176471 0 0 0 0 0.858824 0 0 0 0 1 0 0 0 0.2 0" />
-                                        <feBlend mode="normal" in2="BackgroundImageFix"
-                                            result="effect1_dropShadow_4132_857" />
-                                        <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_4132_857"
-                                            result="shape" />
-                                    </filter>
-                                </defs>
+                                <rect y="48" width="48" height="192" fill="#242D34" />
+                                <rect y="240" width="48" height="192" transform="rotate(-90 0 240)" fill="#242D34" />
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M96 0H144V96H192V0H240V96V144H192H144H96V96V0Z" fill="#083DF6" />
                             </svg>
                         </div>
                         <div class="message">
@@ -171,7 +151,8 @@
                         @if (chat.dataType === 'contentKind') {
                         <li class="proceed">
                             <button class="learn-theme-btn primary round" type="button"
-                                (click)="onProceedWithSelectedContentTypes(mainIndex)">Proceed</button>
+                                (click)="onProceedWithSelectedContentTypes(mainIndex)"
+                                [disabled]="onCheckCanProceed(mainIndex)">Continue</button>
                         </li>
                         }
                     </ul>

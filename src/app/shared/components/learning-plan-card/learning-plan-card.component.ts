@@ -1,7 +1,10 @@
-import { Component, inject, Input, OnInit } from '@angular/core';
+import { Component, inject, Input, OnInit, PLATFORM_ID } from '@angular/core';
 import { MatMenuModule } from '@angular/material/menu';
 import { Router } from '@angular/router';
 import { UtilityService } from '../../non-http/utility.service';
+import { UsertokenService } from '../../http/usertoken.service';
+import { UserInfo } from '../../models/userinfo';
+import { isPlatformBrowser } from '@angular/common';
 
 @Component({
   selector: 'app-learning-plan-card',
@@ -11,6 +14,8 @@ import { UtilityService } from '../../non-http/utility.service';
 })
 export class LearningPlanCardComponent implements OnInit {
   public utilitySVC = inject(UtilityService);
+  private userTokenSVC = inject(UsertokenService);
+  private platformId = inject(PLATFORM_ID);
 
   title!: string;
   status!: string;
@@ -18,6 +23,7 @@ export class LearningPlanCardComponent implements OnInit {
   userCount!: number;
   dueDate!: string;
   @Input() planDetails!: any;
+  public currentUser: UserInfo;
 
   constructor(private router: Router) {}
   ngOnInit(): void {
@@ -26,6 +32,11 @@ export class LearningPlanCardComponent implements OnInit {
     this.timePerWeek = this.planDetails.timePerWeek;
     this.userCount = this.planDetails.userCount;
     this.dueDate = this.planDetails.dueDate;
+    if (isPlatformBrowser(this.platformId)) {
+      this.userTokenSVC.currentUser.subscribe((x) => {
+        this.currentUser = x;
+      });
+    }
   }
 
   redirectTo(event) {

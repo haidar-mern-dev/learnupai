@@ -50,7 +50,7 @@ export class GeneratelearningplanComponent implements OnInit {
       dataType: 'title',
     },
     {
-      text: 'Do you want this content immediately or an ongoing Learning Plan?',
+      text: 'Do you want this content generated immediately or on an ongoing basis?',
       inputType: 'radio',
       options: [
         { value: 'IMMEDIATE', isSelected: false },
@@ -97,9 +97,9 @@ export class GeneratelearningplanComponent implements OnInit {
       text: 'What content types do you want the Learning Plan to consist of?',
       inputType: 'checkbox',
       options: [
-        { value: 'ARTICLE', isSelected: false },
-        { value: 'PDF', isSelected: false },
-        { value: 'VIDEO', isSelected: false },
+        { value: 'ARTICLE', isSelected: true },
+        { value: 'PDF', isSelected: true },
+        { value: 'VIDEO', isSelected: true },
       ],
       dataType: 'contentKind',
     },
@@ -284,7 +284,7 @@ export class GeneratelearningplanComponent implements OnInit {
             option.isSelected = true;
             this.chatHistory.push({
               type: 'user',
-              message: option.value,
+              message: 'Immediate',
               inputType:
                 this.predefinedQuestions[this.botMessageIndex].inputType,
               // option: this.predefinedQuestions[this.botMessageIndex].options,
@@ -299,7 +299,7 @@ export class GeneratelearningplanComponent implements OnInit {
             option.isSelected = true;
             this.chatHistory.push({
               type: 'user',
-              message: option.value,
+              message: 'Ongoing',
               inputType:
                 this.predefinedQuestions[this.botMessageIndex].inputType,
               // option: this.predefinedQuestions[this.botMessageIndex].options,
@@ -355,6 +355,13 @@ export class GeneratelearningplanComponent implements OnInit {
       message: 'Proceed',
     });
     this.onSendBotMessage();
+  }
+
+  onCheckCanProceed(mainIndex: number) {
+    return (
+      this.chatHistory[mainIndex].option.filter((item) => item.isSelected)
+        .length === 0
+    );
   }
 
   onGetOrgHierarchy() {

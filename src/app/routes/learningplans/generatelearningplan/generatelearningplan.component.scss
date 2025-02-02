@@ -235,6 +235,7 @@
         .message-holder {
           width: 100%;
           display: flex;
+          padding: 5px;
           .icon {
             width: 36px;
             height: 36px;
@@ -246,6 +247,9 @@
             @include mixins.border-radius(8px);
             margin-right: 10px;
             margin-top: 14px;
+            svg {
+              width: 20px;
+            }
           }
           .message {
             max-width: calc(100% - 46px);
