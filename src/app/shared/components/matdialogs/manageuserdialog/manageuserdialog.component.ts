@@ -38,7 +38,13 @@ export class ManageuserdialogComponent {
       lastName: new FormControl(null, Validators.required),
       email: new FormControl(
         { value: null, disabled: this.recieveData !== null },
-        Validators.required
+        [
+          Validators.required,
+          Validators.email,
+          Validators.pattern(
+            /^[_a-zA-Z0-9-]+(\.[_a-zA-Z0-9]+)*@[a-zA-Z0-9-]+(\.[a-zA-Z0-9-]+)*(\.[a-zA-Z]{2,4})$/
+          ),
+        ]
       ),
       role: new FormControl(
         { value: null, disabled: this.recieveData !== null },

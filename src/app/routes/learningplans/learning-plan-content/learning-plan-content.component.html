@@ -7,7 +7,7 @@
             </h2>
             <div class="card-details">
                 <div class="active-detail">
-                    {{ learningPlan.status }}
+                    {{ utilitySVC.onGetFormattedLPStatus(learningPlan.status) }}
                 </div>
                 @if (learningPlan.duration !== null) {
                 <div class="detail">

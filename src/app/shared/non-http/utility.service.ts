@@ -40,4 +40,21 @@ export class UtilityService {
         return 'Article';
     }
   }
+
+  onGetFormattedLPStatus(status: string) {
+    switch (status) {
+      case 'DRAFT':
+        return 'Draft';
+      case 'PENDING_APPROVAL':
+        return 'Approval Pending';
+      case 'APPROVED':
+        return 'Active';
+      case 'PAUSED':
+        return 'Paused';
+      case 'COMPLETED':
+        return 'Completed';
+      default:
+        return 'Draft';
+    }
+  }
 }

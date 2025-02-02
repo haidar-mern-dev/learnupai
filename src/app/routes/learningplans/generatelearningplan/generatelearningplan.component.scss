@@ -8,7 +8,7 @@
     center bottom no-repeat;
   background-size: contain;
   .initial-prompt-holder {
-    width: 50%;
+    width: 80%;
     @include mixins.positioning(absolute, $top: 50%, $left: 50%);
     @include mixins.translate(-50%, -50%, 0);
     opacity: 1;
@@ -31,7 +31,8 @@
     }
     .prompt-field-holder {
       position: relative;
-      width: 100%;
+      width: 60%;
+      margin: auto;
       textarea {
         width: 100%;
         height: 120px;
@@ -319,8 +320,6 @@
                   opacity: 1;
                   transition: opacity 0.4s ease-in-out;
                 }
-              }
-              .radio {
               }
             }
             &.proceed {

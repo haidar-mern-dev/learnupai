@@ -1,6 +1,7 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, inject, Input, OnInit } from '@angular/core';
 import { MatMenuModule } from '@angular/material/menu';
 import { Router } from '@angular/router';
+import { UtilityService } from '../../non-http/utility.service';
 
 @Component({
   selector: 'app-learning-plan-card',
@@ -9,6 +10,8 @@ import { Router } from '@angular/router';
   styleUrl: './learning-plan-card.component.scss',
 })
 export class LearningPlanCardComponent implements OnInit {
+  public utilitySVC = inject(UtilityService);
+
   title!: string;
   status!: string;
   timePerWeek!: string;
