@@ -50,6 +50,8 @@ export class ExtractionComponent implements OnInit, OnDestroy {
   public sanitizedIframeUrl: SafeResourceUrl;
   public isBrowser = false;
   public twitterEmbedHTML: SafeHtml;
+  public approvalType = 'AUTO';
+  public isApproved = false;
 
   @HostListener('click', ['$event'])
   onClick(event: MouseEvent) {

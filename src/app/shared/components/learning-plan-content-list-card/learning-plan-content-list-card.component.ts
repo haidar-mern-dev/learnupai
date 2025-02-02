@@ -19,6 +19,8 @@ export class LearningPlanContentListCardComponent {
   @Input() dueDate: string = '';
   @Input() refId: string = '';
   @Output() delete = new EventEmitter<void>();
+  @Input() learningPlanDetails = null;
+  @Input() isApproved = false;
 
   isHovered = false;
 
@@ -32,6 +34,17 @@ export class LearningPlanContentListCardComponent {
       .replaceAll(' ', '-')
       .replace(/[^\w\-]/g, '');
     let receivedRefId = refId;
-    this.router.navigate([`/content/${receivedRefId}/${receivedTitle}`]);
+    console.log(this.isApproved);
+    console.log(this.learningPlanDetails.approvalType);
+    if (this.learningPlanDetails.approvalType === 'MANUAL') {
+      this.router.navigate([`/content/${receivedRefId}/${receivedTitle}`], {
+        queryParams: {
+          isApproved: this.isApproved,
+          approvalType: this.learningPlanDetails.approvalType,
+        },
+      });
+    } else {
+      this.router.navigate([`/content/${receivedRefId}/${receivedTitle}`]);
+    }
   }
 }

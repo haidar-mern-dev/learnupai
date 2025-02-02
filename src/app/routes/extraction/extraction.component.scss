@@ -11,7 +11,7 @@
     position: sticky;
     top: 0;
     .title {
-      width: 70%;
+      width: 60%;
       h1 {
         font-size: 2.4rem;
         font-weight: 600;
@@ -55,6 +55,27 @@
             font-size: 1.4rem;
             margin-right: 10px;
           }
+        }
+      }
+    }
+    .approve-reject-btns {
+      button {
+        height: 40px;
+        border: 1px solid rgba(230, 230, 230, 1);
+        background: #fff;
+        padding: 0 15px;
+        font-size: 1.4rem;
+        font-weight: 600;
+        @include mixins.border-radius(8px);
+        &.reject {
+          color: rgba(228, 91, 91, 1);
+          margin-right: 10px;
+        }
+        &.approve {
+          color: rgba(8, 61, 246, 1);
+        }
+        svg {
+          margin-right: 10px;
         }
       }
     }
