@@ -76,8 +76,8 @@
     }
   }
   .accordion-users-container {
-    width: 30%;
-    height: 60%;
+    width: 50%;
+    height: 70%;
     box-shadow: 0px 16px 32px 0px rgba(0, 0, 0, 0.1);
     box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.1);
     box-shadow: 0px 4px 8px 0px rgba(0, 0, 0, 0.1);
@@ -320,6 +320,8 @@
                   transition: opacity 0.4s ease-in-out;
                 }
               }
+              .radio {
+              }
             }
             &.proceed {
               padding: 0;
@@ -342,6 +344,21 @@
               svg {
                 opacity: 0;
                 transition: opacity 0.4s ease-in-out;
+              }
+            }
+            .radio {
+              @extend .check;
+              @include mixins.border-radius(10px);
+              &:before {
+                content: "";
+                display: block;
+                width: 10px;
+                height: 10px;
+                background: #fff;
+                @include mixins.border-radius(5px);
+              }
+              svg {
+                display: none;
               }
             }
             .label {

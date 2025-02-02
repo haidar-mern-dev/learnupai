@@ -15,8 +15,6 @@ export class UtilityService {
       this.organisationDetailsSubject = new BehaviorSubject<any>(
         JSON.parse(localStorage.getItem('organisationDetails'))
       );
-    }
-    if (isPlatformBrowser(this.platformId)) {
       this.organisationDetails = this.organisationDetailsSubject.asObservable();
     }
   }

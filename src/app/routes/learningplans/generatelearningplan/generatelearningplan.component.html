@@ -154,13 +154,16 @@
                     <ul class="options d-flex flex-wrap">
                         @for (option of chat.option; track $index) {
                         <li [ngClass]="{'active': option.isSelected}" (click)="onSelectOption(option, mainIndex)">
-                            <span class="check">
+                            <span class="check"
+                                [ngClass]="{'check': chat.inputType === 'checkbox', 'radio': chat.inputType === 'radio'}">
+                                @if (chat.inputType === 'checkbox') {
                                 <svg width="12" height="10" viewBox="0 0 12 10" fill="none"
                                     xmlns="http://www.w3.org/2000/svg">
                                     <path
                                         d="M0 5.38285L4.10933 9.50002L12 1.61714L10.8672 0.499969L4.10933 7.24996L1.11715 4.25781L0 5.38285Z"
                                         fill="white" />
                                 </svg>
+                                }
                             </span>
                             <span class="label">{{ option.value |capitalize }}</span>
                         </li>
@@ -212,9 +215,11 @@
                                 <div class="title-meta">
                                     <h2>{{ createLearningPlanPayload.title }}</h2>
                                     <ul class="d-flex">
-                                        <li>{{ createLearningPlanPayload.userIds.length }} Users</li>
+                                        <li>{{ createLearningPlanPayload.userIds.length }}
+                                            User{{createLearningPlanPayload.userIds.length > 1 ? 's' : ''}}</li>
                                         @if (createLearningPlanPayload.frequency !== null) {
-                                        <li>{{ createLearningPlanPayload.frequency }} 4 hours</li>
+                                        <li>{{ createLearningPlanPayload.frequency }} {{
+                                            createLearningPlanPayload.duration }}</li>
                                         }
                                     </ul>
                                 </div>

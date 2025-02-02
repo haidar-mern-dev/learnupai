@@ -158,13 +158,10 @@ export class GeneratelearningplanComponent implements OnInit {
       this.userTokenSVC.currentUser.subscribe((x) => {
         this.currentUser = x;
       });
-      this.utilitySVC.organisationDetails.subscribe({
-        next: (org) => {
-          this.organisationDetails = org;
-          this.getTeamMembersPayload.organizationId =
-            this.organisationDetails.id;
-        },
-      });
+      this.organisationDetails = JSON.parse(
+        localStorage.getItem('organisationDetails')
+      );
+      this.getTeamMembersPayload.organizationId = this.organisationDetails.id;
       if (this.currentUser.payload.user.role !== 'SUPER_ADMIN') {
         this.onGetOrgHierarchy();
       } else {
@@ -230,7 +227,7 @@ export class GeneratelearningplanComponent implements OnInit {
     setTimeout(() => {
       const lastMessageElement = this.chatElement.last.nativeElement;
       lastMessageElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, 1000);
+    }, 200);
   }
 
   onSelectOption(option: any, mainIndex: number) {
