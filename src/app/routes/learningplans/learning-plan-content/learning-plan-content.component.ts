@@ -13,6 +13,7 @@ import { FirebaseService } from '../../../shared/http/firebase.service';
 import { UserInfo } from '../../../shared/models/userinfo';
 import { UsertokenService } from '../../../shared/http/usertoken.service';
 import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
+import { UtilityService } from '../../../shared/non-http/utility.service';
 
 @Component({
   selector: 'app-learning-plan-content',
@@ -26,6 +27,7 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
   private activatedRoute = inject(ActivatedRoute);
   private firebaseSVC = inject(FirebaseService);
   private userTokenSVC = inject(UsertokenService);
+  public utilitySVC = inject(UtilityService);
 
   public learningPlanId = null;
   public learningPlan = null;

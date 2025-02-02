@@ -1,7 +1,7 @@
 <div class="card" (click)="redirectTo($event)">
   <div class="learning-card-header">
     <h3>{{ title }}</h3>
-
+    <!-- @if (currentUser && currentUser.payload.user.role !== 'EMPLOYEE') {
     <button [matMenuTriggerFor]="learningCarmenu" class="menu-button">
       <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg"
         class="menu-button-svg">
@@ -22,6 +22,7 @@
       <div mat-menu-item class="menu-item">Pause</div>
       <div mat-menu-item class="menu-item">Add employees</div>
     </mat-menu>
+    } -->
     <!-- <div class="status">
         <span class="status-icon"></span>
         <span class="status-text">{{ status }}</span>
@@ -29,7 +30,7 @@
   </div>
   <div class="card-details">
     <div class="active-detail">
-      {{ status }}
+      {{ utilitySVC.onGetFormattedLPStatus(status) }}
     </div>
     @if (timePerWeek) {
     <div class="detail">
@@ -50,8 +51,7 @@
           d="M11.6667 10.7083C11.6667 12.1578 11.6667 13.3333 7.00004 13.3333C2.33337 13.3333 2.33337 12.1578 2.33337 10.7083C2.33337 9.25867 4.42287 8.08325 7.00004 8.08325C9.57721 8.08325 11.6667 9.25867 11.6667 10.7083Z"
           fill="#4F5B64" />
       </svg>
-
-      <span>{{ userCount }} users</span>
+      <span>{{ userCount }} user{{ userCount > 1 ? 's' : '' }}</span>
     </div>
   </div>
   <!-- <div class="learning-card-footer">

@@ -68,6 +68,6 @@ export class TeamslistComponent implements OnInit {
 
   onNavigateToLPGeneration(teamid: string) {
     localStorage.setItem('selectedTeamIdForLPGenerationForAdmins', teamid);
-    this.router.navigate(['/learning-plans/generate']);
+    this.router.navigate(['/learning-plans/list']);
   }
 }

@@ -36,6 +36,7 @@ export class LearningplanslistComponent implements OnInit {
   };
   public currentUser: UserInfo;
   public isLearningPlanListingLoading = true;
+  public organisationDetails = null;
 
   constructor(private router: Router) {}
 
@@ -45,6 +46,9 @@ export class LearningplanslistComponent implements OnInit {
         this.currentUser = x;
         this.onGetOrgHierarchy();
       });
+      this.organisationDetails = JSON.parse(
+        localStorage.getItem('organisationDetails')
+      );
     }
   }
 
@@ -89,6 +93,12 @@ export class LearningplanslistComponent implements OnInit {
   onGetLearningPlans() {
     this.isLearningPlanListingLoading = true;
     let payload = this.learningPlanListPayload;
+    if (
+      this.currentUser.payload.user.role === 'SUPER_ADMIN' ||
+      this.currentUser.payload.user.role === 'ACCOUNT_OWNER'
+    ) {
+      payload['organizationId'] = this.organisationDetails.id;
+    }
     this.learningSVC.onGetLearningPlans(payload).subscribe({
       next: (res) => {
         this.filteredLearningPlans = res['payload'];

@@ -15,8 +15,6 @@ export class UtilityService {
       this.organisationDetailsSubject = new BehaviorSubject<any>(
         JSON.parse(localStorage.getItem('organisationDetails'))
       );
-    }
-    if (isPlatformBrowser(this.platformId)) {
       this.organisationDetails = this.organisationDetailsSubject.asObservable();
     }
   }
@@ -40,6 +38,23 @@ export class UtilityService {
         return 'Twitter Thread';
       default:
         return 'Article';
+    }
+  }
+
+  onGetFormattedLPStatus(status: string) {
+    switch (status) {
+      case 'DRAFT':
+        return 'Processing';
+      case 'PENDING_APPROVAL':
+        return 'Approval Pending';
+      case 'APPROVED':
+        return 'Active';
+      case 'PAUSED':
+        return 'Paused';
+      case 'COMPLETED':
+        return 'Completed';
+      default:
+        return 'Draft';
     }
   }
 }

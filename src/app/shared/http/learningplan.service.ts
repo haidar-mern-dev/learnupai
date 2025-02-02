@@ -22,6 +22,6 @@ export class LearningplanService {
   }
 
   onGetLearningPlanDetails(learningPlanId: string) {
-    return this.httpClient.get(`/api/learning-plan/id/${learningPlanId}`);
+    return this.httpClient.get(`api/learning-plan/id/${learningPlanId}`);
   }
 }

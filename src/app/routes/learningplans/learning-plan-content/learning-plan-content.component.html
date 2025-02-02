@@ -7,7 +7,7 @@
             </h2>
             <div class="card-details">
                 <div class="active-detail">
-                    {{ learningPlan.status }}
+                    {{ utilitySVC.onGetFormattedLPStatus(learningPlan.status) }}
                 </div>
                 @if (learningPlan.duration !== null) {
                 <div class="detail">
@@ -19,7 +19,7 @@
                     <span>{{ learningPlan.duration }} / {{learningPlan.frequency}}</span>
                 </div>
                 }
-                @if (learningPlan?.userCount) {
+                @if (learningPlan?.userCount && currentUser.payload.user.role !== 'EMPLOYEE') {
                 <div class="detail">
                     <svg width="14" height="15" viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path
@@ -47,6 +47,7 @@
                 }
             </div>
         </div>
+        @if (currentUser.payload.user.role !== 'EMPLOYEE') {
         <div class="button-wrapper">
             <button class="users-button">
                 <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -82,6 +83,7 @@
 
             </button>
         </div>
+        }
     </div>
     }
     <div class="list-container">

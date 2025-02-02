@@ -50,7 +50,7 @@ export class GeneratelearningplanComponent implements OnInit {
       dataType: 'title',
     },
     {
-      text: 'Do you want this content immediately or an ongoing Learning Plan?',
+      text: 'Do you want this content generated immediately or on an ongoing basis?',
       inputType: 'radio',
       options: [
         { value: 'IMMEDIATE', isSelected: false },
@@ -97,9 +97,9 @@ export class GeneratelearningplanComponent implements OnInit {
       text: 'What content types do you want the Learning Plan to consist of?',
       inputType: 'checkbox',
       options: [
-        { value: 'ARTICLE', isSelected: false },
-        { value: 'PDF', isSelected: false },
-        { value: 'VIDEO', isSelected: false },
+        { value: 'ARTICLE', isSelected: true },
+        { value: 'PDF', isSelected: true },
+        { value: 'VIDEO', isSelected: true },
       ],
       dataType: 'contentKind',
     },
@@ -158,13 +158,10 @@ export class GeneratelearningplanComponent implements OnInit {
       this.userTokenSVC.currentUser.subscribe((x) => {
         this.currentUser = x;
       });
-      this.utilitySVC.organisationDetails.subscribe({
-        next: (org) => {
-          this.organisationDetails = org;
-          this.getTeamMembersPayload.organizationId =
-            this.organisationDetails.id;
-        },
-      });
+      this.organisationDetails = JSON.parse(
+        localStorage.getItem('organisationDetails')
+      );
+      this.getTeamMembersPayload.organizationId = this.organisationDetails.id;
       if (this.currentUser.payload.user.role !== 'SUPER_ADMIN') {
         this.onGetOrgHierarchy();
       } else {
@@ -193,10 +190,12 @@ export class GeneratelearningplanComponent implements OnInit {
       message: this.predefinedQuestions[this.botMessageIndex].text,
       option: this.predefinedQuestions[this.botMessageIndex].options,
       dataType: this.predefinedQuestions[this.botMessageIndex].dataType,
+      inputType: this.predefinedQuestions[this.botMessageIndex].inputType,
     });
     this.isBotOptionsAvailable =
       this.predefinedQuestions[this.botMessageIndex].options.length > 1;
     this.botMessageIndex++;
+    this.scrollToLatestMessage();
   }
 
   onUserSendResponse() {
@@ -205,8 +204,8 @@ export class GeneratelearningplanComponent implements OnInit {
         type: 'user',
         message: this.chatForm.get('message')?.value,
         option: this.predefinedQuestions[this.botMessageIndex].options,
+        inputType: this.predefinedQuestions[this.botMessageIndex].inputType,
       });
-      console.log(this.botMessageIndex);
       switch (this.botMessageIndex) {
         case 1:
           this.createLearningPlanPayload.title =
@@ -228,10 +227,20 @@ export class GeneratelearningplanComponent implements OnInit {
     setTimeout(() => {
       const lastMessageElement = this.chatElement.last.nativeElement;
       lastMessageElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, 1000);
+    }, 200);
   }
 
   onSelectOption(option: any, mainIndex: number) {
+    let isOptionAlreadySelected =
+      this.chatHistory[mainIndex].option.filter(
+        (data) => data.isSelected === true
+      ).length > 0;
+    if (
+      isOptionAlreadySelected &&
+      this.chatHistory[mainIndex].inputType === 'radio'
+    ) {
+      return;
+    }
     if (this.availableFrequencies.includes(option.value)) {
       option.isSelected = true;
       this.botMessageIndex = 3;
@@ -259,6 +268,7 @@ export class GeneratelearningplanComponent implements OnInit {
       this.chatHistory.push({
         type: 'user',
         message: option.value,
+        inputType: this.predefinedQuestions[this.botMessageIndex].inputType,
         // option: this.predefinedQuestions[this.botMessageIndex].options,
       });
       this.createLearningPlanPayload.frequency = option.value;
@@ -274,7 +284,9 @@ export class GeneratelearningplanComponent implements OnInit {
             option.isSelected = true;
             this.chatHistory.push({
               type: 'user',
-              message: option.value,
+              message: 'Immediate',
+              inputType:
+                this.predefinedQuestions[this.botMessageIndex].inputType,
               // option: this.predefinedQuestions[this.botMessageIndex].options,
             });
             this.onSendBotMessage();
@@ -287,7 +299,9 @@ export class GeneratelearningplanComponent implements OnInit {
             option.isSelected = true;
             this.chatHistory.push({
               type: 'user',
-              message: option.value,
+              message: 'Ongoing',
+              inputType:
+                this.predefinedQuestions[this.botMessageIndex].inputType,
               // option: this.predefinedQuestions[this.botMessageIndex].options,
             });
             this.onSendBotMessage();
@@ -306,6 +320,8 @@ export class GeneratelearningplanComponent implements OnInit {
             this.chatHistory.push({
               type: 'user',
               message: option.value,
+              inputType:
+                this.predefinedQuestions[this.botMessageIndex].inputType,
               // option: this.predefinedQuestions[this.botMessageIndex].options,
             });
             this.onSendBotMessage();
@@ -339,6 +355,13 @@ export class GeneratelearningplanComponent implements OnInit {
       message: 'Proceed',
     });
     this.onSendBotMessage();
+  }
+
+  onCheckCanProceed(mainIndex: number) {
+    return (
+      this.chatHistory[mainIndex].option.filter((item) => item.isSelected)
+        .length === 0
+    );
   }
 
   onGetOrgHierarchy() {

@@ -8,7 +8,7 @@
     center bottom no-repeat;
   background-size: contain;
   .initial-prompt-holder {
-    width: 50%;
+    width: 80%;
     @include mixins.positioning(absolute, $top: 50%, $left: 50%);
     @include mixins.translate(-50%, -50%, 0);
     opacity: 1;
@@ -31,7 +31,8 @@
     }
     .prompt-field-holder {
       position: relative;
-      width: 100%;
+      width: 60%;
+      margin: auto;
       textarea {
         width: 100%;
         height: 120px;
@@ -76,8 +77,8 @@
     }
   }
   .accordion-users-container {
-    width: 30%;
-    height: 60%;
+    width: 50%;
+    height: 70%;
     box-shadow: 0px 16px 32px 0px rgba(0, 0, 0, 0.1);
     box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.1);
     box-shadow: 0px 4px 8px 0px rgba(0, 0, 0, 0.1);
@@ -234,6 +235,7 @@
         .message-holder {
           width: 100%;
           display: flex;
+          padding: 5px;
           .icon {
             width: 36px;
             height: 36px;
@@ -245,6 +247,9 @@
             @include mixins.border-radius(8px);
             margin-right: 10px;
             margin-top: 14px;
+            svg {
+              width: 20px;
+            }
           }
           .message {
             max-width: calc(100% - 46px);
@@ -342,6 +347,21 @@
               svg {
                 opacity: 0;
                 transition: opacity 0.4s ease-in-out;
+              }
+            }
+            .radio {
+              @extend .check;
+              @include mixins.border-radius(10px);
+              &:before {
+                content: "";
+                display: block;
+                width: 10px;
+                height: 10px;
+                background: #fff;
+                @include mixins.border-radius(5px);
+              }
+              svg {
+                display: none;
               }
             }
             .label {
