@@ -7,7 +7,12 @@ import {
   PLATFORM_ID,
 } from '@angular/core';
 import { ContentService } from '../../shared/http/content.service';
-import { DatePipe, isPlatformBrowser, NgClass } from '@angular/common';
+import {
+  DatePipe,
+  isPlatformBrowser,
+  Location,
+  NgClass,
+} from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
 import { UtilityService } from '../../shared/non-http/utility.service';
 import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
@@ -20,6 +25,7 @@ import {
   SafeResourceUrl,
 } from '@angular/platform-browser';
 import { OpenlinkinnewtabDirective } from '../../shared/directives/openlinkinnewtab.directive';
+import { LearningplanService } from '../../shared/http/learningplan.service';
 
 @Component({
   selector: 'app-extraction',
@@ -41,6 +47,8 @@ export class ExtractionComponent implements OnInit, OnDestroy {
   public currentUser: UserInfo;
   private userTokenSVC = inject(UsertokenService);
   private sanitizer = inject(DomSanitizer);
+  private learningPlanSVC = inject(LearningplanService);
+  private location = inject(Location);
 
   public referenceId = null;
   public receivedContent = null;
@@ -52,6 +60,7 @@ export class ExtractionComponent implements OnInit, OnDestroy {
   public twitterEmbedHTML: SafeHtml;
   public approvalType = 'AUTO';
   public isApproved = false;
+  public learningPlanId = null;
 
   @HostListener('click', ['$event'])
   onClick(event: MouseEvent) {
@@ -69,7 +78,13 @@ export class ExtractionComponent implements OnInit, OnDestroy {
       });
       this.activatedRoute.params.subscribe((params) => {
         this.referenceId = params['id'];
+        this.learningPlanId = params['lpId'];
         this.onGetExtractedContent(this.referenceId);
+      });
+      this.activatedRoute.queryParams.subscribe((queryParams) => {
+        this.learningPlanId = queryParams['lpId'];
+        this.approvalType = queryParams['approvalType'];
+        this.isApproved = JSON.parse(queryParams['isApproved']);
       });
     }
   }
@@ -162,6 +177,19 @@ export class ExtractionComponent implements OnInit, OnDestroy {
     script.src = 'https://platform.twitter.com/widgets.js';
     script.async = true;
     document.body.appendChild(script);
+  }
+
+  onApproveRejectLearningPlanContent(type: boolean) {
+    let payload = {
+      learningPlanId: this.learningPlanId,
+      contentId: this.receivedContent['id'],
+      isApproved: type,
+    };
+    this.learningPlanSVC.onApproveRejectLearningPlanContent(payload).subscribe({
+      next: (res) => {
+        this.location.back();
+      },
+    });
   }
 
   ngOnDestroy(): void {

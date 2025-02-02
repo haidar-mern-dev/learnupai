@@ -41,6 +41,7 @@ export class LearningPlanContentListCardComponent {
         queryParams: {
           isApproved: this.isApproved,
           approvalType: this.learningPlanDetails.approvalType,
+          lpId: this.learningPlanDetails.id,
         },
       });
     } else {

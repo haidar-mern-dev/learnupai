@@ -24,4 +24,8 @@ export class LearningplanService {
   onGetLearningPlanDetails(learningPlanId: string) {
     return this.httpClient.get(`api/learning-plan/id/${learningPlanId}`);
   }
+
+  onApproveRejectLearningPlanContent(payload: object) {
+    return this.httpClient.patch('/api/learning-plan/content/approve', payload);
+  }
 }
