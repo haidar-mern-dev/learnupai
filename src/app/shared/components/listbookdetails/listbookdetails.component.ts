@@ -1,33 +1,92 @@
 import { isPlatformBrowser, DatePipe, CommonModule } from '@angular/common';
-import { ChangeDetectorRef, Component, ElementRef, HostListener, Inject, PLATFORM_ID, Renderer2, ViewChild } from '@angular/core';
+import {
+  ChangeDetectorRef,
+  Component,
+  ElementRef,
+  HostListener,
+  Inject,
+  PLATFORM_ID,
+  Renderer2,
+  ViewChild,
+} from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { HighlightService } from '../../services/highlight.service';
 import {
   CdkDragDrop,
   moveItemInArray,
   CdkDrag,
-  CdkDropList
+  CdkDropList,
+  DragDropModule,
+  CdkDragStart,
 } from '@angular/cdk/drag-drop';
 
 @Component({
   selector: 'app-listbookdetails',
-  imports: [DatePipe, CommonModule],
+  imports: [DatePipe, CommonModule, DragDropModule],
   templateUrl: './listbookdetails.component.html',
-  styleUrl: './listbookdetails.component.scss'
+  styleUrl: './listbookdetails.component.scss',
 })
 export class ListbookdetailsComponent {
   public notebookDetailsData = null;
+  public notebookDetailsData1: any = {
+    name: 'My Notebook',
+    createdAt: new Date().toISOString(),
+    notes: [
+      {
+        item_id: 'note1',
+        item_type: 'scribble',
+        tag: 'p',
+        main: 'This is the first note.',
+        style: '',
+        comments: ['Great point!', 'Need more details.'],
+      },
+      {
+        item_id: 'note2',
+        item_type: 'scribble',
+        tag: 'h2',
+        main: 'Important Heading',
+        style: 'font-weight: bold;',
+        comments: ['Looks good!', 'Maybe change the font size.'],
+      },
+      {
+        item_id: 'note3',
+        item_type: 'scribble',
+        tag: 'ul',
+        main: 'Item 1\nItem 2\nItem 3',
+        style: '',
+        comments: ['Consider adding more items.', 'Nice formatting.'],
+      },
+      {
+        item_id: 'note4',
+        item_type: 'scribble',
+        tag: 'ol',
+        main: 'Step 1\nStep 2\nStep 3',
+        style: '',
+        comments: ['Make Step 2 clearer.', 'Good structure!'],
+      },
+      {
+        item_id: 'note5',
+        item_type: 'highlight',
+        tag: 'p',
+        main: 'Random paragraph text goes here.',
+        style: '',
+        comments: ['I like this!', 'Maybe rephrase the second sentence.'],
+      },
+    ],
+  };
   public notebookId = null;
   tooltipVisible = false;
   tooltipPosition = {
-    x:0, y:0
+    x: 0,
+    y: 0,
   };
-  isTooltipPositionSet
+  isTooltipPositionSet;
   currentHighlightColor;
-  colorPickerVisible
+  colorPickerVisible;
   colorPickerPosition = {
-    x:0, y:0
-  }
+    x: 0,
+    y: 0,
+  };
   currentSelectedNote;
   isColorPickerPositionSet;
   colors: string[] = [
@@ -51,8 +110,8 @@ export class ListbookdetailsComponent {
     '#E5EBFF',
     '#FFFFFF',
   ];
-  commentTooltipVisible
-  commentTooltipPosition = {x:0,y:0}
+  commentTooltipVisible;
+  commentTooltipPosition = { x: 0, y: 0 };
   commentText;
   commentBottomVisible;
   noteColor: string = '#fff';
@@ -73,34 +132,38 @@ export class ListbookdetailsComponent {
 
   @HostListener('click', ['$event'])
   onClick(event: any) {
-    if(this.tooltipVisible && !(
-      event.target?.classList.contains('notebook-tool') ||
-      event.target?.classList.contains('material-icons') ||
-      event.target?.classList.contains('color-display') ||
-      event.target?.classList.contains('tooltip') ||
-      event.target?.classList.contains('color-picker') ||
-      event.target?.classList.contains('color-picker-option') ||
-      event.target?.classList.contains('color-option') ||
-      event.target?.classList.contains('add-notes') ||
-      event.target?.classList.contains('comment-tooltip') ||
-      event.target?.classList.contains('cancel-button') ||
-      event.target?.classList.contains('comment-textarea') ||
-      event.target?.classList.contains('add_notes')
-  )){
+    if (
+      this.tooltipVisible &&
+      !(
+        event.target?.classList.contains('notebook-tool') ||
+        event.target?.classList.contains('material-icons') ||
+        event.target?.classList.contains('color-display') ||
+        event.target?.classList.contains('tooltip') ||
+        event.target?.classList.contains('color-picker') ||
+        event.target?.classList.contains('color-picker-option') ||
+        event.target?.classList.contains('color-option') ||
+        event.target?.classList.contains('add-notes') ||
+        event.target?.classList.contains('comment-tooltip') ||
+        event.target?.classList.contains('cancel-button') ||
+        event.target?.classList.contains('comment-textarea') ||
+        event.target?.classList.contains('add_notes')
+      )
+    ) {
       this.tooltipVisible = false;
       this.colorPickerVisible = false;
     }
   }
   @HostListener('window:scroll', [])
   onWindowScroll() {
-    this.hideTooltipAll()
+    this.hideTooltipAll();
   }
 
   constructor(
     // private  contentSVC: ContentService,
     @Inject(PLATFORM_ID) private platformId: Object,
     private activatedRoute: ActivatedRoute,
-    private el: ElementRef, private renderer: Renderer2,
+    private el: ElementRef,
+    private renderer: Renderer2,
     private highlightSVC: HighlightService,
     private cdr: ChangeDetectorRef,
     private router: Router,
@@ -115,13 +178,44 @@ export class ListbookdetailsComponent {
     }
   }
 
+  onDragStart(event: any, note: any) {
+    console.log('sdhdgg')
+    // Get the root element of the dragged item
+    const dragElement = event.source.getRootElement();
+    // Modify the dragged element preview
+    dragElement.innerHTML = note.main; // Set the content of the dragged element
+    // Optionally style the drag preview element
+    dragElement.style.backgroundColor = 'transparent';
+    dragElement.style.border = 'none';
+    dragElement.style.padding = '0';
+    dragElement.style.fontSize = '16px';
+    dragElement.style.color = '#000';
+  }
+
+  onDragMoved(event: any) {
+    // Here you can handle any logic during the drag move
+    // This is optional based on your requirements
+  }
+
+  onDragEnded(event: any) {
+    // Here you can handle any logic after the drag has ended
+    // This can include resetting any changes made during drag start
+  }
+
   enableInput(noteIndex: number, subIndex: number): void {
     this.isInputEnabled[noteIndex][subIndex] = true;
     this.cdr.detectChanges();
   }
 
-  updateNoteValue(noteIndex: number, subIndex: number, updatedValue: string): void {
-    if (this.notebookDetailsData?.notes[noteIndex].sub[subIndex].note === updatedValue) {
+  updateNoteValue(
+    noteIndex: number,
+    subIndex: number,
+    updatedValue: string
+  ): void {
+    if (
+      this.notebookDetailsData?.notes[noteIndex].sub[subIndex].note ===
+      updatedValue
+    ) {
       this.isInputEnabled[noteIndex][subIndex] = false;
       return;
     } else {
@@ -133,10 +227,11 @@ export class ListbookdetailsComponent {
         comment_id: this.currentSelectedNote.sub[subIndex].id,
       };
       this.highlightSVC.addComment(payload).subscribe((res) => {
-        this.notebookDetailsData.notes[noteIndex].sub[subIndex].main = updatedValue;
+        this.notebookDetailsData.notes[noteIndex].sub[subIndex].main =
+          updatedValue;
         this.isInputEnabled[noteIndex][subIndex] = false;
         this.cdr.detectChanges();
-      })
+      });
     }
   }
 
@@ -173,7 +268,9 @@ export class ListbookdetailsComponent {
 
   isValidUrl(text: string): boolean {
     const urlPattern = new RegExp(
-      '^(https?:\\/\\/)?([-a-zA-Z0-9@:%._\\+~#=]{1,256}\\.[a-zA-Z0-9()]{1,6})\\b([-a-zA-Z0-9()@:%_\\+.~#?&/=]*)$', 'i');
+      '^(https?:\\/\\/)?([-a-zA-Z0-9@:%._\\+~#=]{1,256}\\.[a-zA-Z0-9()]{1,6})\\b([-a-zA-Z0-9()@:%_\\+.~#?&/=]*)$',
+      'i'
+    );
     return urlPattern.test(text);
   }
 
@@ -202,7 +299,10 @@ export class ListbookdetailsComponent {
     const target = event.target as HTMLElement;
 
     // Check if the clicked element is outside the menu
-    if (!target.closest('.context-menu') && !target.closest('[cdkDragHandle]')) {
+    if (
+      !target.closest('.context-menu') &&
+      !target.closest('[cdkDragHandle]')
+    ) {
       this.isMenuOpen = null; // Close the menu
       this.hoveredOption = null;
     }
@@ -210,40 +310,77 @@ export class ListbookdetailsComponent {
 
   updateNote(item_id, text, note) {
     this.noteText = text;
-    this.notebookId = item_id
+    this.notebookId = item_id;
     // this.save();
     const payload = {
       id: item_id,
       text: text,
       notebook_id: this.notebookId,
       style: {
-        'background-color': note.style
+        'background-color': note.style,
       },
       scribble_type: 'TEXT',
+    };
+  }
+
+  handleKeydown(event: KeyboardEvent, note: any) {
+    if (event.key === 'Enter') {
+      event.preventDefault(); // Stop the default Enter behavior
+      const selection = window.getSelection();
+      const range = selection?.getRangeAt(0);
+      // Check if the cursor is at the end of the text
+      if (range && range.endOffset === note.main.length) {
+        this.createNewNote(event, note.item_id); // Function to create a new note
+      }
     }
   }
 
-  handleKeydown(event: KeyboardEvent, note: any): void {
-    console.log('asdasdfaf')
-    if (event.key === 'Enter') {
-      if (!event.shiftKey) {
-        event.preventDefault();
-        const noteIndex = this.notebookDetailsData.notes.indexOf(note);
-        const newNote = {
-          item_id: Date.now().toString(),
-          main: '',
-          tag: 'p',
-          style: ''
-        };
-        this.notebookDetailsData.notes.splice(noteIndex + 1, 0, newNote);
-        setTimeout(() => {
-          const newNoteElement = document.getElementById(newNote.item_id);
-          if (newNoteElement) {
-            newNoteElement.focus();
+  createNewNote(event: KeyboardEvent,currentNoteId: string) {
+    // Find index of the current note
+    event.preventDefault();
+    const currentIndex = this.notebookDetailsData.notes.findIndex(
+      (note) => note.item_id === currentNoteId
+    );
+
+    if (currentIndex !== -1) {
+      // Create a new blank note object
+      const newNote = {
+        item_id: this.generateUniqueId(), // Function to generate a unique ID
+        item_type: 'scribble',
+        tag: 'p', // Default to paragraph
+        main: 'Type here to save...', // Empty content
+        style: '',
+        comments: [], // Empty comments array
+      };
+
+      // Insert the new note after the current note
+      this.notebookDetailsData.notes.splice(currentIndex + 1, 0, newNote);
+
+      // Delay focus to allow Angular to update the DOM
+      setTimeout(() => {
+        const newNoteElements = document.querySelectorAll(
+          '.highlight-content .cdk-drag-disabled'
+        );
+        const newNoteElement = newNoteElements[currentIndex + 1] as HTMLElement; // Cast to HTMLElement
+        if (newNoteElement) {
+          newNoteElement.focus();
+          const range = document.createRange();
+        const selection = window.getSelection();
+        range.selectNodeContents(newNoteElement);
+        selection?.removeAllRanges();
+        selection?.addRange(range);
+        newNoteElement.addEventListener('keydown', (e: KeyboardEvent) => {
+          if (e.key === 'Enter') {
+            this.createNewNote(e, newNote.item_id);
           }
-        }, 0);
-      }
+        });
+        }
+      }, 0);
     }
+  }
+
+  generateUniqueId(): string {
+    return 'note-' + Math.random().toString(36).substr(2, 9);
   }
 
   addNote(content: string): void {
@@ -252,7 +389,7 @@ export class ListbookdetailsComponent {
         item_id: Date.now().toString(), // Unique ID
         main: content,
         style: '',
-        tag: 'p' // Default to paragraph
+        tag: 'p', // Default to paragraph
       };
       this.notebookDetailsData.notes.push(newNote);
     }
@@ -260,7 +397,10 @@ export class ListbookdetailsComponent {
 
   goTo() {
     const currentDomain = window.location.origin;
-    if (this.currentSelectedNote.isLink && this.currentSelectedNote.link.startsWith(currentDomain)) {
+    if (
+      this.currentSelectedNote.isLink &&
+      this.currentSelectedNote.link.startsWith(currentDomain)
+    ) {
       const path = this.currentSelectedNote.link.replace(currentDomain, '');
       this.router.navigate([path]);
     } else if (this.currentSelectedNote.isLink) {
@@ -273,16 +413,19 @@ export class ListbookdetailsComponent {
       const payload = {
         id: this.currentSelectedNote?.item_id,
         text: this.currentSelectedNote.main,
-          notebook_id: this.notebookId,
+        notebook_id: this.notebookId,
         style: {
-          'background-color': color
+          'background-color': color,
         },
-        scribble_type: this.currentSelectedNote?.scribble_type === 'CONTENT' ? 'CONTENT' : 'TEXT'
-      }
+        scribble_type:
+          this.currentSelectedNote?.scribble_type === 'CONTENT'
+            ? 'CONTENT'
+            : 'TEXT',
+      };
       if (this.currentSelectedNote?.scribble_type === 'CONTENT') {
         payload['artifact'] = {
-          content_id: this.currentSelectedNote?.artifact?.content_id
-        }
+          content_id: this.currentSelectedNote?.artifact?.content_id,
+        };
       }
       // this.contentSVC.saveScribble(payload).subscribe(res => {
       //   const noteIndex = this.notebookDetailsData.notes.findIndex(note => note.item_id === this.currentSelectedNote['item_id']);
@@ -298,13 +441,17 @@ export class ListbookdetailsComponent {
         unique_id: this.currentSelectedNote['item_id'],
         content_id: this.currentSelectedNote['content_id'],
         style: {
-          "background-color": color
-        }
-      }
-      this.highlightSVC.changeHighlightColor(payload).subscribe(res => {
-        const noteIndex = this.notebookDetailsData.notes.findIndex(note => note.item_id === this.currentSelectedNote['item_id']);
+          'background-color': color,
+        },
+      };
+      this.highlightSVC.changeHighlightColor(payload).subscribe((res) => {
+        const noteIndex = this.notebookDetailsData.notes.findIndex(
+          (note) => note.item_id === this.currentSelectedNote['item_id']
+        );
         if (noteIndex !== -1) {
-          this.notebookDetailsData.notes[noteIndex].style = { 'background-color': color };
+          this.notebookDetailsData.notes[noteIndex].style = {
+            'background-color': color,
+          };
         }
         this.currentHighlightColor = color;
         this.currentNoteColor = color;
@@ -322,15 +469,19 @@ export class ListbookdetailsComponent {
     }
     const tooltipElem = this.el.nativeElement.querySelector('.notebook-tool');
     if (tooltipElem) {
-      this.notebookDetailsData
+      this.notebookDetailsData;
       this.currentSelectedNote = note;
       this.tooltipVisible = true;
       const targetElem = event.target as HTMLElement;
       const targetRect = targetElem.getBoundingClientRect();
       const tooltipRect = tooltipElem.getBoundingClientRect();
       this.tooltipPosition = {
-        x: window.scrollX + targetRect.left + (targetRect.width - tooltipRect.width) / 2 + 200,
-        y: window.scrollY + targetRect.top - tooltipRect.height + 30
+        x:
+          window.scrollX +
+          targetRect.left +
+          (targetRect.width - tooltipRect.width) / 2 +
+          200,
+        y: window.scrollY + targetRect.top - tooltipRect.height + 30,
       };
       this.currentNoteColor = note.style['background-color'];
       this.currentHighlightColor = note.style['background-color'];
@@ -340,21 +491,25 @@ export class ListbookdetailsComponent {
   showCommentTooltilVisible() {
     const tooltipElem = this.el.nativeElement.querySelector('.notebook-tool');
     if (tooltipElem) {
-      if(this.colorPickerVisible) this.colorPickerVisible = false;
+      if (this.colorPickerVisible) this.colorPickerVisible = false;
       this.commentTooltipVisible = true;
       const targetElem = event.target as HTMLElement;
       const targetRect = targetElem.getBoundingClientRect();
       const tooltipRect = tooltipElem.getBoundingClientRect();
       this.commentTooltipPosition = {
-        x: window.scrollX + targetRect.left + (targetRect.width - tooltipRect.width) / 2 + 190,
-        y: window.scrollY + targetRect.top - tooltipRect.height + 125
+        x:
+          window.scrollX +
+          targetRect.left +
+          (targetRect.width - tooltipRect.width) / 2 +
+          190,
+        y: window.scrollY + targetRect.top - tooltipRect.height + 125,
       };
     }
   }
 
   editNoteAtIndex(index: number): void {
     this.currentEditNoteIndex = index;
-    this.noteText = this.currentSelectedNote?.main
+    this.noteText = this.currentSelectedNote?.main;
     setTimeout(() => {
       this.editInput?.nativeElement.focus();
     }, 0);
@@ -375,18 +530,20 @@ export class ListbookdetailsComponent {
       comment: this.commentText,
       comment_id: this.currentSelectedNote?.id || null,
     };
-    this.highlightSVC.addComment(payload).subscribe(res => {
-      this.notebookDetailsData
-      const data = res['payload']
-      const noteIndex = this.notebookDetailsData.notes.findIndex(note => note.item_id === this.currentSelectedNote['item_id']);
-        if (noteIndex !== -1) {
-          const length = data.notes.length - 1;
-          const push = {
-            created_at: data.notes[length].commented_at,
-            note: data.notes[length].comment
-          };
-          this.notebookDetailsData.notes[noteIndex].sub.push(push);
-        }
+    this.highlightSVC.addComment(payload).subscribe((res) => {
+      this.notebookDetailsData;
+      const data = res['payload'];
+      const noteIndex = this.notebookDetailsData.notes.findIndex(
+        (note) => note.item_id === this.currentSelectedNote['item_id']
+      );
+      if (noteIndex !== -1) {
+        const length = data.notes.length - 1;
+        const push = {
+          created_at: data.notes[length].commented_at,
+          note: data.notes[length].comment,
+        };
+        this.notebookDetailsData.notes[noteIndex].sub.push(push);
+      }
       this.commentTooltipVisible = false;
       this.commentText = '';
     });
@@ -407,7 +564,6 @@ export class ListbookdetailsComponent {
     this.dropdownOpen = false;
   }
 
-
   cancel() {
     this.commentBottomVisible = false;
   }
@@ -418,49 +574,49 @@ export class ListbookdetailsComponent {
       text: this.noteText,
       notebook_id: this.notebookId,
       style: {
-        'background-color': this.currentNoteColor
+        'background-color': this.currentNoteColor,
       },
       scribble_type: 'TEXT',
+    };
+    if (this.currentEditNoteIndex >= 0 && this.currentEditNoteIndex !== null) {
+      payload.id = this.currentSelectedNote?.item_id;
     }
-    if (this.currentEditNoteIndex >=0 && this.currentEditNoteIndex !== null) {
-      payload.id = this.currentSelectedNote?.item_id
-    }
-  //   this.contentSVC.saveScribble(payload).subscribe((res) => {
-  //     if (res) {
-  //       this.commentBottomVisible = false;
-  //       let d = res['payload']
-  //       const data = {
-  //         item_id: d._id,
-  //         content_id: d.noteBook,
-  //         main: d.text,
-  //         created_at: d.createdAt,
-  //         style: {
-  //           'background-color': d.style['background-color']
-  //         },
-  //         item_type: 'scribble'
-  //       }
-  //       this.noteText = ''
-  //       if (this.isValidUrl(d.text)) {
-  //         data['isLink'] = true;
-  //         data['link'] = d.text;
-  //       } else {
-  //         data['isLink'] = false;
-  //       }
-  //       if (this.currentEditNoteIndex >=0 && this.currentEditNoteIndex !== null) {
-  //         const noteIndex = this.notebookDetailsData.notes.findIndex(note => note.item_id === data.item_id);
-  //         if (noteIndex !== -1) {
-  //           this.notebookDetailsData.notes[noteIndex] = { ...this.notebookDetailsData.notes[noteIndex], ...data };
-  //         }
-  //         this.currentEditNoteIndex = null;
-  //       } else {
-  //         this.notebookDetailsData.notes.push(data);
-  //       }
-  //       this.currentSelectedNote = null;
-  //     }
-  //   },
-  // (error) => {
-  //   console.log(error)
-  // })
+    //   this.contentSVC.saveScribble(payload).subscribe((res) => {
+    //     if (res) {
+    //       this.commentBottomVisible = false;
+    //       let d = res['payload']
+    //       const data = {
+    //         item_id: d._id,
+    //         content_id: d.noteBook,
+    //         main: d.text,
+    //         created_at: d.createdAt,
+    //         style: {
+    //           'background-color': d.style['background-color']
+    //         },
+    //         item_type: 'scribble'
+    //       }
+    //       this.noteText = ''
+    //       if (this.isValidUrl(d.text)) {
+    //         data['isLink'] = true;
+    //         data['link'] = d.text;
+    //       } else {
+    //         data['isLink'] = false;
+    //       }
+    //       if (this.currentEditNoteIndex >=0 && this.currentEditNoteIndex !== null) {
+    //         const noteIndex = this.notebookDetailsData.notes.findIndex(note => note.item_id === data.item_id);
+    //         if (noteIndex !== -1) {
+    //           this.notebookDetailsData.notes[noteIndex] = { ...this.notebookDetailsData.notes[noteIndex], ...data };
+    //         }
+    //         this.currentEditNoteIndex = null;
+    //       } else {
+    //         this.notebookDetailsData.notes.push(data);
+    //       }
+    //       this.currentSelectedNote = null;
+    //     }
+    //   },
+    // (error) => {
+    //   console.log(error)
+    // })
   }
 
   hideTooltip() {
@@ -472,8 +628,8 @@ export class ListbookdetailsComponent {
       const payload = {
         unique_id: this.currentSelectedNote?.item_id,
         content_id: this.currentSelectedNote?.content_id,
-        notebook_id: this.notebookDetailsData['_id']
-      }
+        notebook_id: this.notebookDetailsData['_id'],
+      };
       // this.contentSVC.unlinkNotebook(payload).subscribe((res) => {
       //   this.deleteAll();
       // });
@@ -481,7 +637,9 @@ export class ListbookdetailsComponent {
   }
 
   deleteAll() {
-    this.notebookDetailsData.notes = this.notebookDetailsData.notes.filter(note => !this.currentSelectedNote?.item_id?.includes(note?.item_id));
+    this.notebookDetailsData.notes = this.notebookDetailsData.notes.filter(
+      (note) => !this.currentSelectedNote?.item_id?.includes(note?.item_id)
+    );
     this.tooltipVisible = false;
     this.commentTooltipVisible = false;
     this.colorPickerVisible = false;
@@ -491,20 +649,24 @@ export class ListbookdetailsComponent {
   showColorPicker() {
     const tooltipElem = this.el.nativeElement.querySelector('.notebook-tool');
     if (tooltipElem) {
-      if(this.commentTooltipVisible) this.commentTooltipVisible=false;
+      if (this.commentTooltipVisible) this.commentTooltipVisible = false;
       this.colorPickerVisible = true;
       const targetElem = event.target as HTMLElement;
       const targetRect = targetElem.getBoundingClientRect();
       const tooltipRect = tooltipElem.getBoundingClientRect();
       this.colorPickerPosition = {
-        x: window.scrollX + targetRect.left + (targetRect.width - tooltipRect.width) / 2 + 200,
-        y: window.scrollY + targetRect.top - tooltipRect.height + 125
+        x:
+          window.scrollX +
+          targetRect.left +
+          (targetRect.width - tooltipRect.width) / 2 +
+          200,
+        y: window.scrollY + targetRect.top - tooltipRect.height + 125,
       };
       this.isColorPickerPositionSet = true;
     }
   }
 
-    drop(event: any): void {
+  drop(event: any): void {
     moveItemInArray(
       this.notebookDetailsData.notes,
       event.previousIndex,
@@ -525,7 +687,9 @@ export class ListbookdetailsComponent {
   }
 
   updateComment(noteId: string, commentIndex: number, text: string) {
-    const note = this.notebookDetailsData.notes.find(n => n.item_id === noteId);
+    const note = this.notebookDetailsData.notes.find(
+      (n) => n.item_id === noteId
+    );
     if (note && text.trim() !== '') {
       note.comments[commentIndex] = text;
     }
@@ -534,7 +698,9 @@ export class ListbookdetailsComponent {
   // Save a new comment
   saveCommentn(noteId: string, text: string) {
     if (text.trim() !== '') {
-      const note = this.notebookDetailsData.notes.find(n => n.item_id === noteId);
+      const note = this.notebookDetailsData.notes.find(
+        (n) => n.item_id === noteId
+      );
       if (note) {
         note.comments.push(text);
       }
@@ -566,5 +732,4 @@ export class ListbookdetailsComponent {
     this.hasContent = noteText.length > 0; // Check if there's content as the user types
     this.cdRef.detectChanges();
   }
-
 }
