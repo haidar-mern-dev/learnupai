@@ -98,7 +98,7 @@
         } @else {
         @for(content of contents; track $index){
         <app-learning-plan-content-list-card [index]="$index+1" [title]="content.title" [duration]="content.duration"
-            [contentType]="content.kind" [dueDate]="content.dueDate" (delete)="handleDelete(content)"
+            [contentType]="content.kind" [dueDate]="content.dueDate" [contentId]="content.id"
             [refId]="content.referenceId" [learningPlanDetails]="learningPlan"
             [isApproved]="content.isApproved"></app-learning-plan-content-list-card>
         }

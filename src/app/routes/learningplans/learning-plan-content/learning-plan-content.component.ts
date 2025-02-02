@@ -52,7 +52,20 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
     }
   }
 
-  handleDelete(item: any) {}
+  handleDelete(event, item: any) {
+    event.stopPropagation();
+    let payload = {
+      learningPlanId: this.learningPlanId,
+      contentId: item.id,
+      isApproved: false,
+    };
+    this.learningPlanSVC.onApproveRejectLearningPlanContent(payload).subscribe({
+      next: (res) => {
+        this.contents = [];
+        this.onGetLearningPlanDetails();
+      },
+    });
+  }
 
   onGetLearningPlanDetails() {
     this.isLearningPlanContentLoading = true;

@@ -1,6 +1,7 @@
 import { Component, EventEmitter, inject, Input, Output } from '@angular/core';
 import { Router } from '@angular/router';
 import { UtilityService } from '../../non-http/utility.service';
+import { LearningplanService } from '../../http/learningplan.service';
 
 @Component({
   selector: 'app-learning-plan-content-list-card',
@@ -11,6 +12,7 @@ import { UtilityService } from '../../non-http/utility.service';
 export class LearningPlanContentListCardComponent {
   private router = inject(Router);
   public utilitySVC = inject(UtilityService);
+  private learningPlanSVC = inject(LearningplanService);
 
   @Input() index: number = 0;
   @Input() title: string = '';
@@ -21,6 +23,7 @@ export class LearningPlanContentListCardComponent {
   @Output() delete = new EventEmitter<void>();
   @Input() learningPlanDetails = null;
   @Input() isApproved = false;
+  @Input() contentId = null;
 
   isHovered = false;
 
@@ -47,5 +50,19 @@ export class LearningPlanContentListCardComponent {
     } else {
       this.router.navigate([`/content/${receivedRefId}/${receivedTitle}`]);
     }
+  }
+
+  onRemoveContent(event) {
+    event.stopPropagation();
+    let payload = {
+      learningPlanId: this.learningPlanDetails.id,
+      contentId: this.contentId,
+      isApproved: false,
+    };
+    this.learningPlanSVC.onApproveRejectLearningPlanContent(payload).subscribe({
+      next: (res) => {
+        window.location.reload();
+      },
+    });
   }
 }
