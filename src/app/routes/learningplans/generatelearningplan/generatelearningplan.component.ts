@@ -193,10 +193,12 @@ export class GeneratelearningplanComponent implements OnInit {
       message: this.predefinedQuestions[this.botMessageIndex].text,
       option: this.predefinedQuestions[this.botMessageIndex].options,
       dataType: this.predefinedQuestions[this.botMessageIndex].dataType,
+      inputType: this.predefinedQuestions[this.botMessageIndex].inputType,
     });
     this.isBotOptionsAvailable =
       this.predefinedQuestions[this.botMessageIndex].options.length > 1;
     this.botMessageIndex++;
+    this.scrollToLatestMessage();
   }
 
   onUserSendResponse() {
@@ -205,8 +207,8 @@ export class GeneratelearningplanComponent implements OnInit {
         type: 'user',
         message: this.chatForm.get('message')?.value,
         option: this.predefinedQuestions[this.botMessageIndex].options,
+        inputType: this.predefinedQuestions[this.botMessageIndex].inputType,
       });
-      console.log(this.botMessageIndex);
       switch (this.botMessageIndex) {
         case 1:
           this.createLearningPlanPayload.title =
@@ -232,6 +234,16 @@ export class GeneratelearningplanComponent implements OnInit {
   }
 
   onSelectOption(option: any, mainIndex: number) {
+    let isOptionAlreadySelected =
+      this.chatHistory[mainIndex].option.filter(
+        (data) => data.isSelected === true
+      ).length > 0;
+    if (
+      isOptionAlreadySelected &&
+      this.chatHistory[mainIndex].inputType === 'radio'
+    ) {
+      return;
+    }
     if (this.availableFrequencies.includes(option.value)) {
       option.isSelected = true;
       this.botMessageIndex = 3;
@@ -259,6 +271,7 @@ export class GeneratelearningplanComponent implements OnInit {
       this.chatHistory.push({
         type: 'user',
         message: option.value,
+        inputType: this.predefinedQuestions[this.botMessageIndex].inputType,
         // option: this.predefinedQuestions[this.botMessageIndex].options,
       });
       this.createLearningPlanPayload.frequency = option.value;
@@ -275,6 +288,8 @@ export class GeneratelearningplanComponent implements OnInit {
             this.chatHistory.push({
               type: 'user',
               message: option.value,
+              inputType:
+                this.predefinedQuestions[this.botMessageIndex].inputType,
               // option: this.predefinedQuestions[this.botMessageIndex].options,
             });
             this.onSendBotMessage();
@@ -288,6 +303,8 @@ export class GeneratelearningplanComponent implements OnInit {
             this.chatHistory.push({
               type: 'user',
               message: option.value,
+              inputType:
+                this.predefinedQuestions[this.botMessageIndex].inputType,
               // option: this.predefinedQuestions[this.botMessageIndex].options,
             });
             this.onSendBotMessage();
@@ -306,6 +323,8 @@ export class GeneratelearningplanComponent implements OnInit {
             this.chatHistory.push({
               type: 'user',
               message: option.value,
+              inputType:
+                this.predefinedQuestions[this.botMessageIndex].inputType,
               // option: this.predefinedQuestions[this.botMessageIndex].options,
             });
             this.onSendBotMessage();
