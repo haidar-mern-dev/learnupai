@@ -44,11 +44,15 @@ export class LearningplanslistComponent implements OnInit {
     if (isPlatformBrowser(this.platformId)) {
       this.userTokenSVC.currentUser.subscribe((x) => {
         this.currentUser = x;
-        this.onGetOrgHierarchy();
+        this.organisationDetails = JSON.parse(
+          localStorage.getItem('organisationDetails')
+        );
+        if (this.currentUser.payload.user.role === 'SUPER_ADMIN') {
+          this.onGetLearningPlans();
+        } else {
+          this.onGetOrgHierarchy();
+        }
       });
-      this.organisationDetails = JSON.parse(
-        localStorage.getItem('organisationDetails')
-      );
     }
   }
 

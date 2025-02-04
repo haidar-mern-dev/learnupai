@@ -1,7 +1,18 @@
-import { Component, EventEmitter, inject, Input, Output } from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  inject,
+  Input,
+  OnInit,
+  Output,
+  PLATFORM_ID,
+} from '@angular/core';
 import { Router } from '@angular/router';
 import { UtilityService } from '../../non-http/utility.service';
 import { LearningplanService } from '../../http/learningplan.service';
+import { UserInfo } from '../../models/userinfo';
+import { UsertokenService } from '../../http/usertoken.service';
+import { isPlatformBrowser } from '@angular/common';
 
 @Component({
   selector: 'app-learning-plan-content-list-card',
@@ -9,10 +20,12 @@ import { LearningplanService } from '../../http/learningplan.service';
   templateUrl: './learning-plan-content-list-card.component.html',
   styleUrl: './learning-plan-content-list-card.component.scss',
 })
-export class LearningPlanContentListCardComponent {
+export class LearningPlanContentListCardComponent implements OnInit {
   private router = inject(Router);
   public utilitySVC = inject(UtilityService);
   private learningPlanSVC = inject(LearningplanService);
+  private userTokenSVC = inject(UsertokenService);
+  private platformId = inject(PLATFORM_ID);
 
   @Input() index: number = 0;
   @Input() title: string = '';
@@ -25,7 +38,16 @@ export class LearningPlanContentListCardComponent {
   @Input() isApproved = false;
   @Input() contentId = null;
 
+  public currentUser: UserInfo;
   isHovered = false;
+
+  ngOnInit(): void {
+    if (isPlatformBrowser(this.platformId)) {
+      this.userTokenSVC.currentUser.subscribe((x) => {
+        this.currentUser = x;
+      });
+    }
+  }
 
   toggleHover(state: boolean) {
     this.isHovered = state;
