@@ -1,7 +1,9 @@
 @use "../../../../assets/scss/helpers/mixins" as mixins;
 
 .pricing-plan-wrapper {
-  background-image: url("../../../../assets/images/homepage-cta-img.webp");
+  background: url("../../../../assets/images/homepage-cta-img.webp") center
+    center no-repeat;
+  background-size: cover;
   display: flex;
   flex-direction: column;
   align-items: center;

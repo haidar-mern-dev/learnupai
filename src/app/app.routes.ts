@@ -18,6 +18,7 @@ import { ExtractionComponent } from './routes/extraction/extraction.component';
 import { HomeComponent } from './home/home.component';
 import { guestGuard } from './shared/guards/guest.guard';
 import { KnowAllComponent } from './know-all/know-all.component';
+import { ContactusComponent } from './routes/contactus/contactus.component';
 
 export const routes: Routes = [
   {
@@ -28,6 +29,10 @@ export const routes: Routes = [
   {
     path: 'know-all',
     component: KnowAllComponent,
+  },
+  {
+    path: 'talk-to-us',
+    component: ContactusComponent,
   },
   {
     path: 'signin',
