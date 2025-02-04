@@ -24,7 +24,7 @@
   }
 
   .text-content {
-    max-width: 500px;
+    max-width: 80%;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -211,7 +211,7 @@
 .improve-upskilling-section {
   display: flex;
   justify-content: space-between;
-  padding: 80px 7.7vw;
+  padding: 80px 5.7vw 80px 7.7vw;
   background: rgba(248, 249, 251, 1);
   @include mixins.smdevice {
     flex-direction: column-reverse;
@@ -223,7 +223,7 @@
     align-items: flex-start;
     gap: 20px;
     width: 80%;
-    margin-left: 20%;
+    margin-left: 15%;
     @include mixins.smdevice {
       width: 100%;
       margin-left: 0;
@@ -331,7 +331,7 @@
     flex-direction: column-reverse;
   }
   .text-content {
-    width: 40%;
+    width: 50%;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
