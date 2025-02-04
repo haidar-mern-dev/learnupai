@@ -44,7 +44,7 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
       });
       this.activatedRoute.params.subscribe((params) => {
         this.learningPlanId = params['id'];
-        this.onGetLearningPlanDetails();
+        this.onGetLearningPlanDetails(true);
       });
       this.activatedRoute.queryParams.subscribe((queryParams) => {
         this.canListenFirebase = queryParams['canListenFirebase'];
@@ -62,19 +62,28 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
     this.learningPlanSVC.onApproveRejectLearningPlanContent(payload).subscribe({
       next: (res) => {
         this.contents = [];
-        this.onGetLearningPlanDetails();
+        this.onGetLearningPlanDetails(true);
       },
     });
   }
 
-  onGetLearningPlanDetails() {
-    this.isLearningPlanContentLoading = true;
+  onGetLearningPlanDetails(isLoaderEnabled: boolean) {
+    if (isLoaderEnabled) {
+      this.isLearningPlanContentLoading = true;
+    }
     this.learningPlanSVC
       .onGetLearningPlanDetails(this.learningPlanId)
       .subscribe({
         next: (res) => {
           this.learningPlan = res['payload']['learningPlan'];
           this.contents = res['payload']['contents'];
+          const allApproved = this.contents.every((item) => item.isApproved);
+          if (
+            allApproved &&
+            this.learningPlan['status'] === 'PENDING_APPROVAL'
+          ) {
+            this.onApproveLearningPlan();
+          }
           if (this.canListenFirebase) {
             this.onGetStatusofLearningPlanContentStatus();
           }
@@ -94,12 +103,22 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
           'learningplan_content_populated'
       ) {
         this.canListenFirebase = false;
-        this.onGetLearningPlanDetails();
+        this.onGetLearningPlanDetails(true);
       }
     });
     this.firebaseSVC.subscribeToData(
       `users/${this.currentUser.payload.user.id}/learningplans/${this.learningPlan['id']}`
     );
+  }
+
+  onApproveLearningPlan() {
+    this.learningPlanSVC
+      .onApproveLearningPlan({ learningPlanId: this.learningPlanId })
+      .subscribe({
+        next: (res) => {
+          this.onGetLearningPlanDetails(false);
+        },
+      });
   }
 
   ngOnDestroy(): void {

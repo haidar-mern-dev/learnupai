@@ -26,6 +26,10 @@ export class LearningplanService {
   }
 
   onApproveRejectLearningPlanContent(payload: object) {
-    return this.httpClient.patch('/api/learning-plan/content/approve', payload);
+    return this.httpClient.patch('api/learning-plan/content/approve', payload);
+  }
+
+  onApproveLearningPlan(payload: object) {
+    return this.httpClient.patch('api/learning-plan/approve', payload);
   }
 }
