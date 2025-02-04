@@ -36,9 +36,8 @@
 
     h1 {
       font-family: Inter;
-      font-size: 38px;
+      font-size: 2vw;
       font-weight: 700;
-      line-height: 60px;
       letter-spacing: -0.01em;
       text-align: left;
       text-underline-position: from-font;
@@ -115,8 +114,7 @@
   display: flex;
   flex-direction: column;
   padding: 80px 7.7vw;
-  background: #FFFFFF;
-
+  background: #ffffff;
 
   h1 {
     align-self: center;
@@ -272,7 +270,7 @@
   display: flex;
   justify-content: space-between;
   padding: 80px 7.7vw;
-  background: #FFFFFF;
+  background: #ffffff;
 
   @include mixins.smdevice {
     flex-direction: column;
@@ -325,7 +323,7 @@
   display: flex;
   justify-content: space-between;
   padding: 80px 7.7vw;
-  background: #FFFFFF;
+  background: #ffffff;
 
   @include mixins.smdevice {
     flex-direction: column-reverse;

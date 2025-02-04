@@ -5,7 +5,7 @@
   flex-direction: column;
   align-items: center;
   padding: 80px 7.7vw;
-  background: #FFFFFF;
+  background: #ffffff;
 
   h2 {
     font-family: Inter;
@@ -18,7 +18,7 @@
   .features {
     width: 100%;
     display: flex;
-    gap: 30px;
+    gap: 40px;
     @include mixins.smdevice {
       flex-direction: column;
     }
