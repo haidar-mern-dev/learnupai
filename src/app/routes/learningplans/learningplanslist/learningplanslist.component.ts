@@ -52,6 +52,11 @@ export class LearningplanslistComponent implements OnInit {
         } else {
           this.onGetOrgHierarchy();
         }
+        if (this.currentUser.payload.user.role === 'EMPLOYEE') {
+          this.learningPlanListPayload.userIds.push(
+            this.currentUser.payload.user.id
+          );
+        }
       });
     }
   }
