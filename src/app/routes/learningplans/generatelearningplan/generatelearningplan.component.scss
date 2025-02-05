@@ -14,7 +14,7 @@
     opacity: 1;
     transition: top 0.8s ease-in-out, opacity 0.8s ease-in-out;
     .content {
-      width: 45%;
+      width: 50%;
       margin: auto;
       h1 {
         font-size: 4rem;
@@ -47,6 +47,9 @@
         font-size: 1.4rem;
         border: 0;
         @include mixins.border-radius(8px);
+        &::placeholder {
+          color: #fff;
+        }
       }
       button {
         width: 30px;
