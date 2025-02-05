@@ -7,6 +7,8 @@ import { AccountService } from '../../../shared/http/account.service';
 import { UserInfo } from '../../../shared/models/userinfo';
 import { UsertokenService } from '../../../shared/http/usertoken.service';
 import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
+import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
+import { ManageaudienceComponent } from '../../../shared/components/matdialogs/manageaudience/manageaudience.component';
 
 @Component({
   selector: 'app-learningplanslist',
@@ -24,6 +26,7 @@ export class LearningplanslistComponent implements OnInit {
   private accountSVC = inject(AccountService);
   private platformId = inject(PLATFORM_ID);
   private userTokenSVC = inject(UsertokenService);
+  public dialog = inject(MatDialog);
 
   public learningplanslist: any = [];
   public activeTab: string = 'active';
@@ -125,5 +128,20 @@ export class LearningplanslistComponent implements OnInit {
 
   onPauseLearningPlan(event) {
     console.log(event);
+  }
+
+  onOpenManageAudienceDialog(event) {
+    const dialogConfig = new MatDialogConfig();
+    dialogConfig.panelClass = 'manage-audience-dialog';
+    // if (data !== null) {
+    //   dialogConfig.data = data;
+    // }
+    const dialogRef = this.dialog.open(ManageaudienceComponent, dialogConfig);
+    // dialogRef.afterClosed().subscribe((status) => {
+    //   if (status) {
+    //     this.organisationList = [];
+    //     this.onGetOrganisationList();
+    //   }
+    // });
   }
 }

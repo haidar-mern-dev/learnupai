@@ -1,0 +1,18 @@
+::ng-deep {
+  .manage-audience-dialog {
+    width: 50%;
+    max-width: initial;
+  }
+}
+.manage-audience-wrapper {
+  width: 100%;
+  padding: 15px;
+  .title {
+    margin-bottom: 20px;
+    h2 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin: 0;
+    }
+  }
+}
