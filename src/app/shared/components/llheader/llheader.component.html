@@ -121,9 +121,10 @@
         </a>
         @if ((currentUser.payload.user.role === 'SUPER_ADMIN' || currentUser.payload.user.role === 'ACCOUNT_OWNER') &&
         (location.path() === '/learning-plans/list' ||
-        location.path() === '/learning-plans/generate')) {
+        location.path() === '/learning-plans/generate' || location.path() === '/manage-organisation/teams')) {
         @if (location.path() === '/learning-plans/list' || location.path().includes('learning-plans/details/') ||
-        location.path().includes('/content/') || location.path() === '/learning-plans/generate') {
+        location.path().includes('/content/') || location.path() === '/learning-plans/generate' || location.path() ===
+        '/manage-organisation/teams') {
         <button class="back d-flex align-items-center" type="button" (click)="location.back()">
             <svg width="14" height="12" viewBox="0 0 14 12" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path
