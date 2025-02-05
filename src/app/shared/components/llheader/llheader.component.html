@@ -119,7 +119,8 @@
                 <rect x="72" y="48" width="24" height="24" fill="#083DF6" />
             </svg>
         </a>
-        @if (currentUser.payload.user.role === 'SUPER_ADMIN' && (location.path() === '/learning-plans/list' ||
+        @if ((currentUser.payload.user.role === 'SUPER_ADMIN' || currentUser.payload.user.role === 'ACCOUNT_OWNER') &&
+        (location.path() === '/learning-plans/list' ||
         location.path() === '/learning-plans/generate')) {
         @if (location.path() === '/learning-plans/list' || location.path().includes('learning-plans/details/') ||
         location.path().includes('/content/') || location.path() === '/learning-plans/generate') {

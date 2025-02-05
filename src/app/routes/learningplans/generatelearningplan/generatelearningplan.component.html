@@ -131,7 +131,7 @@
                         </div>
                     </div>
                     @if (chat.option && chat.option.length > 0) {
-                    <div class="options d-flex justify-content-between">
+                    <div class="options d-flex">
                         <ul class="d-flex flex-wrap">
                             @for (option of chat.option; track $index) {
                             <li [ngClass]="{'active': option.isSelected}" (click)="onSelectOption(option, mainIndex)">
