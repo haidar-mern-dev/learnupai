@@ -131,31 +131,32 @@
                         </div>
                     </div>
                     @if (chat.option && chat.option.length > 0) {
-                    <ul class="options d-flex flex-wrap">
-                        @for (option of chat.option; track $index) {
-                        <li [ngClass]="{'active': option.isSelected}" (click)="onSelectOption(option, mainIndex)">
-                            <span class="check"
-                                [ngClass]="{'check': chat.inputType === 'checkbox', 'radio': chat.inputType === 'radio'}">
-                                @if (chat.inputType === 'checkbox') {
-                                <svg width="12" height="10" viewBox="0 0 12 10" fill="none"
-                                    xmlns="http://www.w3.org/2000/svg">
-                                    <path
-                                        d="M0 5.38285L4.10933 9.50002L12 1.61714L10.8672 0.499969L4.10933 7.24996L1.11715 4.25781L0 5.38285Z"
-                                        fill="white" />
-                                </svg>
-                                }
-                            </span>
-                            <span class="label">{{ option.value |capitalize }}</span>
-                        </li>
-                        }
+                    <div class="options d-flex justify-content-between">
+                        <ul class="d-flex flex-wrap">
+                            @for (option of chat.option; track $index) {
+                            <li [ngClass]="{'active': option.isSelected}" (click)="onSelectOption(option, mainIndex)">
+                                <span class="check"
+                                    [ngClass]="{'check': chat.inputType === 'checkbox', 'radio': chat.inputType === 'radio'}">
+                                    @if (chat.inputType === 'checkbox') {
+                                    <svg width="12" height="10" viewBox="0 0 12 10" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path
+                                            d="M0 5.38285L4.10933 9.50002L12 1.61714L10.8672 0.499969L4.10933 7.24996L1.11715 4.25781L0 5.38285Z"
+                                            fill="white" />
+                                    </svg>
+                                    }
+                                </span>
+                                <span class="label">{{ option.value === 'X_POST' ? 'X Posts' : option.value | capitalize
+                                    }}</span>
+                            </li>
+                            }
+                        </ul>
                         @if (chat.dataType === 'contentKind') {
-                        <li class="proceed">
-                            <button class="learn-theme-btn primary round" type="button"
-                                (click)="onProceedWithSelectedContentTypes(mainIndex)"
-                                [disabled]="onCheckCanProceed(mainIndex)">Continue</button>
-                        </li>
+                        <button class="learn-theme-btn primary round" type="button"
+                            (click)="onProceedWithSelectedContentTypes(mainIndex)"
+                            [disabled]="onCheckCanProceed(mainIndex)">Continue</button>
                         }
-                    </ul>
+                    </div>
                     }
                 </div>
                 }

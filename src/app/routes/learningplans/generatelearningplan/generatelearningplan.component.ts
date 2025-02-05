@@ -40,7 +40,14 @@ export class GeneratelearningplanComponent implements OnInit {
   private userTokenSVC = inject(UsertokenService);
 
   public currentUser: UserInfo;
-  public availableSources = ['ARTICLE', 'PDF', 'VIDEO'];
+  public availableSources = [
+    'ARTICLE',
+    'PDF',
+    'VIDEO',
+    'X_POST',
+    'PODCAST',
+    'BLOG',
+  ];
   public availableFrequencies = ['DAILY', 'WEEKLY', 'MONTHLY', 'QUARTERLY'];
   public predefinedQuestions = [
     {
@@ -248,21 +255,27 @@ export class GeneratelearningplanComponent implements OnInit {
       option.isSelected = true;
       this.botMessageIndex = 3;
       let selectedFreq = 'week';
+      let selectedFreqForChat = 'Weekly';
       switch (option.value) {
         case 'DAILY':
           selectedFreq = 'day';
+          selectedFreqForChat = 'Daily';
           break;
         case 'WEEKLY':
           selectedFreq = 'week';
+          selectedFreqForChat = 'Weekly';
           break;
         case 'MONTHLY':
           selectedFreq = 'month';
+          selectedFreqForChat = 'Monthly';
           break;
         case 'QUARTERLY':
           selectedFreq = 'quarter';
+          selectedFreqForChat = 'Quaterly';
           break;
         default:
           selectedFreq = 'week';
+          selectedFreqForChat = 'Weekly';
           break;
       }
       this.predefinedQuestions[
@@ -270,7 +283,7 @@ export class GeneratelearningplanComponent implements OnInit {
       ].text = `How much time per ${selectedFreq} do you want your team to spend upskilling with this Learning Plan?`;
       this.chatHistory.push({
         type: 'user',
-        message: option.value,
+        message: selectedFreqForChat,
         inputType: this.predefinedQuestions[this.botMessageIndex].inputType,
         // option: this.predefinedQuestions[this.botMessageIndex].options,
       });

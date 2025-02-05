@@ -301,75 +301,75 @@
         .options {
           margin: 10px 0 0 0;
           padding: 0 0 0 46px;
-          li {
-            border: 1px solid rgba(230, 230, 230, 1);
-            padding: 8px 10px;
-            display: flex;
-            align-items: center;
-            @include mixins.border-radius(8px);
-            background: #fff;
-            cursor: pointer;
-            margin-right: 10px;
-            transition: background-color 0.4s ease-in-out,
-              border-color 0.4s ease-in-out;
-            &.active {
-              background: rgba(242, 245, 254, 1);
-              border-color: rgba(8, 61, 246, 1);
+          ul {
+            li {
+              border: 1px solid rgba(230, 230, 230, 1);
+              padding: 8px 10px;
+              display: flex;
+              align-items: center;
+              @include mixins.border-radius(8px);
+              background: #fff;
+              cursor: pointer;
+              margin-right: 10px;
+              margin-bottom: 10px;
               transition: background-color 0.4s ease-in-out,
                 border-color 0.4s ease-in-out;
-              .check {
-                background: rgba(8, 61, 246, 1);
+              &.active {
+                background: rgba(242, 245, 254, 1);
                 border-color: rgba(8, 61, 246, 1);
                 transition: background-color 0.4s ease-in-out,
                   border-color 0.4s ease-in-out;
+                .check {
+                  background: rgba(8, 61, 246, 1);
+                  border-color: rgba(8, 61, 246, 1);
+                  transition: background-color 0.4s ease-in-out,
+                    border-color 0.4s ease-in-out;
+                  svg {
+                    opacity: 1;
+                    transition: opacity 0.4s ease-in-out;
+                  }
+                }
+              }
+              .check {
+                width: 20px;
+                height: 20px;
+                border: 1px solid rgba(230, 230, 230, 1);
+                @include mixins.border-radius(4px);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background-color: #fff;
+                margin-right: 8px;
+                transition: background-color 0.4s ease-in-out,
+                  border-color 0.4s ease-in-out;
                 svg {
-                  opacity: 1;
+                  opacity: 0;
                   transition: opacity 0.4s ease-in-out;
                 }
               }
-            }
-            &.proceed {
-              padding: 0;
-              border: 0;
-              background: none;
-              cursor: default;
-            }
-            .check {
-              width: 20px;
-              height: 20px;
-              border: 1px solid rgba(230, 230, 230, 1);
-              @include mixins.border-radius(4px);
-              display: flex;
-              align-items: center;
-              justify-content: center;
-              background-color: #fff;
-              margin-right: 8px;
-              transition: background-color 0.4s ease-in-out,
-                border-color 0.4s ease-in-out;
-              svg {
-                opacity: 0;
-                transition: opacity 0.4s ease-in-out;
+              .radio {
+                @extend .check;
+                @include mixins.border-radius(10px);
+                &:before {
+                  content: "";
+                  display: block;
+                  width: 10px;
+                  height: 10px;
+                  background: #fff;
+                  @include mixins.border-radius(5px);
+                }
+                svg {
+                  display: none;
+                }
+              }
+              .label {
+                font-size: 1.4rem;
+                color: rgba(36, 45, 52, 1);
               }
             }
-            .radio {
-              @extend .check;
-              @include mixins.border-radius(10px);
-              &:before {
-                content: "";
-                display: block;
-                width: 10px;
-                height: 10px;
-                background: #fff;
-                @include mixins.border-radius(5px);
-              }
-              svg {
-                display: none;
-              }
-            }
-            .label {
-              font-size: 1.4rem;
-              color: rgba(36, 45, 52, 1);
-            }
+          }
+          button {
+            margin-left: 15px;
           }
         }
       }
