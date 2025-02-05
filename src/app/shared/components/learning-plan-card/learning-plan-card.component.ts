@@ -1,4 +1,12 @@
-import { Component, inject, Input, OnInit, PLATFORM_ID } from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  inject,
+  Input,
+  OnInit,
+  Output,
+  PLATFORM_ID,
+} from '@angular/core';
 import { MatMenuModule } from '@angular/material/menu';
 import { Router } from '@angular/router';
 import { UtilityService } from '../../non-http/utility.service';
@@ -23,6 +31,8 @@ export class LearningPlanCardComponent implements OnInit {
   userCount!: number;
   dueDate!: string;
   @Input() planDetails!: any;
+  @Output() onDelete = new EventEmitter<any>();
+  @Output() onPause = new EventEmitter<any>();
   public currentUser: UserInfo;
 
   constructor(private router: Router) {}
@@ -50,5 +60,13 @@ export class LearningPlanCardComponent implements OnInit {
         `/learning-plans/details/${this.planDetails.learningPlanId}`,
       ]);
     }
+  }
+
+  onDeleteLearningPlan(id: string) {
+    this.onDelete.emit(id);
+  }
+
+  onPauseLearningPlan(id: string) {
+    this.onPause.emit(id);
   }
 }

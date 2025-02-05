@@ -118,4 +118,12 @@ export class LearningplanslistComponent implements OnInit {
       },
     });
   }
+
+  onDeleteLearningPlan(event) {
+    console.log(event);
+  }
+
+  onPauseLearningPlan(event) {
+    console.log(event);
+  }
 }

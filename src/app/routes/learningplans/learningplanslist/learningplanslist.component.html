@@ -60,7 +60,8 @@
     <div class="cards">
       @if(!isLearningPlanListingLoading){
       @for(item of filteredLearningPlans; track $index){
-      <app-learning-plan-card [planDetails]="item"></app-learning-plan-card>
+      <app-learning-plan-card [planDetails]="item" (onDelete)="onDeleteLearningPlan($event)"
+        (onPause)="onPauseLearningPlan($event)"></app-learning-plan-card>
       }
       } @else {
       <ngx-skeleton-loader count="1"
