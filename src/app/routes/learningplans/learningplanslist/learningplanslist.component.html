@@ -61,7 +61,7 @@
       @if(!isLearningPlanListingLoading){
       @for(item of filteredLearningPlans; track $index){
       <app-learning-plan-card [planDetails]="item" (onDelete)="onDeleteLearningPlan($event)"
-        (onPause)="onPauseLearningPlan($event)" (onManageAudience)="onOpenManageAudienceDialog($event)"
+        (onPause)="onPauseLearningPlan($event)" (onManageAudience)="onGetExistingAudienceOfLearningPlan($event)"
         [learningPlanStatus]="activeTab"></app-learning-plan-card>
       }
       } @else {

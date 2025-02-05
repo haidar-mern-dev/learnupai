@@ -1,7 +1,7 @@
 <div class="manage-audience-wrapper">
     <div class="title d-flex align-items-center justify-content-between">
         <h2>Manage Audience</h2>
-        <svg class="close cp" (click)="onCloseDialog(false)" width="40" height="40" viewBox="0 0 40 40" fill="none"
+        <svg class="close cp" (click)="onCloseDialog(null)" width="40" height="40" viewBox="0 0 40 40" fill="none"
             xmlns="http://www.w3.org/2000/svg">
             <rect width="40" height="40" rx="20" fill="#F7F8FA" />
             <g clip-path="url(#clip0_3723_2704)">
@@ -15,5 +15,32 @@
                 </clipPath>
             </defs>
         </svg>
+    </div>
+    <div class="userlist-holder">
+        <ul>
+            @for (user of allCandidates; track $index) {
+            @if (user.role !== 'MANAGER') {
+            <li class="d-flex align-items-center">
+                <span class="checkbox" (click)="toggleUserSelection(user)" [ngClass]="{'active': user.isSelected}">
+                    <svg width="10" height="8" viewBox="0 0 10 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M3.57085 7.49993L0.24585 4.17493L1.0771 3.34368L3.57085 5.83743L8.92293 0.485352L9.75418 1.3166L3.57085 7.49993Z"
+                            fill="#2B2D30" />
+                    </svg>
+                </span>
+                <span class="label">
+                    {{ user.firstName }} {{ user.lastName }}
+                    <span class="mail">{{ user.email }}</span>
+                </span>
+            </li>
+            }
+            }
+        </ul>
+    </div>
+    <div class="footer d-flex justify-content-between align-items-center">
+        <span>{{ addRemoveAudiencePayload.userIds.length }} user{{ addRemoveAudiencePayload.userIds.length > 0
+            ? 's' : '' }} selected</span>
+        <button type="button" class="continue" (click)="onContinueWithUserSelection()"
+            [disabled]="addRemoveAudiencePayload.userIds.length === 0">Continue</button>
     </div>
 </div>

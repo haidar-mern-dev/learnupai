@@ -42,4 +42,14 @@ export class LearningplanService {
     }
     return this.httpClient.patch('/api/learning-plan/' + typeData, payload);
   }
+
+  onGetExistingAudienceOfLearningPlan(learningPlanId: string) {
+    return this.httpClient.get(
+      `api/learning-plan/id/${learningPlanId}/audience`
+    );
+  }
+
+  onAddRemoveAudience(payload: object) {
+    return this.httpClient.post('api/learning-plan/audience', payload);
+  }
 }
