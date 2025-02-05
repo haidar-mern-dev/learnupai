@@ -30,7 +30,7 @@ export class ManageaudienceComponent {
         .map((user) => user.id)
     );
     this.addRemoveAudiencePayload.userIds = [...this.selectedUserIds];
-    this.addRemoveAudiencePayload.teamIds.push(ReceivedData['teamId']);
+    this.addRemoveAudiencePayload.teamIds = ReceivedData['teamId'];
     this.addRemoveAudiencePayload.learningPlanId =
       ReceivedData['learningPlanId'];
   }

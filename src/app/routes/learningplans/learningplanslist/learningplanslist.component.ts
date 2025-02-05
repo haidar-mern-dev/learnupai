@@ -66,7 +66,9 @@ export class LearningplanslistComponent implements OnInit {
           let selectedTeamId = localStorage.getItem(
             'selectedTeamIdForLPGenerationForAdmins'
           );
-          this.getTeamMembersPayload.teamIds.push(selectedTeamId);
+          if (this.currentUser.payload.user.role !== 'MANAGER') {
+            this.getTeamMembersPayload.teamIds.push(selectedTeamId);
+          }
         }
         if (this.currentUser.payload.user.role === 'SUPER_ADMIN') {
           this.onGetLearningPlans();
@@ -115,6 +117,8 @@ export class LearningplanslistComponent implements OnInit {
         this.learningPlanListPayload.teamIds = res['payload']['teams'].map(
           (id) => id._id
         );
+        this.getTeamMembersPayload.teamIds =
+          this.learningPlanListPayload.teamIds;
         this.onGetLearningPlans();
       },
     });
@@ -160,11 +164,15 @@ export class LearningplanslistComponent implements OnInit {
   onOpenManageAudienceDialog(learningPlanId: string) {
     const dialogConfig = new MatDialogConfig();
     dialogConfig.panelClass = 'manage-audience-dialog';
-    dialogConfig.data = {
+    let payload = {
       candidates: this.learningPlanCandidates,
-      teamId: localStorage.getItem('selectedTeamIdForLPGenerationForAdmins'),
+      teamId: [localStorage.getItem('selectedTeamIdForLPGenerationForAdmins')],
       learningPlanId,
     };
+    if (this.currentUser.payload.user.role === 'MANAGER') {
+      payload.teamId = this.getTeamMembersPayload.teamIds;
+    }
+    dialogConfig.data = payload;
     const dialogRef = this.dialog.open(ManageaudienceComponent, dialogConfig);
     dialogRef.afterClosed().subscribe((payload) => {
       if (payload !== null) {
