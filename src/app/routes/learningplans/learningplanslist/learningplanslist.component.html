@@ -61,8 +61,8 @@
       @if(!isLearningPlanListingLoading){
       @for(item of filteredLearningPlans; track $index){
       <app-learning-plan-card [planDetails]="item" (onDelete)="onDeleteLearningPlan($event)"
-        (onPause)="onPauseLearningPlan($event)"
-        (onManageAudience)="onOpenManageAudienceDialog($event)"></app-learning-plan-card>
+        (onPause)="onPauseLearningPlan($event)" (onManageAudience)="onOpenManageAudienceDialog($event)"
+        [learningPlanStatus]="activeTab"></app-learning-plan-card>
       }
       } @else {
       <ngx-skeleton-loader count="1"

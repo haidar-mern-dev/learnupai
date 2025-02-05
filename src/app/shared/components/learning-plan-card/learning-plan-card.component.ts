@@ -34,6 +34,7 @@ export class LearningPlanCardComponent implements OnInit {
   @Output() onDelete = new EventEmitter<any>();
   @Output() onPause = new EventEmitter<any>();
   @Output() onManageAudience = new EventEmitter<any>();
+  @Input() learningPlanStatus = null;
   public currentUser: UserInfo;
 
   constructor(private router: Router) {}

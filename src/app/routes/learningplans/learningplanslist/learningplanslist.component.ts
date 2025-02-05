@@ -127,7 +127,16 @@ export class LearningplanslistComponent implements OnInit {
   }
 
   onPauseLearningPlan(event) {
-    console.log(event);
+    this.isLearningPlanListingLoading = true;
+    let payload = {
+      learningPlanId: event,
+    };
+    this.learningSVC.onPauseUnpause(payload, this.activeTab).subscribe({
+      next: (res) => {
+        this.onGetLearningPlans();
+      },
+      error: () => (this.isLearningPlanListingLoading = false),
+    });
   }
 
   onOpenManageAudienceDialog(event) {

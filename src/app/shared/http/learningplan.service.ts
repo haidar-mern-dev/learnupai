@@ -32,4 +32,14 @@ export class LearningplanService {
   onApproveLearningPlan(payload: object) {
     return this.httpClient.patch('api/learning-plan/approve', payload);
   }
+
+  onPauseUnpause(payload: object, type: string) {
+    let typeData = 'pause';
+    if (type === 'paused') {
+      typeData = 'unpause';
+    } else {
+      typeData = 'pause';
+    }
+    return this.httpClient.patch('/api/learning-plan/' + typeData, payload);
+  }
 }
