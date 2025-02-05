@@ -74,6 +74,13 @@
     background-color: rgba(0, 0, 0, 0.05);
     cursor: pointer;
     transition: all 0.3s ease-in;
+    &.no-after {
+      .contents {
+        &:after {
+          display: none;
+        }
+      }
+    }
     .contents {
       position: relative;
 

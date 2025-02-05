@@ -12,11 +12,11 @@ import { UtilityService } from '../../non-http/utility.service';
 import { LearningplanService } from '../../http/learningplan.service';
 import { UserInfo } from '../../models/userinfo';
 import { UsertokenService } from '../../http/usertoken.service';
-import { isPlatformBrowser } from '@angular/common';
+import { isPlatformBrowser, NgClass } from '@angular/common';
 
 @Component({
   selector: 'app-learning-plan-content-list-card',
-  imports: [],
+  imports: [NgClass],
   templateUrl: './learning-plan-content-list-card.component.html',
   styleUrl: './learning-plan-content-list-card.component.scss',
 })
