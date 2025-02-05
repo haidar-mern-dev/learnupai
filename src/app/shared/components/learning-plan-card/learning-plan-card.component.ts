@@ -12,11 +12,11 @@ import { Router } from '@angular/router';
 import { UtilityService } from '../../non-http/utility.service';
 import { UsertokenService } from '../../http/usertoken.service';
 import { UserInfo } from '../../models/userinfo';
-import { isPlatformBrowser } from '@angular/common';
+import { DatePipe, isPlatformBrowser } from '@angular/common';
 
 @Component({
   selector: 'app-learning-plan-card',
-  imports: [MatMenuModule],
+  imports: [MatMenuModule, DatePipe],
   templateUrl: './learning-plan-card.component.html',
   styleUrl: './learning-plan-card.component.scss',
 })

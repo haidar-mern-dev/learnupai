@@ -1,6 +1,6 @@
 .card {
   border: 1px solid #e0e0e0;
-  min-width: 300px;
+  min-width: 350px;
   // min-height: 127px;
   border-radius: 8px;
   padding: 16px;
@@ -60,17 +60,15 @@
   .learning-card-footer {
     display: flex;
     align-items: center;
-
     img {
       width: 16px;
       height: 16px;
       margin-right: 8px;
     }
-
     span {
       font-size: 14px;
       margin-left: 8px;
-      color: #555;
+      color: rgba(79, 91, 100, 1);
     }
   }
 }
