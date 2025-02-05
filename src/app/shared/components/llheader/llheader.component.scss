@@ -9,10 +9,25 @@ header {
     height: auto;
   }
   .logo {
+    position: relative;
     svg {
       width: 180px;
       @include mixins.smdevice {
         width: 120px;
+      }
+    }
+    button.back {
+      position: absolute;
+      right: -140px;
+      top: 50%;
+      background: none;
+      border: 0;
+      color: rgba(36, 45, 52, 1);
+      font-size: 1.4rem;
+      transform: translateY(-50%);
+      svg {
+        width: auto;
+        margin-right: 15px;
       }
     }
   }
