@@ -4,8 +4,10 @@ import { Component } from '@angular/core';
   selector: 'app-pricing-plan',
   imports: [],
   templateUrl: './pricing-plan.component.html',
-  styleUrl: './pricing-plan.component.scss'
+  styleUrl: './pricing-plan.component.scss',
 })
 export class PricingPlanComponent {
-
+  redirectToDemo(): void {
+    window.open('/talk-to-us', '_blank');
+  }
 }

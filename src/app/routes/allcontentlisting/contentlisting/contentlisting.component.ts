@@ -33,7 +33,7 @@ export class ContentlistingComponent implements OnInit {
     url: new FormControl(null, Validators.required),
   });
   public listingPayload = {
-    fetchOnlySelf: false,
+    // fetchOnlySelf: false,
     searchKey: null,
     offset: 0,
     pageSize: 20,

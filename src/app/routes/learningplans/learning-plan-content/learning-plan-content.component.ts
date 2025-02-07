@@ -1,25 +1,122 @@
-import { Component } from '@angular/core';
+import {
+  Component,
+  inject,
+  OnDestroy,
+  OnInit,
+  PLATFORM_ID,
+} from '@angular/core';
 import { LearningPlanContentListCardComponent } from '../../../shared/components/learning-plan-content-list-card/learning-plan-content-list-card.component';
+import { LearningplanService } from '../../../shared/http/learningplan.service';
+import { isPlatformBrowser } from '@angular/common';
+import { ActivatedRoute } from '@angular/router';
+import { FirebaseService } from '../../../shared/http/firebase.service';
+import { UserInfo } from '../../../shared/models/userinfo';
+import { UsertokenService } from '../../../shared/http/usertoken.service';
+import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
+import { UtilityService } from '../../../shared/non-http/utility.service';
 
 @Component({
   selector: 'app-learning-plan-content',
-  imports: [LearningPlanContentListCardComponent],
+  imports: [LearningPlanContentListCardComponent, NgxSkeletonLoaderModule],
   templateUrl: './learning-plan-content.component.html',
-  styleUrl: './learning-plan-content.component.scss'
+  styleUrl: './learning-plan-content.component.scss',
 })
-export class LearningPlanContentComponent {
-  users=2;
-  dueDate='Jan 14, 2025';
-  timePerWeek='4h/week';
-  items = [
-    { title: 'SEO Marketing title 1', duration: '4 min read', contentType: 'Content type', dueDate: 'Due date Jan 24, 2024' },
-    { title: 'SEO Marketing title 2', duration: '4 min read', contentType: 'Content type', dueDate: 'Due date Jan 24, 2024' },
-    { title: 'SEO Marketing title 3', duration: '4 min read', contentType: 'Content type', dueDate: 'Due date Jan 24, 2024' },
-    { title: 'SEO Marketing title 4', duration: '4 min read', contentType: 'Content type', dueDate: 'Due date Jan 24, 2024' }
-  ];
+export class LearningPlanContentComponent implements OnInit, OnDestroy {
+  private platformId = inject(PLATFORM_ID);
+  private learningPlanSVC = inject(LearningplanService);
+  private activatedRoute = inject(ActivatedRoute);
+  private firebaseSVC = inject(FirebaseService);
+  private userTokenSVC = inject(UsertokenService);
+  public utilitySVC = inject(UtilityService);
 
-  handleDelete(item: any) {
-    
+  public learningPlanId = null;
+  public learningPlan = null;
+  public contents = [];
+  public firebaseLearningPlanContentData: any;
+  public currentUser: UserInfo;
+  public canListenFirebase = false;
+  public isLearningPlanContentLoading = true;
+
+  ngOnInit(): void {
+    if (isPlatformBrowser(this.platformId)) {
+      this.userTokenSVC.currentUser.subscribe((x) => {
+        this.currentUser = x;
+      });
+      this.activatedRoute.params.subscribe((params) => {
+        this.learningPlanId = params['id'];
+        this.onGetLearningPlanDetails(true);
+      });
+      this.activatedRoute.queryParams.subscribe((queryParams) => {
+        this.canListenFirebase = queryParams['canListenFirebase'];
+      });
+    }
   }
-  
+
+  handleDelete(event, item: any) {
+    event.stopPropagation();
+    let payload = {
+      learningPlanId: this.learningPlanId,
+      contentId: item.id,
+      isApproved: false,
+    };
+    this.learningPlanSVC.onApproveRejectLearningPlanContent(payload).subscribe({
+      next: (res) => {
+        this.contents = [];
+        this.onGetLearningPlanDetails(true);
+      },
+    });
+  }
+
+  onGetLearningPlanDetails(isLoaderEnabled: boolean) {
+    if (isLoaderEnabled) {
+      this.isLearningPlanContentLoading = true;
+    }
+    this.learningPlanSVC
+      .onGetLearningPlanDetails(this.learningPlanId)
+      .subscribe({
+        next: (res) => {
+          this.learningPlan = res['payload']['learningPlan'];
+          this.contents = res['payload']['contents'];
+          if (this.canListenFirebase) {
+            this.onGetStatusofLearningPlanContentStatus();
+          }
+          this.isLearningPlanContentLoading = false;
+        },
+        error: () => (this.isLearningPlanContentLoading = false),
+      });
+  }
+
+  onGetStatusofLearningPlanContentStatus() {
+    this.firebaseSVC.data$.subscribe((updatedData) => {
+      this.firebaseLearningPlanContentData = updatedData;
+      if (
+        this.firebaseLearningPlanContentData &&
+        this.firebaseLearningPlanContentData.value &&
+        this.firebaseLearningPlanContentData.value.event_type ===
+          'learningplan_content_populated'
+      ) {
+        this.canListenFirebase = false;
+        this.onGetLearningPlanDetails(true);
+      }
+    });
+    this.firebaseSVC.subscribeToData(
+      `users/${this.currentUser.payload.user.id}/learningplans/${this.learningPlan['id']}`
+    );
+  }
+
+  onApproveLearningPlan() {
+    this.learningPlanSVC
+      .onApproveLearningPlan({ learningPlanId: this.learningPlanId })
+      .subscribe({
+        next: (res) => {
+          this.onGetLearningPlanDetails(false);
+        },
+      });
+  }
+
+  ngOnDestroy(): void {
+    this.firebaseSVC.unsubscribeFromData(
+      `users/${this.currentUser.payload.user.id}/learningplans/${this.learningPlan['id']}`
+    );
+  }
 }

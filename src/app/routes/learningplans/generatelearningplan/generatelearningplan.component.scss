@@ -8,13 +8,13 @@
     center bottom no-repeat;
   background-size: contain;
   .initial-prompt-holder {
-    width: 60%;
+    width: 80%;
     @include mixins.positioning(absolute, $top: 50%, $left: 50%);
     @include mixins.translate(-50%, -50%, 0);
     opacity: 1;
     transition: top 0.8s ease-in-out, opacity 0.8s ease-in-out;
     .content {
-      width: 70%;
+      width: 50%;
       margin: auto;
       h1 {
         font-size: 4rem;
@@ -31,7 +31,8 @@
     }
     .prompt-field-holder {
       position: relative;
-      width: 100%;
+      width: 80%;
+      margin: auto;
       textarea {
         width: 100%;
         height: 120px;
@@ -46,6 +47,9 @@
         font-size: 1.4rem;
         border: 0;
         @include mixins.border-radius(8px);
+        &::placeholder {
+          color: #fff;
+        }
       }
       button {
         width: 30px;
@@ -75,8 +79,138 @@
       }
     }
   }
+  .accordion-users-container {
+    width: 50%;
+    height: 70%;
+    background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.1) 25.43%,
+        rgba(36, 39, 42, 0.1) 100%
+      ),
+      #16181b;
+    box-shadow: 0px 4px 8px 0px rgba(0, 0, 0, 0.1),
+      0px 8px 16px 0px rgba(0, 0, 0, 0.1), 0px 16px 32px 0px rgba(0, 0, 0, 0.1);
+    @include mixins.border-radius(8px);
+    padding: 30px;
+    @include mixins.positioning(absolute, $top: 50%, $left: 50%);
+    transform: translate3d(-50%, -50%, 0);
+    .content {
+      flex: 1;
+      overflow-y: auto;
+      .title-plan-holder {
+        margin-bottom: 20px;
+        h2 {
+          color: rgba(248, 248, 248, 1);
+          font-size: 1.4rem;
+          font-weight: 400;
+          margin: 0;
+          svg {
+            margin-right: 8px;
+          }
+        }
+      }
+      .sub-title {
+        color: rgba(248, 248, 248, 1);
+        font-size: 1.4rem;
+        font-weight: 400;
+        margin: 0 0 15px 0;
+      }
+      .accordion-pane-item {
+        margin-bottom: 0;
+        border-radius: 0;
+        background: transparent;
+        color: #fff;
+        border: 0;
+        box-shadow: none;
+        .accordion-pane-header {
+          height: auto;
+          padding: 0 10px 10px 0;
+          border-bottom: 1px solid #383838;
+          .accordion-pane-title {
+            color: rgba(248, 248, 248, 1);
+            font-size: 1.4rem;
+          }
+        }
+        ::ng-deep {
+          .mat-expansion-indicator svg {
+            fill: #fff;
+          }
+          .mat-expansion-panel-body {
+            padding: 0;
+          }
+        }
+        .userlist-holder {
+          margin-top: 10px;
+          ul {
+            margin: 0;
+            padding: 0;
+            li {
+              margin-bottom: 15px;
+              .checkbox {
+                width: 18px;
+                height: 18px;
+                @include mixins.border-radius(4px);
+                border: 1px solid rgba(102, 106, 112, 1);
+                background: rgba($color: #fff, $alpha: 0);
+                transition: background 0.3s ease-in-out;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin-right: 10px;
+                cursor: pointer;
+                &.active {
+                  background: rgba($color: #fff, $alpha: 1);
+                  transition: background 0.3s ease-in-out;
+                  border-color: #fff;
+                  svg {
+                    opacity: 1;
+                    transition: opacity 0.3s ease-in-out;
+                  }
+                }
+                svg {
+                  opacity: 0;
+                  transition: opacity 0.3s ease-in-out;
+                }
+              }
+              .label {
+                color: rgba(248, 248, 248, 1);
+                font-size: 1.4rem;
+                display: flex;
+                flex-direction: column;
+                .mail {
+                  color: rgba(160, 162, 164, 1);
+                  font-size: 1.2rem;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+    .footer {
+      span {
+        color: rgba(248, 248, 248, 1);
+        font-size: 1.2rem;
+      }
+      button {
+        height: 40px;
+        background: rgba(235, 235, 235, 1);
+        padding: 0 20px;
+        border: 0;
+        box-shadow: none;
+        @include mixins.border-radius(8px);
+        color: rgba(36, 45, 52, 1);
+        font-size: 1.4rem;
+        font-weight: 600;
+        &:disabled {
+          opacity: 0.6;
+          pointer-events: none;
+        }
+      }
+    }
+  }
   .conversation-holder {
-    width: 60%;
+    width: 50%;
     height: 100%;
     @include mixins.positioning(absolute, $top: 0, $left: 50%);
     @include mixins.translate(-50%, 0, 0);
@@ -85,6 +219,9 @@
       width: 100%;
       height: calc(100% - 140px);
       overflow-y: auto;
+      &.fullheight {
+        height: 100%;
+      }
       .chat {
         margin-bottom: 10px;
         &.user {
@@ -100,6 +237,7 @@
         .message-holder {
           width: 100%;
           display: flex;
+          padding: 5px;
           .icon {
             width: 36px;
             height: 36px;
@@ -111,12 +249,18 @@
             @include mixins.border-radius(8px);
             margin-right: 10px;
             margin-top: 14px;
+            svg {
+              width: 20px;
+            }
           }
           .message {
             max-width: calc(100% - 46px);
             padding: 20px;
             background: rgba(247, 248, 250, 1);
             @include mixins.border-radius(16px);
+            &.width-holder {
+              width: calc(100% - 36px);
+            }
             p {
               margin: 0;
               color: rgba(36, 45, 52, 1);
@@ -157,60 +301,75 @@
         .options {
           margin: 10px 0 0 0;
           padding: 0 0 0 46px;
-          li {
-            border: 1px solid rgba(230, 230, 230, 1);
-            padding: 8px 10px;
-            display: flex;
-            align-items: center;
-            @include mixins.border-radius(8px);
-            background: #fff;
-            cursor: pointer;
-            margin-right: 10px;
-            transition: background-color 0.4s ease-in-out,
-              border-color 0.4s ease-in-out;
-            &.active {
-              background: rgba(242, 245, 254, 1);
-              border-color: rgba(8, 61, 246, 1);
+          ul {
+            li {
+              border: 1px solid rgba(230, 230, 230, 1);
+              padding: 8px 10px;
+              display: flex;
+              align-items: center;
+              @include mixins.border-radius(8px);
+              background: #fff;
+              cursor: pointer;
+              margin-right: 10px;
+              margin-bottom: 10px;
               transition: background-color 0.4s ease-in-out,
                 border-color 0.4s ease-in-out;
-              .check {
-                background: rgba(8, 61, 246, 1);
+              &.active {
+                background: rgba(242, 245, 254, 1);
                 border-color: rgba(8, 61, 246, 1);
                 transition: background-color 0.4s ease-in-out,
                   border-color 0.4s ease-in-out;
+                .check {
+                  background: rgba(8, 61, 246, 1);
+                  border-color: rgba(8, 61, 246, 1);
+                  transition: background-color 0.4s ease-in-out,
+                    border-color 0.4s ease-in-out;
+                  svg {
+                    opacity: 1;
+                    transition: opacity 0.4s ease-in-out;
+                  }
+                }
+              }
+              .check {
+                width: 20px;
+                height: 20px;
+                border: 1px solid rgba(230, 230, 230, 1);
+                @include mixins.border-radius(4px);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background-color: #fff;
+                margin-right: 8px;
+                transition: background-color 0.4s ease-in-out,
+                  border-color 0.4s ease-in-out;
                 svg {
-                  opacity: 1;
+                  opacity: 0;
                   transition: opacity 0.4s ease-in-out;
                 }
               }
-            }
-            &.proceed {
-              padding: 0;
-              border: 0;
-              background: none;
-              cursor: default;
-            }
-            .check {
-              width: 20px;
-              height: 20px;
-              border: 1px solid rgba(230, 230, 230, 1);
-              @include mixins.border-radius(4px);
-              display: flex;
-              align-items: center;
-              justify-content: center;
-              background-color: #fff;
-              margin-right: 8px;
-              transition: background-color 0.4s ease-in-out,
-                border-color 0.4s ease-in-out;
-              svg {
-                opacity: 0;
-                transition: opacity 0.4s ease-in-out;
+              .radio {
+                @extend .check;
+                @include mixins.border-radius(10px);
+                &:before {
+                  content: "";
+                  display: block;
+                  width: 10px;
+                  height: 10px;
+                  background: #fff;
+                  @include mixins.border-radius(5px);
+                }
+                svg {
+                  display: none;
+                }
+              }
+              .label {
+                font-size: 1.4rem;
+                color: rgba(36, 45, 52, 1);
               }
             }
-            .label {
-              font-size: 1.4rem;
-              color: rgba(36, 45, 52, 1);
-            }
+          }
+          button {
+            margin-left: 15px;
           }
         }
       }

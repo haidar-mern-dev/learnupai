@@ -14,6 +14,9 @@ import {
 } from '@angular/common/http';
 import { AuthorisationInterceptor } from './shared/http/authclass.interceptor';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
+import { initializeApp, provideFirebaseApp } from '@angular/fire/app';
+import { getDatabase, provideDatabase } from '@angular/fire/database';
+import { environment } from '../environments/environment.development';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -26,6 +29,8 @@ export const appConfig: ApplicationConfig = {
       useClass: AuthorisationInterceptor,
       multi: true,
     },
-    provideAnimationsAsync(), provideAnimationsAsync(),
+    provideAnimationsAsync(),
+    provideFirebaseApp(() => initializeApp(environment.firebaseConfig)),
+    provideDatabase(() => getDatabase()),
   ],
 };

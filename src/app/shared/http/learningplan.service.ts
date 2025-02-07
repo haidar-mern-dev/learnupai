@@ -1,0 +1,55 @@
+import { HttpClient } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class LearningplanService {
+  private httpClient = inject(HttpClient);
+
+  constructor() {}
+
+  onGetLearningPlanCandidates(payload: object) {
+    return this.httpClient.post('api/learning-plan/candidates', payload);
+  }
+
+  onCreateLearningPlan(payload: object) {
+    return this.httpClient.post('api/learning-plan', payload);
+  }
+
+  onGetLearningPlans(payload: object) {
+    return this.httpClient.post('api/learning-plan/list/paginated', payload);
+  }
+
+  onGetLearningPlanDetails(learningPlanId: string) {
+    return this.httpClient.get(`api/learning-plan/id/${learningPlanId}`);
+  }
+
+  onApproveRejectLearningPlanContent(payload: object) {
+    return this.httpClient.patch('api/learning-plan/content/approve', payload);
+  }
+
+  onApproveLearningPlan(payload: object) {
+    return this.httpClient.patch('api/learning-plan/approve', payload);
+  }
+
+  onPauseUnpause(payload: object, type: string) {
+    let typeData = 'pause';
+    if (type === 'paused') {
+      typeData = 'unpause';
+    } else {
+      typeData = 'pause';
+    }
+    return this.httpClient.patch('/api/learning-plan/' + typeData, payload);
+  }
+
+  onGetExistingAudienceOfLearningPlan(learningPlanId: string) {
+    return this.httpClient.get(
+      `api/learning-plan/id/${learningPlanId}/audience`
+    );
+  }
+
+  onAddRemoveAudience(payload: object) {
+    return this.httpClient.post('api/learning-plan/audience', payload);
+  }
+}

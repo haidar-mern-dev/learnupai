@@ -1,0 +1,131 @@
+<div class="scrollable-area" #AIBotScrollableArea [ngClass]="{'is-extraction-page': isFromExtractionPage}">
+    <ul class="messages">
+        <li class="bot d-flex align-items-end">
+            @if (currentUser.payload.user.preference && currentUser.payload.user.preference.theme &&
+            currentUser.payload.user.preference.theme.name === 'Light') {
+            <img src="../../../../assets/images/ll-ai-small.svg" alt="">
+            }
+            @if (currentUser.payload.user.preference && currentUser.payload.user.preference.theme &&
+            currentUser.payload.user.preference.theme.name === 'Dark') {
+            <img src="../../../../assets/images/ll-ai-small-dark.png" alt="">
+            }
+            <div class="message">
+                <p>I'm LearnLater.AI, ask me anything!
+                </p>
+            </div>
+        </li>
+        @for (response of aiConversationArray; track $index) {
+        <li #messageElement
+            [ngClass]="{'bot align-items-end': response.author_type === 'BOT', 'user justify-content-end': response.author_type === 'USER'}"
+            class="d-flex">
+            @if (response.author_type === 'BOT') {
+            @if (currentUser.payload.user.preference && currentUser.payload.user.preference.theme &&
+            currentUser.payload.user.preference.theme.name === 'Light') {
+            <img src="../../../../assets/images/ll-ai-small.svg" alt="">
+            }
+            @if (currentUser.payload.user.preference && currentUser.payload.user.preference.theme &&
+            currentUser.payload.user.preference.theme.name === 'Dark') {
+            <img src="../../../../assets/images/ll-ai-small-dark.png" alt="">
+            }
+            }
+            <div class="message">
+                @if (response.author_type === 'BOT') {
+                <markdown [data]="response['value']" [disableSanitizer]="true">
+                </markdown>
+                } @else {
+                <p>{{ response['value'] }}</p>
+                }
+            </div>
+        </li>
+        }
+    </ul>
+</div>
+@if (!isFromExtractionPage) {
+<div class="textarea-holder">
+    <form [formGroup]="aiQueryForm" (ngSubmit)="onSendQueryToAI()">
+        @if (!isQueryProcessing) {
+        <textarea id="autoInput" formControlName="query" (keydown.enter)="onSendQueryToAI(); $event.preventDefault();"></textarea>
+        }
+        @if (aiQueryForm?.get('query').value.length === 0) {
+        @if (!isQueryProcessing) {
+        @if (aiConversationArray.length > 0) {
+        <p class="dummy-placeholder">
+            Ask a follow up question.
+        </p>
+        } @else {
+        @if (!currentUser.payload.user.preference || (currentUser.payload.user.preference.theme === null ||
+        currentUser.payload.user.preference.theme.name === 'Light'))
+        {
+        <p class="dummy-placeholder">
+            Ask <img src="../../../../assets/images/ll-ai-full.svg" alt="" style="margin-left: -10px;"> about
+            this content or anything
+            else...
+        </p>
+        }
+        @if (currentUser.payload.user.preference && currentUser.payload.user.preference.theme &&
+        currentUser.payload.user.preference.theme.name === 'Dark') {
+        <p class="dummy-placeholder">
+            Ask LearnLater.AI about
+            this content or anything
+            else...
+        </p>
+        }
+        }
+        }@else {
+        <div class="chat-bubble">
+            <div class="typing">
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+            </div>
+        </div>
+        }
+        }
+        @if (!isQueryProcessing) {
+        <button class="submit-btn d-flex align-items-center justify-content-center" type="submit"
+            [disabled]="!aiQueryForm.valid">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
+                <path
+                    d="M2.24956 8.99995C2.24956 9.14913 2.30882 9.29221 2.41431 9.39769C2.5198 9.50318 2.66287 9.56245 2.81206 9.56245H13.8293L9.72659 13.6645C9.67433 13.7167 9.63287 13.7788 9.60459 13.8471C9.5763 13.9154 9.56174 13.9885 9.56174 14.0624C9.56174 14.1364 9.5763 14.2095 9.60459 14.2778C9.63287 14.3461 9.67433 14.4082 9.72659 14.4604C9.77885 14.5127 9.84089 14.5541 9.90918 14.5824C9.97746 14.6107 10.0506 14.6253 10.1246 14.6253C10.1985 14.6253 10.2717 14.6107 10.3399 14.5824C10.4082 14.5541 10.4703 14.5127 10.5225 14.4604L15.585 9.39792C15.6373 9.34567 15.6788 9.28364 15.7071 9.21535C15.7354 9.14706 15.75 9.07387 15.75 8.99995C15.75 8.92603 15.7354 8.85283 15.7071 8.78454C15.6788 8.71626 15.6373 8.65422 15.585 8.60198L10.5225 3.53948C10.417 3.43393 10.2738 3.37463 10.1246 3.37463C9.97529 3.37463 9.83214 3.43393 9.72659 3.53948C9.62104 3.64503 9.56174 3.78818 9.56174 3.93745C9.56174 4.08671 9.62104 4.22987 9.72659 4.33542L13.8293 8.43745H2.81206C2.66287 8.43745 2.5198 8.49671 2.41431 8.6022C2.30882 8.70769 2.24956 8.85076 2.24956 8.99995Z"
+                    fill="white" />
+            </svg>
+        </button>
+        }
+    </form>
+</div>
+} @else {
+<div class="textarea-holder is-extraction-page">
+    <form [formGroup]="aiQueryForm" (ngSubmit)="onSendQueryToAI()">
+        @if (!isQueryProcessing) {
+        <textarea id="autoInput" formControlName="query" (keydown.enter)="onSendQueryToAI(); $event.preventDefault();"></textarea>
+        }
+        @if (aiQueryForm.get('query').value.length === 0) {
+        @if (!isQueryProcessing) {
+        @if (aiConversationArray.length > 0) {
+        <p class="dummy-placeholder">
+            Ask a follow up question.
+        </p>
+        }
+        }@else {
+        <div class="chat-bubble">
+            <div class="typing">
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+            </div>
+        </div>
+        }
+        }
+        @if (!isQueryProcessing) {
+        <button class="submit-btn d-flex align-items-center justify-content-center" type="submit"
+            [disabled]="!aiQueryForm.valid">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
+                <path
+                    d="M2.24956 8.99995C2.24956 9.14913 2.30882 9.29221 2.41431 9.39769C2.5198 9.50318 2.66287 9.56245 2.81206 9.56245H13.8293L9.72659 13.6645C9.67433 13.7167 9.63287 13.7788 9.60459 13.8471C9.5763 13.9154 9.56174 13.9885 9.56174 14.0624C9.56174 14.1364 9.5763 14.2095 9.60459 14.2778C9.63287 14.3461 9.67433 14.4082 9.72659 14.4604C9.77885 14.5127 9.84089 14.5541 9.90918 14.5824C9.97746 14.6107 10.0506 14.6253 10.1246 14.6253C10.1985 14.6253 10.2717 14.6107 10.3399 14.5824C10.4082 14.5541 10.4703 14.5127 10.5225 14.4604L15.585 9.39792C15.6373 9.34567 15.6788 9.28364 15.7071 9.21535C15.7354 9.14706 15.75 9.07387 15.75 8.99995C15.75 8.92603 15.7354 8.85283 15.7071 8.78454C15.6788 8.71626 15.6373 8.65422 15.585 8.60198L10.5225 3.53948C10.417 3.43393 10.2738 3.37463 10.1246 3.37463C9.97529 3.37463 9.83214 3.43393 9.72659 3.53948C9.62104 3.64503 9.56174 3.78818 9.56174 3.93745C9.56174 4.08671 9.62104 4.22987 9.72659 4.33542L13.8293 8.43745H2.81206C2.66287 8.43745 2.5198 8.49671 2.41431 8.6022C2.30882 8.70769 2.24956 8.85076 2.24956 8.99995Z"
+                    fill="white" />
+            </svg>
+        </button>
+        }
+    </form>
+</div>
+}

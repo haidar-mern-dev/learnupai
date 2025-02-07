@@ -15,8 +15,6 @@ export class UtilityService {
       this.organisationDetailsSubject = new BehaviorSubject<any>(
         JSON.parse(localStorage.getItem('organisationDetails'))
       );
-    }
-    if (isPlatformBrowser(this.platformId)) {
       this.organisationDetails = this.organisationDetailsSubject.asObservable();
     }
   }
@@ -27,15 +25,36 @@ export class UtilityService {
   }
 
   onGetReadTime(wordsCount: number) {
-    return Math.ceil(wordsCount / 200) + ' min';
+    return Math.ceil(wordsCount / 200) + ' min' + (wordsCount > 1 ? 's' : '');
   }
 
   onGetFormattedContentType(type: string) {
     switch (type) {
       case 'ARTICLE':
         return 'Article';
+      case 'YOUTUBE_VIDEO':
+        return 'Youtube Video';
+      case 'X_THREAD':
+        return 'Twitter Thread';
       default:
-        return 'Articlet';
+        return 'Article';
+    }
+  }
+
+  onGetFormattedLPStatus(status: string) {
+    switch (status) {
+      case 'DRAFT':
+        return 'Processing';
+      case 'PENDING_APPROVAL':
+        return 'Approval Pending';
+      case 'APPROVED':
+        return 'Active';
+      case 'PAUSED':
+        return 'Paused';
+      case 'COMPLETED':
+        return 'Completed';
+      default:
+        return 'Draft';
     }
   }
 }

@@ -1,7 +1,9 @@
 @if (!location.path().includes('/signin') && !location.path().includes('/user-onboard') &&
-!location.path().includes('/reset-password') && !location.path().includes('/forgot-password')) {
+!location.path().includes('/reset-password') && !location.path().includes('/forgot-password') &&
+!location.path().includes('/talk-to-us')) {
 <app-llheader></app-llheader>
-<section [ngClass]="{'router-scroll-wrapper': location.path()!==''}">
+<section
+    [ngClass]="{'router-scroll-wrapper': (location.path() !== ''&&!location.path().includes('know-all')), 'p-l-0 p-r-0': location.path() === '/learning-plans/generate'}">
     <router-outlet></router-outlet>
 </section>
 } @else {

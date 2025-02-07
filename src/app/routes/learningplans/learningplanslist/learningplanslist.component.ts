@@ -1,33 +1,202 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, inject, OnInit, PLATFORM_ID } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { LearningPlanCardComponent } from '../../../shared/components/learning-plan-card/learning-plan-card.component';
-import { CommonModule } from '@angular/common';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { LearningplanService } from '../../../shared/http/learningplan.service';
+import { AccountService } from '../../../shared/http/account.service';
+import { UserInfo } from '../../../shared/models/userinfo';
+import { UsertokenService } from '../../../shared/http/usertoken.service';
+import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
+import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
+import { ManageaudiencedialogComponent } from '../../../shared/components/matdialogs/manageaudience/manageaudiencedialog.component';
 
 @Component({
   selector: 'app-learningplanslist',
-  imports: [RouterLink, LearningPlanCardComponent, CommonModule],
+  imports: [
+    RouterLink,
+    LearningPlanCardComponent,
+    CommonModule,
+    NgxSkeletonLoaderModule,
+  ],
   templateUrl: './learningplanslist.component.html',
   styleUrl: './learningplanslist.component.scss',
 })
 export class LearningplanslistComponent implements OnInit {
-  learningplanslist: any = [];
-  activeTab: string = 'active';
-  filteredLearningPlans: any;
+  private learningSVC = inject(LearningplanService);
+  private accountSVC = inject(AccountService);
+  private platformId = inject(PLATFORM_ID);
+  private userTokenSVC = inject(UsertokenService);
+  public dialog = inject(MatDialog);
+  public learningPlanCandidates = [];
+
+  public learningplanslist: any = [];
+  public activeTab: string = 'active';
+  public filteredLearningPlans = [];
+  public learningPlanListPayload = {
+    status: ['APPROVED'],
+    searchKey: null,
+    organizationId: null,
+  };
+  public currentUser: UserInfo;
+  public isLearningPlanListingLoading = true;
+  public organisationDetails = null;
+  public getTeamMembersPayload = {
+    organizationId: null,
+    teamIds: [],
+  };
+  public existingLPUserids = [];
+
   constructor(private router: Router) {}
+
   ngOnInit(): void {
-    for (let i = 0; i < 5; i++)
-      this.learningplanslist.push({
-        title: 'SEO Marketing',
-        id: 2,
-        status: 'active',
-        timePerWeek: '4h/week',
-        dueDate: 'Jan 24, 2025',
-        users: 2,
+    if (isPlatformBrowser(this.platformId)) {
+      this.userTokenSVC.currentUser.subscribe((x) => {
+        this.currentUser = x;
+        this.organisationDetails = JSON.parse(
+          localStorage.getItem('organisationDetails')
+        );
+        if (
+          this.currentUser.payload.user.role === 'SUPER_ADMIN' ||
+          this.currentUser.payload.user.role === 'ACCOUNT_OWNER' ||
+          this.currentUser.payload.user.role === 'MANAGER'
+        ) {
+          this.getTeamMembersPayload.organizationId =
+            this.organisationDetails.id;
+          let selectedTeamId = localStorage.getItem(
+            'selectedTeamIdForLPGenerationForAdmins'
+          );
+          if (this.currentUser.payload.user.role !== 'MANAGER') {
+            this.getTeamMembersPayload.teamIds.push(selectedTeamId);
+          }
+        }
+        this.onGetLearningPlans();
       });
-      this.filteredLearningPlans=this.learningplanslist;
+    }
   }
-  setActiveTab(tab: string) {
-    this.filteredLearningPlans = this.learningplanslist.filter(plan => plan.status === tab)
+
+  onSwitchLPList(tab: string) {
     this.activeTab = tab;
+    this.isLearningPlanListingLoading = true;
+    switch (tab) {
+      case 'active':
+        this.learningPlanListPayload.status = [];
+        this.learningPlanListPayload.status.push('APPROVED');
+        break;
+      case 'paused':
+        this.learningPlanListPayload.status = [];
+        this.learningPlanListPayload.status.push('PAUSED');
+        break;
+      case 'completed':
+        this.learningPlanListPayload.status = [];
+        this.learningPlanListPayload.status.push('COMPLETED');
+        break;
+      case 'draft':
+        this.learningPlanListPayload.status = [];
+        this.learningPlanListPayload.status.push('DRAFT', 'PENDING_APPROVAL');
+        break;
+      default:
+        break;
+    }
+    this.filteredLearningPlans = [];
+    this.onGetLearningPlans();
+  }
+
+  onGetLearningPlans() {
+    this.isLearningPlanListingLoading = true;
+    let payload = this.learningPlanListPayload;
+    if (
+      this.currentUser.payload.user.role === 'SUPER_ADMIN' ||
+      this.currentUser.payload.user.role === 'ACCOUNT_OWNER'
+    ) {
+      payload['organizationId'] = this.organisationDetails.id;
+    }
+    this.learningSVC.onGetLearningPlans(payload).subscribe({
+      next: (res) => {
+        this.filteredLearningPlans = res['payload']['rows'];
+        this.isLearningPlanListingLoading = false;
+      },
+      error: (error) => {
+        this.isLearningPlanListingLoading = false;
+      },
+    });
+  }
+
+  onDeleteLearningPlan(event) {
+    console.log(event);
+  }
+
+  onPauseLearningPlan(event) {
+    this.isLearningPlanListingLoading = true;
+    let payload = {
+      learningPlanId: event,
+    };
+    this.learningSVC.onPauseUnpause(payload, this.activeTab).subscribe({
+      next: (res) => {
+        this.onGetLearningPlans();
+      },
+      error: () => (this.isLearningPlanListingLoading = false),
+    });
+  }
+
+  onOpenManageAudienceDialog(learningPlanId: string) {
+    const dialogConfig = new MatDialogConfig();
+    dialogConfig.panelClass = 'manage-audience-dialog';
+    let payload = {
+      candidates: this.learningPlanCandidates,
+      teamId: [localStorage.getItem('selectedTeamIdForLPGenerationForAdmins')],
+      learningPlanId,
+    };
+    if (this.currentUser.payload.user.role === 'MANAGER') {
+      payload.teamId = this.getTeamMembersPayload.teamIds;
+    }
+    dialogConfig.data = payload;
+    const dialogRef = this.dialog.open(
+      ManageaudiencedialogComponent,
+      dialogConfig
+    );
+    dialogRef.afterClosed().subscribe((payload) => {
+      if (payload !== null) {
+        this.isLearningPlanListingLoading = true;
+        this.onAddRemoveAudience(payload);
+      }
+    });
+  }
+
+  onGetExistingAudienceOfLearningPlan(learningplanid: string) {
+    this.isLearningPlanListingLoading = true;
+    this.learningSVC
+      .onGetExistingAudienceOfLearningPlan(learningplanid)
+      .subscribe({
+        next: (res) => {
+          this.existingLPUserids = [...res['payload']['users']];
+          this.onGetLearningPlanCandidates(learningplanid);
+        },
+      });
+  }
+
+  onGetLearningPlanCandidates(learningPlanId: string) {
+    this.learningSVC
+      .onGetLearningPlanCandidates(this.getTeamMembersPayload)
+      .subscribe({
+        next: (res) => {
+          this.learningPlanCandidates = res['payload'][0]['users'].map(
+            (user) => ({
+              ...user,
+              isSelected: this.existingLPUserids.includes(user.id),
+            })
+          );
+          this.isLearningPlanListingLoading = false;
+          this.onOpenManageAudienceDialog(learningPlanId);
+        },
+      });
+  }
+
+  onAddRemoveAudience(payload: object) {
+    this.learningSVC.onAddRemoveAudience(payload).subscribe({
+      next: (res) => {
+        this.isLearningPlanListingLoading = false;
+        this.onGetLearningPlans();
+      },
+    });
   }
 }

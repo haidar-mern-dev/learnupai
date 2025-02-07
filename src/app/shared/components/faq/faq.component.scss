@@ -1,45 +1,48 @@
-// @import "../../../../assets/scss/helpers/mixins";
+@use "../../../../assets/scss/helpers/mixins" as mixins;
 
 .faqs-holder {
   padding-top: 20px;
   padding-bottom: 5.25vw;
   background: #fff;
-//   @include smdevice {
-//     padding-top: 50px;
-//     padding-bottom: 30px;
-//   }
+  @include mixins.smdevice {
+    padding-top: 50px;
+    padding-bottom: 30px;
+  }
   h2 {
     font-weight: 700;
     font-size: 1.6vw;
-    color:  #272D37;
+    color: #272d37;
 
     margin-bottom: 3.5vw;
-    // @include smdevice {
-    //   font-size: 24px;
-    //   margin-bottom: 30px;
-    // }
-    // @include tablet {
-    //   font-size: 2.4rem;
-    // }
+    @include mixins.smdevice {
+      font-size: 24px;
+      margin-bottom: 30px;
+    }
+    @include mixins.tablet {
+      font-size: 2.4rem;
+    }
   }
   .accordion-container {
     width: 80%;
-    // @include mobTablet {
-    //   width: 100%;
-    // }
+    @include mixins.mobTablet {
+      width: 100%;
+    }
     .accordion-pane-item {
-
-    background-color: #fff;
+      background-color: #fff;
       margin-bottom: 20px;
-    //   @include border-radius(16px);
+      //   @include mixins.border-radius(16px);
       border-radius: 16px;
       box-shadow: none;
       border: 1px solid #dfdfdf;
+      @include mixins.smdevice {
+        margin: 16px;
+        border-radius: 8px;
+      }
       .accordion-pane-header {
-        // @include smdevice {
-        //   padding: 24px 20px;
-        //   height: auto;
-        // }
+        @include mixins.smdevice {
+          padding: 24px 20px;
+          height: auto;
+        }
         &:hover {
           background-color: #fff;
         }
