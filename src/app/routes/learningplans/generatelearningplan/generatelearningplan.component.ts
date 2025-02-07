@@ -155,6 +155,7 @@ export class GeneratelearningplanComponent implements OnInit {
   public learningPlanCandidates = [];
   public selectedUserIds: Set<any> = new Set();
   public selectedteamIds: Set<any> = new Set();
+  public selectedFreqForChat = 'Week';
 
   ngOnInit(): void {
     this.chatForm = new FormGroup({
@@ -173,14 +174,14 @@ export class GeneratelearningplanComponent implements OnInit {
       this.createLearningPlanPayload.organizationId =
         this.organisationDetails.id;
       this.getTeamMembersPayload.organizationId = this.organisationDetails.id;
-      if (this.currentUser.payload.user.role !== 'SUPER_ADMIN') {
-        this.onGetOrgHierarchy();
-      } else {
-        this.getTeamMembersPayload.teamIds = [
-          localStorage.getItem('selectedTeamIdForLPGenerationForAdmins'),
-        ];
-        this.onGetLearningPlanCandidates();
-      }
+      // if (this.currentUser.payload.user.role !== 'SUPER_ADMIN') {
+      //   this.onGetOrgHierarchy();
+      // } else {
+      //   this.getTeamMembersPayload.teamIds = [
+      //     localStorage.getItem('selectedTeamIdForLPGenerationForAdmins'),
+      //   ];
+      //   this.onGetLearningPlanCandidates();
+      // }
     }
   }
 
@@ -259,27 +260,27 @@ export class GeneratelearningplanComponent implements OnInit {
       option.isSelected = true;
       this.botMessageIndex = 3;
       let selectedFreq = 'week';
-      let selectedFreqForChat = 'Weekly';
+      this.selectedFreqForChat = 'Weekly';
       switch (option.value) {
         case 'DAILY':
           selectedFreq = 'day';
-          selectedFreqForChat = 'Daily';
+          this.selectedFreqForChat = 'Daily';
           break;
         case 'WEEKLY':
           selectedFreq = 'week';
-          selectedFreqForChat = 'Weekly';
+          this.selectedFreqForChat = 'Weekly';
           break;
         case 'MONTHLY':
           selectedFreq = 'month';
-          selectedFreqForChat = 'Monthly';
+          this.selectedFreqForChat = 'Monthly';
           break;
         case 'QUARTERLY':
           selectedFreq = 'quarter';
-          selectedFreqForChat = 'Quaterly';
+          this.selectedFreqForChat = 'Quaterly';
           break;
         default:
           selectedFreq = 'week';
-          selectedFreqForChat = 'Weekly';
+          this.selectedFreqForChat = 'Weekly';
           break;
       }
       this.predefinedQuestions[
@@ -287,7 +288,7 @@ export class GeneratelearningplanComponent implements OnInit {
       ].text = `How much time per ${selectedFreq} do you want your team to spend upskilling with this Learning Plan?`;
       this.chatHistory.push({
         type: 'user',
-        message: selectedFreqForChat,
+        message: this.selectedFreqForChat,
         inputType: this.predefinedQuestions[this.botMessageIndex].inputType,
         // option: this.predefinedQuestions[this.botMessageIndex].options,
       });

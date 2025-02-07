@@ -8,7 +8,7 @@ import { UserInfo } from '../../../shared/models/userinfo';
 import { UsertokenService } from '../../../shared/http/usertoken.service';
 import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
 import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
-import { ManageaudienceComponent } from '../../../shared/components/matdialogs/manageaudience/manageaudience.component';
+import { ManageaudiencedialogComponent } from '../../../shared/components/matdialogs/manageaudience/manageaudiencedialog.component';
 
 @Component({
   selector: 'app-learningplanslist',
@@ -150,7 +150,10 @@ export class LearningplanslistComponent implements OnInit {
       payload.teamId = this.getTeamMembersPayload.teamIds;
     }
     dialogConfig.data = payload;
-    const dialogRef = this.dialog.open(ManageaudienceComponent, dialogConfig);
+    const dialogRef = this.dialog.open(
+      ManageaudiencedialogComponent,
+      dialogConfig
+    );
     dialogRef.afterClosed().subscribe((payload) => {
       if (payload !== null) {
         this.isLearningPlanListingLoading = true;

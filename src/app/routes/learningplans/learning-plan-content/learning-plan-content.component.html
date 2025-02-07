@@ -47,8 +47,8 @@
                 }
             </div>
         </div>
-        <!-- @if (currentUser.payload.user.role !== 'EMPLOYEE') {
-        <div class="button-wrapper">
+        @if (currentUser.payload.user.role !== 'EMPLOYEE') {
+        <div class="button-wrapper d-flex align-items-center">
             <button class="users-button">
                 <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path
@@ -68,6 +68,11 @@
 
                 Add content
             </button>
+            @if (learningPlan.status === 'PENDING_APPROVAL') {
+            <button class="learn-theme-btn primary" type="button">
+                Publish Learning Plan
+            </button>
+            }
             <button class="more-options-button">
                 <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path
@@ -83,7 +88,7 @@
 
             </button>
         </div>
-        } -->
+        }
     </div>
     }
     <div class="list-container">

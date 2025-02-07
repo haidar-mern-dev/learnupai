@@ -77,13 +77,6 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
         next: (res) => {
           this.learningPlan = res['payload']['learningPlan'];
           this.contents = res['payload']['contents'];
-          const allApproved = this.contents.every((item) => item.isApproved);
-          if (
-            allApproved &&
-            this.learningPlan['status'] === 'PENDING_APPROVAL'
-          ) {
-            this.onApproveLearningPlan();
-          }
           if (this.canListenFirebase) {
             this.onGetStatusofLearningPlanContentStatus();
           }
