@@ -79,8 +79,13 @@
         <div class="footer d-flex justify-content-between align-items-center">
             <span>{{ manageLPAudiencePayload.userIds.length }} user{{ manageLPAudiencePayload.userIds.length > 1 ? 's' :
                 '' }} selected</span>
+            @if (isPublishFlow) {
             <button type="button" class="continue" (click)="onApproveLearningPlan()"
                 [disabled]="manageLPAudiencePayload.userIds.length === 0">Continue</button>
+            } @else {
+            <button type="button" class="continue" (click)="onAddRemoveAudience()"
+                [disabled]="manageLPAudiencePayload.userIds.length === 0">Continue</button>
+            }
         </div>
     </div>
 </div>

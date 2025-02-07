@@ -57,4 +57,26 @@ export class UtilityService {
         return 'Draft';
     }
   }
+
+  onGetFormattedLPFrequency(frequency: string) {
+    let selectedFreqForChat = null;
+    switch (frequency) {
+      case 'DAILY':
+        selectedFreqForChat = 'Day';
+        break;
+      case 'WEEKLY':
+        selectedFreqForChat = 'Week';
+        break;
+      case 'MONTHLY':
+        selectedFreqForChat = 'Month';
+        break;
+      case 'QUARTERLY':
+        selectedFreqForChat = 'Quater';
+        break;
+      default:
+        selectedFreqForChat = 'Week';
+        break;
+    }
+    return selectedFreqForChat;
+  }
 }

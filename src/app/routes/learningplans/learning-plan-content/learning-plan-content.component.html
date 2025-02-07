@@ -16,10 +16,11 @@
                             d="M6.99996 1.66675C10.2217 1.66675 12.8333 4.27833 12.8333 7.50008C12.8333 10.7218 10.2217 13.3334 6.99996 13.3334C3.77821 13.3334 1.16663 10.7218 1.16663 7.50008C1.16663 4.27833 3.77821 1.66675 6.99996 1.66675ZM6.99996 2.83341C5.76228 2.83341 4.5753 3.32508 3.70013 4.20025C2.82496 5.07542 2.33329 6.2624 2.33329 7.50008C2.33329 8.73776 2.82496 9.92474 3.70013 10.7999C4.5753 11.6751 5.76228 12.1667 6.99996 12.1667C8.23764 12.1667 9.42462 11.6751 10.2998 10.7999C11.175 9.92474 11.6666 8.73776 11.6666 7.50008C11.6666 6.2624 11.175 5.07542 10.2998 4.20025C9.42462 3.32508 8.23764 2.83341 6.99996 2.83341ZM6.99996 4.00008C7.14284 4.0001 7.28074 4.05256 7.38751 4.1475C7.49428 4.24244 7.56249 4.37327 7.57921 4.51516L7.58329 4.58342V7.25858L9.16238 8.83767C9.267 8.94264 9.32774 9.0835 9.33226 9.23164C9.33678 9.37978 9.28475 9.52408 9.18673 9.63524C9.08871 9.74641 8.95205 9.81609 8.80452 9.83015C8.65698 9.8442 8.50962 9.80157 8.39238 9.71092L8.33754 9.6625L6.58754 7.9125C6.49688 7.82176 6.43865 7.70367 6.42188 7.5765L6.41663 7.50008V4.58342C6.41663 4.42871 6.47808 4.28033 6.58748 4.17094C6.69688 4.06154 6.84525 4.00008 6.99996 4.00008Z"
                             fill="#4F5B64" />
                     </svg>
-                    <span>{{ learningPlan.duration }} / {{learningPlan.frequency}}</span>
+                    <span>{{ learningPlan.duration }} / {{ utilitySVC.onGetFormattedLPFrequency(learningPlan.frequency)
+                        }}</span>
                 </div>
                 }
-                @if (learningPlan?.userCount && currentUser.payload.user.role !== 'EMPLOYEE') {
+                <!-- @if (currentUser.payload.user.role !== 'EMPLOYEE') {
                 <div class="detail">
                     <svg width="14" height="15" viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path
@@ -29,9 +30,9 @@
                             d="M11.6667 10.7083C11.6667 12.1578 11.6667 13.3333 7.00004 13.3333C2.33337 13.3333 2.33337 12.1578 2.33337 10.7083C2.33337 9.25867 4.42287 8.08325 7.00004 8.08325C9.57721 8.08325 11.6667 9.25867 11.6667 10.7083Z"
                             fill="#4F5B64" />
                     </svg>
-                    <span>{{ learningPlan?.userCount }} users</span>
+                    <span>{{ 0 }} users</span>
                 </div>
-                }
+                } -->
                 @if (learningPlan?.dueDate) {
                 <div class="learning-card-footer">
                     <svg width="14" height="15" viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -49,7 +50,7 @@
         </div>
         @if (currentUser.payload.user.role !== 'EMPLOYEE') {
         <div class="button-wrapper d-flex align-items-center">
-            <button class="users-button">
+            <button class="users-button" type="button" (click)="onOpenManageAudienceDialog(false)">
                 <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path
                         d="M9 7.5C10.6569 7.5 12 6.15685 12 4.5C12 2.84315 10.6569 1.5 9 1.5C7.34315 1.5 6 2.84315 6 4.5C6 6.15685 7.34315 7.5 9 7.5Z"
@@ -58,22 +59,22 @@
                         d="M15 13.125C15 14.9887 15 16.5 9 16.5C3 16.5 3 14.9887 3 13.125C3 11.2613 5.6865 9.75 9 9.75C12.3135 9.75 15 11.2613 15 13.125Z"
                         fill="#1E1E1E" />
                 </svg>
-                2
+                {{ existingUsersList.length }}
             </button>
-            <button class="add-content-button" type="button">
+            <!-- <button class="add-content-button" type="button">
                 <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M8.25 9.75H3.75V8.25H8.25V3.75H9.75V8.25H14.25V9.75H9.75V14.25H8.25V9.75Z"
                         fill="#083DF6" />
                 </svg>
 
                 Add content
-            </button>
+            </button> -->
             @if (learningPlan.status === 'PENDING_APPROVAL') {
-            <button class="learn-theme-btn primary" type="button" (click)="onOpenManageAudienceDialog()">
+            <button class="learn-theme-btn primary" type="button" (click)="onOpenManageAudienceDialog(true)">
                 Publish Learning Plan
             </button>
             }
-            <button class="more-options-button">
+            <!-- <button class="more-options-button">
                 <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path
                         d="M1.80001 10.8C2.79413 10.8 3.60003 9.99408 3.60003 8.99996C3.60003 8.00584 2.79413 7.19995 1.80001 7.19995C0.805893 7.19995 0 8.00584 0 8.99996C0 9.99408 0.805893 10.8 1.80001 10.8Z"
@@ -85,8 +86,7 @@
                         d="M16.2 10.8C17.1942 10.8 18 9.99408 18 8.99996C18 8.00584 17.1942 7.19995 16.2 7.19995C15.2059 7.19995 14.4 8.00584 14.4 8.99996C14.4 9.99408 15.2059 10.8 16.2 10.8Z"
                         fill="#4F5B64" />
                 </svg>
-
-            </button>
+            </button> -->
         </div>
         }
     </div>

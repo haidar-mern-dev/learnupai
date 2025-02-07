@@ -39,6 +39,7 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
   public currentUser: UserInfo;
   public canListenFirebase = false;
   public isLearningPlanContentLoading = true;
+  public existingUsersList = [];
 
   ngOnInit(): void {
     if (isPlatformBrowser(this.platformId)) {
@@ -84,6 +85,7 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
             this.onGetStatusofLearningPlanContentStatus();
           }
           this.isLearningPlanContentLoading = false;
+          this.onGetExistingAudienceOfLearningPlan();
         },
         error: () => (this.isLearningPlanContentLoading = false),
       });
@@ -107,33 +109,33 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
     );
   }
 
-  onApproveLearningPlan() {
-    this.learningPlanSVC
-      .onApproveLearningPlan({ learningPlanId: this.learningPlanId })
-      .subscribe({
-        next: (res) => {
-          this.onGetLearningPlanDetails(false);
-        },
-      });
-  }
-
-  onOpenManageAudienceDialog() {
+  onOpenManageAudienceDialog(isPublishFlowEnabled: boolean) {
     const dialogConfig = new MatDialogConfig();
     dialogConfig.panelClass = 'manage-audience-dialog';
     dialogConfig.data = {
       learningPlanId: this.learningPlanId,
-      isPublishFlow: true,
+      isPublishFlow: isPublishFlowEnabled,
+      existingUsersList: this.existingUsersList,
     };
     const dialogRef = this.dialog.open(
       ManageaudiencedialogComponent,
       dialogConfig
     );
     dialogRef.afterClosed().subscribe((payload) => {
-      // if (payload !== null) {
-      //   this.isLearningPlanListingLoading = true;
-      //   this.onAddRemoveAudience(payload);
-      // }
+      if (payload) {
+        this.onGetLearningPlanDetails(true);
+      }
     });
+  }
+
+  onGetExistingAudienceOfLearningPlan() {
+    this.learningPlanSVC
+      .onGetExistingAudienceOfLearningPlan(this.learningPlanId)
+      .subscribe({
+        next: (res) => {
+          this.existingUsersList = res['payload']['users'];
+        },
+      });
   }
 
   ngOnDestroy(): void {

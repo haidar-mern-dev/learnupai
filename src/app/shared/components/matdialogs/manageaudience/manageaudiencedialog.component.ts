@@ -34,10 +34,6 @@ export class ManageaudiencedialogComponent implements OnInit {
   public learningPlanCandidates = [];
   public selectedUserIds: Set<any> = new Set();
   public selectedteamIds: Set<any> = new Set();
-  public getLPCandidatesPayload = {
-    organizationId: null,
-    teamIds: [],
-  };
   public organisationDetails = null;
   public manageLPAudiencePayload = {
     learningPlanId: null,
@@ -52,6 +48,10 @@ export class ManageaudiencedialogComponent implements OnInit {
     this.manageLPAudiencePayload.learningPlanId =
       ReceivedData['learningPlanId'];
     this.isPublishFlow = ReceivedData['isPublishFlow'];
+    ReceivedData['existingUsersList'].map((item) => {
+      this.selectedUserIds.add(item);
+    });
+    this.manageLPAudiencePayload.userIds = ReceivedData['existingUsersList'];
   }
 
   ngOnInit(): void {
