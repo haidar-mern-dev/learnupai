@@ -52,4 +52,8 @@ export class LearningplanService {
   onAddRemoveAudience(payload: object) {
     return this.httpClient.patch('api/learning-plan/audience', payload);
   }
+
+  onRemoveLearningPlan(learningPlanId: string) {
+    return this.httpClient.delete(`/api/learning-plan/id/${learningPlanId}`);
+  }
 }

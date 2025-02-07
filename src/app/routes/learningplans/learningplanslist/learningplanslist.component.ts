@@ -102,7 +102,12 @@ export class LearningplanslistComponent implements OnInit {
   }
 
   onDeleteLearningPlan(event) {
-    console.log(event);
+    this.isLearningPlanListingLoading = true;
+    this.learningSVC.onRemoveLearningPlan(event).subscribe({
+      next: (res) => {
+        this.onGetLearningPlans();
+      },
+    });
   }
 
   onPauseLearningPlan(event) {

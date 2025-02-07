@@ -18,7 +18,7 @@
 
     </button>
     <mat-menu #learningCarmenu class="learning-card-menus">
-      <!-- <div mat-menu-item class="menu-item" (click)="onDeleteLearningPlan(planDetails.learningPlanId)">Delete</div> -->
+      <div mat-menu-item class="menu-item" (click)="onDeleteLearningPlan(planDetails.learningPlanId)">Delete</div>
       @if (learningPlanStatus === 'paused' || learningPlanStatus === 'active') {
       <div mat-menu-item class="menu-item" (click)="onPauseLearningPlan(planDetails.learningPlanId)">{{
         learningPlanStatus === 'paused' ? 'Unpause' : 'Pause' }}</div>
