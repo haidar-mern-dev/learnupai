@@ -19,6 +19,8 @@ import {
   DragDropModule,
   CdkDragStart,
 } from '@angular/cdk/drag-drop';
+import { ContentService } from '../../http/content.service';
+import { NotepadService } from '../../http/notepad.service';
 
 @Component({
   selector: 'app-listbookdetails',
@@ -167,7 +169,9 @@ export class ListbookdetailsComponent {
     private highlightSVC: HighlightService,
     private cdr: ChangeDetectorRef,
     private router: Router,
-    private cdRef: ChangeDetectorRef
+    private cdRef: ChangeDetectorRef,
+    private content: ContentService,
+    private notepad: NotepadService
   ) {
     if (isPlatformBrowser(this.platformId)) {
       this.apiUrl = window.location.origin;
@@ -179,7 +183,6 @@ export class ListbookdetailsComponent {
   }
 
   onDragStart(event: any, note: any) {
-    console.log('sdhdgg')
     // Get the root element of the dragged item
     const dragElement = event.source.getRootElement();
     // Modify the dragged element preview
@@ -243,27 +246,9 @@ export class ListbookdetailsComponent {
   }
 
   onGetNotebookDetails(id) {
-    // this.contentSVC.onGetNotebookDetails(id).subscribe((res) => {
-    //   this.notebookDetailsData = res['payload'];
-    //   if (this.notebookDetailsData) {
-    //     this.notebookDetailsData.notes.forEach(note => {
-    //       if (this.isValidUrl(note.main)) {
-    //         note['isLink'] = true;
-    //         if (note?.scribble_type === 'CONTENT') {
-    //           note['link'] = this.apiUrl + '/content/' + note.artifact.ref_id + '/' + note.main;
-    //         } else {
-    //           note['link'] = note.main;
-    //         }
-    //       } else {
-    //         note['isLink'] = false;
-    //       }
-    //     });
-    //     this.isInputEnabled = Object.values(this.notebookDetailsData['notes']).map(note => {
-    //       const subArray = Array.isArray(note?.['sub']) ? note?.['sub'] : [];
-    //       return Array(subArray.length).fill(false);
-    //     });
-    //   }
-    // });
+    this.content.onGetNotepadDetails(id).subscribe((res: any) => {
+      this.notebookDetailsData = res.payload;
+    })
   }
 
   isValidUrl(text: string): boolean {
@@ -444,7 +429,7 @@ export class ListbookdetailsComponent {
           'background-color': color,
         },
       };
-      this.highlightSVC.changeHighlightColor(payload).subscribe((res) => {
+      this.highlightSVC.updateHighlight(payload).subscribe((res) => {
         const noteIndex = this.notebookDetailsData.notes.findIndex(
           (note) => note.item_id === this.currentSelectedNote['item_id']
         );
@@ -710,13 +695,22 @@ export class ListbookdetailsComponent {
   // Save new note when user types
   saveNewNote(text: string) {
     if (text.trim() !== '') {
-      this.notebookDetailsData.notes.push({
-        item_id: Date.now().toString(),
-        item_type: 'scribble',
-        main: text,
-        comments: [],
-        style: '',
-      });
+      // this.notebookDetailsData.notes.push({
+      //   item_id: Date.now().toString(),
+      //   item_type: 'scribble',
+      //   main: text,
+      //   comments: [],
+      //   style: '',
+      // });
+      const payload = {
+        title: '',
+        source: '',
+        type: '',
+        notePadId: ''
+      }
+      this.notepad.createNewNote(payload).subscribe((res: any) => {
+        console.log(res)
+      })
     }
   }
 

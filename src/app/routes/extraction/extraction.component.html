@@ -206,7 +206,7 @@
                 <!-- <app-highlights [recivedContent]="receivedContent" [content]="truncateHtml(receivedContent['summary'], 700)" [isSummaryFullscreen]="isSummaryFullscreen"></app-highlights> -->
             <div class="received-content" [innerHTML]="truncateHtml(receivedContent['summary'], 600)"></div>
             } @else {
-                <app-highlights [parentClickEvent]="parentClickEvent" [id]="receivedContent['_id']" [recivedContent]="receivedContent" [content]="receivedContent['summary']" [isSummaryFullscreen]="isSummaryFullscreen"></app-highlights>
+                <app-highlights [parentClickEvent]="parentClickEvent" [id]="receivedContent['_id']" [recivedContent]="receivedContent" [content]="receivedContent['summary']" [isSummaryFullscreen]="isSummaryFullscreen" (newContent)="retrivedContentDataF($event)"></app-highlights>
             <!-- <div class="received-content p-b-50" [innerHTML]="receivedContent['summary']"></div> -->
             }
         </div>

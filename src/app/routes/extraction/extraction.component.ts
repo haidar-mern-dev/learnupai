@@ -12,6 +12,9 @@ import { UtilityService } from '../../shared/non-http/utility.service';
 import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
 import { HighlightsComponent } from '../../shared/components/highlights/highlights.component';
 import { Subject } from 'rxjs';
+import { HighlightService } from '../../shared/services/highlight.service';
+import { UsertokenService } from '../../shared/http/usertoken.service';
+import { UserInfo } from '../../shared/models/userinfo';
 
 @Component({
   selector: 'app-extraction',
@@ -30,6 +33,8 @@ export class ExtractionComponent implements OnInit {
   public receivedContent = null;
   public isExtractionFullscreen = false;
   public isSummaryFullscreen = false;
+  private userTokenSVC = inject(UsertokenService);
+  public currentUser: UserInfo;
 
   @HostListener('click', ['$event'])
   onClick(event: MouseEvent) {
@@ -40,8 +45,15 @@ export class ExtractionComponent implements OnInit {
     }
   }
 
+  constructor(
+    private highlights: HighlightService
+  ) {}
+
   ngOnInit(): void {
     if (isPlatformBrowser(this.platformId)) {
+      this.userTokenSVC.currentUser.subscribe((x) => {
+        this.currentUser = x;
+      });
       this.activatedRoute.params.subscribe((params) => {
         this.referenceId = params['id'];
         this.onGetExtractedContent(this.referenceId);
@@ -54,9 +66,20 @@ export class ExtractionComponent implements OnInit {
       next: (res: any) => {
         let { payload } = res;
         this.receivedContent = payload;
+        const payload1 = {
+          userId: this.currentUser.payload.user.id,
+          contentId: this.receivedContent.id
+        }
+        this.highlights.getAllcontenthighlight(payload1).subscribe((res: any) => {
+          this.receivedContent['highlights'] = res.payload
+        })
       },
     });
   }
+
+  retrivedContentDataF = (event) => {
+    this.receivedContent = event;
+  };
 
   truncateHtml(html: string, maxLength: number): string {
     const tempDiv = document.createElement('div');

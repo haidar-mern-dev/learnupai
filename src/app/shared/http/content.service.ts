@@ -21,6 +21,10 @@ export class ContentService {
     return this.httpClient.post('api/content/list/paginated', payload);
   }
 
+  onGetNotepadDetails(id) {
+    return this.httpClient.get(`api/notepad/id/${id}/notes`);
+  }
+
   onGetNotepadList(payload: object) {
     return this.httpClient.post('api/notepad/list', payload);
   }

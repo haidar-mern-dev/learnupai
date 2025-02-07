@@ -8,15 +8,19 @@ export class HighlightService {
   constructor(private http: HttpClient) {}
 
   addHighlight(payload) {
-    return this.http.post('api/content/highlight', payload);
+    return this.http.post('api/content-highlight', payload);
   }
 
-  changeHighlightColor(payload) {
-    return this.http.patch('api/content/highlight', payload);
+  updateHighlight(payload) {
+    return this.http.patch('api/content-highlight', payload);
   }
 
   deleteHighlight(payload) {
     return this.http.post('api/content/delete-highlight', payload);
+  }
+
+  getAllcontenthighlight(payload) {
+    return this.http.post('api/content-highlight/list', payload);
   }
 
   addComment(payload) {
