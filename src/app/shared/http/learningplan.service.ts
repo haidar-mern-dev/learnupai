@@ -30,7 +30,7 @@ export class LearningplanService {
   }
 
   onApproveLearningPlan(payload: object) {
-    return this.httpClient.patch('api/learning-plan/approve', payload);
+    return this.httpClient.post('api/learning-plan/approve', payload);
   }
 
   onPauseUnpause(payload: object, type: string) {
@@ -50,6 +50,6 @@ export class LearningplanService {
   }
 
   onAddRemoveAudience(payload: object) {
-    return this.httpClient.post('api/learning-plan/audience', payload);
+    return this.httpClient.patch('api/learning-plan/audience', payload);
   }
 }

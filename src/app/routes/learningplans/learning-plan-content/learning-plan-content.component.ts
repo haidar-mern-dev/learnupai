@@ -120,6 +120,10 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
   onOpenManageAudienceDialog() {
     const dialogConfig = new MatDialogConfig();
     dialogConfig.panelClass = 'manage-audience-dialog';
+    dialogConfig.data = {
+      learningPlanId: this.learningPlanId,
+      isPublishFlow: true,
+    };
     const dialogRef = this.dialog.open(
       ManageaudiencedialogComponent,
       dialogConfig

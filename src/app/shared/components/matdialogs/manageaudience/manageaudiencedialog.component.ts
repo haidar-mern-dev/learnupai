@@ -14,7 +14,7 @@ import { LearningplanService } from '../../../http/learningplan.service';
 
 @Component({
   selector: 'app-manageaudience',
-  imports: [MatExpansionModule, NgxSkeletonLoaderModule],
+  imports: [MatExpansionModule, NgxSkeletonLoaderModule, NgClass],
   templateUrl: './manageaudiencedialog.component.html',
   styleUrl: './manageaudiencedialog.component.scss',
 })
@@ -23,6 +23,7 @@ export class ManageaudiencedialogComponent implements OnInit {
   private platformId = inject(PLATFORM_ID);
   private userTokenSVC = inject(UsertokenService);
   private learningPlanSVC = inject(LearningplanService);
+  public isPublishFlow = false;
 
   public isTeamsUsersLoading = true;
   public currentUser: UserInfo;
@@ -38,11 +39,20 @@ export class ManageaudiencedialogComponent implements OnInit {
     teamIds: [],
   };
   public organisationDetails = null;
+  public manageLPAudiencePayload = {
+    learningPlanId: null,
+    userIds: [],
+    teamIds: [],
+  };
 
   constructor(
     private dialogRef: MatDialogRef<ManageaudiencedialogComponent>,
     @Inject(MAT_DIALOG_DATA) ReceivedData
-  ) {}
+  ) {
+    this.manageLPAudiencePayload.learningPlanId =
+      ReceivedData['learningPlanId'];
+    this.isPublishFlow = ReceivedData['isPublishFlow'];
+  }
 
   ngOnInit(): void {
     if (isPlatformBrowser(this.platformId)) {
@@ -66,8 +76,8 @@ export class ManageaudiencedialogComponent implements OnInit {
     }
   }
 
-  onCloseDialog(payload: object) {
-    this.dialogRef.close(payload);
+  onCloseDialog(isRefresh: boolean) {
+    this.dialogRef.close(isRefresh);
   }
 
   onGetLearningPlanCandidates() {
@@ -77,6 +87,46 @@ export class ManageaudiencedialogComponent implements OnInit {
         next: (res) => {
           this.learningPlanCandidates = res['payload'];
           this.isTeamsUsersLoading = false;
+        },
+      });
+  }
+
+  toggleUserSelection(user: any, teamid: string): void {
+    if (this.selectedUserIds.has(user.id)) {
+      this.selectedUserIds.delete(user.id);
+    } else {
+      this.selectedUserIds.add(user.id);
+    }
+    if (!this.manageLPAudiencePayload.teamIds.includes(teamid)) {
+      this.manageLPAudiencePayload.teamIds.push(teamid);
+    }
+    this.manageLPAudiencePayload.userIds = [...this.selectedUserIds];
+  }
+
+  isUserSelected(user: any): boolean {
+    return this.selectedUserIds.has(user.id);
+  }
+
+  onAddRemoveAudience() {
+    this.learningPlanSVC
+      .onAddRemoveAudience(this.manageLPAudiencePayload)
+      .subscribe({
+        next: (res) => {
+          this.onCloseDialog(true);
+        },
+      });
+  }
+
+  onApproveLearningPlan() {
+    this.learningPlanSVC
+      .onApproveLearningPlan(this.manageLPAudiencePayload)
+      .subscribe({
+        next: (res) => {
+          if (this.isPublishFlow) {
+            this.onAddRemoveAudience();
+          } else {
+            this.onCloseDialog(true);
+          }
         },
       });
   }

@@ -17,7 +17,7 @@
             </svg>
             Manage people in your Learning Plan
         </h2>
-        <svg class="close cp" (click)="onCloseDialog(null)" width="40" height="40" viewBox="0 0 40 40" fill="none"
+        <svg class="close cp" (click)="onCloseDialog(false)" width="40" height="40" viewBox="0 0 40 40" fill="none"
             xmlns="http://www.w3.org/2000/svg">
             <rect width="40" height="40" rx="20" fill="#F7F8FA" />
             <g clip-path="url(#clip0_3723_2704)">
@@ -48,9 +48,8 @@
                             @for (user of data.users; track $index) {
                             @if (user.role !== 'MANAGER') {
                             <li class="d-flex align-items-center">
-                                <!-- (click)="toggleUserSelection(user, data.team.id)"
-                                            [ngClass]="{'active': isUserSelected(user)}" -->
-                                <span class="checkbox">
+                                <span class="checkbox" (click)="toggleUserSelection(user, data.team.id)"
+                                    [ngClass]="{'active': isUserSelected(user)}">
                                     <svg width="10" height="8" viewBox="0 0 10 8" fill="none"
                                         xmlns="http://www.w3.org/2000/svg">
                                         <path
@@ -73,13 +72,15 @@
             } @else {
             <div class="loader">
                 <ngx-skeleton-loader count="5"
-                    [theme]="{ height: '20px', 'background-color': '#c4dbfe', }"></ngx-skeleton-loader>
+                    [theme]="{ height: '20px', 'background-color': '#16181b', }"></ngx-skeleton-loader>
             </div>
             }
         </div>
         <div class="footer d-flex justify-content-between align-items-center">
-            <span>8 users selected</span>
-            <button type="button" class="continue">Continue</button>
+            <span>{{ manageLPAudiencePayload.userIds.length }} user{{ manageLPAudiencePayload.userIds.length > 1 ? 's' :
+                '' }} selected</span>
+            <button type="button" class="continue" (click)="onApproveLearningPlan()"
+                [disabled]="manageLPAudiencePayload.userIds.length === 0">Continue</button>
         </div>
     </div>
 </div>
