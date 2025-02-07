@@ -36,7 +36,7 @@
         </ul> -->
     </div>
     }
-    @if (chatActiveStep === 2) {
+    <!-- @if (chatActiveStep === 2) {
     <div class="accordion-users-container d-flex flex-column justify-content-between">
         <div class="content">
             <div class="title-plan-holder d-flex justify-content-between">
@@ -100,8 +100,8 @@
                 (click)="onContinueFromUserSelection()">Continue</button>
         </div>
     </div>
-    }
-    @if (chatActiveStep === 3) {
+    } -->
+    @if (chatActiveStep === 2) {
     <div class="conversation-holder d-flex flex-column justify-content-between">
         <div class="chat-history" [ngClass]="{'fullheight': canStartLearningPlanCreation}">
             @for (chat of chatHistory; track $index; let mainIndex = $index;) {
@@ -193,12 +193,12 @@
                             </svg>
                         </div>
                         <div class="message width-holder">
-                            <div class="create-lp-card d-flex justify-content-between">
+                            <div class="create-lp-card d-flex justify-content-between align-items-center">
                                 <div class="title-meta">
                                     <h2>{{ createLearningPlanPayload.title }}</h2>
                                     <ul class="d-flex">
-                                        <li>{{ createLearningPlanPayload.userIds.length }}
-                                            User{{createLearningPlanPayload.userIds.length > 1 ? 's' : ''}}</li>
+                                        <!-- <li>{{ createLearningPlanPayload.userIds.length }}
+                                            User{{createLearningPlanPayload.userIds.length > 1 ? 's' : ''}}</li> -->
                                         @if (createLearningPlanPayload.frequency !== null) {
                                         <li>{{ createLearningPlanPayload.frequency }} {{
                                             createLearningPlanPayload.duration }}</li>

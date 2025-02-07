@@ -22,7 +22,7 @@
             </thead>
             <tbody>
                 @for (team of teamList; track $index) {
-                <tr>
+                <tr [vAlign]="'middle'">
                     <td>{{ team.name }}</td>
                     <td>{{ team.description }}</td>
                     <td>{{ team.manager.firstName }} {{ team.manager.lastName }}</td>

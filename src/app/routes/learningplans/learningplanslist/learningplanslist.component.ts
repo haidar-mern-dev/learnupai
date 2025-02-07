@@ -34,9 +34,8 @@ export class LearningplanslistComponent implements OnInit {
   public filteredLearningPlans = [];
   public learningPlanListPayload = {
     status: ['APPROVED'],
-    teamIds: [],
-    userIds: [],
     searchKey: null,
+    organizationId: null,
   };
   public currentUser: UserInfo;
   public isLearningPlanListingLoading = true;
@@ -70,16 +69,7 @@ export class LearningplanslistComponent implements OnInit {
             this.getTeamMembersPayload.teamIds.push(selectedTeamId);
           }
         }
-        if (this.currentUser.payload.user.role === 'SUPER_ADMIN') {
-          this.onGetLearningPlans();
-        } else {
-          this.onGetOrgHierarchy();
-        }
-        if (this.currentUser.payload.user.role === 'EMPLOYEE') {
-          this.learningPlanListPayload.userIds.push(
-            this.currentUser.payload.user.id
-          );
-        }
+        this.onGetLearningPlans();
       });
     }
   }
@@ -111,19 +101,6 @@ export class LearningplanslistComponent implements OnInit {
     this.onGetLearningPlans();
   }
 
-  onGetOrgHierarchy() {
-    this.accountSVC.onGetOrgHierarchy().subscribe({
-      next: (res) => {
-        this.learningPlanListPayload.teamIds = res['payload']['teams'].map(
-          (id) => id._id
-        );
-        this.getTeamMembersPayload.teamIds =
-          this.learningPlanListPayload.teamIds;
-        this.onGetLearningPlans();
-      },
-    });
-  }
-
   onGetLearningPlans() {
     this.isLearningPlanListingLoading = true;
     let payload = this.learningPlanListPayload;
@@ -135,7 +112,7 @@ export class LearningplanslistComponent implements OnInit {
     }
     this.learningSVC.onGetLearningPlans(payload).subscribe({
       next: (res) => {
-        this.filteredLearningPlans = res['payload'];
+        this.filteredLearningPlans = res['payload']['rows'];
         this.isLearningPlanListingLoading = false;
       },
       error: (error) => {

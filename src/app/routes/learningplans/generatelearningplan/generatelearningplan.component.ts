@@ -89,7 +89,7 @@ export class GeneratelearningplanComponent implements OnInit {
         { value: 'Yes', isSelected: false },
         { value: 'No', isSelected: false },
       ],
-      dataType: 'isQuizeRequired',
+      dataType: 'isQuizRequired',
     },
     {
       text: 'How would you like to review and approve the Learning Plan?',
@@ -134,17 +134,16 @@ export class GeneratelearningplanComponent implements OnInit {
   public chatActiveStep = 1;
   public initialPromptForm: FormGroup;
   public createLearningPlanPayload = {
+    organizationId: null,
     prompt: '',
     title: '',
     description: 'NA',
     kind: '',
     frequency: null,
     duration: null,
-    isQuizeRequired: false,
+    isQuizRequired: false,
     approvalType: '',
     contentKind: [],
-    userIds: [],
-    teamIds: [],
     planType: '',
   };
   public canStartLearningPlanCreation = false;
@@ -171,6 +170,8 @@ export class GeneratelearningplanComponent implements OnInit {
       this.organisationDetails = JSON.parse(
         localStorage.getItem('organisationDetails')
       );
+      this.createLearningPlanPayload.organizationId =
+        this.organisationDetails.id;
       this.getTeamMembersPayload.organizationId = this.organisationDetails.id;
       if (this.currentUser.payload.user.role !== 'SUPER_ADMIN') {
         this.onGetOrgHierarchy();
@@ -192,6 +193,9 @@ export class GeneratelearningplanComponent implements OnInit {
     this.createLearningPlanPayload.prompt =
       this.initialPromptForm.get('prompt').value;
     this.chatActiveStep = 2;
+    setTimeout(() => {
+      this.onSendBotMessage();
+    }, 100);
   }
 
   onSendBotMessage() {
@@ -326,9 +330,9 @@ export class GeneratelearningplanComponent implements OnInit {
         case 'Yes':
         case 'No':
           if (option.value === 'Yes') {
-            this.createLearningPlanPayload.isQuizeRequired = true;
+            this.createLearningPlanPayload.isQuizRequired = true;
           } else {
-            this.createLearningPlanPayload.isQuizeRequired = false;
+            this.createLearningPlanPayload.isQuizRequired = false;
           }
           if (!option.isSelected) {
             this.botMessageIndex++;
@@ -403,17 +407,17 @@ export class GeneratelearningplanComponent implements OnInit {
       });
   }
 
-  toggleUserSelection(user: any, teamid: string): void {
-    if (this.selectedUserIds.has(user.id)) {
-      this.selectedUserIds.delete(user.id);
-    } else {
-      this.selectedUserIds.add(user.id);
-    }
-    if (!this.createLearningPlanPayload.teamIds.includes(teamid)) {
-      this.createLearningPlanPayload.teamIds.push(teamid);
-    }
-    this.createLearningPlanPayload.userIds = [...this.selectedUserIds];
-  }
+  // toggleUserSelection(user: any, teamid: string): void {
+  //   if (this.selectedUserIds.has(user.id)) {
+  //     this.selectedUserIds.delete(user.id);
+  //   } else {
+  //     this.selectedUserIds.add(user.id);
+  //   }
+  //   if (!this.createLearningPlanPayload.teamIds.includes(teamid)) {
+  //     this.createLearningPlanPayload.teamIds.push(teamid);
+  //   }
+  //   this.createLearningPlanPayload.userIds = [...this.selectedUserIds];
+  // }
 
   isUserSelected(user: any): boolean {
     return this.selectedUserIds.has(user.id);
