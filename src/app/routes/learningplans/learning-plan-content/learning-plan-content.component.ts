@@ -14,6 +14,8 @@ import { UserInfo } from '../../../shared/models/userinfo';
 import { UsertokenService } from '../../../shared/http/usertoken.service';
 import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
 import { UtilityService } from '../../../shared/non-http/utility.service';
+import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
+import { ManageaudiencedialogComponent } from '../../../shared/components/matdialogs/manageaudience/manageaudiencedialog.component';
 
 @Component({
   selector: 'app-learning-plan-content',
@@ -28,6 +30,7 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
   private firebaseSVC = inject(FirebaseService);
   private userTokenSVC = inject(UsertokenService);
   public utilitySVC = inject(UtilityService);
+  public dialog = inject(MatDialog);
 
   public learningPlanId = null;
   public learningPlan = null;
@@ -112,6 +115,21 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
           this.onGetLearningPlanDetails(false);
         },
       });
+  }
+
+  onOpenManageAudienceDialog() {
+    const dialogConfig = new MatDialogConfig();
+    dialogConfig.panelClass = 'manage-audience-dialog';
+    const dialogRef = this.dialog.open(
+      ManageaudiencedialogComponent,
+      dialogConfig
+    );
+    dialogRef.afterClosed().subscribe((payload) => {
+      // if (payload !== null) {
+      //   this.isLearningPlanListingLoading = true;
+      //   this.onAddRemoveAudience(payload);
+      // }
+    });
   }
 
   ngOnDestroy(): void {

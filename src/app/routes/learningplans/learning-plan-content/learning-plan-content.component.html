@@ -69,7 +69,7 @@
                 Add content
             </button>
             @if (learningPlan.status === 'PENDING_APPROVAL') {
-            <button class="learn-theme-btn primary" type="button">
+            <button class="learn-theme-btn primary" type="button" (click)="onOpenManageAudienceDialog()">
                 Publish Learning Plan
             </button>
             }
