@@ -75,7 +75,8 @@ export class ExtractionComponent implements OnInit, OnDestroy {
   }
 
   constructor(
-    private highlights: HighlightService
+    private highlights: HighlightService,
+    private location: Location
   ) {}
 
   ngOnInit(): void {
