@@ -39,7 +39,9 @@
             <label>Role</label>
             <select formControlName="role" class="lu-form-control">
                 @for (item of availableRoles; track $index) {
+                @if (item.value !== 'SUPER_ADMIN') {
                 <option [value]="item.value">{{ item.label }}</option>
+                }
                 }
             </select>
         </div>
