@@ -82,9 +82,15 @@ export class ExtractionComponent implements OnInit, OnDestroy {
         this.onGetExtractedContent(this.referenceId);
       });
       this.activatedRoute.queryParams.subscribe((queryParams) => {
-        this.learningPlanId = queryParams['lpId'];
-        this.approvalType = queryParams['approvalType'];
-        this.isApproved = JSON.parse(queryParams['isApproved']);
+        if (queryParams['lpId']) {
+          this.learningPlanId = queryParams['lpId'];
+        }
+        if (queryParams['approvalType']) {
+          this.approvalType = queryParams['approvalType'];
+        }
+        if (queryParams['isApproved']) {
+          this.isApproved = JSON.parse(queryParams['isApproved']);
+        }
       });
     }
   }
