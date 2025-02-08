@@ -15,10 +15,10 @@ import { UseronboardComponent } from './routes/account/useronboard/useronboard.c
 import { ForgotpasswordComponent } from './routes/account/forgotpassword/forgotpassword.component';
 import { RequestpasswordresetComponent } from './routes/account/requestpasswordreset/requestpasswordreset.component';
 import { ExtractionComponent } from './routes/extraction/extraction.component';
-import { HomeComponent } from './home/home.component';
 import { guestGuard } from './shared/guards/guest.guard';
-import { KnowAllComponent } from './know-all/know-all.component';
 import { ContactusComponent } from './routes/contactus/contactus.component';
+import { HomeComponent } from './routes/home/home.component';
+import { KnowAllComponent } from './routes/know-all/know-all.component';
 
 export const routes: Routes = [
   {
