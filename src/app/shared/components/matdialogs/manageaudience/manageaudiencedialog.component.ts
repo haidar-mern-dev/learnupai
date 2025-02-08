@@ -67,9 +67,6 @@ export class ManageaudiencedialogComponent implements OnInit {
         ) {
           this.getTeamMembersPayload.organizationId =
             this.organisationDetails.id;
-          this.getTeamMembersPayload.teamIds.push(
-            localStorage.getItem('selectedTeamIdForLPGenerationForAdmins')
-          );
         }
         this.onGetLearningPlanCandidates();
       });

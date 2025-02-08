@@ -40,6 +40,7 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
   public canListenFirebase = false;
   public isLearningPlanContentLoading = true;
   public existingUsersList = [];
+  public isAllContentApproved = false;
 
   ngOnInit(): void {
     if (isPlatformBrowser(this.platformId)) {
@@ -84,6 +85,9 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
           if (this.canListenFirebase) {
             this.onGetStatusofLearningPlanContentStatus();
           }
+          this.isAllContentApproved = this.contents.every(
+            (item) => item.isApproved
+          );
           this.isLearningPlanContentLoading = false;
           this.onGetExistingAudienceOfLearningPlan();
         },

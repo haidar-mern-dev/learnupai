@@ -23,8 +23,10 @@
       <div mat-menu-item class="menu-item" (click)="onPauseLearningPlan(planDetails.learningPlanId)">{{
         learningPlanStatus === 'paused' ? 'Unpause' : 'Pause' }}</div>
       }
+      @if (status === 'APPROVED') {
       <div mat-menu-item class="menu-item" (click)="onManageAudienceinLearningPlan(planDetails.learningPlanId)">Manage
         Employees</div>
+      }
     </mat-menu>
     }
   </div>

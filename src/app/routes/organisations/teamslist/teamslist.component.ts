@@ -65,9 +65,4 @@ export class TeamslistComponent implements OnInit {
   onEditTeam(team: object) {
     this.onOpenManageTeamDialog(team);
   }
-
-  onNavigateToLPGeneration(teamid: string) {
-    localStorage.setItem('selectedTeamIdForLPGenerationForAdmins', teamid);
-    this.router.navigate(['/learning-plans/list']);
-  }
 }
