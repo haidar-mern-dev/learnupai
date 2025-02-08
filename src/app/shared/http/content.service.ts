@@ -13,8 +13,16 @@ export class ContentService {
     return this.httpClient.patch('api/content/parse', payload);
   }
 
-  onGetExtractedContent(refId: string) {
-    return this.httpClient.get(`api/content/referenceId/${refId}`);
+  onGetExtractedContent(refIdOrContentId: string, learningPlanId = null) {
+    if (learningPlanId === null) {
+      return this.httpClient.get(`api/content/referenceId/${refIdOrContentId}`);
+    } else {
+      let payload = {
+        learningPlanId: learningPlanId,
+        contentId: refIdOrContentId,
+      };
+      return this.httpClient.post('api/learning-plan/content/access', payload);
+    }
   }
 
   onGetContentListing(payload: object) {

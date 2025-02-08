@@ -61,6 +61,7 @@ export class ExtractionComponent implements OnInit, OnDestroy {
   public approvalType = 'AUTO';
   public isApproved = false;
   public learningPlanId = null;
+  public learningPlanIdForContentProgress = null;
 
   @HostListener('click', ['$event'])
   onClick(event: MouseEvent) {
@@ -76,12 +77,10 @@ export class ExtractionComponent implements OnInit, OnDestroy {
       this.userTokenSVC.currentUser.subscribe((x) => {
         this.currentUser = x;
       });
-      this.activatedRoute.params.subscribe((params) => {
-        this.referenceId = params['id'];
-        this.learningPlanId = params['lpId'];
-        this.onGetExtractedContent(this.referenceId);
-      });
       this.activatedRoute.queryParams.subscribe((queryParams) => {
+        if (queryParams['learningplanid']) {
+          this.learningPlanIdForContentProgress = queryParams['learningplanid'];
+        }
         if (queryParams['lpId']) {
           this.learningPlanId = queryParams['lpId'];
         }
@@ -92,38 +91,48 @@ export class ExtractionComponent implements OnInit, OnDestroy {
           this.isApproved = JSON.parse(queryParams['isApproved']);
         }
       });
+      this.activatedRoute.params.subscribe((params) => {
+        this.referenceId = params['id'];
+        this.onGetExtractedContent(this.referenceId);
+      });
     }
   }
 
   onGetExtractedContent(refId: string) {
-    this.contentSVC.onGetExtractedContent(refId).subscribe({
-      next: (res: any) => {
-        let { payload } = res;
-        this.receivedContent = payload;
-        switch (this.receivedContent.kind) {
-          case 'YOUTUBE_VIDEO':
-            this.sanitizedIframeUrl =
-              this.sanitizer.bypassSecurityTrustResourceUrl(
-                'https://www.youtube.com/embed/' +
-                  this.receivedContent.additionalInfo.videoId
+    this.contentSVC
+      .onGetExtractedContent(refId, this.learningPlanIdForContentProgress)
+      .subscribe({
+        next: (res: any) => {
+          let { payload } = res;
+          if (this.learningPlanIdForContentProgress !== null) {
+            this.receivedContent = payload['content'];
+          } else {
+            this.receivedContent = payload;
+          }
+          switch (this.receivedContent.kind) {
+            case 'YOUTUBE_VIDEO':
+              this.sanitizedIframeUrl =
+                this.sanitizer.bypassSecurityTrustResourceUrl(
+                  'https://www.youtube.com/embed/' +
+                    this.receivedContent.additionalInfo.videoId
+                );
+              break;
+            case 'X_THREAD':
+              this.twitterEmbedHTML = this.sanitizer.bypassSecurityTrustHtml(
+                this.receivedContent['additionalInfo']['oEmbed']['html']
               );
-            break;
-          case 'X_THREAD':
-            this.twitterEmbedHTML = this.sanitizer.bypassSecurityTrustHtml(
-              this.receivedContent['additionalInfo']['oEmbed']['html']
-            );
-            setTimeout(() => {
-              this.loadTwitterWidgets();
-            }, 500);
-            return;
-          default:
-            break;
-        }
-        if (!this.receivedContent.summary) {
-          this.onGetStatusofSummaryGeneration();
-        }
-      },
-    });
+              setTimeout(() => {
+                this.loadTwitterWidgets();
+              }, 500);
+              return;
+            default:
+              break;
+          }
+          if (!this.receivedContent.summary) {
+            this.onGetStatusofSummaryGeneration();
+          }
+        },
+      });
   }
 
   truncateHtml(html: string, maxLength: number): string {

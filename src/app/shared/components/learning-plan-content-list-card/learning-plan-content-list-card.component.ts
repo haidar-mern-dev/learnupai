@@ -59,18 +59,24 @@ export class LearningPlanContentListCardComponent implements OnInit {
       .replaceAll(' ', '-')
       .replace(/[^\w\-]/g, '');
     let receivedRefId = refId;
-    console.log(this.isApproved);
-    console.log(this.learningPlanDetails.approvalType);
-    if (this.learningPlanDetails.approvalType === 'MANUAL') {
-      this.router.navigate([`/content/${receivedRefId}/${receivedTitle}`], {
+    if (this.currentUser.payload.user.role === 'EMPLOYEE') {
+      this.router.navigate([`/content/${this.contentId}/${receivedTitle}`], {
         queryParams: {
-          isApproved: this.isApproved,
-          approvalType: this.learningPlanDetails.approvalType,
-          lpId: this.learningPlanDetails.id,
+          learningplanid: this.learningPlanDetails.id,
         },
       });
     } else {
-      this.router.navigate([`/content/${receivedRefId}/${receivedTitle}`]);
+      if (this.learningPlanDetails.approvalType === 'MANUAL') {
+        this.router.navigate([`/content/${receivedRefId}/${receivedTitle}`], {
+          queryParams: {
+            isApproved: this.isApproved,
+            approvalType: this.learningPlanDetails.approvalType,
+            lpId: this.learningPlanDetails.id,
+          },
+        });
+      } else {
+        this.router.navigate([`/content/${receivedRefId}/${receivedTitle}`]);
+      }
     }
   }
 
