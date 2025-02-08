@@ -6,7 +6,7 @@ header {
   padding: 0 40px;
   position: sticky;
   top: 0;
-  border-bottom: 1px solid #eaebf0;
+  border-bottom: 1px solid rgba($color: #eaebf0, $alpha: 0);
   background: rgba($color: #fff, $alpha: 0);
   z-index: 9;
   transition: background 0.3s ease-in-out;
@@ -17,6 +17,7 @@ header {
   &.scrolled {
     background: rgba($color: #fff, $alpha: 1);
     transition: background 0.3s ease-in-out;
+    border-bottom: 1px solid rgba($color: #eaebf0, $alpha: 1);
   }
   .logo {
     position: relative;
