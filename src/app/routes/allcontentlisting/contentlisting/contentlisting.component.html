@@ -1,4 +1,4 @@
-<section class="content-listing-wrapper" (scroll)="onScroll($event)">
+<section class="content-listing-wrapper">
     <div class="sticky-header">
         <div class="content-header">
             <h2>
@@ -156,6 +156,8 @@
         </div>
     </div>
     }
+    <!-- Invisible Scroll Anchor -->
+    <div #scrollAnchor class="scroll-anchor m-t-20 m-b-80"></div>
     @if (isContentListLoading) {
     <ngx-skeleton-loader count="1" [theme]="{ height: '50px', 'background-color': '#c4dbfe', }"></ngx-skeleton-loader>
     }
@@ -221,8 +223,6 @@
             </div>
         </div>
     </div>
-
-
 </section>
 @if (isExtractionInProgress) {
 <div class="extraction-progress-loader d-flex align-items-center justify-content-center">
