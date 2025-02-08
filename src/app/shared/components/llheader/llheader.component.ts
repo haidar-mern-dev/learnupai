@@ -1,5 +1,11 @@
 import { isPlatformBrowser, Location, NgClass } from '@angular/common';
-import { Component, inject, OnInit, PLATFORM_ID } from '@angular/core';
+import {
+  Component,
+  HostListener,
+  inject,
+  OnInit,
+  PLATFORM_ID,
+} from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { MatMenuModule } from '@angular/material/menu';
 import { UserInfo } from '../../models/userinfo';
@@ -20,11 +26,16 @@ export class LlheaderComponent implements OnInit {
   public utilitySVC = inject(UtilityService);
   private router = inject(Router);
 
-
   public deviceType = '';
   public currentUser: UserInfo;
   public isBrowser = false;
   public userRole: string;
+  public isScrolled = false;
+
+  @HostListener('window:scroll', [])
+  onScroll(): void {
+    this.isScrolled = window.scrollY > 50; // Change background when scrolled more than 50px
+  }
 
   ngOnInit(): void {
     if (isPlatformBrowser(this.platformId)) {
@@ -49,7 +60,7 @@ export class LlheaderComponent implements OnInit {
   redirectToDemo(): void {
     window.open('https://meetings.hubspot.com/edward-daniel', '_blank');
   }
-  redirectTo(path){
+  redirectTo(path) {
     this.router.navigate([path]);
   }
 }

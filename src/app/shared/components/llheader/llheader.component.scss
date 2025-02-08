@@ -4,9 +4,19 @@ header {
   width: 100%;
   height: 60px;
   padding: 0 40px;
+  position: sticky;
+  top: 0;
+  border-bottom: 1px solid #eaebf0;
+  background: rgba($color: #fff, $alpha: 0);
+  z-index: 9;
+  transition: background 0.3s ease-in-out;
   @include mixins.smdevice {
     padding: 10px 20px;
     height: auto;
+  }
+  &.scrolled {
+    background: rgba($color: #fff, $alpha: 1);
+    transition: background 0.3s ease-in-out;
   }
   .logo {
     position: relative;

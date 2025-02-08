@@ -1,7 +1,8 @@
 @if (isBrowser) {
 @if(currentUser==null && location.path()==''||location.path().includes('know-all')){
 @if(deviceType === 'desktop'||deviceType === 'tablet'){
-<header class="d-flex align-items-center justify-content-between flex-wrap  extra-padding">
+<header class="d-flex align-items-center justify-content-between flex-wrap extra-padding"
+    [ngClass]="{'scrolled': isScrolled}">
     <div class=" d-flex align-items-center">
         <div class="logo">
             <a [routerLink]="['']">
