@@ -131,9 +131,9 @@
             Back
         </button>
         }
-        @if (location.path() ===
+        @if ((location.path() ===
         '/manage-organisation/teams' || location.path() ===
-        '/manage-organisation/users') {
+        '/manage-organisation/users') && currentUser.payload.user.role === 'SUPER_ADMIN') {
         <button class="back d-flex align-items-center" type="button" [routerLink]="['/manage-organisation/list']">
             <svg width="14" height="12" viewBox="0 0 14 12" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path

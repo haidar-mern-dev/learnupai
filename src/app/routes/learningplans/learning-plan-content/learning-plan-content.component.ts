@@ -8,7 +8,7 @@ import {
 import { LearningPlanContentListCardComponent } from '../../../shared/components/learning-plan-content-list-card/learning-plan-content-list-card.component';
 import { LearningplanService } from '../../../shared/http/learningplan.service';
 import { isPlatformBrowser } from '@angular/common';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { FirebaseService } from '../../../shared/http/firebase.service';
 import { UserInfo } from '../../../shared/models/userinfo';
 import { UsertokenService } from '../../../shared/http/usertoken.service';
@@ -27,6 +27,7 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
   private platformId = inject(PLATFORM_ID);
   private learningPlanSVC = inject(LearningplanService);
   private activatedRoute = inject(ActivatedRoute);
+  private router = inject(Router);
   private firebaseSVC = inject(FirebaseService);
   private userTokenSVC = inject(UsertokenService);
   public utilitySVC = inject(UtilityService);
@@ -104,6 +105,10 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
         this.firebaseLearningPlanContentData.value.event_type ===
           'learningplan_content_populated'
       ) {
+        this.router.navigate([], {
+          queryParams: { canListenFirebase: null },
+          queryParamsHandling: 'merge',
+        });
         this.canListenFirebase = false;
         this.onGetLearningPlanDetails(true);
       }
