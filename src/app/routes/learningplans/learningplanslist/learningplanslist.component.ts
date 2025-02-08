@@ -129,7 +129,7 @@ export class LearningplanslistComponent implements OnInit {
     dialogConfig.data = {
       learningPlanId: learningPlanId,
       isPublishFlow: false,
-      existingUsersList: [],
+      existingUsersList: null,
     };
     const dialogRef = this.dialog.open(
       ManageaudiencedialogComponent,

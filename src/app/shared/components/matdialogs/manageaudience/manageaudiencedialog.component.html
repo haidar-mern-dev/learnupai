@@ -37,7 +37,7 @@
             @if (!isTeamsUsersLoading) {
             <mat-accordion>
                 @for (data of learningPlanCandidates; track $index; let index = $index) {
-                <mat-expansion-panel class="accordion-pane-item" [expanded]="true">
+                <mat-expansion-panel class="accordion-pane-item" [expanded]="index === 0">
                     <mat-expansion-panel-header class="accordion-pane-header">
                         <mat-panel-title class="accordion-pane-title">
                             {{data.team.name}}

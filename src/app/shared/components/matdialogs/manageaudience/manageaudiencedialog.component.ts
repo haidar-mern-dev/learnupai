@@ -48,10 +48,38 @@ export class ManageaudiencedialogComponent implements OnInit {
     this.manageLPAudiencePayload.learningPlanId =
       ReceivedData['learningPlanId'];
     this.isPublishFlow = ReceivedData['isPublishFlow'];
-    ReceivedData['existingUsersList'].map((item) => {
-      this.selectedUserIds.add(item);
-    });
-    this.manageLPAudiencePayload.userIds = ReceivedData['existingUsersList'];
+    if (ReceivedData['existingUsersList'] !== null) {
+      ReceivedData['existingUsersList'].map((item) => {
+        this.selectedUserIds.add(item);
+      });
+      this.selectedteamIds.forEach((teamId) => {
+        this.manageLPAudiencePayload.teamIds.push(teamId);
+      });
+      this.selectedUserIds.forEach((userId) => {
+        this.manageLPAudiencePayload.userIds.push(userId);
+      });
+    } else {
+      this.learningPlanSVC
+        .onGetExistingAudienceOfLearningPlan(
+          this.manageLPAudiencePayload.learningPlanId
+        )
+        .subscribe({
+          next: (res) => {
+            res['payload']['users'].map((item) => {
+              this.selectedUserIds.add(item);
+            });
+            res['payload']['teams'].map((item) => {
+              this.selectedteamIds.add(item);
+            });
+            this.selectedteamIds.forEach((teamId) => {
+              this.manageLPAudiencePayload.teamIds.push(teamId);
+            });
+            this.selectedUserIds.forEach((userId) => {
+              this.manageLPAudiencePayload.userIds.push(userId);
+            });
+          },
+        });
+    }
   }
 
   ngOnInit(): void {
