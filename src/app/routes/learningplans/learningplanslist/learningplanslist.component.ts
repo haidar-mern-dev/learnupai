@@ -23,7 +23,6 @@ import { ManageaudiencedialogComponent } from '../../../shared/components/matdia
 })
 export class LearningplanslistComponent implements OnInit {
   private learningSVC = inject(LearningplanService);
-  private accountSVC = inject(AccountService);
   private platformId = inject(PLATFORM_ID);
   private userTokenSVC = inject(UsertokenService);
   public dialog = inject(MatDialog);
@@ -40,11 +39,6 @@ export class LearningplanslistComponent implements OnInit {
   public currentUser: UserInfo;
   public isLearningPlanListingLoading = true;
   public organisationDetails = null;
-  public getTeamMembersPayload = {
-    organizationId: null,
-    teamIds: [],
-  };
-  public existingLPUserids = [];
 
   constructor(private router: Router) {}
 
@@ -55,20 +49,6 @@ export class LearningplanslistComponent implements OnInit {
         this.organisationDetails = JSON.parse(
           localStorage.getItem('organisationDetails')
         );
-        if (
-          this.currentUser.payload.user.role === 'SUPER_ADMIN' ||
-          this.currentUser.payload.user.role === 'ACCOUNT_OWNER' ||
-          this.currentUser.payload.user.role === 'MANAGER'
-        ) {
-          this.getTeamMembersPayload.organizationId =
-            this.organisationDetails.id;
-          let selectedTeamId = localStorage.getItem(
-            'selectedTeamIdForLPGenerationForAdmins'
-          );
-          if (this.currentUser.payload.user.role !== 'MANAGER') {
-            this.getTeamMembersPayload.teamIds.push(selectedTeamId);
-          }
-        }
         this.onGetLearningPlans();
       });
     }
@@ -122,7 +102,12 @@ export class LearningplanslistComponent implements OnInit {
   }
 
   onDeleteLearningPlan(event) {
-    console.log(event);
+    this.isLearningPlanListingLoading = true;
+    this.learningSVC.onRemoveLearningPlan(event).subscribe({
+      next: (res) => {
+        this.onGetLearningPlans();
+      },
+    });
   }
 
   onPauseLearningPlan(event) {
@@ -141,62 +126,20 @@ export class LearningplanslistComponent implements OnInit {
   onOpenManageAudienceDialog(learningPlanId: string) {
     const dialogConfig = new MatDialogConfig();
     dialogConfig.panelClass = 'manage-audience-dialog';
-    let payload = {
-      candidates: this.learningPlanCandidates,
-      teamId: [localStorage.getItem('selectedTeamIdForLPGenerationForAdmins')],
-      learningPlanId,
+    dialogConfig.data = {
+      learningPlanId: learningPlanId,
+      isPublishFlow: false,
+      existingUsersList: null,
     };
-    if (this.currentUser.payload.user.role === 'MANAGER') {
-      payload.teamId = this.getTeamMembersPayload.teamIds;
-    }
-    dialogConfig.data = payload;
     const dialogRef = this.dialog.open(
       ManageaudiencedialogComponent,
       dialogConfig
     );
     dialogRef.afterClosed().subscribe((payload) => {
-      if (payload !== null) {
+      if (payload) {
         this.isLearningPlanListingLoading = true;
-        this.onAddRemoveAudience(payload);
-      }
-    });
-  }
-
-  onGetExistingAudienceOfLearningPlan(learningplanid: string) {
-    this.isLearningPlanListingLoading = true;
-    this.learningSVC
-      .onGetExistingAudienceOfLearningPlan(learningplanid)
-      .subscribe({
-        next: (res) => {
-          this.existingLPUserids = [...res['payload']['users']];
-          this.onGetLearningPlanCandidates(learningplanid);
-        },
-      });
-  }
-
-  onGetLearningPlanCandidates(learningPlanId: string) {
-    this.learningSVC
-      .onGetLearningPlanCandidates(this.getTeamMembersPayload)
-      .subscribe({
-        next: (res) => {
-          this.learningPlanCandidates = res['payload'][0]['users'].map(
-            (user) => ({
-              ...user,
-              isSelected: this.existingLPUserids.includes(user.id),
-            })
-          );
-          this.isLearningPlanListingLoading = false;
-          this.onOpenManageAudienceDialog(learningPlanId);
-        },
-      });
-  }
-
-  onAddRemoveAudience(payload: object) {
-    this.learningSVC.onAddRemoveAudience(payload).subscribe({
-      next: (res) => {
-        this.isLearningPlanListingLoading = false;
         this.onGetLearningPlans();
-      },
+      }
     });
   }
 }

@@ -22,6 +22,9 @@
       font-weight: 400;
       margin: 0;
       color: rgba(248, 248, 248, 1);
+      svg {
+        margin-right: 10px;
+      }
     }
     .close {
       width: 30px;
@@ -29,21 +32,8 @@
   }
   .accordion-users-container {
     width: 100%;
-    background: linear-gradient(
-        180deg,
-        rgba(255, 255, 255, 0.1) 25.43%,
-        rgba(36, 39, 42, 0.1) 100%
-      ),
-      #16181b;
-    box-shadow: 0px 4px 8px 0px rgba(0, 0, 0, 0.1),
-      0px 8px 16px 0px rgba(0, 0, 0, 0.1), 0px 16px 32px 0px rgba(0, 0, 0, 0.1);
-    @include mixins.border-radius(8px);
-    padding: 30px;
-    @include mixins.positioning(absolute, $top: 50%, $left: 50%);
-    transform: translate3d(-50%, -50%, 0);
+    max-height: 50vh;
     .content {
-      flex: 1;
-      overflow-y: auto;
       .title-plan-holder {
         margin-bottom: 20px;
         h2 {
@@ -72,7 +62,7 @@
         .accordion-pane-header {
           height: auto;
           padding: 0 10px 10px 0;
-          border-bottom: 1px solid #383838;
+          border-bottom: 1px solid #616161;
           .accordion-pane-title {
             color: rgba(248, 248, 248, 1);
             font-size: 1.4rem;
@@ -135,6 +125,7 @@
       }
     }
     .footer {
+      margin-top: 20px;
       span {
         color: rgba(248, 248, 248, 1);
         font-size: 1.2rem;

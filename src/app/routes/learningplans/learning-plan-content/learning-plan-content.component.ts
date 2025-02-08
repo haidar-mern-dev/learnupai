@@ -8,12 +8,14 @@ import {
 import { LearningPlanContentListCardComponent } from '../../../shared/components/learning-plan-content-list-card/learning-plan-content-list-card.component';
 import { LearningplanService } from '../../../shared/http/learningplan.service';
 import { isPlatformBrowser } from '@angular/common';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { FirebaseService } from '../../../shared/http/firebase.service';
 import { UserInfo } from '../../../shared/models/userinfo';
 import { UsertokenService } from '../../../shared/http/usertoken.service';
 import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
 import { UtilityService } from '../../../shared/non-http/utility.service';
+import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
+import { ManageaudiencedialogComponent } from '../../../shared/components/matdialogs/manageaudience/manageaudiencedialog.component';
 
 @Component({
   selector: 'app-learning-plan-content',
@@ -25,9 +27,11 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
   private platformId = inject(PLATFORM_ID);
   private learningPlanSVC = inject(LearningplanService);
   private activatedRoute = inject(ActivatedRoute);
+  private router = inject(Router);
   private firebaseSVC = inject(FirebaseService);
   private userTokenSVC = inject(UsertokenService);
   public utilitySVC = inject(UtilityService);
+  public dialog = inject(MatDialog);
 
   public learningPlanId = null;
   public learningPlan = null;
@@ -36,6 +40,8 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
   public currentUser: UserInfo;
   public canListenFirebase = false;
   public isLearningPlanContentLoading = true;
+  public existingUsersList = [];
+  public isAllContentApproved = false;
 
   ngOnInit(): void {
     if (isPlatformBrowser(this.platformId)) {
@@ -80,7 +86,11 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
           if (this.canListenFirebase) {
             this.onGetStatusofLearningPlanContentStatus();
           }
+          this.isAllContentApproved = this.contents.every(
+            (item) => item.isApproved
+          );
           this.isLearningPlanContentLoading = false;
+          this.onGetExistingAudienceOfLearningPlan();
         },
         error: () => (this.isLearningPlanContentLoading = false),
       });
@@ -95,6 +105,10 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
         this.firebaseLearningPlanContentData.value.event_type ===
           'learningplan_content_populated'
       ) {
+        this.router.navigate([], {
+          queryParams: { canListenFirebase: null },
+          queryParamsHandling: 'merge',
+        });
         this.canListenFirebase = false;
         this.onGetLearningPlanDetails(true);
       }
@@ -104,12 +118,31 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
     );
   }
 
-  onApproveLearningPlan() {
+  onOpenManageAudienceDialog(isPublishFlowEnabled: boolean) {
+    const dialogConfig = new MatDialogConfig();
+    dialogConfig.panelClass = 'manage-audience-dialog';
+    dialogConfig.data = {
+      learningPlanId: this.learningPlanId,
+      isPublishFlow: isPublishFlowEnabled,
+      existingUsersList: this.existingUsersList,
+    };
+    const dialogRef = this.dialog.open(
+      ManageaudiencedialogComponent,
+      dialogConfig
+    );
+    dialogRef.afterClosed().subscribe((payload) => {
+      if (payload) {
+        this.onGetLearningPlanDetails(true);
+      }
+    });
+  }
+
+  onGetExistingAudienceOfLearningPlan() {
     this.learningPlanSVC
-      .onApproveLearningPlan({ learningPlanId: this.learningPlanId })
+      .onGetExistingAudienceOfLearningPlan(this.learningPlanId)
       .subscribe({
         next: (res) => {
-          this.onGetLearningPlanDetails(false);
+          this.existingUsersList = res['payload']['users'];
         },
       });
   }
