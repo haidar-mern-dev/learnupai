@@ -91,7 +91,8 @@ export class ManageaudiencedialogComponent implements OnInit {
         this.currentUser = x;
         if (
           this.currentUser.payload.user.role === 'SUPER_ADMIN' ||
-          this.currentUser.payload.user.role === 'ACCOUNT_OWNER'
+          this.currentUser.payload.user.role === 'ACCOUNT_OWNER' ||
+          this.currentUser.payload.user.role === 'MANAGER'
         ) {
           this.getTeamMembersPayload.organizationId =
             this.organisationDetails.id;
