@@ -156,6 +156,7 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
       .subscribe({
         next: (res) => {
           this.isLearningPlanContentLoading = false;
+          this.onGetLearningPlanDetails(true);
         },
       });
   }
