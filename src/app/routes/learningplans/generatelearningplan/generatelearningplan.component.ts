@@ -357,6 +357,7 @@ export class GeneratelearningplanComponent implements OnInit {
           this.createLearningPlanPayload.approvalType =
             option.value === 'Manually approve content' ? 'MANUAL' : 'AUTO';
           this.canStartLearningPlanCreation = true;
+          this.scrollToLatestMessage();
           break;
         default:
           break;
