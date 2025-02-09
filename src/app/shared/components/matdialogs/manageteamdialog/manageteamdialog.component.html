@@ -23,7 +23,8 @@
         </div>
         <div class="lu-form-group">
             <label>Description</label>
-            <textarea formControlName="description" class="lu-form-control"></textarea>
+            <textarea formControlName="description" class="lu-form-control"
+                placeholder="Please write a detailed description of who the team is so we can generate the best possible learning plans..."></textarea>
         </div>
         <div class="lu-form-group">
             <label>Manager</label>
@@ -32,6 +33,11 @@
                 <option [value]="item.id">{{ item.firstName }} {{ item.lastName }}</option>
                 }
             </select>
+            @if (availableManagers.length === 0 && !isManagerListLoading) {
+            <span class="error">
+                No managers available, please create one before creating a team
+            </span>
+            }
         </div>
         <div class="lu-form-group">
             <label>Employees</label>

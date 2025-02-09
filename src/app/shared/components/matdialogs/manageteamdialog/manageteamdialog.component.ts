@@ -23,6 +23,7 @@ export class ManageteamdialogComponent {
   public organisationDetails = null;
   public availableManagers = [];
   public availableEmployees = [];
+  public isManagerListLoading = true;
 
   constructor(
     private dialogRef: MatDialogRef<ManageteamdialogComponent>,
@@ -87,6 +88,7 @@ export class ManageteamdialogComponent {
     this.organisationSVC.onGetUserListForDropdown(payload).subscribe({
       next: (data) => {
         this.availableManagers = [...data['payload']];
+        this.isManagerListLoading = false;
         this.onGetEmployeeListForDropdown();
       },
     });
