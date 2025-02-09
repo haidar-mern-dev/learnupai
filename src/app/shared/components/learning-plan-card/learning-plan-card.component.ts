@@ -35,6 +35,8 @@ export class LearningPlanCardComponent implements OnInit {
   @Output() onPause = new EventEmitter<any>();
   @Output() onManageAudience = new EventEmitter<any>();
   @Input() learningPlanStatus = null;
+  @Input() isPersonalPlan = false;
+  @Input() kind = 'ONGOING';
   public currentUser: UserInfo;
 
   constructor(private router: Router) {}
