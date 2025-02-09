@@ -76,7 +76,11 @@ export class AuthorisationInterceptor implements HttpInterceptor {
       url: `${environment.baseAPIUrl}${req.url}`,
     });
     // this.ngxService.start();
-    if (this.currentUser) {
+    if (
+      this.currentUser &&
+      !req.url.includes('api/user/onboard') &&
+      !req.url.includes('api/user/reset-password')
+    ) {
       const cloned = req.clone({
         url: `${environment.baseAPIUrl}${req.url}`,
         headers: req.headers.set(
