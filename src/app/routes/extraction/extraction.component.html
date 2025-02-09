@@ -1,7 +1,7 @@
 <section class="extraction-wrapper">
     @if (receivedContent !== null) {
     <div class="title-action d-flex justify-content-between align-items-start">
-        <div class="title">
+        <div class="title" [ngClass]="{'p-r-30': isExtractionFullscreen || isSummaryFullscreen}">
             <h1>{{ receivedContent['title'] }}</h1>
             <ul class="meta-pills d-flex">
                 @if (receivedContent.kind === 'ARTICLE') {
