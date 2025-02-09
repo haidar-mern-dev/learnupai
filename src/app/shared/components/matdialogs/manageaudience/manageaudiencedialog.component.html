@@ -16,7 +16,7 @@
                         d="M14.3438 12.375C14.4991 12.375 14.625 12.2491 14.625 12.0938C14.625 11.9384 14.4991 11.8125 14.3438 11.8125C14.1884 11.8125 14.0625 11.9384 14.0625 12.0938C14.0625 12.2491 14.1884 12.375 14.3438 12.375Z"
                         fill="#F8F8F8" />
                 </svg>
-                Manage people in your Learning Plan
+                Add user to your learning plan
             </h2>
             @if (currentUser.payload.user.role !== 'SUPER_ADMIN') {
             <div class="personal-plan-holder">
@@ -91,7 +91,8 @@
             }
         </div>
         <div class="footer d-flex justify-content-between align-items-center">
-            <span>{{ manageLPAudiencePayload.userIds.length }} user{{ manageLPAudiencePayload.userIds.length > 1 ? 's' :
+            <span>{{ manageLPAudiencePayload.userIds.length }} user{{ manageLPAudiencePayload.userIds.length > 1 ||
+                manageLPAudiencePayload.userIds.length === 0 ? 's' :
                 '' }} selected</span>
             @if (isPublishFlow) {
             @if (!isPersonalPlan) {
