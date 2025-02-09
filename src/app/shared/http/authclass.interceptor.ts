@@ -6,7 +6,7 @@ import {
   HttpRequest,
   HttpResponse,
 } from '@angular/common/http';
-import { Inject, Injectable, PLATFORM_ID } from '@angular/core';
+import { inject, Inject, Injectable, PLATFORM_ID } from '@angular/core';
 import { UserInfo } from '../models/userinfo';
 // import { NgxUiLoaderService } from 'ngx-ui-loader';
 // import { MatSnackBar } from '@angular/material/snack-bar';
@@ -25,11 +25,13 @@ import { UsertokenService } from './usertoken.service';
 import { AccountService } from './account.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { CommonsnackbarComponent } from '../components/toastr/commonsnackbar/commonsnackbar.component';
+import { Router } from '@angular/router';
 
 @Injectable()
 export class AuthorisationInterceptor implements HttpInterceptor {
   public token = '';
   public currentUser: UserInfo;
+  private router = inject(Router);
 
   constructor(
     private userTokenSVC: UsertokenService,
@@ -142,6 +144,20 @@ export class AuthorisationInterceptor implements HttpInterceptor {
           }
         ),
         catchError((error: HttpErrorResponse) => {
+          if (error.status === 401) {
+            this.snackBar.openFromComponent(CommonsnackbarComponent, {
+              duration: 3000,
+              horizontalPosition: 'center',
+              verticalPosition: 'top',
+              data: {
+                message: 'Sign-in got expired, please sign-in again',
+                type: 'error',
+              },
+              panelClass: 'll-snackbar',
+            });
+            this.router.navigate(['/signin']);
+            return throwError(() => error);
+          }
           this.snackBar.openFromComponent(CommonsnackbarComponent, {
             duration: 3000,
             horizontalPosition: 'center',
