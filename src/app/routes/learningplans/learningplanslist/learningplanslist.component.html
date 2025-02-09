@@ -33,11 +33,13 @@
     <div class="learning-header">
       <div class="d-flex align-items-center">
         <h2>Learning Plans</h2>
+        @if (currentUser.payload.user.role !== 'SUPER_ADMIN') {
         <div class="toggle">
           <mat-slide-toggle class="custom-toggle" [(ngModel)]="isPersonalPlan"
             (change)="onSwitchLearningPlanList($event)"></mat-slide-toggle>
           <p>Show {{ isPersonalPlan ? 'Team' : 'Personal' }} Plans</p>
         </div>
+        }
       </div>
       @if (currentUser.payload.user.role !== 'EMPLOYEE') {
       <button class="new-learning" type="button" [routerLink]="['/learning-plans/generate']">
