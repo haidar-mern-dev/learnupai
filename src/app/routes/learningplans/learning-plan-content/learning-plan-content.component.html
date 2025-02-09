@@ -48,7 +48,7 @@
                 }
             </div>
         </div>
-        @if (currentUser.payload.user.role !== 'EMPLOYEE') {
+        @if (currentUser.payload.user.role !== 'EMPLOYEE' && !learningPlan?.isPersonalPlan) {
         <div class="button-wrapper d-flex align-items-center">
             @if (learningPlan.status === 'APPROVED') {
             <button class="users-button" type="button" (click)="onOpenManageAudienceDialog(false)">
