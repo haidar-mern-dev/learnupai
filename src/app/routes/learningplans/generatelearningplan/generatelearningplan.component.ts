@@ -16,7 +16,6 @@ import {
   Validators,
 } from '@angular/forms';
 import { ChatHistoryModel } from '../../../shared/models/chathistorymodel';
-import { CapitalizePipe } from '../../../shared/pipes/capitalize.pipe';
 import { UtilityService } from '../../../shared/non-http/utility.service';
 import { LearningplanService } from '../../../shared/http/learningplan.service';
 import { MatExpansionModule } from '@angular/material/expansion';
@@ -27,13 +26,13 @@ import { UserInfo } from '../../../shared/models/userinfo';
 
 @Component({
   selector: 'app-generatelearningplan',
-  imports: [NgClass, ReactiveFormsModule, CapitalizePipe, MatExpansionModule],
+  imports: [NgClass, ReactiveFormsModule, MatExpansionModule],
   templateUrl: './generatelearningplan.component.html',
   styleUrl: './generatelearningplan.component.scss',
 })
 export class GeneratelearningplanComponent implements OnInit {
   private platformId = inject(PLATFORM_ID);
-  private utilitySVC = inject(UtilityService);
+  public utilitySVC = inject(UtilityService);
   private learningPlanSVC = inject(LearningplanService);
   private accountSVC = inject(AccountService);
   private router = inject(Router);
