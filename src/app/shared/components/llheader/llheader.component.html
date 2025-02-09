@@ -53,8 +53,7 @@
         </button>
     </div>
 </header>
-}
-@else{
+} @else{
 <header class="d-flex align-items-center justify-content-between flex-wrap">
     <div class=" d-flex align-items-center">
         <div class="logo">
@@ -100,8 +99,7 @@
     </mat-menu>
 </header>
 }
-}
-@else{
+} @else{
 <header class="d-flex align-items-center justify-content-between flex-wrap">
     <div class="logo">
         <a>
@@ -163,7 +161,7 @@
     {
     <div class="navigation-wrapper d-flex justify-content-center">
         <ul class="d-flex align-items-center">
-            @if(currentUser.payload.user.role !== "SUPER_ADMIN" && currentUser.payload.user.role !== 'ACCOUNT_OWNER'){
+            @if(currentUser.payload.user.role !== "SUPER_ADMIN"){
             <li [routerLink]="['/inbox']" [routerLinkActive]="'active'">
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path
