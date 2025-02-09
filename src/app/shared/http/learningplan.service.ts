@@ -33,6 +33,10 @@ export class LearningplanService {
     return this.httpClient.post('api/learning-plan/approve', payload);
   }
 
+  onApprovePersonalLearningPlan(payload: object) {
+    return this.httpClient.post('api/learning-plan/personal/approve', payload);
+  }
+
   onPauseUnpause(payload: object, type: string) {
     let typeData = 'pause';
     if (type === 'paused') {

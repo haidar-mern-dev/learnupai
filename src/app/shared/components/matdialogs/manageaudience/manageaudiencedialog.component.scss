@@ -29,11 +29,51 @@
     .close {
       width: 30px;
     }
+    .personal-plan-holder {
+      display: flex;
+      margin-top: 15px;
+      align-items: center;
+      .checkbox {
+        width: 18px;
+        height: 18px;
+        @include mixins.border-radius(4px);
+        border: 1px solid rgba(102, 106, 112, 1);
+        background: rgba($color: #fff, $alpha: 0);
+        transition: background 0.3s ease-in-out;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 10px;
+        cursor: pointer;
+        &.active {
+          background: rgba($color: #fff, $alpha: 1);
+          transition: background 0.3s ease-in-out;
+          border-color: #fff;
+          svg {
+            opacity: 1;
+            transition: opacity 0.3s ease-in-out;
+          }
+        }
+        svg {
+          opacity: 0;
+          transition: opacity 0.3s ease-in-out;
+        }
+      }
+      p {
+        margin: 0;
+        color: #f8f8f8;
+        font-size: 1.4rem;
+      }
+    }
   }
   .accordion-users-container {
     width: 100%;
     max-height: 50vh;
     .content {
+      &.disabled {
+        opacity: 0.7;
+        pointer-events: none;
+      }
       .title-plan-holder {
         margin-bottom: 20px;
         h2 {

@@ -40,6 +40,7 @@ export class ManageaudiencedialogComponent implements OnInit {
     userIds: [],
     teamIds: [],
   };
+  public isPersonalPlan = false;
 
   constructor(
     private dialogRef: MatDialogRef<ManageaudiencedialogComponent>,
@@ -106,6 +107,14 @@ export class ManageaudiencedialogComponent implements OnInit {
     this.dialogRef.close(isRefresh);
   }
 
+  onEnablePersonalPlan() {
+    this.isPersonalPlan = !this.isPersonalPlan;
+    this.selectedUserIds.clear();
+    this.selectedteamIds.clear();
+    this.manageLPAudiencePayload.teamIds = [];
+    this.manageLPAudiencePayload.userIds = [];
+  }
+
   onGetLearningPlanCandidates() {
     this.learningPlanSVC
       .onGetLearningPlanCandidates(this.getTeamMembersPayload)
@@ -134,26 +143,43 @@ export class ManageaudiencedialogComponent implements OnInit {
   }
 
   onAddRemoveAudience() {
+    this.isTeamsUsersLoading = true;
     this.learningPlanSVC
       .onAddRemoveAudience(this.manageLPAudiencePayload)
       .subscribe({
         next: (res) => {
+          this.isTeamsUsersLoading = false;
           this.onCloseDialog(true);
         },
       });
   }
 
   onApproveLearningPlan() {
-    this.learningPlanSVC
-      .onApproveLearningPlan(this.manageLPAudiencePayload)
-      .subscribe({
-        next: (res) => {
-          if (this.isPublishFlow) {
-            this.onAddRemoveAudience();
-          } else {
+    this.isTeamsUsersLoading = true;
+    if (this.isPersonalPlan) {
+      this.learningPlanSVC
+        .onApprovePersonalLearningPlan({
+          learningPlanId: this.manageLPAudiencePayload.learningPlanId,
+        })
+        .subscribe({
+          next: (res) => {
+            this.isTeamsUsersLoading = false;
             this.onCloseDialog(true);
-          }
-        },
-      });
+          },
+        });
+    } else {
+      this.learningPlanSVC
+        .onApproveLearningPlan(this.manageLPAudiencePayload)
+        .subscribe({
+          next: (res) => {
+            this.isTeamsUsersLoading = false;
+            if (this.isPublishFlow) {
+              this.onAddRemoveAudience();
+            } else {
+              this.onCloseDialog(true);
+            }
+          },
+        });
+    }
   }
 }
