@@ -48,7 +48,7 @@
       align-items: center;
       justify-content: space-between;
       h2 {
-        margin-bottom: 16px;
+        margin-bottom: 0;
         font-size: 24px;
         font-weight: 600;
         line-height: 54px;
@@ -66,6 +66,19 @@
         @include mixins.border-radius(8px);
         svg {
           margin-right: 10px;
+        }
+      }
+      .toggle {
+        display: flex;
+        align-items: center;
+        margin-left: 5px;
+        mat-slide-toggle {
+          transform: scale(0.7);
+        }
+        p {
+          margin: 0 0 0 0px;
+          font-size: 14px;
+          font-weight: 500;
         }
       }
     }

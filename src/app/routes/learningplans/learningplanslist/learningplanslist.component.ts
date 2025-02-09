@@ -9,6 +9,8 @@ import { UsertokenService } from '../../../shared/http/usertoken.service';
 import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
 import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { ManageaudiencedialogComponent } from '../../../shared/components/matdialogs/manageaudience/manageaudiencedialog.component';
+import { MatSlideToggle } from '@angular/material/slide-toggle';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-learningplanslist',
@@ -17,6 +19,8 @@ import { ManageaudiencedialogComponent } from '../../../shared/components/matdia
     LearningPlanCardComponent,
     CommonModule,
     NgxSkeletonLoaderModule,
+    MatSlideToggle,
+    FormsModule,
   ],
   templateUrl: './learningplanslist.component.html',
   styleUrl: './learningplanslist.component.scss',
@@ -28,7 +32,6 @@ export class LearningplanslistComponent implements OnInit {
   public dialog = inject(MatDialog);
   public learningPlanCandidates = [];
 
-  public learningplanslist: any = [];
   public activeTab: string = 'active';
   public filteredLearningPlans = [];
   public learningPlanListPayload = {
@@ -39,6 +42,7 @@ export class LearningplanslistComponent implements OnInit {
   public currentUser: UserInfo;
   public isLearningPlanListingLoading = true;
   public organisationDetails = null;
+  public isPersonalPlan = false;
 
   constructor(private router: Router) {}
 
@@ -86,19 +90,33 @@ export class LearningplanslistComponent implements OnInit {
     let payload = this.learningPlanListPayload;
     if (
       this.currentUser.payload.user.role === 'SUPER_ADMIN' ||
-      this.currentUser.payload.user.role === 'ACCOUNT_OWNER'
+      this.currentUser.payload.user.role === 'ACCOUNT_OWNER' ||
+      this.currentUser.payload.user.role === 'MANAGER'
     ) {
       payload['organizationId'] = this.organisationDetails.id;
     }
-    this.learningSVC.onGetLearningPlans(payload).subscribe({
-      next: (res) => {
-        this.filteredLearningPlans = res['payload']['rows'];
-        this.isLearningPlanListingLoading = false;
-      },
-      error: (error) => {
-        this.isLearningPlanListingLoading = false;
-      },
-    });
+    if (!this.isPersonalPlan) {
+      this.learningSVC.onGetLearningPlans(payload).subscribe({
+        next: (res) => {
+          this.filteredLearningPlans = res['payload']['rows'];
+          this.isLearningPlanListingLoading = false;
+        },
+        error: (error) => {
+          this.isLearningPlanListingLoading = false;
+        },
+      });
+    } else {
+      delete payload['organizationId'];
+      this.learningSVC.onGetPersonalLearningPlans(payload).subscribe({
+        next: (res) => {
+          this.filteredLearningPlans = res['payload']['rows'];
+          this.isLearningPlanListingLoading = false;
+        },
+        error: (error) => {
+          this.isLearningPlanListingLoading = false;
+        },
+      });
+    }
   }
 
   onDeleteLearningPlan(event) {
@@ -141,5 +159,11 @@ export class LearningplanslistComponent implements OnInit {
         this.onGetLearningPlans();
       }
     });
+  }
+
+  onSwitchLearningPlanList(event) {
+    this.isPersonalPlan = event.checked;
+    this.filteredLearningPlans = [];
+    this.onGetLearningPlans();
   }
 }
