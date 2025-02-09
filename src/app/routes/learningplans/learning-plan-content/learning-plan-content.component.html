@@ -90,6 +90,14 @@
                 </svg>
             </button> -->
         </div>
+        } @else {
+        <div class="button-wrapper d-flex align-items-center">
+            @if (learningPlan.status === 'PENDING_APPROVAL') {
+            <button class="learn-theme-btn primary" type="button" (click)="onApprovePersonalLearningPlan()">
+                Publish Learning Plan
+            </button>
+            }
+        </div>
         }
     </div>
     }

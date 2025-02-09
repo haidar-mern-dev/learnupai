@@ -164,6 +164,7 @@ export class LearningplanslistComponent implements OnInit {
   onSwitchLearningPlanList(event) {
     this.isPersonalPlan = event.checked;
     this.filteredLearningPlans = [];
+    this.activeTab = 'active';
     this.onGetLearningPlans();
   }
 }
