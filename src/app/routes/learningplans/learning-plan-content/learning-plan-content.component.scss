@@ -1,13 +1,17 @@
 @use "../../../../assets/scss/helpers/mixins" as mixins;
 .learning-content-wrapper {
+  height: 100%;
   padding: 20px;
-
+  display: flex;
+  flex-direction: column;
   .learning-content-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 20px;
-
+    position: sticky;
+    top: 0;
+    z-index: 9;
+    background: #fff;
     h2 {
       font-weight: 600;
     }
@@ -92,5 +96,9 @@
         background-color: transparent !important;
       }
     }
+  }
+  .list-container {
+    flex: 1;
+    overflow-y: auto;
   }
 }
