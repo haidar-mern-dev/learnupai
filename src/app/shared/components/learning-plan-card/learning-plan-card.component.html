@@ -53,7 +53,11 @@
           d="M11.6667 10.7083C11.6667 12.1578 11.6667 13.3333 7.00004 13.3333C2.33337 13.3333 2.33337 12.1578 2.33337 10.7083C2.33337 9.25867 4.42287 8.08325 7.00004 8.08325C9.57721 8.08325 11.6667 9.25867 11.6667 10.7083Z"
           fill="#4F5B64" />
       </svg>
+      @if (isPersonalPlan) {
+      <span>Personal Plan</span>
+      } @else {
       <span>{{ userCount }} user{{ userCount > 1 ? 's' : '' }}</span>
+      }
     </div>
   </div>
   <div class="learning-card-footer">
