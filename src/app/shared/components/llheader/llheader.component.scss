@@ -139,6 +139,41 @@ header {
   justify-content: center;
 }
 
+::ng-deep .useCaseMenu {
+  padding: 10px;
+  min-width: 70vw !important;
+  background: #ffffff !important;
+  border-radius: 12px !important;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.menu-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-item {
+  font-size: 16px;
+  font-weight: 600;
+  // padding: 8px 16px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease;
+}
+
+.menu-item:hover {
+  background-color: #FFF !important;
+  border-radius: 4px;
+  color: rgb(8, 61, 246);
+}
+
+
+
 ::ng-deep .header-profile-menus {
   min-width: 280px !important;
   box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.1),

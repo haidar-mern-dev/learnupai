@@ -31,6 +31,38 @@ export class LlheaderComponent implements OnInit {
   public isBrowser = false;
   public userRole: string;
   public isScrolled = false;
+  useCases = [
+    ["Sales Training for Tech Companies"],
+    ["Project Management & Agile Training"],
+    ["Call Center & BPO Training"],
+    ["Tech Upskilling for Software Engineers"],
+    ["Product Management Training"],
+    ["Hospitality & Food Service Training"],
+    ["Customer Success Training"],
+    ["Cloud Computing Training"],
+    ["Government & Public Sector Training"],
+    ["AI & Machine Learning Training"],
+    ["DevOps Training"],
+    ["Education & Online Learning for Educators"],
+    ["Cybersecurity Training"],
+    ["Front-End Framework Upskilling"],
+    ["Construction & Trades Training"],
+    ["Finance & Banking Upskilling"],
+    ["DevSecOps Training"],
+    ["Product Sales Training for Tech Tools"],
+    ["Marketing & Growth Teams Training"],
+    ["Blockchain & Cryptocurrency Training"],
+    ["DevOps for Emerging Technologies Training"],
+    ["Data Science & Analytics Training"],
+    ["IoT Training"],
+    ["Engineering & R&D Training for Tech Companies"],
+    ["HR & Compliance Training"],
+    ["Gaming & Esports Training"],
+    ["Cyber Sales Training for Security Products"],
+    ["Legal & Regulatory Training"],
+    ["Retail & E-commerce Training"],
+    ["Sustainability & Green Tech Training"]
+  ];
 
   @HostListener('window:scroll', [])
   onScroll(): void {
@@ -62,5 +94,7 @@ export class LlheaderComponent implements OnInit {
   }
   redirectTo(path) {
     this.router.navigate([path]);
+  }
+  navigateTo(path) {
   }
 }

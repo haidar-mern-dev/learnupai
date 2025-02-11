@@ -38,6 +38,28 @@
                     (click)="location.path()==''?redirectTo('know-all'):onScrollToFeature('know-all-section')">KnowAll
                 </div>
             </mat-menu>
+                <li [matMenuTriggerFor]="useCaseMenu">Use cases
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M15 8.3335L10.5893 12.7442C10.2638 13.0697 9.73618 13.0697 9.41074 12.7442L5 8.3335"
+                      stroke="#272D37" stroke-width="1.67" stroke-linecap="round" />
+                  </svg>
+                </li>
+                <mat-menu #useCaseMenu="matMenu" class="useCaseMenu centered-menu">
+                    <div class="menu-grid">
+                      @for (column of [0, 1, 2]; track column) {
+                        <div class="menu-column">
+                          @for (useCase of useCases.slice(column * 10, (column + 1) * 10); track useCase[1]) {
+                            <div mat-menu-item 
+                                 class="menu-item" 
+                                 (click)="navigateTo(useCase[1])">
+                              {{ useCase[0] }}
+                            </div>
+                          }
+                        </div>
+                      }
+                    </div>
+                  </mat-menu>
+                  
             <!-- <li>KnowAll </li> -->
             <li (click)="onScrollToFeature('more-features')">Features </li>
             <li (click)="onScrollToFeature('pricing-plan')">Pricing </li>
@@ -97,6 +119,8 @@
             Sign in
         </a>
     </mat-menu>
+    
+      
 </header>
 }
 } @else{
