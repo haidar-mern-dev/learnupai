@@ -19,6 +19,7 @@ import { guestGuard } from './shared/guards/guest.guard';
 import { ContactusComponent } from './routes/contactus/contactus.component';
 import { HomeComponent } from './routes/home/home.component';
 import { KnowAllComponent } from './routes/know-all/know-all.component';
+import { UseCasesComponent } from './routes/use-cases/use-cases.component';
 
 export const routes: Routes = [
   {
@@ -29,6 +30,11 @@ export const routes: Routes = [
   {
     path: 'know-all',
     component: KnowAllComponent,
+  },
+  {
+    path: 'use-case/:id',
+    component: UseCasesComponent,
+
   },
   {
     path: 'talk-to-us',

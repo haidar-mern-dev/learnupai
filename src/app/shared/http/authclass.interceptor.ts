@@ -75,9 +75,10 @@ export class AuthorisationInterceptor implements HttpInterceptor {
     next: HttpHandler
   ): Observable<HttpEvent<any>> {
     const apiReq = req.clone({
-      url: `${environment.baseAPIUrl}${req.url}`,
+      url: `${!req.url.includes('useCase')?environment.baseAPIUrl:''}${req.url}`,
     });
     // this.ngxService.start();
+
     if (
       this.currentUser &&
       !req.url.includes('api/user/onboard') &&

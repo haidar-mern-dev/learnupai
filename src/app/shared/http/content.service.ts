@@ -1,5 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
+import { map } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -28,4 +29,8 @@ export class ContentService {
   onGetContentListing(payload: object) {
     return this.httpClient.post('api/content/list/paginated', payload);
   }
+  getUseCaseDataById( ){
+    return this.httpClient.get('assets/useCase.json');
+  }
+
 }
