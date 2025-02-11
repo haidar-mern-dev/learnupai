@@ -3,7 +3,7 @@
 !location.path().includes('/talk-to-us')) {
 <app-llheader></app-llheader>
 <section
-    [ngClass]="{'router-scroll-wrapper': (location.path() !== ''&&!location.path().includes('know-all')), 'p-l-0 p-r-0': location.path() === '/learning-plans/generate'}">
+    [ngClass]="{'router-scroll-wrapper': (location.path() !== ''&&!location.path().includes('know-all')&&!location.path().includes('use-case')), 'p-l-0 p-r-0': location.path() === '/learning-plans/generate'}">
     <router-outlet></router-outlet>
 </section>
 } @else {

@@ -1,0 +1,381 @@
+@use "../../../assets/scss/helpers/mixins" as mixins;
+
+.router-scroll-wrapper {
+  width: 100%;
+}
+.hero-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5vw 0px 7vw 7.7vw;
+  background-color: #f9fafc;
+  border-top: 1px solid rgba($color: #eaebf0, $alpha: 1);
+  .container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    // gap: 20px;
+    max-width: 100%;
+    margin: 0 auto;
+    @include mixins.smdevice {
+      display: flex;
+      flex-direction: column-reverse;
+    }
+  }
+
+  .text-content {
+    max-width: 80%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    @include mixins.smdevice {
+      align-items: stretch;
+      padding: 0 7.7vw 0 0;
+    }
+    span {
+        color: #083df6;
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 30px;
+      }
+
+    h1 {
+      font-family: Inter;
+      font-size: 48px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      text-align: left;
+      text-underline-position: from-font;
+      text-decoration-skip-ink: none;
+      @include mixins.smdevice {
+        font-family: Inter;
+        font-size: 28px;
+        font-weight: 600;
+        line-height: 42px;
+        letter-spacing: -0.02em;
+        text-align: left;
+        text-underline-position: from-font;
+        text-decoration-skip-ink: none;
+      }
+    }
+
+    p {
+      margin-top: 10px;
+      font-family: Inter;
+      color: #242d34;
+      font-size: 20px;
+      font-weight: 400;
+      line-height: 30px;
+      letter-spacing: -0.10000000149011612px;
+      text-align: left;
+      text-underline-position: from-font;
+      text-decoration-skip-ink: none;
+    }
+  }
+
+  .trusted-logos {
+    margin-top: 60px;
+
+    p {
+      //styleName: Text S/Medium;
+      font-family: Inter;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 20px;
+      letter-spacing: -0.10000000149011612px;
+      text-align: left;
+      text-underline-position: from-font;
+      text-decoration-skip-ink: none;
+    }
+
+    .logos {
+      display: flex;
+      gap: 15px;
+
+      img {
+        height: 30px;
+        filter: grayscale(1);
+        transition: filter 0.3s ease;
+
+        &:hover {
+          filter: grayscale(0);
+        }
+      }
+    }
+  }
+
+  .visual-content {
+    text-align: end;
+    overflow: hidden;
+    img {
+      max-width: 100%;
+      height: auto;
+      overflow: hidden;
+      // border-radius: 10px;
+      // box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+  }
+}
+.upskilling-section {
+  display: flex;
+  flex-direction: column;
+  padding: 80px 7.7vw;
+  background: #ffffff;
+
+  h1 {
+    align-self: center;
+    font-family: Inter;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 40px;
+    letter-spacing: -0.02em;
+    text-align: center;
+    text-underline-position: from-font;
+    text-decoration-skip-ink: none;
+  }
+
+  .content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 100%;
+    padding-right: 20px;
+    margin-top: 40px;
+    @include mixins.smdevice {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .text-content {
+      width: 40%;
+      @include mixins.smdevice {
+        width: 100%;
+        margin-bottom: 20px;
+      }
+    }
+
+    h2 {
+      font-family: Inter;
+      font-size: 32px;
+      font-weight: 600;
+      line-height: 42px;
+      letter-spacing: -0.01em;
+      text-align: left;
+      text-underline-position: from-font;
+      text-decoration-skip-ink: none;
+      margin-bottom: 30px;
+      @include mixins.smdevice {
+        font-size: 24px;
+      }
+    }
+
+    .accordion-containerr {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+
+      .accordion-pane-item {
+        border-radius: 0;
+        box-shadow: none !important;
+        border-bottom: 1px solid #dae0e6;
+        //   border-radius: 8px;
+        background-color: #fff;
+        padding: 5px 0;
+
+        mat-expansion-panel-header {
+          font-size: 16px;
+          font-weight: 600;
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          padding: 0 10px 0 4px;
+          svg {
+            margin-right: 10px;
+          }
+        }
+
+        p {
+          color: #4f5b64;
+          padding: 10px 15px;
+        }
+      }
+      .accordion-pane-item.mat-expanded {
+        border: 1px solid #dae0e6;
+        border-radius: 8px;
+        padding: 10px;
+      }
+    }
+  }
+
+  .image-placeholder {
+    max-width: 40%;
+    text-align: center;
+  }
+}
+.improve-upskilling-section {
+  display: flex;
+  justify-content: space-between;
+  padding: 80px 5.7vw 80px 7.7vw;
+  background: rgba(248, 249, 251, 1);
+  @include mixins.smdevice {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+  .text-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    width: 80%;
+    margin-left: 15%;
+    @include mixins.smdevice {
+      width: 100%;
+      margin-left: 0;
+    }
+    button {
+      @include mixins.smdevice {
+        width: 100%;
+        margin-bottom: 20px;
+      }
+    }
+    h2 {
+      font-family: Inter;
+      font-size: 32px;
+      font-weight: 600;
+      line-height: 42px;
+      letter-spacing: -0.01em;
+      text-align: left;
+      text-underline-position: from-font;
+      text-decoration-skip-ink: none;
+    }
+    p {
+      font-size: 14px;
+      font-weight: 400;
+      color: #4f5b64;
+    }
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+
+      h3 {
+        font-weight: 600;
+      }
+      p {
+        font-weight: 400;
+        color: #4f5b64;
+      }
+    }
+  }
+  .image-placeholder {
+    max-width: 40%;
+    text-align: center;
+  }
+}
+.learning-plans {
+  display: flex;
+  justify-content: space-between;
+  padding: 80px 7.7vw;
+  background: #ffffff;
+
+  @include mixins.smdevice {
+    flex-direction: column;
+  }
+  .text-content {
+    width: 40%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 20px;
+    @include mixins.smdevice {
+      width: 100%;
+      align-items: stretch;
+    }
+    h2 {
+      font-family: Inter;
+      font-size: 32px;
+      font-weight: 600;
+      line-height: 42px;
+      letter-spacing: -0.01em;
+      text-align: left;
+      text-underline-position: from-font;
+      text-decoration-skip-ink: none;
+      @include mixins.smdevice {
+        font-size: 24px;
+      }
+    }
+    h4 {
+      font-size: 16px;
+      font-weight: 600;
+    }
+    p {
+      color: #4f5b64;
+    }
+  }
+
+  .image-placeholder {
+    max-width: 40%;
+    text-align: center;
+    // overflow: hidden;
+    @include mixins.smdevice {
+      margin-top: 4vh;
+      max-width: 100%;
+      max-height: 50%;
+    }
+  }
+}
+.why-learnup-section {
+  display: flex;
+  justify-content: space-between;
+  padding: 80px 7.7vw;
+  background: #ffffff;
+
+  @include mixins.smdevice {
+    flex-direction: column-reverse;
+  }
+  .text-content {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 20px;
+    @include mixins.smdevice {
+      width: 100%;
+      align-items: stretch;
+    }
+    h2 {
+      font-family: Inter;
+      font-size: 32px;
+      font-weight: 600;
+      line-height: 42px;
+      letter-spacing: -0.01em;
+      text-align: left;
+      text-underline-position: from-font;
+      text-decoration-skip-ink: none;
+      @include mixins.smdevice {
+        font-size: 24px;
+      }
+    }
+    p {
+      color: #4f5b64;
+    }
+  }
+
+  .image-placeholder {
+    max-width: 40%;
+    text-align: center;
+  }
+}
+.btn-primary {
+  margin-top: 10px;
+  height: 40px;
+  padding: 0 12px;
+  background: rgba(8, 61, 246, 1);
+  border: 0;
+  color: #fff;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+}

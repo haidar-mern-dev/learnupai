@@ -31,38 +31,84 @@ export class LlheaderComponent implements OnInit {
   public isBrowser = false;
   public userRole: string;
   public isScrolled = false;
-  useCases = [
-    ["Sales Training for Tech Companies"],
-    ["Project Management & Agile Training"],
-    ["Call Center & BPO Training"],
-    ["Tech Upskilling for Software Engineers"],
-    ["Product Management Training"],
-    ["Hospitality & Food Service Training"],
-    ["Customer Success Training"],
-    ["Cloud Computing Training"],
-    ["Government & Public Sector Training"],
-    ["AI & Machine Learning Training"],
-    ["DevOps Training"],
-    ["Education & Online Learning for Educators"],
-    ["Cybersecurity Training"],
-    ["Front-End Framework Upskilling"],
-    ["Construction & Trades Training"],
-    ["Finance & Banking Upskilling"],
-    ["DevSecOps Training"],
-    ["Product Sales Training for Tech Tools"],
-    ["Marketing & Growth Teams Training"],
-    ["Blockchain & Cryptocurrency Training"],
-    ["DevOps for Emerging Technologies Training"],
-    ["Data Science & Analytics Training"],
-    ["IoT Training"],
-    ["Engineering & R&D Training for Tech Companies"],
-    ["HR & Compliance Training"],
-    ["Gaming & Esports Training"],
-    ["Cyber Sales Training for Security Products"],
-    ["Legal & Regulatory Training"],
-    ["Retail & E-commerce Training"],
-    ["Sustainability & Green Tech Training"]
+  column1 = [
+    // Header 1
+    { header: "TECH & SOFTWARE", entries: [
+      ["Tech Upskilling for Software Engineers", "techupskilling"],
+      ["AI & Machine Learning", "aimltraining"],
+      ["Cybersecurity", "cybersecuritytraining"],
+      ["Cloud Computing", "cloudtraining"],
+      ["DevOps & DevSecOps", "devopstraining"],
+      ["Front-End Frameworks", "frontendupskilling"],
+      ["Blockchain & Cryptocurrency", "blockchaintraining"],
+      ["IoT", "iottraining"],
+      ["Data Science & Analytics", "datasciencetraining"],
+      ["Engineering & R&D for Tech", "rndtraining"],
+      ["DevOps for Emerging Technologies", "emergingdevops"]
+    ]},
   ];
+
+  column2 = [
+    // Header 2
+    { header: "BUSINESS & SALES", entries: [
+      ["Sales for Tech Companies", "techsalestraining"],
+      ["Marketing & Growth", "marketingtraining"],
+      ["Product Sales for Tech", "techproductsales"],
+      ["Cyber Sales", "cybersalestraining"]
+    ]},
+    // Header 3
+    { header: "INDUSTRY-SPECIFIC", entries: [
+      ["Call Center & BPO", "callcentertraining"],
+      ["Hospitality & Food Service", "hospitalitytraining"],
+      ["Government & Public Sector", "governmenttraining"],
+      ["Education & Online Learning", "educationtraining"],
+      ["Construction & Trades", "constructiontraining"],
+      ["Sustainability & Green Tech", "sustainabilitytraining"]
+    ]},
+    
+  ];
+  column3=[
+    // Header 4
+    { header: "LEADERSHIP & COMPLIANCE", entries: [
+      ["HR & Compliance", "hrtraining"],
+      ["Legal & Regulatory", "legaltraining"],
+      ["Finance & Banking", "financeupskilling"],
+      ["Project & Product Management", "pmtraining"]
+    ]},
+    // Header 5
+    { header: "CUSTOMER & RETAIL", entries: [
+      ["Customer Success", "customersuccess"],
+      ["Retail & E-commerce", "retailtraining"]
+    ]},
+    // Header 6
+    { header: "SPECIALIZED FIELDS", entries: [
+      ["Gaming & Esports", "gamingtraining"]
+    ]}
+  ]
+  padColumn(column: any[]): any[] {
+    const paddedColumn = [];
+    let totalEntries = 0;
+
+    for (const section of column) {
+      paddedColumn.push(section);
+      totalEntries += 1; 
+      for (const entry of section.entries) {
+        paddedColumn.push(entry);
+        totalEntries += 1;
+      }
+    }
+
+    while (totalEntries < 12) {
+      paddedColumn.push(["", ""]);
+      totalEntries += 1;
+    }
+
+    return paddedColumn;
+  }
+  paddedColumn1 = this.padColumn(this.column1);
+  paddedColumn2 = this.padColumn(this.column2);
+  paddedColumn3 = this.padColumn(this.column3);
+
 
   @HostListener('window:scroll', [])
   onScroll(): void {
@@ -95,6 +141,9 @@ export class LlheaderComponent implements OnInit {
   redirectTo(path) {
     this.router.navigate([path]);
   }
-  navigateTo(path) {
+  navigateTo(url: string) {
+    this.router.navigateByUrl('/', { skipLocationChange: true }).then(() => {
+      this.router.navigate([`/use-case/${url}`]);
+    });
   }
 }

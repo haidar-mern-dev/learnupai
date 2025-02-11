@@ -140,37 +140,55 @@ header {
 }
 
 ::ng-deep .useCaseMenu {
-  padding: 10px;
-  min-width: 70vw !important;
+  padding: 20px;
+  min-width: 60vw !important;
   background: #ffffff !important;
   border-radius: 12px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 .menu-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
+  gap: 20px;
 }
 
 .menu-column {
   display: flex;
   flex-direction: column;
+  // gap: 10px;
+}
+
+.menu-category {
+  font-size: 15px;
+  font-weight: 500;
+  color: #4F5B64;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  padding: 0 12px;
 }
 
 .menu-item {
-  font-size: 16px;
-  font-weight: 600;
-  // padding: 8px 16px;
+  font-size: 15px;
+  font-weight: 500;
+  padding-bottom: 0px !important;
+  color: #000000;
   cursor: pointer;
   white-space: nowrap;
-  transition: background-color 0.2s ease;
+  transition: color 0.2s ease;
 }
 
 .menu-item:hover {
-  background-color: #FFF !important;
-  border-radius: 4px;
   color: rgb(8, 61, 246);
+  background-color: transparent !important;
 }
+
+::ng-deep .centered-menu {
+  position: absolute;
+  left: 20%;
+  top: 2%;
+}
+
 
 
 
