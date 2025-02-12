@@ -4,9 +4,20 @@ header {
   width: 100%;
   height: 60px;
   padding: 0 40px;
+  position: sticky;
+  top: 0;
+  border-bottom: 1px solid rgba($color: #eaebf0, $alpha: 0);
+  background: rgba($color: #fff, $alpha: 0);
+  z-index: 9;
+  transition: background 0.3s ease-in-out;
   @include mixins.smdevice {
     padding: 10px 20px;
     height: auto;
+  }
+  &.scrolled {
+    background: rgba($color: #fff, $alpha: 1);
+    transition: background 0.3s ease-in-out;
+    border-bottom: 1px solid rgba($color: #eaebf0, $alpha: 1);
   }
   .logo {
     position: relative;
@@ -77,6 +88,8 @@ header {
       margin: 0;
       padding: 0;
       li {
+        display: flex;
+        align-items: center;
         background: rgba(255, 255, 255, 0);
         padding: 6px 10px;
         @include mixins.border-radius(30px);
@@ -125,6 +138,59 @@ header {
   flex-direction: column;
   justify-content: center;
 }
+
+::ng-deep .useCaseMenu {
+  padding: 20px;
+  min-width: 60vw !important;
+  background: #ffffff !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.menu-column {
+  display: flex;
+  flex-direction: column;
+  // gap: 10px;
+}
+
+.menu-category {
+  font-size: 15px;
+  font-weight: 500;
+  color: #4F5B64;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  padding: 0 12px;
+}
+
+.menu-item {
+  font-size: 15px;
+  font-weight: 500;
+  padding-bottom: 0px !important;
+  color: #000000;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.menu-item:hover {
+  color: rgb(8, 61, 246);
+  background-color: transparent !important;
+}
+
+::ng-deep .centered-menu {
+  position: absolute;
+  left: 20%;
+  top: 2%;
+}
+
+
+
 
 ::ng-deep .header-profile-menus {
   min-width: 280px !important;

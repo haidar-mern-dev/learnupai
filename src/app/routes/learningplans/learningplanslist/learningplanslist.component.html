@@ -31,15 +31,22 @@
   }@else{ -->
   <div class="learning-plans">
     <div class="learning-header">
-      <h2>Learning Plans</h2>
-      @if (currentUser.payload.user.role !== 'EMPLOYEE') {
+      <div class="d-flex align-items-center">
+        <h2>Learning Plans</h2>
+        @if (currentUser.payload.user.role !== 'SUPER_ADMIN') {
+        <div class="toggle">
+          <mat-slide-toggle class="custom-toggle" [(ngModel)]="isPersonalPlan"
+            (change)="onSwitchLearningPlanList($event)"></mat-slide-toggle>
+          <p>Show {{ isPersonalPlan ? 'Team' : 'Personal' }} Plans</p>
+        </div>
+        }
+      </div>
       <button class="new-learning" type="button" [routerLink]="['/learning-plans/generate']">
         <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M5.25 6.75H0.75V5.25H5.25V0.75H6.75V5.25H11.25V6.75H6.75V11.25H5.25V6.75Z" fill="white" />
         </svg>
         New Learning Plan
       </button>
-      }
     </div>
     <div class="tabs">
       <button [class.active]="activeTab === 'active'" (click)="onSwitchLPList('active')">
@@ -56,13 +63,18 @@
         Draft
       </button>
       }
+      @if (currentUser.payload.user.role === 'EMPLOYEE' && isPersonalPlan) {
+      <button [class.active]="activeTab === 'draft'" (click)="onSwitchLPList('draft')">
+        Draft
+      </button>
+      }
     </div>
     <div class="cards">
       @if(!isLearningPlanListingLoading){
       @for(item of filteredLearningPlans; track $index){
       <app-learning-plan-card [planDetails]="item" (onDelete)="onDeleteLearningPlan($event)"
         (onPause)="onPauseLearningPlan($event)" (onManageAudience)="onOpenManageAudienceDialog(item.learningPlanId)"
-        [learningPlanStatus]="activeTab"></app-learning-plan-card>
+        [learningPlanStatus]="activeTab" [isPersonalPlan]="isPersonalPlan" [kind]="item.kind"></app-learning-plan-card>
       }
       } @else {
       <ngx-skeleton-loader count="1"

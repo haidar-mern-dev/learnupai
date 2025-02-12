@@ -1,4 +1,13 @@
-import { Component, inject, Input, OnInit, PLATFORM_ID } from '@angular/core';
+import {
+  AfterViewInit,
+  Component,
+  ElementRef,
+  inject,
+  Input,
+  OnInit,
+  PLATFORM_ID,
+  ViewChild,
+} from '@angular/core';
 import {
   FormControl,
   FormGroup,
@@ -19,7 +28,7 @@ import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
   templateUrl: './contentlisting.component.html',
   styleUrl: './contentlisting.component.scss',
 })
-export class ContentlistingComponent implements OnInit {
+export class ContentlistingComponent implements OnInit, AfterViewInit {
   private snackBar = inject(MatSnackBar);
   private contentSVC = inject(ContentService);
   private platformId = inject(PLATFORM_ID);
@@ -33,7 +42,6 @@ export class ContentlistingComponent implements OnInit {
     url: new FormControl(null, Validators.required),
   });
   public listingPayload = {
-    // fetchOnlySelf: false,
     searchKey: null,
     offset: 0,
     pageSize: 20,
@@ -42,6 +50,7 @@ export class ContentlistingComponent implements OnInit {
   public allListingData = [];
   public isContentListLoading = true;
   public isExtractionInProgress = false;
+  @ViewChild('scrollAnchor', { static: false }) scrollAnchor!: ElementRef;
 
   ngOnInit(): void {
     if (isPlatformBrowser(this.platformId)) {
@@ -65,6 +74,12 @@ export class ContentlistingComponent implements OnInit {
       this.isContentListLoading = false;
       console.log(this.allListingData)
     })
+  }
+
+  ngAfterViewInit(): void {
+    if (isPlatformBrowser(this.platformId)) {
+      this.observeScroll();
+    }
   }
 
   toggleHover(state: boolean) {
@@ -133,15 +148,19 @@ export class ContentlistingComponent implements OnInit {
     });
   }
 
-  onScroll(event) {
-    if (this.totalRows > this.allListingData.length) {
-      const element = event.target as HTMLElement;
-      if (
-        element.scrollHeight - element.scrollTop <=
-        element.clientHeight + 50
-      ) {
-        this.onGetContentListing();
-      }
-    }
+  observeScroll() {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (
+          entry.isIntersecting &&
+          !this.isContentListLoading &&
+          this.allListingData.length < this.totalRows
+        ) {
+          this.onGetContentListing();
+        }
+      },
+      { rootMargin: '100px' } // Load items a little before reaching the bottom
+    );
+    observer.observe(this.scrollAnchor.nativeElement);
   }
 }

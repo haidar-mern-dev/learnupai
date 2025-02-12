@@ -21,6 +21,13 @@ export class LearningplanService {
     return this.httpClient.post('api/learning-plan/list/paginated', payload);
   }
 
+  onGetPersonalLearningPlans(payload: object) {
+    return this.httpClient.post(
+      '/api/learning-plan/personal/list/paginated',
+      payload
+    );
+  }
+
   onGetLearningPlanDetails(learningPlanId: string) {
     return this.httpClient.get(`api/learning-plan/id/${learningPlanId}`);
   }
@@ -31,6 +38,10 @@ export class LearningplanService {
 
   onApproveLearningPlan(payload: object) {
     return this.httpClient.post('api/learning-plan/approve', payload);
+  }
+
+  onApprovePersonalLearningPlan(payload: object) {
+    return this.httpClient.post('api/learning-plan/personal/approve', payload);
   }
 
   onPauseUnpause(payload: object, type: string) {

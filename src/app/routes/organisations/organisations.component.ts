@@ -32,6 +32,9 @@ export class OrganisationsComponent implements OnInit {
           this.organisationDetails = org;
         },
       });
+      this.organisationDetails = JSON.parse(
+        localStorage.getItem('organisationDetails')
+      );
     }
   }
 }

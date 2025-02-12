@@ -18,11 +18,11 @@
     </div>
     <form [formGroup]="manageUserForm" (ngSubmit)="onSubmitForm()">
         <div class="lu-form-group">
-            <label>Firstname</label>
+            <label>First Name</label>
             <input type="text" class="lu-form-control" formControlName="firstName">
         </div>
         <div class="lu-form-group">
-            <label>Lastname</label>
+            <label>Last Name</label>
             <input type="text" class="lu-form-control" formControlName="lastName">
         </div>
         <div class="lu-form-group">
@@ -39,12 +39,15 @@
             <label>Role</label>
             <select formControlName="role" class="lu-form-control">
                 @for (item of availableRoles; track $index) {
+                @if (item.value !== 'SUPER_ADMIN') {
                 <option [value]="item.value">{{ item.label }}</option>
+                }
                 }
             </select>
         </div>
         <div class="d-flex justify-content-end m-t-15">
-            <button type="submit" class="learn-theme-btn primary" [disabled]="!manageUserForm.valid">Save</button>
+            <button type="submit" class="learn-theme-btn primary" [disabled]="!manageUserForm.valid">{{ recieveData ===
+                null ? 'Add User' : 'Update User' }}</button>
         </div>
     </form>
 </div>

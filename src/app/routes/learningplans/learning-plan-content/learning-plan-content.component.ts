@@ -147,6 +147,20 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
       });
   }
 
+  onApprovePersonalLearningPlan() {
+    this.isLearningPlanContentLoading = true;
+    this.learningPlanSVC
+      .onApprovePersonalLearningPlan({
+        learningPlanId: this.learningPlanId,
+      })
+      .subscribe({
+        next: (res) => {
+          this.isLearningPlanContentLoading = false;
+          this.onGetLearningPlanDetails(true);
+        },
+      });
+  }
+
   ngOnDestroy(): void {
     this.firebaseSVC.unsubscribeFromData(
       `users/${this.currentUser.payload.user.id}/learningplans/${this.learningPlan['id']}`

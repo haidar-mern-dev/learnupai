@@ -48,7 +48,7 @@
                 }
             </div>
         </div>
-        @if (currentUser.payload.user.role !== 'EMPLOYEE') {
+        @if (currentUser.payload.user.role !== 'EMPLOYEE' && !learningPlan?.isPersonalPlan) {
         <div class="button-wrapper d-flex align-items-center">
             @if (learningPlan.status === 'APPROVED') {
             <button class="users-button" type="button" (click)="onOpenManageAudienceDialog(false)">
@@ -73,7 +73,7 @@
             </button> -->
             @if (learningPlan.status === 'PENDING_APPROVAL' && isAllContentApproved) {
             <button class="learn-theme-btn primary" type="button" (click)="onOpenManageAudienceDialog(true)">
-                Publish Learning Plan
+                Assign team and publish
             </button>
             }
             <!-- <button class="more-options-button">
@@ -89,6 +89,14 @@
                         fill="#4F5B64" />
                 </svg>
             </button> -->
+        </div>
+        } @else {
+        <div class="button-wrapper d-flex align-items-center">
+            @if (learningPlan.status === 'PENDING_APPROVAL') {
+            <button class="learn-theme-btn primary" type="button" (click)="onApprovePersonalLearningPlan()">
+                Publish Learning Plan
+            </button>
+            }
         </div>
         }
     </div>

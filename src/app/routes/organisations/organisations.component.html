@@ -37,13 +37,13 @@
             </svg>
             {{ organisationDetails.name }}
         </h1>
-        <button class="learn-theme-btn primary m-r-10" [routerLink]="['/learning-plans/list']">
+        <button class="learn-theme-btn primary" [routerLink]="['/learning-plans/list']">
             Manage Learning Plans
         </button>
     </div>
     }
     <div class="teams-users-tab-wrapper">
-        @if (organisationDetails !== null) {
+        @if (organisationDetails !== null && currentUser.payload.user.role !== 'ACCOUNT_OWNER') {
         <div class="header">
             <ul class="d-flex">
                 <li [routerLink]="['/manage-organisation/teams']" [routerLinkActive]="'active'">Teams</li>

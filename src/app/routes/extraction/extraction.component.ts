@@ -64,6 +64,7 @@ export class ExtractionComponent implements OnInit, OnDestroy {
   public approvalType = 'AUTO';
   public isApproved = false;
   public learningPlanId = null;
+  public learningPlanIdForContentProgress = null;
 
   @HostListener('click', ['$event'])
   onClick(event: MouseEvent) {
@@ -85,55 +86,62 @@ export class ExtractionComponent implements OnInit, OnDestroy {
       this.userTokenSVC.currentUser.subscribe((x) => {
         this.currentUser = x;
       });
+      this.activatedRoute.queryParams.subscribe((queryParams) => {
+        if (queryParams['learningplanid']) {
+          this.learningPlanIdForContentProgress = queryParams['learningplanid'];
+        }
+        if (queryParams['lpId']) {
+          this.learningPlanId = queryParams['lpId'];
+        }
+        if (queryParams['approvalType']) {
+          this.approvalType = queryParams['approvalType'];
+        }
+        if (queryParams['isApproved']) {
+          this.isApproved = JSON.parse(queryParams['isApproved']);
+        }
+      });
       this.activatedRoute.params.subscribe((params) => {
         this.referenceId = params['id'];
-        this.learningPlanId = params['lpId'];
         this.onGetExtractedContent(this.referenceId);
-      });
-      this.activatedRoute.queryParams.subscribe((queryParams) => {
-        this.learningPlanId = queryParams['lpId'];
-        this.approvalType = queryParams['approvalType'];
-        this.isApproved = JSON.parse(queryParams['isApproved']);
       });
     }
   }
 
   onGetExtractedContent(refId: string) {
-    this.contentSVC.onGetExtractedContent(refId).subscribe({
-      next: (res: any) => {
-        let { payload } = res;
-        this.receivedContent = payload;
-        const payload1 = {
-          userId: this.currentUser.payload.user.id,
-          contentId: this.receivedContent.id
-        }
-        this.highlights.getAllcontenthighlight(payload1).subscribe((res: any) => {
-          this.receivedContent['highlights'] = res.payload
-        });
-        switch (this.receivedContent.kind) {
-          case 'YOUTUBE_VIDEO':
-            this.sanitizedIframeUrl =
-              this.sanitizer.bypassSecurityTrustResourceUrl(
-                'https://www.youtube.com/embed/' +
-                  this.receivedContent.additionalInfo.videoId
+    this.contentSVC
+      .onGetExtractedContent(refId, this.learningPlanIdForContentProgress)
+      .subscribe({
+        next: (res: any) => {
+          let { payload } = res;
+          if (this.learningPlanIdForContentProgress !== null) {
+            this.receivedContent = payload['content'];
+          } else {
+            this.receivedContent = payload;
+          }
+          switch (this.receivedContent.kind) {
+            case 'YOUTUBE_VIDEO':
+              this.sanitizedIframeUrl =
+                this.sanitizer.bypassSecurityTrustResourceUrl(
+                  'https://www.youtube.com/embed/' +
+                    this.receivedContent.additionalInfo.videoId
+                );
+              break;
+            case 'X_THREAD':
+              this.twitterEmbedHTML = this.sanitizer.bypassSecurityTrustHtml(
+                this.receivedContent['additionalInfo']['oEmbed']['html']
               );
-            break;
-          case 'X_THREAD':
-            this.twitterEmbedHTML = this.sanitizer.bypassSecurityTrustHtml(
-              this.receivedContent['additionalInfo']['oEmbed']['html']
-            );
-            setTimeout(() => {
-              this.loadTwitterWidgets();
-            }, 500);
-            return;
-          default:
-            break;
-        }
-        if (!this.receivedContent.summary) {
-          this.onGetStatusofSummaryGeneration();
-        }
-      },
-    });
+              setTimeout(() => {
+                this.loadTwitterWidgets();
+              }, 500);
+              return;
+            default:
+              break;
+          }
+          if (!this.receivedContent.summary) {
+            this.onGetStatusofSummaryGeneration();
+          }
+        },
+      });
   }
 
   retrivedContentDataF = (event) => {

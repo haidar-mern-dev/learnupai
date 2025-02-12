@@ -131,6 +131,7 @@
         font-size: 16px;
         font-weight: 600;
         color: #333;
+        margin: 0;
       }
       .content-tag {
         margin-left: 10px;
@@ -142,6 +143,9 @@
         background: #e7ecff;
         color: #083df6;
         font-weight: 500;
+        display: flex;
+        align-items: center;
+        font-size: 14px;
       }
     }
     .meta {

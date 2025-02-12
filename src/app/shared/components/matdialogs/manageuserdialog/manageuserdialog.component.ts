@@ -47,7 +47,7 @@ export class ManageuserdialogComponent {
         ]
       ),
       role: new FormControl(
-        { value: null, disabled: this.recieveData !== null },
+        { value: 'EMPLOYEE', disabled: this.recieveData !== null },
         Validators.required
       ),
       organizationId: new FormControl(this.organisationDetails['id']),

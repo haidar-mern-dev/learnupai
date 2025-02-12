@@ -1,4 +1,4 @@
-@use "../../assets/scss/helpers/mixins" as mixins;
+@use "../../../assets/scss/helpers/mixins" as mixins;
 
 .router-scroll-wrapper {
   width: 100%;
@@ -7,14 +7,13 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-top: 1px solid #eaebf0;
-  padding: 0px 0px 0px 7.7vw;
+  padding: 5vw 0px 7vw 7.7vw;
   background-color: #f9fafc;
-
+  border-top: 1px solid rgba($color: #eaebf0, $alpha: 1);
   .container {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 40px;
+    // gap: 20px;
     max-width: 100%;
     margin: 0 auto;
     @include mixins.smdevice {
@@ -33,10 +32,16 @@
       align-items: stretch;
       padding: 0 7.7vw 0 0;
     }
+    span {
+        color: #083df6;
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 30px;
+      }
 
     h1 {
       font-family: Inter;
-      font-size: 2vw;
+      font-size: 48px;
       font-weight: 700;
       letter-spacing: -0.01em;
       text-align: left;
@@ -58,7 +63,7 @@
       margin-top: 10px;
       font-family: Inter;
       color: #242d34;
-      font-size: 15px;
+      font-size: 20px;
       font-weight: 400;
       line-height: 30px;
       letter-spacing: -0.10000000149011612px;
@@ -101,10 +106,11 @@
 
   .visual-content {
     text-align: end;
-
+    overflow: hidden;
     img {
       max-width: 100%;
       height: auto;
+      overflow: hidden;
       // border-radius: 10px;
       // box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
     }

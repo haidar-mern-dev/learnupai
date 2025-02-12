@@ -35,7 +35,7 @@ export class ManageorganisationdialogComponent {
       ),
       hrAdmins: new FormControl(0),
       employees: new FormControl(null, Validators.required),
-      isActive: new FormControl(false, Validators.required),
+      isActive: new FormControl(true, Validators.required),
     });
     if (this.recieveData !== null) {
       this.manageOrgForm.patchValue({

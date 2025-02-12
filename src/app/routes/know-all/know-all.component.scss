@@ -1,4 +1,4 @@
-@use "../../assets/scss/helpers/mixins" as mixins;
+@use "../../../assets/scss/helpers/mixins" as mixins;
 
 .router-scroll-wrapper {
   width: 100%;
@@ -8,7 +8,7 @@
   align-items: center;
   justify-content: space-between;
   border-top: 1px solid #eaebf0;
-  padding: 7vw  7.7vw;
+  padding: 7vw 7.7vw;
   background-color: #f9fafc;
 
   .container {
@@ -33,11 +33,11 @@
       align-items: stretch;
       padding: 0 7.7vw 0 0;
     }
-    span{
-        color:  #083DF6;
-        font-size: 14px;
-        font-weight: 600;
-        margin-bottom: 30px;
+    span {
+      color: #083df6;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 30px;
     }
     h1 {
       font-family: Inter;
@@ -120,7 +120,7 @@
   display: flex;
   justify-content: space-between;
   padding: 80px 7.7vw;
-  background: #FFFFFF;
+  background: #ffffff;
 
   @include mixins.smdevice {
     flex-direction: column-reverse;
@@ -182,7 +182,7 @@
   display: flex;
   justify-content: space-between;
   padding: 80px 7.7vw;
-//   background: rgba(248, 249, 251, 1);
+  //   background: rgba(248, 249, 251, 1);
   @include mixins.smdevice {
     flex-direction: column-reverse;
     align-items: stretch;

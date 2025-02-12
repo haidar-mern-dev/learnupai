@@ -2,11 +2,14 @@ import { Inject, Injectable, PLATFORM_ID } from '@angular/core';
 import { ROLES } from '../constants/roles';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { isPlatformBrowser } from '@angular/common';
+import { CapitalizePipe } from '../pipes/capitalize.pipe';
 
 @Injectable({
   providedIn: 'root',
 })
 export class UtilityService {
+  private capitalize: CapitalizePipe;
+
   public organisationDetailsSubject: BehaviorSubject<any>;
   public organisationDetails: Observable<any>;
 
@@ -16,6 +19,7 @@ export class UtilityService {
         JSON.parse(localStorage.getItem('organisationDetails'))
       );
       this.organisationDetails = this.organisationDetailsSubject.asObservable();
+      this.capitalize = new CapitalizePipe();
     }
   }
 
@@ -38,6 +42,25 @@ export class UtilityService {
         return 'Twitter Thread';
       default:
         return 'Article';
+    }
+  }
+
+  onGetFormattedContentTypeForLPChat(type: string) {
+    switch (type) {
+      case 'ARTICLE':
+        return 'Articles';
+      case 'PDF':
+        return 'PDFs';
+      case 'VIDEO':
+        return 'Videos';
+      case 'X_POST':
+        return 'X Posts';
+      case 'PODCAST':
+        return 'Podcasts';
+      case 'BLOG':
+        return 'Blogs';
+      default:
+        return this.capitalize.transform(type);
     }
   }
 
