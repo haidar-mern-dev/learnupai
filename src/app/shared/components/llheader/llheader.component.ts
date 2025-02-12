@@ -140,6 +140,11 @@ export class LlheaderComponent implements OnInit {
   }
   redirectTo(path) {
     this.router.navigate([path]);
+    if(path=='/'){
+      setTimeout(() => {
+         this.onScrollToFeature('aiUpskilling')
+      }, 100);
+    }
   }
   navigateTo(url: string) {
     this.router.navigateByUrl('/', { skipLocationChange: true }).then(() => {

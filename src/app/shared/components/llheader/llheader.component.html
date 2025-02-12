@@ -27,9 +27,8 @@
             </li>
             <mat-menu #productMenu="matMenu" class="productMenu">
 
-                <div mat-menu-item class="menu-item" (click)="onScrollToFeature('aiUpskilling')">AI Upskilling</div>
-                <div mat-menu-item class="menu-item"
-                    (click)="location.path()==''?redirectTo('know-all'):onScrollToFeature('know-all-section')">KnowAll
+                <div mat-menu-item class="menu-item" (click)="location.path().includes('know-all')?redirectTo('/'):onScrollToFeature('aiUpskilling')">AI Upskilling</div>
+                <div mat-menu-item class="menu-item" (click)="!location.path().includes('know-all')?redirectTo('know-all'):onScrollToFeature('know-all-section')">KnowAll
                 </div>
             </mat-menu>
             <li [matMenuTriggerFor]="useCaseMenu">
@@ -45,7 +44,7 @@
                   <div class="menu-column">
                     @for (item of paddedColumn1; track item) {
                       @if (item.header) {
-                        <div class="menu-category">{{ item.header }}</div>
+                        <div class="menu-category  m-t-10">{{ item.header }}</div>
                       } @else {
                         <div mat-menu-item class="menu-item" (click)="navigateTo(item[1])">
                           {{ item[0] }}
@@ -58,7 +57,7 @@
                   <div class="menu-column">
                     @for (item of paddedColumn2; track item) {
                       @if (item.header) {
-                        <div class="menu-category">{{ item.header }}</div>
+                        <div class="menu-category m-t-10">{{ item.header }}</div>
                       } @else {
                         <div mat-menu-item class="menu-item" (click)="navigateTo(item[1])">
                           {{ item[0] }}
@@ -69,7 +68,7 @@
                   <div class="menu-column">
                     @for (item of paddedColumn3; track item) {
                       @if (item.header) {
-                        <div class="menu-category">{{ item.header }}</div>
+                        <div class="menu-category  m-t-10">{{ item.header }}</div>
                       } @else {
                         <div mat-menu-item class="menu-item" (click)="navigateTo(item[1])">
                           {{ item[0] }}
@@ -133,8 +132,8 @@
     </button>
     <mat-menu #mobileMenu="matMenu" class="productMenu">
 
-        <div mat-menu-item class="menu-item" (click)="onScrollToFeature('aiUpskilling')">AI Upskilling</div>
-        <div mat-menu-item class="menu-item">KnowAll</div>
+        <div mat-menu-item class="menu-item" (click)="!location.path().includes('know-all')?redirectTo('/'):onScrollToFeature('aiUpskilling')">AI Upskilling</div>
+        <div mat-menu-item class="menu-item" (click)="!location.path().includes('know-all')?redirectTo('know-all'):onScrollToFeature('know-all-section')">KnowAll</div>
         <a mat-menu-item class="menu-item" [routerLink]="['/signin']">
             Sign in
         </a>
