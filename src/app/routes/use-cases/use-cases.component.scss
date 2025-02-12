@@ -7,12 +7,12 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 5vw 0px 7vw 7.7vw;
+  padding: 3vw 0px 7vw 7.7vw;
   background-color: #f9fafc;
   border-top: 1px solid rgba($color: #eaebf0, $alpha: 1);
   .container {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr 1.5fr;
     // gap: 20px;
     max-width: 100%;
     margin: 0 auto;
@@ -23,7 +23,7 @@
   }
 
   .text-content {
-    max-width: 80%;
+    max-width: 100%;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -105,7 +105,7 @@
   }
 
   .visual-content {
-    text-align: end;
+    text-align: start;
     overflow: hidden;
     img {
       max-width: 100%;
@@ -216,7 +216,7 @@
   display: flex;
   justify-content: space-between;
   padding: 80px 5.7vw 80px 7.7vw;
-  background: rgba(248, 249, 251, 1);
+  background: #ffffff;
   @include mixins.smdevice {
     flex-direction: column-reverse;
     align-items: stretch;
@@ -226,8 +226,8 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 20px;
-    width: 80%;
-    margin-left: 15%;
+    // max-width: 70%;
+    // margin-left: 15%;
     @include mixins.smdevice {
       width: 100%;
       margin-left: 0;
@@ -239,6 +239,7 @@
       }
     }
     h2 {
+      max-width: 100%;
       font-family: Inter;
       font-size: 32px;
       font-weight: 600;
@@ -249,6 +250,7 @@
       text-decoration-skip-ink: none;
     }
     p {
+      max-width: 80%;
       font-size: 14px;
       font-weight: 400;
       color: #4f5b64;
@@ -257,6 +259,7 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
+    //   max-width: 80%;
 
       h3 {
         font-weight: 600;
@@ -273,58 +276,64 @@
   }
 }
 .learning-plans {
-  display: flex;
-  justify-content: space-between;
-  padding: 80px 7.7vw;
-  background: #ffffff;
-
-  @include mixins.smdevice {
-    flex-direction: column;
-  }
-  .text-content {
-    width: 40%;
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    gap: 20px;
+    justify-content: space-between;
+    padding: 80px 7.7vw;
+    background: rgba(248, 249, 251, 1);;
+  
     @include mixins.smdevice {
-      width: 100%;
-      align-items: stretch;
+      flex-direction: column;
     }
-    h2 {
-      font-family: Inter;
-      font-size: 32px;
-      font-weight: 600;
-      line-height: 42px;
-      letter-spacing: -0.01em;
-      text-align: left;
-      text-underline-position: from-font;
-      text-decoration-skip-ink: none;
+    .text-content {
+      width: 43%;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      // gap: 20px;
       @include mixins.smdevice {
-        font-size: 24px;
+        width: 100%;
+        align-items: stretch;
+      }
+      h2 {
+        font-family: Inter;
+        font-size: 32px;
+        font-weight: 600;
+        line-height: 42px;
+        letter-spacing: -0.01em;
+        text-align: left;
+        text-underline-position: from-font;
+        text-decoration-skip-ink: none;
+        margin-bottom: 20px;
+        @include mixins.smdevice {
+          font-size: 24px;
+        }
+      }
+      h4 {
+        font-size: 16px;
+        font-weight: 600;
+      }
+      .learning-plan-text-container{
+        display: flex;
+        flex-direction: row;
+        // gap: 0px;
+      }
+      p {
+        color: #4f5b64;
       }
     }
-    h4 {
-      font-size: 16px;
-      font-weight: 600;
-    }
-    p {
-      color: #4f5b64;
-    }
-  }
-
-  .image-placeholder {
-    max-width: 40%;
-    text-align: center;
-    // overflow: hidden;
-    @include mixins.smdevice {
-      margin-top: 4vh;
-      max-width: 100%;
-      max-height: 50%;
+  
+    .image-placeholder {
+      max-width: 40%;
+      text-align: center;
+      // overflow: hidden;
+      @include mixins.smdevice {
+        margin-top: 4vh;
+        max-width: 100%;
+        max-height: 50%;
+      }
     }
   }
-}
 .why-learnup-section {
   display: flex;
   justify-content: space-between;

@@ -17,9 +17,11 @@
   }
   .features {
     width: 100%;
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
     gap: 40px;
     @include mixins.smdevice {
+      display: flex;
       flex-direction: column;
     }
     .feature-box {
