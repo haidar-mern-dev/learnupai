@@ -34,7 +34,6 @@ export const routes: Routes = [
   {
     path: 'use-case/:id',
     component: UseCasesComponent,
-
   },
   {
     path: 'talk-to-us',
