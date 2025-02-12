@@ -34,7 +34,7 @@ export class LlheaderComponent implements OnInit {
   column1 = [
     // Header 1
     { header: "TECH & SOFTWARE", entries: [
-      ["Tech Upskilling for Software Engineers", "techupskilling"],
+      ["Tech Upskilling for Engineers", "techupskilling"],
       ["AI & Machine Learning", "aimltraining"],
       ["Cybersecurity", "cybersecuritytraining"],
       ["Cloud Computing", "cloudtraining"],
@@ -70,10 +70,10 @@ export class LlheaderComponent implements OnInit {
   column3=[
     // Header 4
     { header: "LEADERSHIP & COMPLIANCE", entries: [
+      ["Project & Product Management", "pmtraining"],
       ["HR & Compliance", "hrtraining"],
       ["Legal & Regulatory", "legaltraining"],
       ["Finance & Banking", "financeupskilling"],
-      ["Project & Product Management", "pmtraining"]
     ]},
     // Header 5
     { header: "CUSTOMER & RETAIL", entries: [
