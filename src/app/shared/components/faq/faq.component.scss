@@ -1,7 +1,7 @@
 @use "../../../../assets/scss/helpers/mixins" as mixins;
 
 .faqs-holder {
-  padding-top: 20px;
+  padding-top: 100px;
   padding-bottom: 5.25vw;
   background: #fff;
   @include mixins.smdevice {
