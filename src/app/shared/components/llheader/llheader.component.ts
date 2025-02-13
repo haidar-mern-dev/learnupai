@@ -126,7 +126,12 @@ export class LlheaderComponent implements OnInit {
     this.userRole = 'EMP';
   }
   onScrollToFeature(sectionId) {
-    document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
+    if(this.location.path()=='/know-all') {
+      this.router.navigate(['/'])
+    }
+    setTimeout(() => {
+      document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
+    }, 100);
   }
 
   onLogout() {
