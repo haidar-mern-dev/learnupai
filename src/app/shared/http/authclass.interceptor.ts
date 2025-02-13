@@ -59,7 +59,6 @@ export class AuthorisationInterceptor implements HttpInterceptor {
       // to get new access token and refresh token pair
       this.accountSVC
         .onGetUpdatedToken({
-          accessToken: this.currentUser.payload.accessToken,
           refreshToken: this.currentUser.payload.refreshToken,
         })
         .subscribe(this.refreshSubject);
@@ -67,7 +66,7 @@ export class AuthorisationInterceptor implements HttpInterceptor {
     return this.refreshSubject;
   }
   private checkTokenExpiryErr(error: HttpErrorResponse): boolean {
-    return error.status === 401;
+    return error.status === 401 || error.status === 403;
   }
 
   intercept(
@@ -75,7 +74,9 @@ export class AuthorisationInterceptor implements HttpInterceptor {
     next: HttpHandler
   ): Observable<HttpEvent<any>> {
     const apiReq = req.clone({
-      url: `${!req.url.includes('useCase')?environment.baseAPIUrl:''}${req.url}`,
+      url: `${!req.url.includes('useCase') ? environment.baseAPIUrl : ''}${
+        req.url
+      }`,
     });
     // this.ngxService.start();
 
