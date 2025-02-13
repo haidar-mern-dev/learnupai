@@ -33,7 +33,10 @@ export class UseCasesComponent implements OnInit {
     this.useCaseId = this.activatedRoute.snapshot.paramMap.get('id');
     this.contentSVC.getUseCaseDataById().subscribe((data:any) => {
       this.useCaseInfo =data.find((useCase) => useCase.id===this.useCaseId)
-      
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth',
+      });
     })
   }
 
