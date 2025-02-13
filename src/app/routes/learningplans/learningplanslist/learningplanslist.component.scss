@@ -93,15 +93,15 @@
         border: none;
         padding: 8px 16px;
         font-size: 14px;
-        color: #555;
+        color: #4f5b64;
         cursor: pointer;
         position: relative;
 
         &:hover {
-          color: #000;
+          color: #083df6;
         }
         &.active {
-          color: #000;
+          color: #083df6;
           font-weight: 400;
 
           &::after {
@@ -111,7 +111,7 @@
             left: 0;
             right: 0;
             height: 1px;
-            border: 1px solid;
+            border: 1px solid #083df6;
           }
         }
       }
