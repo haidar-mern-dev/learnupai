@@ -71,14 +71,28 @@
       .toggle {
         display: flex;
         align-items: center;
-        margin-left: 5px;
         mat-slide-toggle {
           transform: scale(0.7);
+        }
+        ::ng-deep {
+          .mdc-switch__handle-track {
+            svg {
+              display: none;
+            }
+          }
+          .mat-mdc-slide-toggle-checked {
+            .mdc-switch__track {
+              &:after {
+                background: #34c759;
+              }
+            }
+          }
         }
         p {
           margin: 0 0 0 0px;
           font-size: 14px;
           font-weight: 500;
+          color: #242d34;
         }
       }
     }
