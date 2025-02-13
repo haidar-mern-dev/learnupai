@@ -111,6 +111,7 @@ export class LearningplanslistComponent implements OnInit, OnDestroy {
             .querySelector('.router-scroll-wrapper')
             .classList.add('p-r-0', 'p-l-0');
         } else {
+          this.isNoLearningPlanAvailable = false;
           document
             .querySelector('.router-scroll-wrapper')
             .classList.remove('p-r-0', 'p-l-0');
