@@ -66,8 +66,14 @@
       </div>
 
     </div>
-    <nav class="footer-links m-r-40">
-      <a href="#">Product</a>
+    <nav class="footer-links m-r-80">
+      <a [matMenuTriggerFor]="productMenuFooter">Product</a>
+      <mat-menu #productMenuFooter="matMenu" class="productMenu">
+
+        <div mat-menu-item class="menu-item" (click)="!location.path().includes('know-all')?redirectTo('/'):onScrollToFeature('aiUpskilling')">AI Upskilling</div>
+        <div mat-menu-item class="menu-item" (click)="!location.path().includes('know-all')?redirectTo('know-all'):onScrollToFeature('know-all-section')">KnowAll
+        </div>
+    </mat-menu>
       <a (click)="onScrollToFeature('more-features')">Features</a>
       <a (click)="onScrollToFeature('pricing-plan')">Pricing</a>
       <a href="#">Use cases</a>

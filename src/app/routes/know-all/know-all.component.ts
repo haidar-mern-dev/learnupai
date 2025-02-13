@@ -15,6 +15,10 @@ export class KnowAllComponent implements OnInit {
 
   ngOnInit(): void {
     this.deviceType = this.deviceTypeSVC.getDeviceType();
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth',
+    });
   }
 
   redirectToDemo(): void {
