@@ -4,9 +4,7 @@
     <div class="initial-prompt-holder text-center">
         <div class="content">
             <h1>Create a Learning Plan</h1>
-            <!-- <p>Enter a prompt such as “Latest updates and trends on Transformers, LLM’s and big AI Companies” or
-                “Teaching about SEO
-                for building a new E-Commerce from scratch in a niche like shoes, how do I go from start to finish?”</p> -->
+            <p>Provide a prompt with your learning goals, and we'll generate a customized plan for you.</p>
         </div>
         <div class="prompt-field-holder">
             <form [formGroup]="initialPromptForm" (ngSubmit)="onSubmitInitialPrompt()">
@@ -22,18 +20,18 @@
                 </button>
             </form>
         </div>
-        <!-- <ul class="d-flex justify-content-center flex-wrap align-items-center">
-            <li class="cp">I want to learn about SEO Marketing</li>
-            <li class="cp">LLM's and big AI Companies</li>
-            <li class="cp">Latest updates and trends on Transformers</li>
-            <li>
+        <ul class="d-flex justify-content-center flex-wrap align-items-center">
+            @for (prompt of predefinedPrompts; track $index) {
+            <li class="cp" (click)="onPrefillPromptFromSuggestion(prompt)">{{ prompt }}</li>
+            }
+            <!-- <li>
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path
                         d="M8.66659 1.16675L9.35381 2.96969C8.66278 2.56523 7.85842 2.33341 6.99992 2.33341C4.42259 2.33341 2.33325 4.42275 2.33325 7.00008C2.33325 7.85008 2.56051 8.64701 2.95757 9.33341M5.33325 12.8334L4.64601 11.0305C5.33704 11.4349 6.14141 11.6667 6.99992 11.6667C9.57725 11.6667 11.6666 9.57741 11.6666 7.00008C11.6666 6.15008 11.4393 5.35315 11.0423 4.66675"
                         stroke="#23262F" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
-            </li>
-        </ul> -->
+            </li> -->
+        </ul>
     </div>
     }
     <!-- @if (chatActiveStep === 2) {

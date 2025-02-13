@@ -7,6 +7,9 @@
   background: #fff url(../../../../assets/images/create-learningplan-bg.png)
     center bottom no-repeat;
   background-size: contain;
+  box-shadow: 0px 4px 8px -2px rgba(9, 30, 66, 0.25),
+    0px 0px 0px 1px rgba(9, 30, 66, 0.08);
+  @include mixins.border-radius(8px);
   .initial-prompt-holder {
     width: 80%;
     @include mixins.positioning(absolute, $top: 50%, $left: 50%);
@@ -21,7 +24,7 @@
         font-weight: 600;
         font-family: var(--secondaryFont);
         color: rgba(36, 45, 52, 1);
-        margin-bottom: 30px;
+        margin-bottom: 14px;
       }
       p {
         font-size: 1.4rem;
@@ -72,10 +75,10 @@
         border: 1px solid rgba(230, 230, 230, 1);
         background: #fff;
         @include mixins.border-radius(8px);
-        &:last-child {
-          padding: 0;
-          border: 0;
-        }
+        // &:last-child {
+        //   padding: 0;
+        //   border: 0;
+        // }
       }
     }
   }

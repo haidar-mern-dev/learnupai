@@ -38,6 +38,11 @@ export class GeneratelearningplanComponent implements OnInit {
   private router = inject(Router);
   private userTokenSVC = inject(UsertokenService);
 
+  public predefinedPrompts = [
+    'I want to learn about SEO Marketing',
+    'LLMs and big AI Companies',
+    'Latest updates and trends on Transformers',
+  ];
   public currentUser: UserInfo;
   public availableSources = [
     'ARTICLE',
@@ -182,6 +187,12 @@ export class GeneratelearningplanComponent implements OnInit {
       //   this.onGetLearningPlanCandidates();
       // }
     }
+  }
+
+  onPrefillPromptFromSuggestion(prompt: string) {
+    this.initialPromptForm.patchValue({
+      prompt: prompt,
+    });
   }
 
   onSubmitInitialPrompt() {
