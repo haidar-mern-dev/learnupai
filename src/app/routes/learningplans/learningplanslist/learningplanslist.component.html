@@ -1,6 +1,6 @@
 @if (currentUser) {
 <div class="learningplans-wrapper d-flex align-items-center"
-  [ngClass]="{'justify-content-center':filteredLearningPlans.length==0}">
+  [ngClass]="{'justify-content-center':filteredLearningPlans.length==0, 'add-bg': isNoLearningPlanAvailable}">
   @if (isNoLearningPlanAvailable) {
   <div class="no-content text-center d-flex justify-content-center align-items-center flex-column">
     <span class="icon d-flex align-items-center justify-content-center">
