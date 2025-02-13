@@ -178,7 +178,7 @@
             </div>
             }
             @if (!isExtractionFullscreen) {
-            <div class="received-content" [innerHTML]="truncateHtml(receivedContent['sourceContent'], 700)">
+            <div class="received-content" [innerHTML]="receivedContent['sourceContent']">
             </div>
             } @else {
             <div class="received-content p-b-50" [innerHTML]="receivedContent['sourceContent']"></div>
@@ -239,7 +239,7 @@
             @if (!receivedContent['summary']) {
             <p>Summary generation in progress...</p>
             } @else {
-            <div class="received-content" [innerHTML]="truncateHtml(receivedContent['summary'], 600)"></div>
+            <div class="received-content" [innerHTML]="receivedContent['summary']"></div>
             }
             } @else {
             <div class="received-content p-b-50" [innerHTML]="receivedContent['summary']"></div>
@@ -328,7 +328,7 @@
             </div>
             }
             @if (!isExtractionFullscreen) {
-            <div class="received-content" [innerHTML]="truncateHtml(receivedContent['transcript'], 700)">
+            <div class="received-content" [innerHTML]="receivedContent['transcript']">
             </div>
             } @else {
             <div class="received-content p-b-50" [innerHTML]="receivedContent['transcript']"></div>
@@ -389,7 +389,7 @@
             @if (!receivedContent['summary']) {
             <p>Summary generation in progress...</p>
             } @else {
-            <div class="received-content" [innerHTML]="truncateHtml(receivedContent['summary'], 600)"></div>
+            <div class="received-content" [innerHTML]="receivedContent['summary']"></div>
             }
             } @else {
             <div class="received-content p-b-50" [innerHTML]="receivedContent['summary']"></div>
