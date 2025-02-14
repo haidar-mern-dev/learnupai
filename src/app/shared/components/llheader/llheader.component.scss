@@ -132,11 +132,15 @@ header {
 }
 ::ng-deep .productMenu {
   min-width: 200px !important;
+  padding-left: 10%;
   background: #ffffff !important;
   border-radius: 12px !important;
   display: flex;
   flex-direction: column;
   justify-content: center;
+  .mat-mdc-menu-submenu-icon{
+    display: none !important;
+  }
 }
 
 ::ng-deep .useCaseMenu {
