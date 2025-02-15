@@ -8,10 +8,15 @@
   width: 100%;
   padding: 15px;
   .title {
-    margin-bottom: 20px;
+    margin-bottom: 30px;
     h2 {
       font-size: 1.8rem;
       font-weight: 600;
+      margin: 0 0 5px 0;
+    }
+    p {
+      color: #4f5b64;
+      font-size: 1.2rem;
       margin: 0;
     }
   }
