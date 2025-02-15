@@ -73,6 +73,13 @@ export class ExtractionComponent implements OnInit, OnDestroy {
   public isExtractedAudioGenAPILoading = false;
   @ViewChild('extractedContentAudioElement')
   extractedContentAudioElement: ElementRef<HTMLAudioElement>;
+  public isSummaryAudioGenAPILoading = false;
+  public summaryContentAudioUrl = null;
+  public canShowSummaryContentAudioPlayer = false;
+  @ViewChild('summaryContentAudioElement')
+  summaryContentAudioElement: ElementRef<HTMLAudioElement>;
+  public summaryContentAudioPlaying = false;
+  public isSummaryContentAudioLoaded = false;
 
   @HostListener('click', ['$event'])
   onClick(event: MouseEvent) {
@@ -139,6 +146,26 @@ export class ExtractionComponent implements OnInit, OnDestroy {
       }
     } else {
       payload['type'] = 'audio##summary';
+      this.isSummaryAudioGenAPILoading = true;
+      const sourceAudioItem =
+        this.receivedContent['artifact'].hasOwnProperty('audio##summary');
+      if (!sourceAudioItem) {
+        this.contentSVC.onListentContent(payload).subscribe({
+          next: (res) => {
+            this.summaryContentAudioUrl = res['payload'];
+            this.canShowSummaryContentAudioPlayer = true;
+            this.isSummaryAudioGenAPILoading = false;
+          },
+          error: () => {
+            this.isExtractedAudioGenAPILoading = false;
+          },
+        });
+      } else {
+        this.summaryContentAudioUrl =
+          this.receivedContent['artifact']['audio##summary'];
+        this.canShowSummaryContentAudioPlayer = true;
+        this.isSummaryAudioGenAPILoading = false;
+      }
     }
   }
 
@@ -173,6 +200,39 @@ export class ExtractionComponent implements OnInit, OnDestroy {
     this.extractedContentAudioPlaying = false;
     this.extractedContentAudioUrl = null;
     this.isExtractedContentAudioLoaded = false;
+  }
+
+  summaryContentAudioLoaded() {
+    this.isSummaryContentAudioLoaded = true;
+    if (this.isSummaryContentAudioLoaded) {
+      this.summaryContentAudioElement.nativeElement.play();
+      this.summaryContentAudioPlaying = true;
+    }
+  }
+
+  onSummaryContentPlaying() {
+    this.summaryContentAudioPlaying = true;
+  }
+
+  onSummaryContentPaused() {
+    this.summaryContentAudioPlaying = false;
+  }
+
+  onCloseSummaryContentAudioPlayer() {
+    this.canShowSummaryContentAudioPlayer = false;
+    this.summaryContentAudioPlaying = false;
+    this.summaryContentAudioUrl = null;
+    this.isSummaryContentAudioLoaded = false;
+  }
+
+  onPlayPauseSummaryAudioContent() {
+    if (this.summaryContentAudioPlaying) {
+      this.summaryContentAudioElement.nativeElement.pause();
+      this.summaryContentAudioPlaying = false;
+    } else {
+      this.summaryContentAudioElement.nativeElement.play();
+      this.summaryContentAudioPlaying = true;
+    }
   }
 
   onGetExtractedContent(refId: string) {
