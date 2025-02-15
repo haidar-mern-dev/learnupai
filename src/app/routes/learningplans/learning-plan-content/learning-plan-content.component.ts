@@ -52,9 +52,9 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
         this.learningPlanId = params['id'];
         this.onGetLearningPlanDetails(true);
       });
-      this.activatedRoute.queryParams.subscribe((queryParams) => {
-        this.canListenFirebase = queryParams['canListenFirebase'];
-      });
+      this.canListenFirebase = JSON.parse(
+        localStorage.getItem('canListenFirebase')
+      );
     }
   }
 
@@ -105,10 +105,7 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
         this.firebaseLearningPlanContentData.value.event_type ===
           'learningplan_content_populated'
       ) {
-        this.router.navigate([], {
-          queryParams: { canListenFirebase: null },
-          queryParamsHandling: 'merge',
-        });
+        localStorage.removeItem('canListenFirebase');
         this.canListenFirebase = false;
         this.onGetLearningPlanDetails(true);
       }

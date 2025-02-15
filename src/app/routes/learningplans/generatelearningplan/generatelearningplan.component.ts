@@ -450,10 +450,10 @@ export class GeneratelearningplanComponent implements OnInit {
       .onCreateLearningPlan(this.createLearningPlanPayload)
       .subscribe({
         next: (res) => {
-          this.router.navigate(
-            [`/learning-plans/details/${res['payload']['id']}`],
-            { queryParams: { canListenFirebase: true } }
-          );
+          localStorage.setItem('canListenFirebase', 'true');
+          this.router.navigate([
+            `/learning-plans/details/${res['payload']['id']}`,
+          ]);
         },
       });
   }
