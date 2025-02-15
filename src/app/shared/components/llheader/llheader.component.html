@@ -132,8 +132,22 @@
     </button>
     <mat-menu #mobileMenu="matMenu" class="productMenu">
 
-        <div mat-menu-item class="menu-item" (click)="!location.path().includes('know-all')?redirectTo('/'):onScrollToFeature('aiUpskilling')">AI Upskilling</div>
-        <div mat-menu-item class="menu-item" (click)="!location.path().includes('know-all')?redirectTo('know-all'):onScrollToFeature('know-all-section')">KnowAll</div>
+        
+        <div mat-menu-item class="menu-item" [matMenuTriggerFor]="productMobileMenu">
+            Product 
+            <svg width="20" height="20" class="m-l-5" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M15 8.3335L10.5893 12.7442C10.2638 13.0697 9.73618 13.0697 9.41074 12.7442L5 8.3335"
+                    stroke="#272D37" stroke-width="1.67" stroke-linecap="round" />
+            </svg>
+            <mat-menu #productMobileMenu="matMenu" class="productMenu">
+
+                <div mat-menu-item class="menu-item" (click)="!location.path().includes('know-all')?redirectTo('/'):onScrollToFeature('aiUpskilling')">AI Upskilling</div>
+                <div mat-menu-item class="menu-item" (click)="!location.path().includes('know-all')?redirectTo('know-all'):onScrollToFeature('know-all-section')">KnowAll
+                </div>
+            </mat-menu>
+        </div>
+        <div mat-menu-item class="menu-item" (click)="onScrollToFeature('more-features')">Features </div>
+        <div mat-menu-item class="menu-item" (click)="onScrollToFeature('pricing-plan')">Pricing </div>
         <a mat-menu-item class="menu-item" [routerLink]="['/signin']">
             Sign in
         </a>
