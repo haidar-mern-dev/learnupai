@@ -98,6 +98,7 @@
             </button> -->
         </div>
         } @else {
+        @if (learningPlan?.isPersonalPlan) {
         <div class="button-wrapper d-flex align-items-center">
             @if (learningPlan.status === 'PENDING_APPROVAL') {
             <button class="learn-theme-btn primary" type="button" style="opacity: 0.7; cursor: default;"
@@ -112,6 +113,7 @@
             }
             }
         </div>
+        }
         }
     </div>
     }
