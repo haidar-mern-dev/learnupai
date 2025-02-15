@@ -319,7 +319,7 @@ location.path()==''||location.path().includes('know-all')||location.path().inclu
             <div class="profile-info" [routerLink]="['/profile']">
                 <p class="name">
                     {{currentUser.payload.user.firstName}}
-                    <span>({{ utilitySVC.getRoleLabel(currentUser.payload.user.role) }})</span>
+                    <span>{{ utilitySVC.getRoleLabel(currentUser.payload.user.role) }}</span>
                 </p>
                 <p class="email">{{currentUser.payload.user.email}}</p>
             </div>
