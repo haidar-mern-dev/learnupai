@@ -1,13 +1,19 @@
 <div class="teamslist-wrapper">
-    <div class="title d-flex justify-content-end align-items-center">
-        <button class="learn-theme-btn primary d-flex align-items-center" type="button"
-            (click)="onOpenManageTeamDialog(null)">
-            <svg class="m-r-10" width="12" height="12" viewBox="0 0 12 12" fill="none"
-                xmlns="http://www.w3.org/2000/svg">
-                <path d="M5.25 6.75H0.75V5.25H5.25V0.75H6.75V5.25H11.25V6.75H6.75V11.25H5.25V6.75Z" fill="white" />
-            </svg>
-            New Team
-        </button>
+    <div class="title d-flex justify-content-between align-items-center">
+        <h1 class="m-b-0">Teams</h1>
+        <div class="d-flex">
+            <button class="learn-theme-btn outline m-r-10" [routerLink]="['/learning-plans/list']">
+                Manage Learning Plans
+            </button>
+            <button class="learn-theme-btn primary d-flex align-items-center" type="button"
+                (click)="onOpenManageTeamDialog(null)">
+                <svg class="m-r-10" width="12" height="12" viewBox="0 0 12 12" fill="none"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path d="M5.25 6.75H0.75V5.25H5.25V0.75H6.75V5.25H11.25V6.75H6.75V11.25H5.25V6.75Z" fill="white" />
+                </svg>
+                New Team
+            </button>
+        </div>
     </div>
     <div class="listing-holder">
         @if (!isTeamListLoading) {

@@ -12,7 +12,7 @@ html {
         tertiary: mat.$blue-palette,
       ),
       // typography: Roboto,
-      // density: 0,,,,,,,,,,,,,,,,,,,,,,,,,,,
+      // density: 0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
     )
   );
 }
@@ -157,6 +157,11 @@ grammarly-extension {
   }
   &.wide {
     padding: 0 25px;
+  }
+  &.outline {
+    background: none;
+    color: rgba(8, 61, 246, 1);
+    border: 1px solid;
   }
 }
 

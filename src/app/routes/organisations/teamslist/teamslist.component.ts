@@ -8,7 +8,7 @@ import { Router, RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-teamslist',
-  imports: [NgxSkeletonLoaderModule],
+  imports: [NgxSkeletonLoaderModule, RouterLink],
   templateUrl: './teamslist.component.html',
   styleUrl: './teamslist.component.scss',
 })
