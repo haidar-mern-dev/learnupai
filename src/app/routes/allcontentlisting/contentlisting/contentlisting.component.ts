@@ -123,7 +123,8 @@ export class ContentlistingComponent implements OnInit, AfterViewInit {
           ...res['payload']['rows'],
         ];
         this.isContentListLoading = false;
-        this.listingPayload.offset = this.listingPayload.offset + 10;
+        this.listingPayload.offset =
+          this.listingPayload.offset + this.listingPayload.pageSize;
       },
       error: (error) => (this.isContentListLoading = false),
     });
