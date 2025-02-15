@@ -100,7 +100,7 @@
         } @else {
         @if (learningPlan?.isPersonalPlan) {
         <div class="button-wrapper d-flex align-items-center">
-            @if (learningPlan.status === 'PENDING_APPROVAL') {
+            @if (learningPlan.status === 'PENDING_APPROVAL' && !isAnyoneContentApproved) {
             <button class="learn-theme-btn primary" type="button" style="opacity: 0.7; cursor: default;"
                 matTooltip="Please approve atleast one of your content to publish the Learning Plan">
                 Publish Learning Plan
