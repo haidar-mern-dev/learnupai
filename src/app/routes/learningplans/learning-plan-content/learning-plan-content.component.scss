@@ -4,6 +4,7 @@
   padding: 20px;
   display: flex;
   flex-direction: column;
+  position: relative;
   .learning-content-header {
     display: flex;
     justify-content: space-between;
@@ -100,5 +101,45 @@
   .list-container {
     flex: 1;
     overflow-y: auto;
+    .generation-in-progress {
+      width: 100%;
+      height: 100%;
+      @include mixins.positioning(absolute, $top: 50%);
+      transform: translateY(-50%);
+      .loader-box {
+        width: 100px;
+        height: 100px;
+        border-radius: 8px;
+        background: #f2f5fe;
+        margin-bottom: 30px;
+        .loader {
+          width: 60px;
+          height: 60px;
+          border: 5px solid rgba(8, 61, 246, 1);
+          border-top: 5px solid transparent;
+          border-radius: 50%;
+          animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+          0% {
+            transform: rotate(0deg);
+          }
+          100% {
+            transform: rotate(360deg);
+          }
+        }
+      }
+      h2 {
+        font-size: 2.4rem;
+        font-weight: 600;
+        margin-bottom: 30px;
+        color: #242d34;
+      }
+      p {
+        margin: 0;
+        color: #4f5b64;
+        font-size: 1.6rem;
+      }
+    }
   }
 }

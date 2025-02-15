@@ -107,7 +107,13 @@
             [theme]="{ height: '150px', 'background-color': '#c4dbfe', }"></ngx-skeleton-loader>
         } @else {
         @if (contents.length === 0 && canListenFirebase) {
-        <p>Learning plan generation in progress...</p>
+        <div class="generation-in-progress d-flex align-items-center justify-content-center flex-column">
+            <div class="loader-box d-flex align-items-center justify-content-center">
+                <div class="loader"></div>
+            </div>
+            <h2 class="text-center">Learning plan generation in progress.</h2>
+            <p class="text-center">You can wait or return in 2-3 minutes to view your <br>generated learning plan.</p>
+        </div>
         } @else if (contents.length === 0 && !canListenFirebase) {
         <p>Learning plan generation failed, please contact system support!</p>
         } @else {
