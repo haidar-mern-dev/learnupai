@@ -44,6 +44,21 @@
       <span>{{ timePerWeek }}</span>
     </div>
     }
+    @if (currentUser.payload.user.role === 'EMPLOYEE') {
+    @if (isPersonalPlan) {
+    <div class="detail">
+      <svg width="14" height="15" viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path
+          d="M6.99996 6.33341C8.28862 6.33341 9.33329 5.28875 9.33329 4.00008C9.33329 2.71142 8.28862 1.66675 6.99996 1.66675C5.71129 1.66675 4.66663 2.71142 4.66663 4.00008C4.66663 5.28875 5.71129 6.33341 6.99996 6.33341Z"
+          fill="#4F5B64" />
+        <path
+          d="M11.6667 10.7083C11.6667 12.1578 11.6667 13.3333 7.00004 13.3333C2.33337 13.3333 2.33337 12.1578 2.33337 10.7083C2.33337 9.25867 4.42287 8.08325 7.00004 8.08325C9.57721 8.08325 11.6667 9.25867 11.6667 10.7083Z"
+          fill="#4F5B64" />
+      </svg>
+      <span>Personal Plan</span>
+    </div>
+    }
+    } @else {
     <div class="detail">
       <svg width="14" height="15" viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path
@@ -59,6 +74,7 @@
       <span>{{ userCount }} user{{ userCount > 1 ? 's' : '' }}</span>
       }
     </div>
+    }
   </div>
   <div class="learning-card-footer">
     <svg width="14" height="15" viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg">

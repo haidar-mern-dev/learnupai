@@ -12,7 +12,7 @@ html {
         tertiary: mat.$blue-palette,
       ),
       // typography: Roboto,
-      // density: 0,,,,,,,,,,,,,,,,,,,,,,,
+      // density: 0,,,,,,,,,,,,,,,,,,,,,,,,,,,
     )
   );
 }
@@ -22,6 +22,9 @@ html {
       container-color: #fff,
     )
   );
+}
+.mat-mdc-dialog-surface {
+  border-radius: 8px !important; /* Adjust as needed */
 }
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&display=swap");
