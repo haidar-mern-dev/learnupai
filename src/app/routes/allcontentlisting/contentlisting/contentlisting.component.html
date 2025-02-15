@@ -55,7 +55,8 @@
         } -->
     </div>
     @for (data of allListingData; track $index) {
-    <div class="list-item" (click)="onRouteToExtractionPage(data['title'], data['referenceId'])">
+    <div class="list-item"
+        (click)="onRouteToExtractionPage(data['title'], data['referenceId'], data['learningPlanId'], data['contentId'])">
         <div class="list-item-header align-items-center">
             <div class="title">{{ data['title'] }}</div>
             @if (data?.learningPlanTitle) {
