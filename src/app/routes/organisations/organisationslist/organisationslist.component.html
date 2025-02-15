@@ -42,10 +42,10 @@
                         <p><b (click)="onNavigateToManageOrgTeam(org)" class="cp">{{ org.name }}</b></p>
                     </div>
                     <div class="col-lg">
-                        <p>{{ org.owner.firstName }} {{ org.owner.lasttName }}</p>
+                        <p>{{ org?.owner?.firstName }} {{ org?.owner?.lasttName }}</p>
                     </div>
                     <div class="col-lg">
-                        <p>{{ org.owner.email }}</p>
+                        <p>{{ org?.owner?.email }}</p>
                     </div>
                     <div class="col-lg">
                         <ul>
