@@ -59,7 +59,10 @@ export class LearningPlanContentListCardComponent implements OnInit {
       .replaceAll(' ', '-')
       .replace(/[^\w\-]/g, '');
     let receivedRefId = refId;
-    if (this.currentUser.payload.user.role === 'EMPLOYEE') {
+    if (
+      this.currentUser.payload.user.role === 'EMPLOYEE' &&
+      !this.learningPlanDetails.isPersonalPlan
+    ) {
       this.router.navigate([`/content/${this.contentId}/${receivedTitle}`], {
         queryParams: {
           learningplanid: this.learningPlanDetails.id,

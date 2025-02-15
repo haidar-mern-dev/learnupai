@@ -66,7 +66,7 @@ export class AuthorisationInterceptor implements HttpInterceptor {
     return this.refreshSubject;
   }
   private checkTokenExpiryErr(error: HttpErrorResponse): boolean {
-    return error.status === 401 || error.status === 403;
+    return error.status === 401;
   }
 
   intercept(
