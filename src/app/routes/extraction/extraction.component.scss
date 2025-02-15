@@ -194,4 +194,43 @@
       }
     }
   }
+  .audio-player-wrapper {
+    width: 100%;
+    padding: 20px 0;
+    background: #fff;
+    box-shadow: 0px -8px 16px 0px rgba(0, 0, 0, 0.05);
+    @include mixins.positioning(absolute, $bottom: 0, $left: 0);
+    display: flex;
+    justify-content: center;
+    z-index: 999999;
+    @include mixins.smdevice {
+      justify-content: space-between;
+      padding: 20px 15px;
+      flex-direction: row-reverse;
+      align-items: center;
+    }
+    .close {
+      width: 50px;
+      height: 50px;
+      background: #f7f8fa;
+      border: 0;
+      box-shadow: none;
+      @include mixins.border-radius(25px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      @include mixins.positioning(absolute, $right: 20px, $top: 50%);
+      @include mixins.translate(0, -50%, 0);
+      @include mixins.smdevice {
+        @include mixins.translate(0, 0, 0);
+        position: static;
+      }
+    }
+    audio {
+      width: 50%;
+      @include mixins.smdevice {
+        width: 80%;
+      }
+    }
+  }
 }

@@ -1,10 +1,12 @@
 import {
   Component,
+  ElementRef,
   HostListener,
   inject,
   OnDestroy,
   OnInit,
   PLATFORM_ID,
+  ViewChild,
 } from '@angular/core';
 import { ContentService } from '../../shared/http/content.service';
 import {
@@ -26,6 +28,7 @@ import {
 } from '@angular/platform-browser';
 import { OpenlinkinnewtabDirective } from '../../shared/directives/openlinkinnewtab.directive';
 import { LearningplanService } from '../../shared/http/learningplan.service';
+import { MatTooltipModule } from '@angular/material/tooltip';
 
 @Component({
   selector: 'app-extraction',
@@ -34,6 +37,7 @@ import { LearningplanService } from '../../shared/http/learningplan.service';
     NgxSkeletonLoaderModule,
     NgClass,
     OpenlinkinnewtabDirective,
+    MatTooltipModule,
   ],
   templateUrl: './extraction.component.html',
   styleUrl: './extraction.component.scss',
@@ -62,6 +66,13 @@ export class ExtractionComponent implements OnInit, OnDestroy {
   public isApproved = false;
   public learningPlanId = null;
   public learningPlanIdForContentProgress = null;
+  public canShowExtractedContentAudioPlayer = false;
+  public extractedContentAudioPlaying = false;
+  public extractedContentAudioUrl = null;
+  public isExtractedContentAudioLoaded = false;
+  public isExtractedAudioGenAPILoading = false;
+  @ViewChild('extractedContentAudioElement')
+  extractedContentAudioElement: ElementRef<HTMLAudioElement>;
 
   @HostListener('click', ['$event'])
   onClick(event: MouseEvent) {
@@ -96,6 +107,72 @@ export class ExtractionComponent implements OnInit, OnDestroy {
         this.onGetExtractedContent(this.referenceId);
       });
     }
+  }
+
+  onListentContent(type: string) {
+    let payload = {
+      contentId: this.receivedContent['id'],
+      overwrite: false,
+    };
+    if (type === 'extracted') {
+      payload['type'] = 'audio##sourceContent';
+      this.isExtractedAudioGenAPILoading = true;
+      const sourceAudioItem = this.receivedContent['artifact'].hasOwnProperty(
+        'audio##sourceContent'
+      );
+      if (!sourceAudioItem) {
+        this.contentSVC.onListentContent(payload).subscribe({
+          next: (res) => {
+            this.extractedContentAudioUrl = res['payload'];
+            this.canShowExtractedContentAudioPlayer = true;
+            this.isExtractedAudioGenAPILoading = false;
+          },
+          error: () => {
+            this.isExtractedAudioGenAPILoading = false;
+          },
+        });
+      } else {
+        this.isExtractedAudioGenAPILoading = false;
+        this.extractedContentAudioUrl =
+          this.receivedContent['artifact']['audio##sourceContent'];
+        this.canShowExtractedContentAudioPlayer = true;
+      }
+    } else {
+      payload['type'] = 'audio##summary';
+    }
+  }
+
+  extractedContentAudioLoaded() {
+    this.isExtractedContentAudioLoaded = true;
+    if (this.isExtractedContentAudioLoaded) {
+      this.extractedContentAudioElement.nativeElement.play();
+      this.extractedContentAudioPlaying = true;
+    }
+  }
+
+  onPlayPauseExtractedAudioContent() {
+    if (this.extractedContentAudioPlaying) {
+      this.extractedContentAudioElement.nativeElement.pause();
+      this.extractedContentAudioPlaying = false;
+    } else {
+      this.extractedContentAudioElement.nativeElement.play();
+      this.extractedContentAudioPlaying = true;
+    }
+  }
+
+  onExtractedContentPlaying() {
+    this.extractedContentAudioPlaying = true;
+  }
+
+  onExtractedContentPaused() {
+    this.extractedContentAudioPlaying = false;
+  }
+
+  onCloseExtractedContentAudioPlayer() {
+    this.canShowExtractedContentAudioPlayer = false;
+    this.extractedContentAudioPlaying = false;
+    this.extractedContentAudioUrl = null;
+    this.isExtractedContentAudioLoaded = false;
   }
 
   onGetExtractedContent(refId: string) {
