@@ -35,6 +35,12 @@ export class UserslistComponent implements OnInit {
       );
       this.userListPayload.organizationId = this.organisationDetails.id;
       this.onGetUsersList();
+      this.utilitySVC.commandAction.subscribe((res) => {
+        if (res === 'addp') {
+          this.onOpenManageUserDialog(null);
+          this.utilitySVC.commandAction.next(null);
+        }
+      })
     }
   }
 

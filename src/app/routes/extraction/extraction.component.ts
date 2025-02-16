@@ -15,7 +15,7 @@ import {
   Location,
   NgClass,
 } from '@angular/common';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { UtilityService } from '../../shared/non-http/utility.service';
 import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
 import { FirebaseService } from '../../shared/http/firebase.service';
@@ -28,6 +28,8 @@ import {
 } from '@angular/platform-browser';
 import { OpenlinkinnewtabDirective } from '../../shared/directives/openlinkinnewtab.directive';
 import { LearningplanService } from '../../shared/http/learningplan.service';
+import { CommonsnackbarComponent } from '../../shared/components/toastr/commonsnackbar/commonsnackbar.component';
+import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { QuizdialogComponent } from '../../shared/components/matdialogs/quizdialog/quizdialog.component';
@@ -56,6 +58,11 @@ export class ExtractionComponent implements OnInit, OnDestroy {
   private learningPlanSVC = inject(LearningplanService);
   private location = inject(Location);
   public dialog = inject(MatDialog);
+
+  constructor(
+    private router: Router,
+    private snackBar: MatSnackBar
+  ) {}
 
   public referenceId = null;
   public receivedContent = null;
@@ -116,9 +123,129 @@ export class ExtractionComponent implements OnInit, OnDestroy {
         this.referenceId = params['id'];
         this.onGetExtractedContent(this.referenceId);
       });
+      this.utilitySVC.commandActionKey.next('extract');
+      this.commandActions();
     }
   }
 
+  commandActions() {
+    this.utilitySVC.commandAction.subscribe((res) => {
+      if (res === 'extractf' && !this.isSummaryFullscreen) {
+        this.isExtractionFullscreen = !this.isExtractionFullscreen;
+      }
+      if (res === 'summaryf' && !this.isExtractionFullscreen) {
+        this.isSummaryFullscreen = !this.isSummaryFullscreen;
+      }
+      if (res === 'share') {
+        this.copyToClipboard();
+        this.utilitySVC.commandAction.next(null);
+      }
+      if (res === 'binbox') {
+        this.onBackToInbox();
+        this.utilitySVC.commandAction.next(null);
+      }
+      if (res === 'paudio') {
+        // if (this.summaryContentAudioPlaying) {
+        //   this.onSummaryContentPaused();
+        //   this.summaryContentAudioElement.nativeElement.pause();
+        // } else if (this.summaryContentAudioElement) {
+        //   this.onSummaryContentPlaying();
+        //   this.summaryContentAudioElement.nativeElement.play();
+        // }
+      }
+      if (res === 'moveToInbox') {
+        // this.onSaveContentToLibrary('INBOX')
+        // this.utilitySVC.commandAction.next(null);
+      }
+      if (res === 'oaudio') {
+        // if (this.retrivedContentData?.web_content_type !== 'X_THREAD') {
+        //   this.onListenToContent('summary');
+        // }
+      }
+      if (res === 'archive') {
+        // this.onOpenArchiveConfirmationDialog();
+      }
+      if (res === 'library') {
+        // this.onSaveContentToLibrary()
+        this.utilitySVC.commandAction.next(null);
+      }
+      if (res === 'nexta') {
+        // this.onNextContent(false);
+        // this.utilitySVC.aiClose.next('close');
+      }
+      if (res === 'preva') {
+        // this.onPreviousContent();
+        // this.utilitySVC.aiClose.next('close');
+      }
+      // if (this.summaryContentAudioElement) {
+      //   if (res === 'voli') {
+      //     this.increaseV();
+      //   }
+      //   if (res === 'vold') {
+      //     this.decreaseV();
+      //   }
+      // }
+      if (res === 'edit_title') {
+        // this.editTitleCommand();
+        this.utilitySVC.commandAction.next(null);
+      }
+      if (isPlatformBrowser(this.platformId)) {
+        window.scrollTo(0, 0);
+      }
+    });
+  }
+
+  onBackToInbox() {
+    if (sessionStorage.getItem('isBackToListingEnabled') === 'true') {
+      this.router.navigate(['/inbox']);
+    } else {
+      if (sessionStorage.getItem('activeListingDirectory') === 'library') {
+        this.router.navigate(['/library']);
+      } else {
+        this.router.navigate(['/inbox']);
+      }
+    }
+    this.utilitySVC.commandAction.next(null);
+  }
+
+  copyToClipboard() {
+    // Check if the Clipboard API is supported
+    // if (!this.activeListingDirectory) {
+    //   this.activeListingDirectory = sessionStorage.getItem(
+    //     'activeListingDirectory'
+    //   );
+    // }
+    let text = `${window.location.href}?triggerFrom=${'this.activeListingDirectory'}`;
+    if (navigator.clipboard) {
+      navigator.clipboard
+        .writeText(text)
+        .then(() => {})
+        .catch((err) => {
+          console.error('Unable to copy text to clipboard', err);
+        });
+    } else {
+      // Fallback for browsers that don't support the Clipboard API
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'absolute';
+      textarea.style.left = '-9999px';
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+    }
+    this.snackBar.openFromComponent(CommonsnackbarComponent, {
+      duration: 3000,
+      horizontalPosition: 'center',
+      verticalPosition: 'top',
+      data: {
+        message: 'Public shareable LearnLater URL copied',
+        type: 'info',
+      },
+      panelClass: 'll-snackbar',
+    });
+  }
   onListentContent(type: string) {
     let payload = {
       contentId: this.receivedContent['id'],

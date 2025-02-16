@@ -12,6 +12,9 @@ export class UtilityService {
 
   public organisationDetailsSubject: BehaviorSubject<any>;
   public organisationDetails: Observable<any>;
+  public retrivedContentData = new BehaviorSubject<any>(null);
+  public commandActionKey = new BehaviorSubject<any>(null);
+  public commandAction = new BehaviorSubject<any>(null);
 
   constructor(@Inject(PLATFORM_ID) private platformId: Object) {
     if (isPlatformBrowser(this.platformId)) {
