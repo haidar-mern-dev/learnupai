@@ -29,8 +29,12 @@ export class ContentService {
   onGetContentListing(payload: object) {
     return this.httpClient.post('api/content/list/paginated', payload);
   }
-  getUseCaseDataById( ){
+
+  getUseCaseDataById() {
     return this.httpClient.get('assets/useCase.json');
   }
 
+  onListentContent(payload) {
+    return this.httpClient.post('api/content/artifact', payload);
+  }
 }

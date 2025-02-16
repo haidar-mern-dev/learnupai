@@ -74,13 +74,29 @@ export class ContentlistingComponent implements OnInit, AfterViewInit {
     this.isHovered = state;
   }
 
-  onRouteToExtractionPage(title: string, refId: string) {
+  onRouteToExtractionPage(
+    title: string,
+    refId: string,
+    learningPlanId: string,
+    contentId: string
+  ) {
     let receivedTitle = title
       .toLowerCase()
       .replaceAll(' ', '-')
       .replace(/[^\w\-]/g, '');
     let receivedRefId = refId;
-    this.router.navigate([`/content/${receivedRefId}/${receivedTitle}`]);
+    this.router.navigate(
+      [
+        `/content/${
+          learningPlanId !== null ? contentId : receivedRefId
+        }/${receivedTitle}`,
+      ],
+      {
+        queryParams: {
+          learningplanid: learningPlanId,
+        },
+      }
+    );
   }
 
   openCommand() {
@@ -105,7 +121,9 @@ export class ContentlistingComponent implements OnInit, AfterViewInit {
           this.isExtractionInProgress = false;
           this.onRouteToExtractionPage(
             res['payload']['title'],
-            res['payload']['referenceId']
+            res['payload']['referenceId'],
+            null,
+            null
           );
         },
         error: (error) => (this.isExtractionInProgress = false),
@@ -135,7 +153,8 @@ export class ContentlistingComponent implements OnInit, AfterViewInit {
           ...res['payload']['rows'],
         ];
         this.isContentListLoading = false;
-        this.listingPayload.offset = this.listingPayload.offset + 10;
+        this.listingPayload.offset =
+          this.listingPayload.offset + this.listingPayload.pageSize;
       },
       error: (error) => (this.isContentListLoading = false),
     });

@@ -1,26 +1,11 @@
 .teamslist-wrapper {
   padding: 20px 0 0 0;
   .title {
-    margin-bottom: 0;
+    margin-bottom: 50px;
     h1 {
       font-size: 2.4rem;
       font-weight: 600;
       color: rgba(36, 45, 52, 1);
-    }
-  }
-  .listing-holder {
-    table {
-      tr {
-        th {
-          padding: 15px 10px;
-          font-size: 1.6rem;
-        }
-        td {
-          padding: 15px 10px;
-          font-size: 1.4rem;
-          font-weight: 400;
-        }
-      }
     }
   }
 }

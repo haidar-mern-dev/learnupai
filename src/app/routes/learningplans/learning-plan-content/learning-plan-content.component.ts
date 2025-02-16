@@ -16,10 +16,15 @@ import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
 import { UtilityService } from '../../../shared/non-http/utility.service';
 import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { ManageaudiencedialogComponent } from '../../../shared/components/matdialogs/manageaudience/manageaudiencedialog.component';
+import { MatTooltipModule } from '@angular/material/tooltip';
 
 @Component({
   selector: 'app-learning-plan-content',
-  imports: [LearningPlanContentListCardComponent, NgxSkeletonLoaderModule],
+  imports: [
+    LearningPlanContentListCardComponent,
+    NgxSkeletonLoaderModule,
+    MatTooltipModule,
+  ],
   templateUrl: './learning-plan-content.component.html',
   styleUrl: './learning-plan-content.component.scss',
 })
@@ -41,7 +46,7 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
   public canListenFirebase = false;
   public isLearningPlanContentLoading = true;
   public existingUsersList = [];
-  public isAllContentApproved = false;
+  public isAnyoneContentApproved = false;
 
   ngOnInit(): void {
     if (isPlatformBrowser(this.platformId)) {
@@ -86,7 +91,7 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
           if (this.canListenFirebase) {
             this.onGetStatusofLearningPlanContentStatus();
           }
-          this.isAllContentApproved = this.contents.every(
+          this.isAnyoneContentApproved = this.contents.some(
             (item) => item.isApproved
           );
           this.isLearningPlanContentLoading = false;

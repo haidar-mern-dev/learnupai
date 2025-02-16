@@ -138,7 +138,7 @@ header {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  .mat-mdc-menu-submenu-icon{
+  .mat-mdc-menu-submenu-icon {
     display: none !important;
   }
 }
@@ -166,7 +166,7 @@ header {
 .menu-category {
   font-size: 15px;
   font-weight: 600;
-  color: #4F5B64;
+  color: #4f5b64;
   margin-bottom: 8px;
   text-transform: uppercase;
   padding: 0 12px;
@@ -194,9 +194,6 @@ header {
   top: 2%;
 }
 
-
-
-
 ::ng-deep .header-profile-menus {
   min-width: 280px !important;
   box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.1),
@@ -214,7 +211,12 @@ header {
       font-size: 16px;
       margin: 0;
       span {
+        height: 21px;
+        background: rgb(222, 222, 222);
+        padding: 3px 5px;
+        border-radius: 4px;
         font-size: 1.2rem;
+        font-weight: 400;
       }
     }
 
