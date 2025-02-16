@@ -347,24 +347,12 @@ export class ExtractionComponent implements OnInit, OnDestroy {
     });
   }
 
-  onGenerateQuiz() {
-    let payload = {
-      contentId: this.receivedContent['id'],
-    };
-    this.learningPlanSVC.onGenerateQuiz(payload).subscribe({
-      next: (res) => {
-        console.log(res);
-      },
-    });
-  }
-
   onOpenQuizDialog() {
     const dialogConfig = new MatDialogConfig();
     dialogConfig.panelClass = 'quiz-dialog';
-    // if (data !== null) {
-    //   dialogConfig.data = data;
-    // }
-    this.onGenerateQuiz();
+    dialogConfig.data = {
+      contentId: this.receivedContent['id'],
+    };
     const dialogRef = this.dialog.open(QuizdialogComponent, dialogConfig);
     dialogRef.afterClosed().subscribe((status) => {});
   }

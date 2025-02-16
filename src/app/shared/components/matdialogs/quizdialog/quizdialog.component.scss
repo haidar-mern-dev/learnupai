@@ -2,7 +2,7 @@
 
 ::ng-deep {
   .quiz-dialog {
-    width: 50%;
+    width: 60%;
     max-width: initial;
   }
 }
@@ -24,6 +24,7 @@
   }
   .questions-options {
     .mcq-holder {
+      margin-bottom: 30px;
       p {
         color: #242d34;
         margin-bottom: 12px;
