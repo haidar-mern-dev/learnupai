@@ -92,6 +92,7 @@ export class CommandsComponent implements OnInit, OnDestroy {
   selectedCommandIndex: number | null = null;
   routerEvents;
   data;
+  currentPage;
 
   constructor(
     private hotkeys: HotkeysService,
@@ -174,6 +175,12 @@ export class CommandsComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     if (isPlatformBrowser(this.platformId)) {
+      this.route.events
+      .pipe(filter((event) => event instanceof NavigationEnd))
+      .subscribe((event: NavigationEnd) => {
+        this.currentPage = this.getPageFromUrl(event.url);
+        this.filteredCommands = this.filteredCommandsonRoute();
+      });
       const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
       console.log(timezone);
       this.platform = navigator?.userAgent?.toLowerCase()?.includes('mac')
@@ -184,7 +191,7 @@ export class CommandsComponent implements OnInit, OnDestroy {
           command.key = this.platform === 'mac' ? '⌘ V' : 'CTRL V';
         }
       });
-      this.filteredCommands = this.commands;
+      this.filteredCommands = this.filteredCommandsonRoute();
       this.currentUser = JSON.parse(localStorage.getItem('userInfo'));
       this.filteredCommands.map((res) => {
         if (res?.type === 'theme') {
@@ -408,6 +415,24 @@ export class CommandsComponent implements OnInit, OnDestroy {
         });
       }
     });
+  }
+
+  filteredCommandsonRoute() {
+    return this.commands.filter(command => 
+      command.pages.includes('Everywhere') || 
+      command.pages.includes(this.currentPage)
+    );
+  }
+
+  getPageFromUrl(url: string) {
+    const path = url.split('?')[0].split('/')[1]; // Ignore query params
+    switch (path) {
+      case 'inbox': return 'Inbox';
+      case 'content': return 'ContentPage';
+      case 'notes': return 'Notes';
+      case 'learning-plan': return 'LearningPlanPage';
+      default: return 'Everywhere';
+    }
   }
 
   getSanitizedSvg(svgContent: string): SafeHtml {

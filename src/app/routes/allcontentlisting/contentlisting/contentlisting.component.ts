@@ -61,6 +61,13 @@ export class ContentlistingComponent implements OnInit, AfterViewInit {
         ? 'mac'
         : 'windows';
       this.onGetContentListing();
+      this.utilitySVC.commandAction.subscribe(async (res) => {
+        if (res === 'pastec') {
+          const clipboardData = await navigator.clipboard.readText();
+          this.urlForm.get('url').setValue(clipboardData);
+          this.utilitySVC.commandAction.next(null);
+        }
+      })
     }
   }
 
