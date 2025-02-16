@@ -94,18 +94,10 @@ export class LearningplanslistComponent implements OnInit, OnDestroy {
 
   onCheckIfAnyLPExist() {
     this.isLearningPlanListingLoading = true;
-    let payload = JSON.parse(JSON.stringify(this.learningPlanListPayload));
-    payload.status.push('PAUSED', 'COMPLETED', 'DRAFT', 'PENDING_APPROVAL');
-    if (
-      this.currentUser.payload.user.role === 'SUPER_ADMIN' ||
-      this.currentUser.payload.user.role === 'ACCOUNT_OWNER' ||
-      this.currentUser.payload.user.role === 'MANAGER'
-    ) {
-      payload['organizationId'] = this.organisationDetails.id;
-    }
-    this.learningSVC.onGetLearningPlans(payload).subscribe({
+    this.learningSVC.onCheckIfAnyLPExist().subscribe({
       next: (res) => {
-        if (res['payload']['rows'].length === 0) {
+        console.log(res);
+        if (res['payload'] === 0) {
           this.isNoLearningPlanAvailable = true;
           document
             .querySelector('.router-scroll-wrapper')

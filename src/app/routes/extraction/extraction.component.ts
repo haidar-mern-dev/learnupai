@@ -29,6 +29,8 @@ import {
 import { OpenlinkinnewtabDirective } from '../../shared/directives/openlinkinnewtab.directive';
 import { LearningplanService } from '../../shared/http/learningplan.service';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
+import { QuizdialogComponent } from '../../shared/components/matdialogs/quizdialog/quizdialog.component';
 
 @Component({
   selector: 'app-extraction',
@@ -53,6 +55,7 @@ export class ExtractionComponent implements OnInit, OnDestroy {
   private sanitizer = inject(DomSanitizer);
   private learningPlanSVC = inject(LearningplanService);
   private location = inject(Location);
+  public dialog = inject(MatDialog);
 
   public referenceId = null;
   public receivedContent = null;
@@ -342,6 +345,28 @@ export class ExtractionComponent implements OnInit, OnDestroy {
         this.location.back();
       },
     });
+  }
+
+  onGenerateQuiz() {
+    let payload = {
+      contentId: this.receivedContent['id'],
+    };
+    this.learningPlanSVC.onGenerateQuiz(payload).subscribe({
+      next: (res) => {
+        console.log(res);
+      },
+    });
+  }
+
+  onOpenQuizDialog() {
+    const dialogConfig = new MatDialogConfig();
+    dialogConfig.panelClass = 'quiz-dialog';
+    // if (data !== null) {
+    //   dialogConfig.data = data;
+    // }
+    this.onGenerateQuiz();
+    const dialogRef = this.dialog.open(QuizdialogComponent, dialogConfig);
+    dialogRef.afterClosed().subscribe((status) => {});
   }
 
   ngOnDestroy(): void {
