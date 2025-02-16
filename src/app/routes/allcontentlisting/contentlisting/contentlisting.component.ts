@@ -21,6 +21,8 @@ import { ContentService } from '../../../shared/http/content.service';
 import { DatePipe, isPlatformBrowser } from '@angular/common';
 import { UtilityService } from '../../../shared/non-http/utility.service';
 import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
+import { ShortcutComponent } from '../../../shared/components/shortcut/shortcut.component';
+import { MatDialog } from '@angular/material/dialog';
 
 @Component({
   selector: 'app-contentlisting',
@@ -34,6 +36,7 @@ export class ContentlistingComponent implements OnInit, AfterViewInit {
   private platformId = inject(PLATFORM_ID);
   private router = inject(Router);
   public utilitySVC = inject(UtilityService);
+  private dialog = inject(MatDialog);
 
   @Input() triggerFrom = null;
   public isHovered: boolean = false;
@@ -78,6 +81,15 @@ export class ContentlistingComponent implements OnInit, AfterViewInit {
       .replace(/[^\w\-]/g, '');
     let receivedRefId = refId;
     this.router.navigate([`/content/${receivedRefId}/${receivedTitle}`]);
+  }
+
+  openCommand() {
+    this.dialog.open(ShortcutComponent, {
+      width: '614px',
+      height: '500px',
+      panelClass: 'shortcutP',
+      backdropClass: 'shortcutB',
+    });
   }
 
   onNavigateToContentExtraction() {
