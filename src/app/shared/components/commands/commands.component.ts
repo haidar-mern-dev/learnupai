@@ -49,9 +49,10 @@ export class CommandsComponent implements OnInit, OnDestroy {
   @ViewChild('top') top!: ElementRef;
   form: FormGroup;
   commands: Command[] = [
-    { name: 'Mark as Completed', key: 'E', icon: 'check_circle', type: 'done', pages: ['Inbox'] },
+    // { name: 'Mark as Completed', key: 'E', icon: 'check_circle', type: 'done', pages: ['Inbox'] },
     { name: 'Share', key: 'S', icon: 'ios_share', type: 'share', pages: ['ContentPage'] },
     { name: 'Create New Learning Plan', key: '', icon: 'edit', type: 'create', pages: ['Everywhere'] },
+    { name: 'Add Member', key: '', icon: 'person_add', type: 'addp', pages: ['LearningPlanPage'] },
     { name: 'Paste', key: 'Ctrl V', icon: `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
   <g clip-path="url(#clip0_3562_187)">
     <path d="M7.46208 13.7195L5.34106 15.8405C4.46172 16.7198 3.03771 16.7198 2.15912 15.8407C1.28035 14.9619 1.28035 13.5377 2.15894 12.6591L6.40173 8.41636C7.28032 7.53773 8.70447 7.53773 9.58307 8.41636C9.87596 8.70925 10.3509 8.70925 10.6437 8.41636C10.9366 8.12347 10.9366 7.64858 10.6437 7.35569C9.17933 5.89128 6.80546 5.89128 5.34106 7.35569L1.09831 11.5984C-0.366102 13.0628 -0.366102 15.4367 1.09831 16.9011C2.56254 18.3663 4.93658 18.3663 6.40176 16.9011L8.52279 14.7801C8.81567 14.4872 8.81567 14.0123 8.52279 13.7194C8.2299 13.4265 7.75497 13.4266 7.46208 13.7195Z" fill="#E0E0E0"/>
@@ -65,20 +66,20 @@ export class CommandsComponent implements OnInit, OnDestroy {
 </svg>`, type: 'paste', pages: ['LearningPlanPage', 'Inbox'] },
     { name: 'AI Chat', key: 'A', icon: 'psychology', type: 'ai', pages: ['Everywhere'] },
     { name: 'Shortcuts', key: '', icon: 'app_shortcut', type: 'short', pages: ['Everywhere'] },
-    { name: 'Theme Change', key: '', icon: 'dark_mode', type: 'theme', pages: ['Everywhere'] },
-    { name: 'Send to Calendar', key: '', icon: 'schedule', type: 'calendar', pages: ['ContentPage', 'LearningPlanPage'] },
-    { name: 'Volume +', key: '', icon: 'volume_up', type: 'volu', pages: ['ContentPage'] },
-    { name: 'Volume -', key: '', icon: 'volume_mute', type: 'vold', pages: ['ContentPage'] },
-    { name: 'Play Summary Audio', key: 'X', icon: 'play_circle', type: 'play', pages: ['ContentPage'] },
-    { name: 'Add to notes', key: '', icon: 'library_books', type: 'notes', pages: ['Inbox'] },
-    { name: 'Font Size Big', key: '', icon: 'text_increase', type: 'fonti', pages: ['ContentPage', 'Notes'] },
-    { name: 'Font Size Small', key: '', icon: 'text_decrease', type: 'fontd', pages: ['ContentPage', 'Notes'] },
-    { name: 'Pause Audio', key: 'SPACE', icon: 'pause_circle', type: 'pause', pages: ['ContentPage'] },
+    // { name: 'Theme Change', key: '', icon: 'dark_mode', type: 'theme', pages: ['Everywhere'] },
+    // { name: 'Send to Calendar', key: '', icon: 'schedule', type: 'calendar', pages: ['ContentPage', 'LearningPlanPage'] },
+    // { name: 'Volume +', key: '', icon: 'volume_up', type: 'volu', pages: ['ContentPage'] },
+    // { name: 'Volume -', key: '', icon: 'volume_mute', type: 'vold', pages: ['ContentPage'] },
+    // { name: 'Play Summary Audio', key: 'X', icon: 'play_circle', type: 'play', pages: ['ContentPage'] },
+    // { name: 'Add to notes', key: '', icon: 'library_books', type: 'notes', pages: ['Inbox'] },
+    // { name: 'Font Size Big', key: '', icon: 'text_increase', type: 'fonti', pages: ['ContentPage', 'Notes'] },
+    // { name: 'Font Size Small', key: '', icon: 'text_decrease', type: 'fontd', pages: ['ContentPage', 'Notes'] },
+    // { name: 'Pause Audio', key: 'SPACE', icon: 'pause_circle', type: 'pause', pages: ['ContentPage'] },
     { name: 'Content Fullscreen', key: 'Q', icon: 'fullscreen', type: 'cfull', pages: ['ContentPage'] },
     { name: 'Summary Fullscreen', key: 'W', icon: 'fullscreen', type: 'sfull', pages: ['ContentPage'] },
     { name: 'Back to Inbox', key: 'ESC', icon: 'arrow_back_ios', type: 'bi', pages: ['Everywhere'] },
-    { name: 'Next Article', key: 'J', icon: 'arrow_circle_right', type: 'nexta', pages: ['ContentPage'] },
-    { name: 'Previous Article', key: 'P', icon: 'arrow_circle_left', type: 'nextp', pages: ['ContentPage'] },
+    // { name: 'Next Article', key: 'J', icon: 'arrow_circle_right', type: 'nexta', pages: ['ContentPage'] },
+    // { name: 'Previous Article', key: 'P', icon: 'arrow_circle_left', type: 'nextp', pages: ['ContentPage'] },
   ];
   private commandHistory: Commands[] = [];
   inputValue;
@@ -179,7 +180,9 @@ export class CommandsComponent implements OnInit, OnDestroy {
       .pipe(filter((event) => event instanceof NavigationEnd))
       .subscribe((event: NavigationEnd) => {
         this.currentPage = this.getPageFromUrl(event.url);
+        console.log(this.currentPage)
         this.filteredCommands = this.filteredCommandsonRoute();
+        console.log(this.filteredCommands)
       });
       const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
       console.log(timezone);
@@ -369,7 +372,8 @@ export class CommandsComponent implements OnInit, OnDestroy {
         this.location?.path()?.includes('/inbox') ||
         this.location?.path()?.includes('/library') ||
         this.location?.path()?.includes('/notebook') ||
-        this.location?.path()?.includes('/chat')
+        this.location?.path()?.includes('/chat') ||
+        this.location?.path()?.includes('learning-plans')
       ) {
         this.hotkeys
           .addShortcut({ keys: 'control.v' })
@@ -418,9 +422,7 @@ export class CommandsComponent implements OnInit, OnDestroy {
   }
 
   filteredCommandsonRoute() {
-    return this.commands.filter(command => 
-      command.pages.includes('Everywhere') || 
-      command.pages.includes(this.currentPage)
+    return this.commands.filter(command => command.pages.includes('Everywhere') || command.pages.includes(this.currentPage)
     );
   }
 
@@ -431,6 +433,7 @@ export class CommandsComponent implements OnInit, OnDestroy {
       case 'content': return 'ContentPage';
       case 'notes': return 'Notes';
       case 'learning-plan': return 'LearningPlanPage';
+      case 'learning-plans': return 'LearningPlanPage';
       default: return 'Everywhere';
     }
   }
@@ -626,6 +629,11 @@ export class CommandsComponent implements OnInit, OnDestroy {
     switch (command?.type) {
       case 'bi':
         this.goToInbox();
+        break;
+      case 'addp':
+        this.dialog.closeAll();
+        this.route.navigate(['manage-organisation/users']);
+        this.util.commandAction.next('addp');
         break;
       case 'share':
         if (
