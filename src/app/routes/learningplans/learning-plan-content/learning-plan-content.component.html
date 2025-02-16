@@ -134,18 +134,10 @@
         <p>Learning plan generation failed, please contact system support!</p>
         } @else {
         @for(content of contents; track $index){
-        @if (currentUser.payload.user.role === 'EMPLOYEE' && !learningPlan.isPersonalPlan && content.isApproved) {
         <app-learning-plan-content-list-card [index]="$index+1" [title]="content.title" [duration]="content.duration"
             [contentType]="content.kind" [dueDate]="content.dueDate" [contentId]="content.id"
             [refId]="content.referenceId" [learningPlanDetails]="learningPlan"
             [isApproved]="content.isApproved"></app-learning-plan-content-list-card>
-        }
-        @if (currentUser.payload.user.role !== 'EMPLOYEE') {
-        <app-learning-plan-content-list-card [index]="$index+1" [title]="content.title" [duration]="content.duration"
-            [contentType]="content.kind" [dueDate]="content.dueDate" [contentId]="content.id"
-            [refId]="content.referenceId" [learningPlanDetails]="learningPlan"
-            [isApproved]="content.isApproved"></app-learning-plan-content-list-card>
-        }
         }
         }
         }
