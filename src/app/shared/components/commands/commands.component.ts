@@ -52,6 +52,7 @@ export class CommandsComponent implements OnInit, OnDestroy {
     // { name: 'Mark as Completed', key: 'E', icon: 'check_circle', type: 'done', pages: ['Inbox'] },
     { name: 'Share', key: 'S', icon: 'ios_share', type: 'share', pages: ['ContentPage'] },
     { name: 'Create New Learning Plan', key: '', icon: 'edit', type: 'create', pages: ['Everywhere'] },
+    { name: 'See assigned members', key: '', icon: 'person_2', type: 'seea', pages: ['Everywhere'] },
     { name: 'Add Member', key: '', icon: 'person_add', type: 'addp', pages: ['LearningPlanPage'] },
     { name: 'Paste', key: 'Ctrl V', icon: `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
   <g clip-path="url(#clip0_3562_187)">
@@ -786,6 +787,10 @@ export class CommandsComponent implements OnInit, OnDestroy {
       case 'edit_title':
         this.dialog.closeAll();
         this.util.commandAction.next('edit_title');
+        break;
+      case 'seea':
+        this.dialog.closeAll();
+        this.route.navigate(['manage-organisation/users']);
         break;
       default:
         break;
