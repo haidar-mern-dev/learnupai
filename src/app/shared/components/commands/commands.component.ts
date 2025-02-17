@@ -181,12 +181,9 @@ export class CommandsComponent implements OnInit, OnDestroy {
       .pipe(filter((event) => event instanceof NavigationEnd))
       .subscribe((event: NavigationEnd) => {
         this.currentPage = this.getPageFromUrl(event.url);
-        console.log(this.currentPage)
         this.filteredCommands = this.filteredCommandsonRoute();
-        console.log(this.filteredCommands)
       });
       const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-      console.log(timezone);
       this.platform = navigator?.userAgent?.toLowerCase()?.includes('mac')
         ? 'mac'
         : 'windows';
@@ -249,13 +246,13 @@ export class CommandsComponent implements OnInit, OnDestroy {
                 this.saveToLibraryInbox();
               }
             });
-          this.hotkeys
-            .addShortcut({ keys: 'e' })
-            .subscribe((event: KeyboardEvent) => {
-              if (event?.type === 'keydown') {
-                this.saveToLibraryInbox();
-              }
-            });
+          // this.hotkeys
+          //   .addShortcut({ keys: 'e' })
+          //   .subscribe((event: KeyboardEvent) => {
+          //     if (event?.type === 'keydown') {
+          //       this.saveToLibraryInbox();
+          //     }
+          //   });
         }
         if (res === 'contentl') {
           const existingShortcuts = this.hotkeys.getShortcuts();
@@ -285,41 +282,41 @@ export class CommandsComponent implements OnInit, OnDestroy {
                 this.saveToLibrary();
               }
             });
-          this.hotkeys
-            .addShortcut({ keys: 'e' })
-            .subscribe((event: KeyboardEvent) => {
-              if (event?.type === 'keydown') {
-                this.saveToLibrary();
-              }
-            });
-          this.hotkeys
-            .addShortcut({ keys: 'j' })
-            .subscribe((event: KeyboardEvent) => {
-              if (event?.type === 'keydown') {
-                this.nextArticle();
-              }
-            });
-          this.hotkeys
-            .addShortcut({ keys: 'p' })
-            .subscribe((event: KeyboardEvent) => {
-              if (event?.type === 'keydown') {
-                this.previousArticle();
-              }
-            });
-          this.hotkeys
-            .addShortcut({ keys: 'x' })
-            .subscribe((event: KeyboardEvent) => {
-              if (event?.type === 'keydown') {
-                this.openAudio();
-              }
-            });
-          this.hotkeys
-            .addShortcut({ keys: 'space', preventDefault: true })
-            .subscribe((event: KeyboardEvent) => {
-              if (event?.type === 'keydown') {
-                this.pauseAudio();
-              }
-            });
+          // this.hotkeys
+          //   .addShortcut({ keys: 'e' })
+          //   .subscribe((event: KeyboardEvent) => {
+          //     if (event?.type === 'keydown') {
+          //       this.saveToLibrary();
+          //     }
+          //   });
+          // this.hotkeys
+          //   .addShortcut({ keys: 'j' })
+          //   .subscribe((event: KeyboardEvent) => {
+          //     if (event?.type === 'keydown') {
+          //       this.nextArticle();
+          //     }
+          //   });
+          // this.hotkeys
+          //   .addShortcut({ keys: 'p' })
+          //   .subscribe((event: KeyboardEvent) => {
+          //     if (event?.type === 'keydown') {
+          //       this.previousArticle();
+          //     }
+          //   });
+          // this.hotkeys
+          //   .addShortcut({ keys: 'x' })
+          //   .subscribe((event: KeyboardEvent) => {
+          //     if (event?.type === 'keydown') {
+          //       this.openAudio();
+          //     }
+          //   });
+          // this.hotkeys
+          //   .addShortcut({ keys: 'space', preventDefault: true })
+          //   .subscribe((event: KeyboardEvent) => {
+          //     if (event?.type === 'keydown') {
+          //       this.pauseAudio();
+          //     }
+          //   });
           this.hotkeys
             .addShortcut({ keys: 'q' })
             .subscribe((event: KeyboardEvent) => {
@@ -477,7 +474,7 @@ export class CommandsComponent implements OnInit, OnDestroy {
   goBackToMainMenu() {
     this.showNotesSubmenu = false;
     this.inputValue = '';
-    this.filterCommands();
+    this.filteredCommands = this.commands.filter(command => command.pages.includes('Everywhere') || command.pages.includes(this.currentPage));
   }
 
   onGetNotebookList() {
@@ -602,10 +599,7 @@ export class CommandsComponent implements OnInit, OnDestroy {
       this.subMenuText = '';
       this.inputValue = '';
       this.selectedCommandIndex = null;
-        this.filteredCommands = this.commands.filter(
-          (res) =>
-            res.type !== 'paste' && res.type !== 'undo' && res.type !== 'sort'
-        );
+        this.filteredCommands = this.commands.filter(command => command.pages.includes('Everywhere') || command.pages.includes(this.currentPage));
         // this.util.retrivedContentData.subscribe((res: any) => {
         //   if (res?.web_content_type === 'X_THREAD') {
         //     this.filteredCommands = this.filteredCommands.filter(
