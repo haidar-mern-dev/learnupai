@@ -71,6 +71,8 @@ export class CommandsComponent implements OnInit, OnDestroy {
     // { name: 'Send to Calendar', key: '', icon: 'schedule', type: 'calendar', pages: ['ContentPage', 'LearningPlanPage'] },
     { name: 'Volume +', key: '', icon: 'volume_up', type: 'volu', pages: ['ContentPage'] },
     { name: 'Volume -', key: '', icon: 'volume_mute', type: 'vold', pages: ['ContentPage'] },
+    { name: 'Speed +', key: '', icon: 'speed', type: 'speedi', pages: ['ContentPage'] },
+    { name: 'Speed -', key: '', icon: 'speed', type: 'speedd', pages: ['ContentPage'] },
     { name: 'Play Summary Audio', key: 'X', icon: 'play_circle', type: 'play', pages: ['ContentPage'] },
     // { name: 'Add to notes', key: '', icon: 'library_books', type: 'notes', pages: ['Inbox'] },
     // { name: 'Font Size Big', key: '', icon: 'text_increase', type: 'fonti', pages: ['ContentPage', 'Notes'] },
@@ -754,6 +756,14 @@ export class CommandsComponent implements OnInit, OnDestroy {
         break;
       case 'vold':
         this.util.commandAction.next('vold');
+        this.dialog.closeAll();
+        break;
+      case 'speedi':
+        this.util.commandAction.next('speedi');
+        this.dialog.closeAll();
+        break;
+      case 'speedd':
+        this.util.commandAction.next('speedd');
         this.dialog.closeAll();
         break;
       case 'sort':

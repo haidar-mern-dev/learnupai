@@ -91,7 +91,8 @@ export class ExtractionComponent implements OnInit, OnDestroy {
   public summaryContentAudioPlaying = false;
   public isSummaryContentAudioLoaded = false;
   currentVolume: number = 1;
-
+  allowedSpeeds: number[] = [0.25, 0.5, 0.75, 1, 1.5, 2, 3, 4, 5];
+  currentSpeed: number = 1;
 
   @HostListener('click', ['$event'])
   onClick(event: MouseEvent) {
@@ -186,6 +187,12 @@ export class ExtractionComponent implements OnInit, OnDestroy {
         if (res === 'vold') {
           this.decreaseV();
         }
+        if (res === 'speedi') {
+          this.increaseSpeed();
+        }
+        if (res === 'speedd') {
+          this.decreaseSpeed();
+        }
       }
       if (res === 'edit_title') {
         // this.editTitleCommand();
@@ -221,6 +228,22 @@ export class ExtractionComponent implements OnInit, OnDestroy {
     if (this.currentVolume > 0) {
       this.currentVolume = Math.max(0, this.currentVolume - 0.1);
       this.summaryContentAudioElement.nativeElement.volume = this.currentVolume;
+    }
+  }
+
+  increaseSpeed() {
+    const currentIndex = this.allowedSpeeds.indexOf(this.currentSpeed);
+    if (currentIndex < this.allowedSpeeds.length - 1) {
+      this.currentSpeed = this.allowedSpeeds[currentIndex + 1];
+      this.summaryContentAudioElement.nativeElement.playbackRate = this.currentSpeed;
+    }
+  }
+
+  decreaseSpeed() {
+    const currentIndex = this.allowedSpeeds.indexOf(this.currentSpeed);
+    if (currentIndex > 0) {
+      this.currentSpeed = this.allowedSpeeds[currentIndex - 1];
+      this.summaryContentAudioElement.nativeElement.playbackRate = this.currentSpeed;
     }
   }
 
