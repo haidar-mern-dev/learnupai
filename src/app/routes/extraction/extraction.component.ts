@@ -156,6 +156,15 @@ export class ExtractionComponent implements OnInit, OnDestroy {
           this.summaryContentAudioElement.nativeElement.play();
         }
       }
+      if (res === 'paudioc') {
+        if (this.extractedContentAudioPlaying) {
+          this.onExtractedContentPaused();
+          this.extractedContentAudioElement.nativeElement.pause();
+        } else if (this.extractedContentAudioElement) {
+          this.onExtractedContentPlaying();
+          this.extractedContentAudioElement.nativeElement.play();
+        }
+      }
       if (res === 'moveToInbox') {
         // this.onSaveContentToLibrary('INBOX')
         // this.utilitySVC.commandAction.next(null);
@@ -163,6 +172,11 @@ export class ExtractionComponent implements OnInit, OnDestroy {
       if (res === 'oaudio') {
         if (this.receivedContent?.web_content_type !== 'X_THREAD') {
           this.onListentContent('summary');
+        }
+      }
+      if (res === 'oaudioc') {
+        if (this.receivedContent?.web_content_type !== 'X_THREAD') {
+          this.onListentContent('extracted');
         }
       }
       if (res === 'archive') {
@@ -220,14 +234,22 @@ export class ExtractionComponent implements OnInit, OnDestroy {
   increaseV() {
     if (this.currentVolume < 1) {
       this.currentVolume = Math.min(1, this.currentVolume + 0.1);
-      this.summaryContentAudioElement.nativeElement.volume = this.currentVolume;
+      if (this.summaryContentAudioElement) {
+        this.summaryContentAudioElement.nativeElement.volume = this.currentVolume;
+      } else if (this.extractedContentAudioElement) {
+        this.extractedContentAudioElement.nativeElement.volume = this.currentVolume;
+      }
     }
   }
 
   decreaseV() {
     if (this.currentVolume > 0) {
       this.currentVolume = Math.max(0, this.currentVolume - 0.1);
-      this.summaryContentAudioElement.nativeElement.volume = this.currentVolume;
+      if (this.summaryContentAudioElement) {
+        this.summaryContentAudioElement.nativeElement.volume = this.currentVolume;
+      } else if (this.extractedContentAudioElement) {
+        this.extractedContentAudioElement.nativeElement.volume = this.currentVolume;
+      }
     }
   }
 
@@ -235,7 +257,11 @@ export class ExtractionComponent implements OnInit, OnDestroy {
     const currentIndex = this.allowedSpeeds.indexOf(this.currentSpeed);
     if (currentIndex < this.allowedSpeeds.length - 1) {
       this.currentSpeed = this.allowedSpeeds[currentIndex + 1];
-      this.summaryContentAudioElement.nativeElement.playbackRate = this.currentSpeed;
+      if (this.summaryContentAudioElement) {
+        this.summaryContentAudioElement.nativeElement.playbackRate = this.currentSpeed;
+      } else if (this.extractedContentAudioElement) {
+        this.extractedContentAudioElement.nativeElement.playbackRate = this.currentSpeed;
+      }
     }
   }
 
@@ -243,7 +269,11 @@ export class ExtractionComponent implements OnInit, OnDestroy {
     const currentIndex = this.allowedSpeeds.indexOf(this.currentSpeed);
     if (currentIndex > 0) {
       this.currentSpeed = this.allowedSpeeds[currentIndex - 1];
-      this.summaryContentAudioElement.nativeElement.playbackRate = this.currentSpeed;
+      if (this.summaryContentAudioElement) {
+        this.summaryContentAudioElement.nativeElement.playbackRate = this.currentSpeed;
+      } else if (this.extractedContentAudioElement) {
+        this.extractedContentAudioElement.nativeElement.playbackRate = this.currentSpeed;
+      }
     }
   }
 

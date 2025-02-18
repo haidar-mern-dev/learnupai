@@ -74,6 +74,7 @@ export class CommandsComponent implements OnInit, OnDestroy {
     { name: 'Speed +', key: '', icon: 'speed', type: 'speedi', pages: ['ContentPage'] },
     { name: 'Speed -', key: '', icon: 'speed', type: 'speedd', pages: ['ContentPage'] },
     { name: 'Play Summary Audio', key: 'X', icon: 'play_circle', type: 'play', pages: ['ContentPage'] },
+    { name: 'Play Content Audio', key: '', icon: 'play_circle', type: 'playc', pages: ['ContentPage'] },
     // { name: 'Add to notes', key: '', icon: 'library_books', type: 'notes', pages: ['Inbox'] },
     // { name: 'Font Size Big', key: '', icon: 'text_increase', type: 'fonti', pages: ['ContentPage', 'Notes'] },
     // { name: 'Font Size Small', key: '', icon: 'text_decrease', type: 'fontd', pages: ['ContentPage', 'Notes'] },
@@ -317,6 +318,7 @@ export class CommandsComponent implements OnInit, OnDestroy {
             .subscribe((event: KeyboardEvent) => {
               if (event?.type === 'keydown') {
                 this.pauseAudio();
+                this.pauseAudioc();
               }
             });
           this.hotkeys
@@ -557,6 +559,10 @@ export class CommandsComponent implements OnInit, OnDestroy {
   pauseAudio() {
     this.util.commandAction.next('paudio');
   }
+
+  pauseAudioc() {
+    this.util.commandAction.next('paudioc');
+  }
   openExtractionView() {
     this.util.commandAction.next('extractf');
   }
@@ -576,6 +582,10 @@ export class CommandsComponent implements OnInit, OnDestroy {
   }
   openAudio() {
     this.util.commandAction.next('oaudio');
+  }
+
+  openAudioc() {
+    this.util.commandAction.next('oaudioc');
   }
 
   share() {
@@ -694,8 +704,16 @@ export class CommandsComponent implements OnInit, OnDestroy {
         this.openAudio();
         this.dialog.closeAll();
         break;
+        case 'playc':
+          this.openAudioc();
+          this.dialog.closeAll();
+          break;
       case 'pause':
         this.pauseAudio();
+        this.dialog.closeAll();
+        break;
+      case 'pausec':
+        this.pauseAudioc();
         this.dialog.closeAll();
         break;
       case 'cfull':
