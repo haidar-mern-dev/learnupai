@@ -559,7 +559,22 @@ export class ExtractionComponent implements OnInit, OnDestroy {
       contentId: this.receivedContent['id'],
     };
     const dialogRef = this.dialog.open(QuizdialogComponent, dialogConfig);
-    dialogRef.afterClosed().subscribe((status) => {});
+    dialogRef.afterClosed().subscribe((status) => {
+      if (status) {
+        this.snackBar.openFromComponent(CommonsnackbarComponent, {
+          duration: 3000,
+          horizontalPosition: 'center',
+          verticalPosition: 'top',
+          data: {
+            message:
+              'You have passed the quiz, please proceed to the next content',
+            type: 'success',
+          },
+          panelClass: 'll-snackbar',
+        });
+        this.onGetExtractedContent(this.referenceId);
+      }
+    });
   }
 
   ngOnDestroy(): void {

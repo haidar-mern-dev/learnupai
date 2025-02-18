@@ -14,7 +14,6 @@ import { NgClass } from '@angular/common';
 })
 export class QuizdialogComponent {
   private learningPlanSVC = inject(LearningplanService);
-  private snackBar = inject(MatSnackBar);
 
   public receivedData = null;
   public isQuizLoading = true;
@@ -99,6 +98,9 @@ export class QuizdialogComponent {
       this.hasIncorrectAnswers = this.quizSubmitResponse.some(
         (ans) => !ans.isCorrect
       );
+      if (!this.hasIncorrectAnswers) {
+        this.onCloseDialog(true);
+      }
     }
   }
 
