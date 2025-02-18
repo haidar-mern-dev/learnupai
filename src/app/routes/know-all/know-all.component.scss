@@ -8,7 +8,7 @@
   align-items: center;
   justify-content: space-between;
   border-top: 1px solid #eaebf0;
-  padding: 7vw 7.7vw;
+  padding: 0 7.7vw 7vh;
   background-color: #f9fafc;
 
   .container {
@@ -107,6 +107,7 @@
 
   .visual-content {
     text-align: end;
+    padding-top: 5vh;
 
     img {
       max-width: 100%;

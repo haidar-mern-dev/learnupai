@@ -21,6 +21,8 @@ import { ContentService } from '../../../shared/http/content.service';
 import { DatePipe, isPlatformBrowser } from '@angular/common';
 import { UtilityService } from '../../../shared/non-http/utility.service';
 import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
+import { ShortcutComponent } from '../../../shared/components/shortcut/shortcut.component';
+import { MatDialog } from '@angular/material/dialog';
 
 @Component({
   selector: 'app-contentlisting',
@@ -34,6 +36,7 @@ export class ContentlistingComponent implements OnInit, AfterViewInit {
   private platformId = inject(PLATFORM_ID);
   private router = inject(Router);
   public utilitySVC = inject(UtilityService);
+  private dialog = inject(MatDialog);
 
   @Input() triggerFrom = null;
   public isHovered: boolean = false;
@@ -62,6 +65,13 @@ export class ContentlistingComponent implements OnInit, AfterViewInit {
         } else {
           this.getNotebook();
         }
+      this.utilitySVC.commandAction.subscribe(async (res) => {
+        if (res === 'pastec') {
+          const clipboardData = await navigator.clipboard.readText();
+          this.urlForm.get('url').setValue(clipboardData);
+          this.utilitySVC.commandAction.next(null);
+        }
+      })
     }
   }
 
@@ -86,17 +96,42 @@ export class ContentlistingComponent implements OnInit, AfterViewInit {
     this.isHovered = state;
   }
 
-  onRouteToExtractionPage(title: string, refId: string) {
+  onRouteToExtractionPage(
+    title: string,
+    refId: string,
+    learningPlanId?: string,
+    contentId?: string
+  ) {
     let receivedTitle = title
       .toLowerCase()
       .replaceAll(' ', '-')
       .replace(/[^\w\-]/g, '');
     let receivedRefId = refId;
     if (this.triggerFrom !== 'notepad') {
-      this.router.navigate([`/content/${receivedRefId}/${receivedTitle}`]);
+      this.router.navigate(
+        [
+          `/content/${
+            learningPlanId !== null ? contentId : receivedRefId
+          }/${receivedTitle}`,
+        ],
+        {
+          queryParams: {
+            learningplanid: learningPlanId,
+          },
+        }
+      );
     } else {
       this.router.navigate([`/notepad/${receivedRefId}`]);
     }
+  }
+
+  openCommand() {
+    this.dialog.open(ShortcutComponent, {
+      width: '614px',
+      height: '500px',
+      panelClass: 'shortcutP',
+      backdropClass: 'shortcutB',
+    });
   }
 
   onNavigateToContentExtraction() {
@@ -112,7 +147,9 @@ export class ContentlistingComponent implements OnInit, AfterViewInit {
           this.isExtractionInProgress = false;
           this.onRouteToExtractionPage(
             res['payload']['title'],
-            res['payload']['referenceId']
+            res['payload']['referenceId'],
+            null,
+            null
           );
         },
         error: (error) => (this.isExtractionInProgress = false),
@@ -142,7 +179,8 @@ export class ContentlistingComponent implements OnInit, AfterViewInit {
           ...res['payload']['rows'],
         ];
         this.isContentListLoading = false;
-        this.listingPayload.offset = this.listingPayload.offset + 10;
+        this.listingPayload.offset =
+          this.listingPayload.offset + this.listingPayload.pageSize;
       },
       error: (error) => (this.isContentListLoading = false),
     });

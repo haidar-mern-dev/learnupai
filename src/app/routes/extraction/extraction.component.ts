@@ -1,10 +1,12 @@
 import {
   Component,
+  ElementRef,
   HostListener,
   inject,
   OnDestroy,
   OnInit,
   PLATFORM_ID,
+  ViewChild,
 } from '@angular/core';
 import { ContentService } from '../../shared/http/content.service';
 import {
@@ -13,7 +15,7 @@ import {
   Location,
   NgClass,
 } from '@angular/common';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { UtilityService } from '../../shared/non-http/utility.service';
 import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
 import { HighlightsComponent } from '../../shared/components/highlights/highlights.component';
@@ -29,6 +31,11 @@ import {
 } from '@angular/platform-browser';
 import { OpenlinkinnewtabDirective } from '../../shared/directives/openlinkinnewtab.directive';
 import { LearningplanService } from '../../shared/http/learningplan.service';
+import { CommonsnackbarComponent } from '../../shared/components/toastr/commonsnackbar/commonsnackbar.component';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
+import { QuizdialogComponent } from '../../shared/components/matdialogs/quizdialog/quizdialog.component';
 
 @Component({
   selector: 'app-extraction',
@@ -37,7 +44,8 @@ import { LearningplanService } from '../../shared/http/learningplan.service';
     NgxSkeletonLoaderModule,
     NgClass,
     OpenlinkinnewtabDirective,
-    HighlightsComponent
+    HighlightsComponent,
+    MatTooltipModule,
   ],
   templateUrl: './extraction.component.html',
   styleUrl: './extraction.component.scss',
@@ -53,6 +61,9 @@ export class ExtractionComponent implements OnInit, OnDestroy {
   private userTokenSVC = inject(UsertokenService);
   private sanitizer = inject(DomSanitizer);
   private learningPlanSVC = inject(LearningplanService);
+  private location = inject(Location);
+  public dialog = inject(MatDialog);
+
   public referenceId = null;
   public receivedContent = null;
   public isExtractionFullscreen = false;
@@ -65,6 +76,20 @@ export class ExtractionComponent implements OnInit, OnDestroy {
   public isApproved = false;
   public learningPlanId = null;
   public learningPlanIdForContentProgress = null;
+  public canShowExtractedContentAudioPlayer = false;
+  public extractedContentAudioPlaying = false;
+  public extractedContentAudioUrl = null;
+  public isExtractedContentAudioLoaded = false;
+  public isExtractedAudioGenAPILoading = false;
+  @ViewChild('extractedContentAudioElement')
+  extractedContentAudioElement: ElementRef<HTMLAudioElement>;
+  public isSummaryAudioGenAPILoading = false;
+  public summaryContentAudioUrl = null;
+  public canShowSummaryContentAudioPlayer = false;
+  @ViewChild('summaryContentAudioElement')
+  summaryContentAudioElement: ElementRef<HTMLAudioElement>;
+  public summaryContentAudioPlaying = false;
+  public isSummaryContentAudioLoaded = false;
 
   @HostListener('click', ['$event'])
   onClick(event: MouseEvent) {
@@ -77,7 +102,8 @@ export class ExtractionComponent implements OnInit, OnDestroy {
 
   constructor(
     private highlights: HighlightService,
-    private location: Location
+    private router: Router,
+    private snackBar: MatSnackBar
   ) {}
 
   ngOnInit(): void {
@@ -104,6 +130,245 @@ export class ExtractionComponent implements OnInit, OnDestroy {
         this.referenceId = params['id'];
         this.onGetExtractedContent(this.referenceId);
       });
+      this.utilitySVC.commandActionKey.next('extract');
+      this.commandActions();
+    }
+  }
+
+  commandActions() {
+    this.utilitySVC.commandAction.subscribe((res) => {
+      if (res === 'extractf' && !this.isSummaryFullscreen) {
+        this.isExtractionFullscreen = !this.isExtractionFullscreen;
+      }
+      if (res === 'summaryf' && !this.isExtractionFullscreen) {
+        this.isSummaryFullscreen = !this.isSummaryFullscreen;
+      }
+      if (res === 'share') {
+        this.copyToClipboard();
+        this.utilitySVC.commandAction.next(null);
+      }
+      if (res === 'binbox') {
+        this.onBackToInbox();
+        this.utilitySVC.commandAction.next(null);
+      }
+      if (res === 'paudio') {
+        // if (this.summaryContentAudioPlaying) {
+        //   this.onSummaryContentPaused();
+        //   this.summaryContentAudioElement.nativeElement.pause();
+        // } else if (this.summaryContentAudioElement) {
+        //   this.onSummaryContentPlaying();
+        //   this.summaryContentAudioElement.nativeElement.play();
+        // }
+      }
+      if (res === 'moveToInbox') {
+        // this.onSaveContentToLibrary('INBOX')
+        // this.utilitySVC.commandAction.next(null);
+      }
+      if (res === 'oaudio') {
+        // if (this.retrivedContentData?.web_content_type !== 'X_THREAD') {
+        //   this.onListenToContent('summary');
+        // }
+      }
+      if (res === 'archive') {
+        // this.onOpenArchiveConfirmationDialog();
+      }
+      if (res === 'library') {
+        // this.onSaveContentToLibrary()
+        this.utilitySVC.commandAction.next(null);
+      }
+      if (res === 'nexta') {
+        // this.onNextContent(false);
+        // this.utilitySVC.aiClose.next('close');
+      }
+      if (res === 'preva') {
+        // this.onPreviousContent();
+        // this.utilitySVC.aiClose.next('close');
+      }
+      // if (this.summaryContentAudioElement) {
+      //   if (res === 'voli') {
+      //     this.increaseV();
+      //   }
+      //   if (res === 'vold') {
+      //     this.decreaseV();
+      //   }
+      // }
+      if (res === 'edit_title') {
+        // this.editTitleCommand();
+        this.utilitySVC.commandAction.next(null);
+      }
+      if (isPlatformBrowser(this.platformId)) {
+        window.scrollTo(0, 0);
+      }
+    });
+  }
+
+  onBackToInbox() {
+    if (sessionStorage.getItem('isBackToListingEnabled') === 'true') {
+      this.router.navigate(['/inbox']);
+    } else {
+      if (sessionStorage.getItem('activeListingDirectory') === 'library') {
+        this.router.navigate(['/library']);
+      } else {
+        this.router.navigate(['/inbox']);
+      }
+    }
+    this.utilitySVC.commandAction.next(null);
+  }
+
+  copyToClipboard() {
+    // Check if the Clipboard API is supported
+    // if (!this.activeListingDirectory) {
+    //   this.activeListingDirectory = sessionStorage.getItem(
+    //     'activeListingDirectory'
+    //   );
+    // }
+    let text = `${window.location.href}?triggerFrom=${'this.activeListingDirectory'}`;
+    if (navigator.clipboard) {
+      navigator.clipboard
+        .writeText(text)
+        .then(() => {})
+        .catch((err) => {
+          console.error('Unable to copy text to clipboard', err);
+        });
+    } else {
+      // Fallback for browsers that don't support the Clipboard API
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'absolute';
+      textarea.style.left = '-9999px';
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+    }
+    this.snackBar.openFromComponent(CommonsnackbarComponent, {
+      duration: 3000,
+      horizontalPosition: 'center',
+      verticalPosition: 'top',
+      data: {
+        message: 'Public shareable LearnLater URL copied',
+        type: 'info',
+      },
+      panelClass: 'll-snackbar',
+    });
+  }
+  onListentContent(type: string) {
+    let payload = {
+      contentId: this.receivedContent['id'],
+      overwrite: false,
+    };
+    if (type === 'extracted') {
+      payload['type'] = 'audio##sourceContent';
+      this.isExtractedAudioGenAPILoading = true;
+      const sourceAudioItem = this.receivedContent['artifact'].hasOwnProperty(
+        'audio##sourceContent'
+      );
+      if (!sourceAudioItem) {
+        this.contentSVC.onListentContent(payload).subscribe({
+          next: (res) => {
+            this.extractedContentAudioUrl = res['payload'];
+            this.canShowExtractedContentAudioPlayer = true;
+            this.isExtractedAudioGenAPILoading = false;
+          },
+          error: () => {
+            this.isExtractedAudioGenAPILoading = false;
+          },
+        });
+      } else {
+        this.isExtractedAudioGenAPILoading = false;
+        this.extractedContentAudioUrl =
+          this.receivedContent['artifact']['audio##sourceContent'];
+        this.canShowExtractedContentAudioPlayer = true;
+      }
+    } else {
+      payload['type'] = 'audio##summary';
+      this.isSummaryAudioGenAPILoading = true;
+      const sourceAudioItem =
+        this.receivedContent['artifact'].hasOwnProperty('audio##summary');
+      if (!sourceAudioItem) {
+        this.contentSVC.onListentContent(payload).subscribe({
+          next: (res) => {
+            this.summaryContentAudioUrl = res['payload'];
+            this.canShowSummaryContentAudioPlayer = true;
+            this.isSummaryAudioGenAPILoading = false;
+          },
+          error: () => {
+            this.isExtractedAudioGenAPILoading = false;
+          },
+        });
+      } else {
+        this.summaryContentAudioUrl =
+          this.receivedContent['artifact']['audio##summary'];
+        this.canShowSummaryContentAudioPlayer = true;
+        this.isSummaryAudioGenAPILoading = false;
+      }
+    }
+  }
+
+  extractedContentAudioLoaded() {
+    this.isExtractedContentAudioLoaded = true;
+    if (this.isExtractedContentAudioLoaded) {
+      this.extractedContentAudioElement.nativeElement.play();
+      this.extractedContentAudioPlaying = true;
+    }
+  }
+
+  onPlayPauseExtractedAudioContent() {
+    if (this.extractedContentAudioPlaying) {
+      this.extractedContentAudioElement.nativeElement.pause();
+      this.extractedContentAudioPlaying = false;
+    } else {
+      this.extractedContentAudioElement.nativeElement.play();
+      this.extractedContentAudioPlaying = true;
+    }
+  }
+
+  onExtractedContentPlaying() {
+    this.extractedContentAudioPlaying = true;
+  }
+
+  onExtractedContentPaused() {
+    this.extractedContentAudioPlaying = false;
+  }
+
+  onCloseExtractedContentAudioPlayer() {
+    this.canShowExtractedContentAudioPlayer = false;
+    this.extractedContentAudioPlaying = false;
+    this.extractedContentAudioUrl = null;
+    this.isExtractedContentAudioLoaded = false;
+  }
+
+  summaryContentAudioLoaded() {
+    this.isSummaryContentAudioLoaded = true;
+    if (this.isSummaryContentAudioLoaded) {
+      this.summaryContentAudioElement.nativeElement.play();
+      this.summaryContentAudioPlaying = true;
+    }
+  }
+
+  onSummaryContentPlaying() {
+    this.summaryContentAudioPlaying = true;
+  }
+
+  onSummaryContentPaused() {
+    this.summaryContentAudioPlaying = false;
+  }
+
+  onCloseSummaryContentAudioPlayer() {
+    this.canShowSummaryContentAudioPlayer = false;
+    this.summaryContentAudioPlaying = false;
+    this.summaryContentAudioUrl = null;
+    this.isSummaryContentAudioLoaded = false;
+  }
+
+  onPlayPauseSummaryAudioContent() {
+    if (this.summaryContentAudioPlaying) {
+      this.summaryContentAudioElement.nativeElement.pause();
+      this.summaryContentAudioPlaying = false;
+    } else {
+      this.summaryContentAudioElement.nativeElement.play();
+      this.summaryContentAudioPlaying = true;
     }
   }
 
@@ -218,6 +483,16 @@ export class ExtractionComponent implements OnInit, OnDestroy {
         this.location.back();
       },
     });
+  }
+
+  onOpenQuizDialog() {
+    const dialogConfig = new MatDialogConfig();
+    dialogConfig.panelClass = 'quiz-dialog';
+    dialogConfig.data = {
+      contentId: this.receivedContent['id'],
+    };
+    const dialogRef = this.dialog.open(QuizdialogComponent, dialogConfig);
+    dialogRef.afterClosed().subscribe((status) => {});
   }
 
   ngOnDestroy(): void {

@@ -45,8 +45,11 @@ export class ContentService {
   onUpdateNotepad(payload: object) {
     return this.httpClient.patch('api/notepad', payload);
   }
-  getUseCaseDataById( ){
+  getUseCaseDataById(){
     return this.httpClient.get('assets/useCase.json');
   }
 
+  onListentContent(payload) {
+    return this.httpClient.post('api/content/artifact', payload);
+  }
 }

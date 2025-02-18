@@ -84,6 +84,8 @@
                 <!-- <button>
                     <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
     <div class="list-item" (click)="onRouteToExtractionPage(data['title'], data['referenceId'])">
+    <div class="list-item"
+        (click)="onRouteToExtractionPage(data['title'], data['referenceId'], data['learningPlanId'], data['contentId'])">
         <div class="list-item-header align-items-center">
             <div class="title">{{ data['title'] }}</div>
             @if (data?.learningPlanTitle) {
@@ -179,7 +181,7 @@
     <div class="footer-item-short d-flex">
         <div class="shortcuts">
             <div class="short-title d-flex">
-                <p class="m-b-0 m-r-20">Keyboard shortcuts</p>
+                <p (click)="openCommand()" class="m-b-0 m-r-20">Keyboard shortcuts</p>
                 <!-- <div class="short-middle">
                                 <div class="inner-command">I</div>
                                 <div class="inner-command-text">Inbox</div>

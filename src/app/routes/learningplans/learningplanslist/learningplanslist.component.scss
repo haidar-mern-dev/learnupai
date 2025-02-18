@@ -4,6 +4,11 @@
   width: 100%;
   height: 100%;
   overflow-y: auto;
+  &.add-bg {
+    background: #fff url(../../../../assets/images/create-learningplan-bg.png)
+      center bottom no-repeat;
+    background-size: contain;
+  }
   .no-content {
     width: 23%;
     .icon {
@@ -71,14 +76,28 @@
       .toggle {
         display: flex;
         align-items: center;
-        margin-left: 5px;
         mat-slide-toggle {
           transform: scale(0.7);
+        }
+        ::ng-deep {
+          .mdc-switch__handle-track {
+            svg {
+              display: none;
+            }
+          }
+          .mat-mdc-slide-toggle-checked {
+            .mdc-switch__track {
+              &:after {
+                background: #34c759;
+              }
+            }
+          }
         }
         p {
           margin: 0 0 0 0px;
           font-size: 14px;
           font-weight: 500;
+          color: #242d34;
         }
       }
     }
@@ -93,15 +112,15 @@
         border: none;
         padding: 8px 16px;
         font-size: 14px;
-        color: #555;
+        color: #4f5b64;
         cursor: pointer;
         position: relative;
 
         &:hover {
-          color: #000;
+          color: #083df6;
         }
         &.active {
-          color: #000;
+          color: #083df6;
           font-weight: 400;
 
           &::after {
@@ -111,7 +130,7 @@
             left: 0;
             right: 0;
             height: 1px;
-            border: 1px solid;
+            border: 1px solid #083df6;
           }
         }
       }

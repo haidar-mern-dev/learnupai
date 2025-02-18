@@ -13,6 +13,7 @@
     z-index: 9;
     .title {
       flex: 1;
+      padding-right: 15px;
       &.add-padding {
         padding-right: 30px;
       }
@@ -122,18 +123,23 @@
     .extracted-content {
       width: 49.4%;
       height: 50vh;
-      overflow: hidden;
+      overflow-y: auto;
       border: 1px solid rgba(230, 230, 230, 1);
       box-shadow: 0px 4px 16px 0px rgba(0, 0, 0, 0);
       @include mixins.border-radius(8px);
       @include mixins.transitions(box-shadow, 0.3s, ease-in);
-      padding: 30px;
+      padding: 0 30px 30px 30px;
       &:hover {
         @include mixins.transitions(box-shadow, 0.3s, ease-in);
         box-shadow: 0px 4px 16px 0px rgba(0, 0, 0, 0.05);
       }
       .title-actions {
         margin-bottom: 30px;
+        padding-top: 30px;
+        position: sticky;
+        top: 0;
+        z-index: 9;
+        background: #fff;
         h2 {
           font-size: 1.8rem;
           font-weight: 500;
@@ -186,6 +192,45 @@
             }
           }
         }
+      }
+    }
+  }
+  .audio-player-wrapper {
+    width: 100%;
+    padding: 20px 0;
+    background: #fff;
+    box-shadow: 0px -8px 16px 0px rgba(0, 0, 0, 0.05);
+    @include mixins.positioning(absolute, $bottom: 0, $left: 0);
+    display: flex;
+    justify-content: center;
+    z-index: 999999;
+    @include mixins.smdevice {
+      justify-content: space-between;
+      padding: 20px 15px;
+      flex-direction: row-reverse;
+      align-items: center;
+    }
+    .close {
+      width: 50px;
+      height: 50px;
+      background: #f7f8fa;
+      border: 0;
+      box-shadow: none;
+      @include mixins.border-radius(25px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      @include mixins.positioning(absolute, $right: 20px, $top: 50%);
+      @include mixins.translate(0, -50%, 0);
+      @include mixins.smdevice {
+        @include mixins.translate(0, 0, 0);
+        position: static;
+      }
+    }
+    audio {
+      width: 50%;
+      @include mixins.smdevice {
+        width: 80%;
       }
     }
   }

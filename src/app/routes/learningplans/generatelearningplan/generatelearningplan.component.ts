@@ -23,6 +23,8 @@ import { AccountService } from '../../../shared/http/account.service';
 import { Router } from '@angular/router';
 import { UsertokenService } from '../../../shared/http/usertoken.service';
 import { UserInfo } from '../../../shared/models/userinfo';
+import { CommonsnackbarComponent } from '../../../shared/components/toastr/commonsnackbar/commonsnackbar.component';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-generatelearningplan',
@@ -37,7 +39,13 @@ export class GeneratelearningplanComponent implements OnInit {
   private accountSVC = inject(AccountService);
   private router = inject(Router);
   private userTokenSVC = inject(UsertokenService);
+  private snackBar = inject(MatSnackBar);
 
+  public predefinedPrompts = [
+    'I want to learn about SEO Marketing',
+    'LLMs and big AI Companies',
+    'Latest updates and trends on Transformers',
+  ];
   public currentUser: UserInfo;
   public availableSources = [
     'ARTICLE',
@@ -182,20 +190,47 @@ export class GeneratelearningplanComponent implements OnInit {
       //   this.onGetLearningPlanCandidates();
       // }
     }
+    this.utilitySVC.commandAction.subscribe(async (res) => {
+      if (res === 'pastec') {
+        const clipboardData = await navigator.clipboard.readText();
+        this.initialPromptForm.get('prompt').setValue(clipboardData);
+        this.utilitySVC.commandAction.next(null);
+      }
+    })
+  }
+
+  onPrefillPromptFromSuggestion(prompt: string) {
+    this.initialPromptForm.patchValue({
+      prompt: prompt,
+    });
   }
 
   onSubmitInitialPrompt() {
-    this.chatHistory.push({
-      type: 'user',
-      message: this.initialPromptForm.get('prompt').value,
-      dataType: 'prompt',
-    });
-    this.createLearningPlanPayload.prompt =
-      this.initialPromptForm.get('prompt').value;
-    this.chatActiveStep = 2;
-    setTimeout(() => {
-      this.onSendBotMessage();
-    }, 100);
+    if (this.initialPromptForm.get('prompt').value.length > 7) {
+      this.chatHistory.push({
+        type: 'user',
+        message: this.initialPromptForm.get('prompt').value,
+        dataType: 'prompt',
+      });
+      this.createLearningPlanPayload.prompt =
+        this.initialPromptForm.get('prompt').value;
+      this.chatActiveStep = 2;
+      setTimeout(() => {
+        this.onSendBotMessage();
+      }, 100);
+    } else {
+      this.snackBar.openFromComponent(CommonsnackbarComponent, {
+        duration: 3000,
+        horizontalPosition: 'center',
+        verticalPosition: 'top',
+        data: {
+          message:
+            'Please provide a valid prompt for start generating the Learning Plan contents!',
+          type: 'error',
+        },
+        panelClass: 'll-snackbar',
+      });
+    }
   }
 
   onSendBotMessage() {
@@ -439,10 +474,10 @@ export class GeneratelearningplanComponent implements OnInit {
       .onCreateLearningPlan(this.createLearningPlanPayload)
       .subscribe({
         next: (res) => {
-          this.router.navigate(
-            [`/learning-plans/details/${res['payload']['id']}`],
-            { queryParams: { canListenFirebase: true } }
-          );
+          localStorage.setItem('canListenFirebase', 'true');
+          this.router.navigate([
+            `/learning-plans/details/${res['payload']['id']}`,
+          ]);
         },
       });
   }

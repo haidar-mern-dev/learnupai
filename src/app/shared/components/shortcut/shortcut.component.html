@@ -1,0 +1,54 @@
+<div class="main-content">
+	<div class="above-content">
+		<div class="header-top">
+			<div class="left-header">
+				<svg xmlns="http://www.w3.org/2000/svg" width="10" height="18" viewBox="0 0 10 18" fill="none">
+					<rect width="3.33325" height="18" fill="#F8F8F8" />
+					<rect y="18" width="3.68182" height="9.99975" transform="rotate(-90 0 18)" fill="#F8F8F8" />
+					<rect x="6.66699" width="3.33325" height="10.2273" fill="#46B4E6" />
+				</svg>
+				<span class="text">LearnLater Command</span>
+			</div>
+			<div (click)="closeCommand()" class="right-header">
+				<span class="material-symbols-outlined">close</span>
+			</div>
+		</div>
+		<div class="search-box">
+			<input type="text" placeholder="Search" [(ngModel)]="inputValue" (ngModelChange)="filterCommands()">
+		</div>
+	</div>
+	@if (filteredCommands?.length > 0) {
+	<div class="list-command">
+		@for(list of filteredCommands; track list?.icon; let index = $index) {
+		<div class="inner-command" (mouseenter)="hover=index;" (mouseleave)="hover=null;"
+			[ngClass]="{'ishover': hover === index}">
+			<div class="left-command">
+				<div class="icon-div">
+					@if(!list?.icon?.includes('assets')) {
+					<span class="material-symbols-outlined">{{list?.icon}}</span>
+					} @else {
+					<img [src]="list?.icon" />
+					}
+				</div>
+				<div class="text-div">
+					{{list?.name}}
+				</div>
+			</div>
+			@if (list?.key !== '') {
+			<div class="right-command">
+				<div class="command-key">
+					{{list?.key}}
+				</div>
+			</div>
+			}
+		</div>
+		}
+	</div>
+	} @else {
+	<div *ngIf="filteredCommands?.length === 0" class="list-command1">
+		<div class="left-command">
+			No item found
+		</div>
+	</div>
+	}
+</div>

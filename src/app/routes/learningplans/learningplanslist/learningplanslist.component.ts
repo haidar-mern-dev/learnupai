@@ -1,4 +1,10 @@
-import { Component, inject, OnInit, PLATFORM_ID } from '@angular/core';
+import {
+  Component,
+  inject,
+  OnDestroy,
+  OnInit,
+  PLATFORM_ID,
+} from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { LearningPlanCardComponent } from '../../../shared/components/learning-plan-card/learning-plan-card.component';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
@@ -25,7 +31,7 @@ import { FormsModule } from '@angular/forms';
   templateUrl: './learningplanslist.component.html',
   styleUrl: './learningplanslist.component.scss',
 })
-export class LearningplanslistComponent implements OnInit {
+export class LearningplanslistComponent implements OnInit, OnDestroy {
   private learningSVC = inject(LearningplanService);
   private platformId = inject(PLATFORM_ID);
   private userTokenSVC = inject(UsertokenService);
@@ -43,6 +49,7 @@ export class LearningplanslistComponent implements OnInit {
   public isLearningPlanListingLoading = true;
   public organisationDetails = null;
   public isPersonalPlan = false;
+  public isNoLearningPlanAvailable = true;
 
   constructor(private router: Router) {}
 
@@ -53,7 +60,7 @@ export class LearningplanslistComponent implements OnInit {
         this.organisationDetails = JSON.parse(
           localStorage.getItem('organisationDetails')
         );
-        this.onGetLearningPlans();
+        this.onCheckIfAnyLPExist();
       });
     }
   }
@@ -83,6 +90,31 @@ export class LearningplanslistComponent implements OnInit {
     }
     this.filteredLearningPlans = [];
     this.onGetLearningPlans();
+  }
+
+  onCheckIfAnyLPExist() {
+    this.isLearningPlanListingLoading = true;
+    this.learningSVC.onCheckIfAnyLPExist().subscribe({
+      next: (res) => {
+        console.log(res);
+        if (res['payload'] === 0) {
+          this.isNoLearningPlanAvailable = true;
+          document
+            .querySelector('.router-scroll-wrapper')
+            .classList.add('p-r-0', 'p-l-0');
+        } else {
+          this.isNoLearningPlanAvailable = false;
+          document
+            .querySelector('.router-scroll-wrapper')
+            .classList.remove('p-r-0', 'p-l-0');
+          this.onGetLearningPlans();
+        }
+        this.isLearningPlanListingLoading = false;
+      },
+      error: (error) => {
+        this.isLearningPlanListingLoading = false;
+      },
+    });
   }
 
   onGetLearningPlans() {
@@ -166,5 +198,13 @@ export class LearningplanslistComponent implements OnInit {
     this.filteredLearningPlans = [];
     this.activeTab = 'active';
     this.onGetLearningPlans();
+  }
+
+  ngOnDestroy(): void {
+    if (isPlatformBrowser(this.platformId)) {
+      document
+        .querySelector('.router-scroll-wrapper')
+        .classList.remove('p-r-0', 'p-l-0');
+    }
   }
 }

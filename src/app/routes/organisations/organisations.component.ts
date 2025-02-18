@@ -8,7 +8,7 @@ import { UtilityService } from '../../shared/non-http/utility.service';
 @Component({
   selector: 'app-organisations',
   standalone: true,
-  imports: [RouterOutlet, RouterLink, RouterLinkActive],
+  imports: [RouterOutlet],
   templateUrl: './organisations.component.html',
   styleUrl: './organisations.component.scss',
 })

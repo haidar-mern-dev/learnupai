@@ -71,10 +71,17 @@
 
                 Add content
             </button> -->
-            @if (learningPlan.status === 'PENDING_APPROVAL' && isAllContentApproved) {
+            @if (learningPlan.status === 'PENDING_APPROVAL' && !isAnyoneContentApproved) {
+            <button class="learn-theme-btn primary" style="opacity: 0.7; cursor: default;" type="button"
+                [matTooltip]="'Please approve atleast one of your content to publish the Learning Plan'">
+                Assign team and publish
+            </button>
+            } @else {
+            @if (learningPlan.status !== 'DRAFT') {
             <button class="learn-theme-btn primary" type="button" (click)="onOpenManageAudienceDialog(true)">
                 Assign team and publish
             </button>
+            }
             }
             <!-- <button class="more-options-button">
                 <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -91,13 +98,22 @@
             </button> -->
         </div>
         } @else {
+        @if (learningPlan?.isPersonalPlan) {
         <div class="button-wrapper d-flex align-items-center">
-            @if (learningPlan.status === 'PENDING_APPROVAL') {
+            @if (learningPlan.status === 'PENDING_APPROVAL' && !isAnyoneContentApproved) {
+            <button class="learn-theme-btn primary" type="button" style="opacity: 0.7; cursor: default;"
+                matTooltip="Please approve atleast one of your content to publish the Learning Plan">
+                Publish Learning Plan
+            </button>
+            } @else {
+            @if (learningPlan.status !== 'DRAFT') {
             <button class="learn-theme-btn primary" type="button" (click)="onApprovePersonalLearningPlan()">
                 Publish Learning Plan
             </button>
             }
+            }
         </div>
+        }
         }
     </div>
     }
@@ -107,7 +123,13 @@
             [theme]="{ height: '150px', 'background-color': '#c4dbfe', }"></ngx-skeleton-loader>
         } @else {
         @if (contents.length === 0 && canListenFirebase) {
-        <p>Learning plan generation in progress...</p>
+        <div class="generation-in-progress d-flex align-items-center justify-content-center flex-column">
+            <div class="loader-box d-flex align-items-center justify-content-center">
+                <div class="loader"></div>
+            </div>
+            <h2 class="text-center">Learning plan generation in progress.</h2>
+            <p class="text-center">You can wait or return in 2-3 minutes to view your <br>generated learning plan.</p>
+        </div>
         } @else if (contents.length === 0 && !canListenFirebase) {
         <p>Learning plan generation failed, please contact system support!</p>
         } @else {
