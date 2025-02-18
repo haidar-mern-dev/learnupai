@@ -69,13 +69,13 @@ export class CommandsComponent implements OnInit, OnDestroy {
     { name: 'Shortcuts', key: '', icon: 'app_shortcut', type: 'short', pages: ['Everywhere'] },
     // { name: 'Theme Change', key: '', icon: 'dark_mode', type: 'theme', pages: ['Everywhere'] },
     // { name: 'Send to Calendar', key: '', icon: 'schedule', type: 'calendar', pages: ['ContentPage', 'LearningPlanPage'] },
-    // { name: 'Volume +', key: '', icon: 'volume_up', type: 'volu', pages: ['ContentPage'] },
-    // { name: 'Volume -', key: '', icon: 'volume_mute', type: 'vold', pages: ['ContentPage'] },
-    // { name: 'Play Summary Audio', key: 'X', icon: 'play_circle', type: 'play', pages: ['ContentPage'] },
+    { name: 'Volume +', key: '', icon: 'volume_up', type: 'volu', pages: ['ContentPage'] },
+    { name: 'Volume -', key: '', icon: 'volume_mute', type: 'vold', pages: ['ContentPage'] },
+    { name: 'Play Summary Audio', key: 'X', icon: 'play_circle', type: 'play', pages: ['ContentPage'] },
     // { name: 'Add to notes', key: '', icon: 'library_books', type: 'notes', pages: ['Inbox'] },
     // { name: 'Font Size Big', key: '', icon: 'text_increase', type: 'fonti', pages: ['ContentPage', 'Notes'] },
     // { name: 'Font Size Small', key: '', icon: 'text_decrease', type: 'fontd', pages: ['ContentPage', 'Notes'] },
-    // { name: 'Pause Audio', key: 'SPACE', icon: 'pause_circle', type: 'pause', pages: ['ContentPage'] },
+    { name: 'Pause Audio', key: 'SPACE', icon: 'pause_circle', type: 'pause', pages: ['ContentPage'] },
     { name: 'Content Fullscreen', key: 'Q', icon: 'fullscreen', type: 'cfull', pages: ['ContentPage'] },
     { name: 'Summary Fullscreen', key: 'W', icon: 'fullscreen', type: 'sfull', pages: ['ContentPage'] },
     { name: 'Back to Inbox', key: 'ESC', icon: 'arrow_back_ios', type: 'bi', pages: ['Everywhere'] },
@@ -303,20 +303,20 @@ export class CommandsComponent implements OnInit, OnDestroy {
           //       this.previousArticle();
           //     }
           //   });
-          // this.hotkeys
-          //   .addShortcut({ keys: 'x' })
-          //   .subscribe((event: KeyboardEvent) => {
-          //     if (event?.type === 'keydown') {
-          //       this.openAudio();
-          //     }
-          //   });
-          // this.hotkeys
-          //   .addShortcut({ keys: 'space', preventDefault: true })
-          //   .subscribe((event: KeyboardEvent) => {
-          //     if (event?.type === 'keydown') {
-          //       this.pauseAudio();
-          //     }
-          //   });
+          this.hotkeys
+            .addShortcut({ keys: 'x' })
+            .subscribe((event: KeyboardEvent) => {
+              if (event?.type === 'keydown') {
+                this.openAudio();
+              }
+            });
+          this.hotkeys
+            .addShortcut({ keys: 'space', preventDefault: true })
+            .subscribe((event: KeyboardEvent) => {
+              if (event?.type === 'keydown') {
+                this.pauseAudio();
+              }
+            });
           this.hotkeys
             .addShortcut({ keys: 'q' })
             .subscribe((event: KeyboardEvent) => {
