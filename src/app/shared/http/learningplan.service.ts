@@ -65,6 +65,14 @@ export class LearningplanService {
   }
 
   onRemoveLearningPlan(learningPlanId: string) {
-    return this.httpClient.delete(`/api/learning-plan/id/${learningPlanId}`);
+    return this.httpClient.delete(`api/learning-plan/id/${learningPlanId}`);
+  }
+
+  onGenerateQuiz(payload: object) {
+    return this.httpClient.post('api/quiz/content-mcq', payload);
+  }
+
+  onCheckIfAnyLPExist() {
+    return this.httpClient.get('api/learning-plan/count');
   }
 }

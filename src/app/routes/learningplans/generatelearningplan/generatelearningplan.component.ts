@@ -190,6 +190,13 @@ export class GeneratelearningplanComponent implements OnInit {
       //   this.onGetLearningPlanCandidates();
       // }
     }
+    this.utilitySVC.commandAction.subscribe(async (res) => {
+      if (res === 'pastec') {
+        const clipboardData = await navigator.clipboard.readText();
+        this.initialPromptForm.get('prompt').setValue(clipboardData);
+        this.utilitySVC.commandAction.next(null);
+      }
+    })
   }
 
   onPrefillPromptFromSuggestion(prompt: string) {

@@ -1,0 +1,90 @@
+<ng-template #commandModule>
+	<div class="main-content" #top>
+		<div class="above-content">
+			<div class="header-top">
+				@if (!showNotesSubmenu) {
+				<div class="left-header">
+					<svg xmlns="http://www.w3.org/2000/svg" width="10" height="18" viewBox="0 0 10 18" fill="none">
+						<rect width="3.33325" height="18" fill="#F8F8F8" />
+						<rect y="18" width="3.68182" height="9.99975" transform="rotate(-90 0 18)" fill="#F8F8F8" />
+						<rect x="6.66699" width="3.33325" height="10.2273" fill="#46B4E6" />
+					</svg>
+					<span class="text">LearnLater Command</span>
+				</div>
+				} @else {
+				<div class="left-header" (click)="goBackToMainMenu()">
+					<span class="material-symbols-outlined">arrow_back</span>
+					<span class="text">{{subMenuText}}</span>
+				</div>
+				}
+				<div (click)="closeDialog()" class="right-header">
+					<span class="material-symbols-outlined">close</span>
+				</div>
+			</div>
+			<div class="search-box">
+				<input type="text" [(ngModel)]="inputValue" (ngModelChange)="filterCommands()"
+					(keydown.enter)="onKeyDown($event)">
+			</div>
+		</div>
+		@if (!showNotesSubmenu) {
+		@if (filteredCommands?.length > 0) {
+		<div class="below-content">
+			@for (command of filteredCommands; track command?.icon; let index = $index) {
+			<div (click)="action(command)" class="inner-command" (mouseenter)="hover=index;" (mouseleave)="hover=null;"
+				[ngClass]="{'ishover': hover === index || selectedCommandIndex === index}">
+				<div class="left-command">
+					<div class="icon-div">
+						@if(!command?.icon?.includes('svg')) {
+						<span class="material-symbols-outlined">{{command?.icon}}</span>
+						} @else {
+						<span [innerHTML]="getSanitizedSvg(command?.icon)"></span>
+						}
+					</div>
+					<div class="text-div">
+						{{command?.name}}
+					</div>
+				</div>
+				@if (command?.key !== '') {
+				<div class="right-command">
+					<div class="command-key">
+						{{command?.key}}
+					</div>
+				</div>
+				}
+			</div>
+			}
+		</div>
+
+		} @else {
+		<div class="below-content d-flex align-items-center justify-content-center">
+			<div class="inner-command">
+				No items to show
+			</div>
+		</div>
+		}
+		} @else {
+		@if (filteredNotes?.length > 0) {
+		<div class="below-content">
+			@for (notes of filteredNotes;track notes?.name; let index = $index) {
+			<div class="inner-command" (mouseenter)="hover=index;" (mouseleave)="hover=null;"
+				[ngClass]="{'ishover': hover === index}" (click)="addNotes(notes)">
+				<div class="left-command">
+					<div class="text-div">
+						{{notes?.name}}
+					</div>
+				</div>
+			</div>
+			}
+		</div>
+		} @else if (filteredNotes?.length === 0) {
+		<div class="below-content" (click)="onAddNewNotebook(inputValue)">
+			<div class="inner-command">
+				<div class="text-div">
+					Create notes list "{{inputValue}}"
+				</div>
+			</div>
+		</div>
+		}
+		}
+	</div>
+</ng-template>

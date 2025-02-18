@@ -28,6 +28,31 @@
             </ul>
         </div>
         <div class="approve-reject-other d-flex">
+            @if (approvalType === 'MANUAL' && !isApproved) {
+            <div class="approve-reject-btns d-flex">
+                <button type="button" class="d-flex align-items-center reject"
+                    (click)="onApproveRejectLearningPlanContent(false)">
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M1.4 14L0 12.6L5.6 7L0 1.4L1.4 0L7 5.6L12.6 0L14 1.4L8.4 7L14 12.6L12.6 14L7 8.4L1.4 14Z"
+                            fill="#E45B5B" />
+                    </svg>
+                    Reject
+                </button>
+                <button type="button" class="d-flex align-items-center approve"
+                    (click)="onApproveRejectLearningPlanContent(true)">
+                    <svg width="18" height="10" viewBox="0 0 18 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M12.3701 0.758962C12.021 0.405879 11.452 0.401425 11.0974 0.749038L4.44486 7.32395L1.55295 4.33011C1.20803 3.97062 0.637015 3.95882 0.277564 4.30374C-0.0819268 4.64866 -0.0937262 5.21968 0.251191 5.57913C0.252754 5.58073 0.254277 5.58233 0.25584 5.58393L3.7819 9.23807C3.95065 9.41022 4.18128 9.5077 4.42235 9.50867H4.43228C4.66877 9.50793 4.89554 9.41432 5.0637 9.24799L12.362 2.03173C12.7146 1.68205 12.7182 1.11314 12.3701 0.758962Z"
+                            fill="#083DF6" />
+                        <path
+                            d="M9.19407 9.23813C9.36239 9.40985 9.59228 9.50725 9.83272 9.50873H9.84265C10.0791 9.50799 10.3059 9.41438 10.4741 9.24805L17.7724 2.03179C18.1032 1.65929 18.0694 1.08917 17.697 0.758357C17.3593 0.45845 16.8519 0.454503 16.5096 0.749097L9.85976 7.32401L9.62252 7.07775C9.27764 6.71826 8.70662 6.70642 8.34713 7.05134C7.98764 7.39621 7.9758 7.96723 8.32072 8.32673C8.32228 8.32837 8.32385 8.32997 8.32541 8.33157L9.19407 9.23813Z"
+                            fill="#083DF6" />
+                    </svg>
+                    Approve
+                </button>
+            </div>
+            }
             <ul class="actions d-flex">
                 <!-- <li>
                     <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -49,7 +74,7 @@
                         </defs>
                     </svg>
                 </li> -->
-                <li>
+                <li (click)="onOpenQuizDialog()">
                     <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <g clip-path="url(#clip0_4605_3046)">
                             <path
@@ -100,13 +125,7 @@
                     </svg>
                 </li> -->
                 @if (isExtractionFullscreen || isSummaryFullscreen) {
-                <li class="close d-flex align-items-center" (click)="onExitFullScreenExtractedSummaryContents()">
-                    @if (isExtractionFullscreen) {
-                    <span>Close Article</span>
-                    }
-                    @if (isSummaryFullscreen) {
-                    <span>Close Summary</span>
-                    }
+                <li class="close d-flex align-items-center m-l-20" (click)="onExitFullScreenExtractedSummaryContents()">
                     <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path fill-rule="evenodd" clip-rule="evenodd"
                             d="M9.00097 10.0606L13.2437 14.3034C13.3852 14.44 13.5746 14.5156 13.7713 14.5139C13.9679 14.5122 14.156 14.4333 14.2951 14.2942C14.4341 14.1552 14.513 13.9671 14.5147 13.7704C14.5164 13.5738 14.4408 13.3843 14.3042 13.2429L10.0615 9.00011L14.3042 4.75736C14.4408 4.61591 14.5164 4.42646 14.5147 4.22981C14.513 4.03316 14.4341 3.84505 14.2951 3.706C14.156 3.56694 13.9679 3.48807 13.7713 3.48636C13.5746 3.48465 13.3852 3.56024 13.2437 3.69686L9.00097 7.93961L4.75822 3.69686C4.61613 3.56362 4.42778 3.49089 4.23301 3.49405C4.03825 3.49721 3.85236 3.57602 3.71467 3.71381C3.57699 3.85159 3.49831 4.03754 3.49528 4.2323C3.49226 4.42707 3.56512 4.61537 3.69847 4.75736L7.94047 9.00011L3.69772 13.2429C3.62608 13.312 3.56895 13.3948 3.52964 13.4863C3.49033 13.5778 3.46964 13.6762 3.46878 13.7758C3.46791 13.8754 3.48689 13.9742 3.5246 14.0663C3.56231 14.1585 3.618 14.2422 3.68842 14.3127C3.75884 14.3831 3.84258 14.4388 3.93475 14.4765C4.02692 14.5142 4.12568 14.5332 4.22527 14.5323C4.32485 14.5314 4.42327 14.5107 4.51477 14.4714C4.60627 14.4321 4.68903 14.375 4.75822 14.3034L9.00097 10.0606Z"
@@ -115,31 +134,6 @@
                 </li>
                 }
             </ul>
-            @if (approvalType === 'MANUAL' && !isApproved) {
-            <div class="approve-reject-btns d-flex">
-                <button type="button" class="d-flex align-items-center reject"
-                    (click)="onApproveRejectLearningPlanContent(false)">
-                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path
-                            d="M1.4 14L0 12.6L5.6 7L0 1.4L1.4 0L7 5.6L12.6 0L14 1.4L8.4 7L14 12.6L12.6 14L7 8.4L1.4 14Z"
-                            fill="#E45B5B" />
-                    </svg>
-                    Reject
-                </button>
-                <button type="button" class="d-flex align-items-center approve"
-                    (click)="onApproveRejectLearningPlanContent(true)">
-                    <svg width="18" height="10" viewBox="0 0 18 10" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path
-                            d="M12.3701 0.758962C12.021 0.405879 11.452 0.401425 11.0974 0.749038L4.44486 7.32395L1.55295 4.33011C1.20803 3.97062 0.637015 3.95882 0.277564 4.30374C-0.0819268 4.64866 -0.0937262 5.21968 0.251191 5.57913C0.252754 5.58073 0.254277 5.58233 0.25584 5.58393L3.7819 9.23807C3.95065 9.41022 4.18128 9.5077 4.42235 9.50867H4.43228C4.66877 9.50793 4.89554 9.41432 5.0637 9.24799L12.362 2.03173C12.7146 1.68205 12.7182 1.11314 12.3701 0.758962Z"
-                            fill="#083DF6" />
-                        <path
-                            d="M9.19407 9.23813C9.36239 9.40985 9.59228 9.50725 9.83272 9.50873H9.84265C10.0791 9.50799 10.3059 9.41438 10.4741 9.24805L17.7724 2.03179C18.1032 1.65929 18.0694 1.08917 17.697 0.758357C17.3593 0.45845 16.8519 0.454503 16.5096 0.749097L9.85976 7.32401L9.62252 7.07775C9.27764 6.71826 8.70662 6.70642 8.34713 7.05134C7.98764 7.39621 7.9758 7.96723 8.32072 8.32673C8.32228 8.32837 8.32385 8.32997 8.32541 8.33157L9.19407 9.23813Z"
-                            fill="#083DF6" />
-                    </svg>
-                    Approve
-                </button>
-            </div>
-            }
         </div>
     </div>
     @if (receivedContent.kind === 'ARTICLE' || receivedContent.kind === 'PDF') {

@@ -1,0 +1,94 @@
+@use "../../../../../assets/scss/helpers/mixins" as mixins;
+
+::ng-deep {
+  .quiz-dialog {
+    width: 60%;
+    max-width: initial;
+  }
+}
+.quiz-form-wrapper {
+  width: 100%;
+  padding: 15px;
+  .title {
+    margin-bottom: 30px;
+    h2 {
+      font-size: 1.8rem;
+      font-weight: 500;
+      margin: 0 0 5px 0;
+    }
+    p {
+      color: #4f5b64;
+      font-size: 1.2rem;
+      margin: 0;
+    }
+  }
+  .questions-options {
+    .mcq-holder {
+      margin-bottom: 30px;
+      p {
+        color: #242d34;
+        margin-bottom: 12px;
+        font-size: 1.4rem;
+        font-weight: 500;
+      }
+      .options {
+        margin: 10px 0 0 0;
+        padding: 0;
+        ul {
+          li {
+            border: 1px solid rgba(230, 230, 230, 1);
+            padding: 8px 10px;
+            display: flex;
+            align-items: center;
+            @include mixins.border-radius(8px);
+            background: #fff;
+            cursor: pointer;
+            margin-right: 8px;
+            margin-bottom: 10px;
+            transition: background-color 0.4s ease-in-out,
+              border-color 0.4s ease-in-out;
+            &.active {
+              background: rgba(242, 245, 254, 1);
+              border-color: rgba(8, 61, 246, 1);
+              transition: background-color 0.4s ease-in-out,
+                border-color 0.4s ease-in-out;
+              .check {
+                background: rgba(8, 61, 246, 1);
+                &:after {
+                  opacity: 1;
+                  transition: opacity 0.4s ease-in-out;
+                }
+              }
+            }
+            .check {
+              width: 20px;
+              height: 20px;
+              border: 1px solid rgba(230, 230, 230, 1);
+              @include mixins.border-radius(10px);
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              background-color: #fff;
+              margin-right: 8px;
+              transition: background-color 0.4s ease-in-out,
+                border-color 0.4s ease-in-out;
+              &:after {
+                content: "";
+                width: 10px;
+                height: 10px;
+                @include mixins.border-radius(5px);
+                background: #fff;
+                opacity: 0;
+                transition: opacity 0.4s ease-in-out;
+              }
+            }
+            .label {
+              font-size: 1.4rem;
+              color: rgba(36, 45, 52, 1);
+            }
+          }
+        }
+      }
+    }
+  }
+}
