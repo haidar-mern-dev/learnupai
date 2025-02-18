@@ -12,11 +12,11 @@ import { UtilityService } from '../../non-http/utility.service';
 import { LearningplanService } from '../../http/learningplan.service';
 import { UserInfo } from '../../models/userinfo';
 import { UsertokenService } from '../../http/usertoken.service';
-import { isPlatformBrowser, NgClass } from '@angular/common';
+import { DatePipe, isPlatformBrowser, NgClass } from '@angular/common';
 
 @Component({
   selector: 'app-learning-plan-content-list-card',
-  imports: [NgClass],
+  imports: [NgClass, DatePipe],
   templateUrl: './learning-plan-content-list-card.component.html',
   styleUrl: './learning-plan-content-list-card.component.scss',
 })
@@ -28,15 +28,9 @@ export class LearningPlanContentListCardComponent implements OnInit {
   private platformId = inject(PLATFORM_ID);
 
   @Input() index: number = 0;
-  @Input() title: string = '';
-  @Input() duration: string = '';
-  @Input() contentType: string = '';
-  @Input() dueDate: string = '';
-  @Input() refId: string = '';
   @Output() delete = new EventEmitter<void>();
   @Input() learningPlanDetails = null;
-  @Input() isApproved = false;
-  @Input() contentId = null;
+  @Input() content = null;
 
   public currentUser: UserInfo;
   isHovered = false;
@@ -63,7 +57,7 @@ export class LearningPlanContentListCardComponent implements OnInit {
       this.currentUser.payload.user.role === 'EMPLOYEE' &&
       !this.learningPlanDetails.isPersonalPlan
     ) {
-      this.router.navigate([`/content/${this.contentId}/${receivedTitle}`], {
+      this.router.navigate([`/content/${this.content.id}/${receivedTitle}`], {
         queryParams: {
           learningplanid: this.learningPlanDetails.id,
         },
@@ -72,7 +66,7 @@ export class LearningPlanContentListCardComponent implements OnInit {
       if (this.learningPlanDetails.approvalType === 'MANUAL') {
         this.router.navigate([`/content/${receivedRefId}/${receivedTitle}`], {
           queryParams: {
-            isApproved: this.isApproved,
+            isApproved: this.content.isApproved,
             approvalType: this.learningPlanDetails.approvalType,
             lpId: this.learningPlanDetails.id,
           },
@@ -87,7 +81,7 @@ export class LearningPlanContentListCardComponent implements OnInit {
     event.stopPropagation();
     let payload = {
       learningPlanId: this.learningPlanDetails.id,
-      contentId: this.contentId,
+      contentId: this.content.contentId,
       isApproved: false,
     };
     this.learningPlanSVC.onApproveRejectLearningPlanContent(payload).subscribe({
