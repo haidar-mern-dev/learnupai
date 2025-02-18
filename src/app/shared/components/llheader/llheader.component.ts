@@ -156,4 +156,12 @@ export class LlheaderComponent implements OnInit {
       this.router.navigate([`/use-case/${url}`]);
     });
   }
+  scrollToTop() {
+    if (isPlatformBrowser(this.platformId)) {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth',
+      });
+    }
+  }
 }
