@@ -272,7 +272,7 @@ location.path()==''||location.path().includes('know-all')||location.path().inclu
             
                             <span>Library</span>
                         </li> -->
-            <li style="color: rgba(138, 147, 153, 1); pointer-events: none;" [routerLink]="['/notepad']" [routerLinkActive]="'active'">
+            <li [ngClass]="{'active': location.path().includes('/notepad')}" [routerLink]="['/notepad']" [routerLinkActive]="'active'">
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path
                         d="M11.6667 13.1836H3.50006C2.6834 13.1836 1.9834 12.4836 1.9834 11.6669V2.33356C1.9834 1.51689 2.6834 0.816895 3.50006 0.816895H11.6667C11.8417 0.816895 12.0167 0.991895 12.0167 1.16689V12.8336C12.0167 13.0086 11.8417 13.1836 11.6667 13.1836ZM3.50006 1.51689C3.0334 1.51689 2.6834 1.86689 2.6834 2.33356V11.6669C2.6834 12.1336 3.0334 12.4836 3.50006 12.4836H11.3167V1.51689H3.50006Z"
