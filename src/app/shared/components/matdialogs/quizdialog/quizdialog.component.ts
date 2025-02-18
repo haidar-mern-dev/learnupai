@@ -2,19 +2,27 @@ import { Component, inject, Inject } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { LearningplanService } from '../../../http/learningplan.service';
 import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { CommonsnackbarComponent } from '../../toastr/commonsnackbar/commonsnackbar.component';
+import { NgClass } from '@angular/common';
 
 @Component({
   selector: 'app-quizdialog',
-  imports: [NgxSkeletonLoaderModule],
+  imports: [NgxSkeletonLoaderModule, NgClass],
   templateUrl: './quizdialog.component.html',
   styleUrl: './quizdialog.component.scss',
 })
 export class QuizdialogComponent {
   private learningPlanSVC = inject(LearningplanService);
+  private snackBar = inject(MatSnackBar);
 
   public receivedData = null;
   public isQuizLoading = true;
   public mcqContentPayload = null;
+  public mcqs = [];
+  public selectedAnswers: { [question: string]: string } = {};
+  public quizSubmitResponse = [];
+  public hasIncorrectAnswers: boolean = false;
 
   constructor(
     private dialogRef: MatDialogRef<QuizdialogComponent>,
@@ -31,17 +39,75 @@ export class QuizdialogComponent {
   }
 
   onGenerateQuiz() {
+    this.isQuizLoading = true;
+    this.selectedAnswers = {};
+    this.quizSubmitResponse = [];
+    this.hasIncorrectAnswers = false;
+    this.mcqContentPayload = null;
+    this.mcqs = [];
     let payload = {
       contentId: this.receivedData['contentId'],
     };
     this.learningPlanSVC.onGenerateQuiz(payload).subscribe({
       next: (res) => {
         this.mcqContentPayload = res['payload'];
+        this.mcqs = this.mcqContentPayload.questions.map((question) => ({
+          ...question,
+          options: question.options.map((option) => {
+            const [key, value] = option.split(': ');
+            return { key, value };
+          }),
+        }));
         this.isQuizLoading = false;
       },
       error: () => {
         this.isQuizLoading = false;
       },
     });
+  }
+
+  selectOption(question: string, key: string) {
+    this.selectedAnswers[question] = key; // Store the selected answer
+  }
+
+  submitAnswers() {
+    this.isQuizLoading = true;
+    const response = this.mcqs.map((mcq) => ({
+      question: mcq.question,
+      answer: this.selectedAnswers[mcq.question] || null, // Handle unanswered questions
+    }));
+    let payload = {
+      id: this.mcqContentPayload.id,
+      response,
+    };
+    this.learningPlanSVC.onSubmitQuiz(payload).subscribe({
+      next: (res) => {
+        this.handleBackendResponse(res);
+        this.isQuizLoading = false;
+      },
+      error: () => (this.isQuizLoading = false),
+    });
+  }
+
+  isAllAnswered(): boolean {
+    return Object.keys(this.selectedAnswers).length === this.mcqs.length;
+  }
+
+  handleBackendResponse(response: any) {
+    if (response.success && response.payload) {
+      this.quizSubmitResponse = response.payload.response;
+      this.hasIncorrectAnswers = this.quizSubmitResponse.some(
+        (ans) => !ans.isCorrect
+      );
+    }
+  }
+
+  isAnswerIncorrect(question: string, selectedKey: string): boolean {
+    const answerObj = this.quizSubmitResponse.find(
+      (res) => res.question === question
+    );
+    return answerObj
+      ? !answerObj.isCorrect && answerObj.answer === selectedKey
+      : false;
   }
 }
