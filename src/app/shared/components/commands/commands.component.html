@@ -22,8 +22,7 @@
 				</div>
 			</div>
 			<div class="search-box">
-				<input type="text" [(ngModel)]="inputValue" (ngModelChange)="filterCommands()"
-					(keydown.enter)="onKeyDown($event)">
+				<input type="text" [(ngModel)]="inputValue" (ngModelChange)="filterCommands()">
 			</div>
 		</div>
 		@if (!showNotesSubmenu) {
