@@ -149,6 +149,14 @@ header {
   background: #ffffff !important;
   border-radius: 12px !important;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  @include mixins.smdevice{
+    min-width: 90vw !important;
+  }
+  .menu-category, .menu-item{
+    @include mixins.smdevice{
+      font-size: 10px !important;
+    }
+  }
 }
 
 .menu-grid {
@@ -170,6 +178,9 @@ header {
   margin-bottom: 8px;
   text-transform: uppercase;
   padding: 0 12px;
+  @include mixins.smdevice{
+    font-size: 10px;
+  }
 }
 
 .menu-item {
@@ -192,6 +203,9 @@ header {
   position: absolute;
   left: 20%;
   top: 2%;
+  // @include mixins.smdevice{
+  //   left: 30%;
+  // }
 }
 
 ::ng-deep .header-profile-menus {
