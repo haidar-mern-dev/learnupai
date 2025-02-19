@@ -364,7 +364,7 @@ export class ExtractionComponent implements OnInit, OnDestroy {
             this.isSummaryAudioGenAPILoading = false;
           },
           error: () => {
-            this.isExtractedAudioGenAPILoading = false;
+            this.isSummaryAudioGenAPILoading = false;
           },
         });
       } else {
