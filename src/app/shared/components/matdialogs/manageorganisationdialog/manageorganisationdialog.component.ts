@@ -28,7 +28,7 @@ export class ManageorganisationdialogComponent {
       name: new FormControl(null, Validators.required),
       address: new FormControl('Some Dummy Address Can Goes Here'),
       firstName: new FormControl(null, Validators.required),
-      lastName: new FormControl('NA'),
+      lastName: new FormControl('NA NA NA', Validators.required),
       email: new FormControl(
         { value: null, disabled: this.recieveData !== null },
         Validators.required
@@ -64,8 +64,6 @@ export class ManageorganisationdialogComponent {
       delete payload['lastName'];
       delete payload['hrAdmins'];
       delete payload['employees'];
-    } else {
-      delete payload['isActive'];
     }
     this.organisationSVC.onManageOrganisation(payload).subscribe({
       next: (res) => {

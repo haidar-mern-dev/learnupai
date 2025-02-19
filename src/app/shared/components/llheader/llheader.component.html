@@ -6,7 +6,7 @@ location.path()==''||location.path().includes('know-all')||location.path().inclu
     [ngClass]="{'scrolled': isScrolled}">
     <div class=" d-flex align-items-center">
         <div class="logo">
-            <a [routerLink]="['']">
+            <a [routerLink]="['']" (click)="location.path()==''?scrollToTop():''">
                 <!-- <img src="assets/images/ll-logo.svg" class="img-fluid" alt=""> -->
                 <svg width="164" height="25" viewBox="0 0 164 25" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path
@@ -108,7 +108,7 @@ location.path()==''||location.path().includes('know-all')||location.path().inclu
     </div>
 </header>
 } @else{
-<header class="d-flex align-items-center justify-content-between flex-wrap">
+<header class="d-flex align-items-center justify-content-between flex-wrap" [ngClass]="{'scrolled': isScrolled}">
     <div class=" d-flex align-items-center">
         <div class="logo">
             <a>

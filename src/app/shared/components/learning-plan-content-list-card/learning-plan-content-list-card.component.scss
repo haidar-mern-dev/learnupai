@@ -1,3 +1,5 @@
+@use "../../../../assets/scss/helpers/mixins" as mixins;
+
 .list-item {
   display: flex;
   align-items: center;
@@ -5,7 +7,38 @@
   padding: 20px 20px;
   border-bottom: 1px solid #e6e6e6;
   position: relative;
-
+  &:hover {
+    cursor: pointer;
+    transition: all 0.3s ease-in;
+    .buttons {
+      opacity: 1;
+      transition: opacity 0.3s ease-in-out;
+    }
+    &.no-after {
+      .contents {
+        &:after {
+          display: none;
+        }
+      }
+    }
+    .contents {
+      position: relative;
+      &:after {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 5px;
+        height: 100%;
+        width: 70%;
+        background: linear-gradient(
+          90deg,
+          rgba(247, 248, 250, 0) 0%,
+          #f7f8fa 68.91%
+        );
+        pointer-events: none;
+      }
+    }
+  }
   .list-item-header {
     display: flex;
     flex-direction: row;
@@ -52,14 +85,7 @@
       background: #ffffff;
       border-radius: 60px;
     }
-
-    .buttons {
-      display: none;
-      position: absolute;
-      right: 0;
-    }
   }
-
   .delete-button,
   .share-button {
     background: none;
@@ -69,42 +95,41 @@
   .delete-button {
     margin-top: 7px;
   }
-
-  &.hover {
-    background-color: rgba(0, 0, 0, 0.05);
-    cursor: pointer;
-    transition: all 0.3s ease-in;
-    &.no-after {
-      .contents {
-        &:after {
-          display: none;
+  .buttons {
+    width: 20%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(
+      90deg,
+      rgba(247, 248, 250, 0) 0%,
+      #f7f8fa 68.91%
+    );
+    @include mixins.positioning(absolute, $right: 0, $top: 0);
+    display: flex;
+    justify-content: flex-end;
+    padding: 0 20px 0 0;
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+    button {
+      width: 40px;
+      height: 40px;
+      background: rgba(255, 255, 255, 1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      @include mixins.border-radius(8px);
+      border: 0;
+      margin-right: 15px;
+      box-shadow: 0px 4px 8px 0px rgba(0, 0, 0, 0.05);
+      &:last-child {
+        margin: 0;
+      }
+      &:hover {
+        svg path {
+          fill: #083df6;
         }
       }
-    }
-    .contents {
-      position: relative;
-
-      &:after {
-        content: "";
-        position: absolute;
-        top: 0;
-        right: 5px;
-        height: 100%;
-        width: 70%;
-        background: linear-gradient(
-          90deg,
-          rgba(247, 248, 250, 0) 0%,
-          #f7f8fa 68.91%
-        );
-
-        pointer-events: none;
-      }
-    }
-
-    .meta .buttons {
-      display: flex;
-      margin-right: 20px;
-      align-items: center;
     }
   }
 }

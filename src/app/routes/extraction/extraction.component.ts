@@ -58,11 +58,9 @@ export class ExtractionComponent implements OnInit, OnDestroy {
   private learningPlanSVC = inject(LearningplanService);
   private location = inject(Location);
   public dialog = inject(MatDialog);
+  public isQuizRequired = false;
 
-  constructor(
-    private router: Router,
-    private snackBar: MatSnackBar
-  ) {}
+  constructor(private router: Router, private snackBar: MatSnackBar) {}
 
   public referenceId = null;
   public receivedContent = null;
@@ -235,9 +233,11 @@ export class ExtractionComponent implements OnInit, OnDestroy {
     if (this.currentVolume < 1) {
       this.currentVolume = Math.min(1, this.currentVolume + 0.1);
       if (this.summaryContentAudioElement) {
-        this.summaryContentAudioElement.nativeElement.volume = this.currentVolume;
+        this.summaryContentAudioElement.nativeElement.volume =
+          this.currentVolume;
       } else if (this.extractedContentAudioElement) {
-        this.extractedContentAudioElement.nativeElement.volume = this.currentVolume;
+        this.extractedContentAudioElement.nativeElement.volume =
+          this.currentVolume;
       }
     }
   }
@@ -246,9 +246,11 @@ export class ExtractionComponent implements OnInit, OnDestroy {
     if (this.currentVolume > 0) {
       this.currentVolume = Math.max(0, this.currentVolume - 0.1);
       if (this.summaryContentAudioElement) {
-        this.summaryContentAudioElement.nativeElement.volume = this.currentVolume;
+        this.summaryContentAudioElement.nativeElement.volume =
+          this.currentVolume;
       } else if (this.extractedContentAudioElement) {
-        this.extractedContentAudioElement.nativeElement.volume = this.currentVolume;
+        this.extractedContentAudioElement.nativeElement.volume =
+          this.currentVolume;
       }
     }
   }
@@ -258,9 +260,11 @@ export class ExtractionComponent implements OnInit, OnDestroy {
     if (currentIndex < this.allowedSpeeds.length - 1) {
       this.currentSpeed = this.allowedSpeeds[currentIndex + 1];
       if (this.summaryContentAudioElement) {
-        this.summaryContentAudioElement.nativeElement.playbackRate = this.currentSpeed;
+        this.summaryContentAudioElement.nativeElement.playbackRate =
+          this.currentSpeed;
       } else if (this.extractedContentAudioElement) {
-        this.extractedContentAudioElement.nativeElement.playbackRate = this.currentSpeed;
+        this.extractedContentAudioElement.nativeElement.playbackRate =
+          this.currentSpeed;
       }
     }
   }
@@ -270,9 +274,11 @@ export class ExtractionComponent implements OnInit, OnDestroy {
     if (currentIndex > 0) {
       this.currentSpeed = this.allowedSpeeds[currentIndex - 1];
       if (this.summaryContentAudioElement) {
-        this.summaryContentAudioElement.nativeElement.playbackRate = this.currentSpeed;
+        this.summaryContentAudioElement.nativeElement.playbackRate =
+          this.currentSpeed;
       } else if (this.extractedContentAudioElement) {
-        this.extractedContentAudioElement.nativeElement.playbackRate = this.currentSpeed;
+        this.extractedContentAudioElement.nativeElement.playbackRate =
+          this.currentSpeed;
       }
     }
   }
@@ -284,7 +290,9 @@ export class ExtractionComponent implements OnInit, OnDestroy {
     //     'activeListingDirectory'
     //   );
     // }
-    let text = `${window.location.href}?triggerFrom=${'this.activeListingDirectory'}`;
+    let text = `${
+      window.location.href
+    }?triggerFrom=${'this.activeListingDirectory'}`;
     if (navigator.clipboard) {
       navigator.clipboard
         .writeText(text)
@@ -442,6 +450,7 @@ export class ExtractionComponent implements OnInit, OnDestroy {
           let { payload } = res;
           if (this.learningPlanIdForContentProgress !== null) {
             this.receivedContent = payload['content'];
+            this.isQuizRequired = payload['isQuizRequired'];
           } else {
             this.receivedContent = payload;
           }
@@ -550,7 +559,22 @@ export class ExtractionComponent implements OnInit, OnDestroy {
       contentId: this.receivedContent['id'],
     };
     const dialogRef = this.dialog.open(QuizdialogComponent, dialogConfig);
-    dialogRef.afterClosed().subscribe((status) => {});
+    dialogRef.afterClosed().subscribe((status) => {
+      if (status) {
+        this.snackBar.openFromComponent(CommonsnackbarComponent, {
+          duration: 3000,
+          horizontalPosition: 'center',
+          verticalPosition: 'top',
+          data: {
+            message:
+              'You have passed the quiz, please proceed to the next content',
+            type: 'success',
+          },
+          panelClass: 'll-snackbar',
+        });
+        this.onGetExtractedContent(this.referenceId);
+      }
+    });
   }
 
   ngOnDestroy(): void {
