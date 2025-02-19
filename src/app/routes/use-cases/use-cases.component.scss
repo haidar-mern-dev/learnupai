@@ -37,6 +37,9 @@
         font-size: 14px;
         font-weight: 600;
         margin-bottom: 30px;
+        @include mixins.smdevice {
+          margin-top: 10px;
+        }
       }
 
     h1 {
@@ -218,7 +221,7 @@
   padding: 80px 5.7vw 80px 7.7vw;
   background: #ffffff;
   @include mixins.smdevice {
-    flex-direction: column-reverse;
+    flex-direction: column;
     align-items: stretch;
   }
   .text-content {
@@ -273,6 +276,9 @@
   .image-placeholder {
     width: 40%;
     text-align: center;
+    @include mixins.smdevice{
+      width: 100%;
+    };
   }
 }
 .learning-plans {
@@ -282,7 +288,7 @@
     background: #FFF;
   
     @include mixins.smdevice {
-      flex-direction: column;
+      flex-direction: column-reverse;
     }
     .text-content {
       width: 43%;
