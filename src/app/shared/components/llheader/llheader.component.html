@@ -164,6 +164,56 @@ location.path()==''||location.path().includes('know-all')||location.path().inclu
                 </div>
             </mat-menu>
         </div>
+        <div mat-menu-item class="menu-item" [matMenuTriggerFor]="mobileUseCaseMenu" >
+            Use cases
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M15 8.3335L10.5893 12.7442C10.2638 13.0697 9.73618 13.0697 9.41074 12.7442L5 8.3335"
+                    stroke="#272D37" stroke-width="1.67" stroke-linecap="round" />
+            </svg>
+            <mat-menu #mobileUseCaseMenu="matMenu" class="useCaseMenu">
+                <div class="menu-grid">
+                    <!-- Column 1 -->
+                    <div class="menu-column">
+                        @for (item of paddedColumn1; track item) {
+                        @if (item.header) {
+                        <div class="menu-category  m-b-10">{{ item.header }}</div>
+                        } @else {
+                        <div mat-menu-item class="menu-item" (click)="navigateTo(item[1])">
+                            {{ item[0] }}
+                        </div>
+                        }
+                        }
+                    </div>
+    
+                    <!-- Column 2 -->
+                    <div class="menu-column">
+                        @for (item of paddedColumn2; track item) {
+                        @if (item.header) {
+                        <div class="menu-category m-b-10" [ngClass]="{'m-t-15' : item.header=='INDUSTRY-SPECIFIC'}">{{
+                            item.header }}</div>
+                        } @else {
+                        <div mat-menu-item class="menu-item" (click)="navigateTo(item[1])">
+                            {{ item[0] }}
+                        </div>
+                        }
+                        }
+                    </div>
+                    <div class="menu-column">
+                        @for (item of paddedColumn3; track item) {
+                        @if (item.header) {
+                        <div class="menu-category  m-b-10"
+                            [ngClass]="{'m-t-15' : item.header=='CUSTOMER & RETAIL'||item.header=='SPECIALIZED FIELDS'}">
+                            {{ item.header }}</div>
+                        } @else {
+                        <div mat-menu-item class="menu-item" (click)="navigateTo(item[1])">
+                            {{ item[0] }}
+                        </div>
+                        }
+                        }
+                    </div>
+                </div>
+            </mat-menu>
+        </div>
         <div mat-menu-item class="menu-item" (click)="onScrollToFeature('more-features')">Features </div>
         <div mat-menu-item class="menu-item" (click)="onScrollToFeature('pricing-plan')">Pricing </div>
         <a mat-menu-item class="menu-item" [routerLink]="['/signin']">
