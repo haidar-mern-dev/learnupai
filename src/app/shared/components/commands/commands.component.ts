@@ -424,9 +424,14 @@ export class CommandsComponent implements OnInit, OnDestroy {
   }
 
   filteredCommandsonRoute() {
-    return this.commands.filter(command => command.pages.includes('Everywhere') || command.pages.includes(this.currentPage)
-    );
-  }
+  return this.commands.filter(command => {
+    if (command.type === 'seea' && this.currentUser?.payload?.user?.role === 'EMPLOYEE') {
+      return false;
+    }
+    return command.pages.includes('Everywhere') || command.pages.includes(this.currentPage);
+  });
+}
+
 
   getPageFromUrl(url: string) {
     const path = url.split('?')[0].split('/')[1]; // Ignore query params

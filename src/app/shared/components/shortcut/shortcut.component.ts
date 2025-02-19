@@ -40,7 +40,7 @@ export class ShortcutComponent {
     { name: 'Settings', key: '', icon: 'settings' },
     { name: 'Shortcuts', key: '', icon: 'app_shortcut' },
     { name: 'Theme Change', key: '', icon: 'dark_mode' },
-    { name: 'LearnLater AI Chat', key: 'A', icon: 'psychology' },
+    { name: 'LearnUp AI Chat', key: 'A', icon: 'psychology' },
     { name: 'Pause Audio', key: 'SPACE', icon: 'pause_circle' },
     { name: 'Content Fullscreen', key: 'Q', icon: 'fullscreen' },
     { name: 'Summary Fullscreen', key: 'W', icon: 'fullscreen' },
