@@ -502,6 +502,10 @@
     }
     @if(canShowExtractedContentAudioPlayer) {
     <div class="audio-player-wrapper">
+        @if(isExtractedAudioGenAPILoading) {
+        <ngx-skeleton-loader count="1"
+            [theme]="{ height: '100px', 'background-color': '#c4dbfe', }"></ngx-skeleton-loader>
+        } @else {
         <button class="close" type="button" (click)="onCloseExtractedContentAudioPlayer()">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
                 <g clip-path="url(#clip0_553_938)">
@@ -520,10 +524,15 @@
             #extractedContentAudioElement (play)="onExtractedContentPlaying()" (pause)="onExtractedContentPaused()">
             <source [src]="extractedContentAudioUrl" type="audio/wav" />
         </audio>
+        }
     </div>
     }
     @if(canShowSummaryContentAudioPlayer) {
     <div class="audio-player-wrapper">
+        @if(isSummaryAudioGenAPILoading) {
+        <ngx-skeleton-loader count="1"
+            [theme]="{ height: '100px', 'background-color': '#c4dbfe', }"></ngx-skeleton-loader>
+        } @else {
         <button class="close" type="button" (click)="onCloseSummaryContentAudioPlayer()">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
                 <g clip-path="url(#clip0_553_938)">
@@ -542,6 +551,7 @@
             (play)="onSummaryContentPlaying()" (pause)="onSummaryContentPaused()">
             <source [src]="summaryContentAudioUrl" type="audio/mpeg" />
         </audio>
+        }
     </div>
     }
 </section>
