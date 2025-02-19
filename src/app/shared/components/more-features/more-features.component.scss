@@ -6,7 +6,9 @@
   align-items: center;
   padding: 80px 7.7vw;
   background: #ffffff;
-
+  @include mixins.smdevice {
+    padding: 30px 15px;
+  }
   h2 {
     font-family: Inter;
     font-size: 26px;
@@ -46,8 +48,8 @@
         text-decoration-skip-ink: none;
         color: #4f5b64;
       }
-      .svg-container{
-        background: #F5FAFF;
+      .svg-container {
+        background: #f5faff;
         padding: 8px;
         border-radius: 50%;
       }

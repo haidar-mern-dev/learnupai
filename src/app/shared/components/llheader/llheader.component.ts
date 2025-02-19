@@ -33,65 +33,80 @@ export class LlheaderComponent implements OnInit {
   public isScrolled = false;
   column1 = [
     // Header 1
-    { header: "TECH & SOFTWARE", entries: [
-      ["Tech Upskilling for Engineers", "techupskilling"],
-      ["AI & Machine Learning", "aimltraining"],
-      ["Cybersecurity", "cybersecuritytraining"],
-      ["Cloud Computing", "cloudtraining"],
-      ["DevOps & DevSecOps", "devopstraining"],
-      ["Front-End Frameworks", "frontendupskilling"],
-      ["Blockchain & Cryptocurrency", "blockchaintraining"],
-      ["IoT", "iottraining"],
-      ["Data Science & Analytics", "datasciencetraining"],
-      ["Engineering & R&D for Tech", "rndtraining"],
-      ["DevOps for Emerging Technologies", "emergingdevops"]
-    ]},
+    {
+      header: 'TECH & SOFTWARE',
+      entries: [
+        ['Tech Upskilling for Engineers', 'techupskilling'],
+        ['AI & Machine Learning', 'aimltraining'],
+        ['Cybersecurity', 'cybersecuritytraining'],
+        ['Cloud Computing', 'cloudtraining'],
+        ['DevOps & DevSecOps', 'devopstraining'],
+        ['Front-End Frameworks', 'frontendupskilling'],
+        ['Blockchain & Cryptocurrency', 'blockchaintraining'],
+        ['IoT', 'iottraining'],
+        ['Data Science & Analytics', 'datasciencetraining'],
+        ['Engineering & R&D for Tech', 'rndtraining'],
+        ['DevOps for Emerging Technologies', 'emergingdevops'],
+      ],
+    },
   ];
 
   column2 = [
     // Header 2
-    { header: "BUSINESS & SALES", entries: [
-      ["Sales for Tech Companies", "techsalestraining"],
-      ["Marketing & Growth", "marketingtraining"],
-      ["Product Sales for Tech", "techproductsales"],
-      ["Cyber Sales", "cybersalestraining"]
-    ]},
+    {
+      header: 'BUSINESS & SALES',
+      entries: [
+        ['Sales for Tech Companies', 'techsalestraining'],
+        ['Marketing & Growth', 'marketingtraining'],
+        ['Product Sales for Tech', 'techproductsales'],
+        ['Cyber Sales', 'cybersalestraining'],
+      ],
+    },
     // Header 3
-    { header: "INDUSTRY-SPECIFIC", entries: [
-      ["Call Center & BPO", "callcentertraining"],
-      ["Hospitality & Food Service", "hospitalitytraining"],
-      ["Government & Public Sector", "governmenttraining"],
-      ["Education & Online Learning", "educationtraining"],
-      ["Construction & Trades", "constructiontraining"],
-      ["Sustainability & Green Tech", "sustainabilitytraining"]
-    ]},
-    
+    {
+      header: 'INDUSTRY-SPECIFIC',
+      entries: [
+        ['Call Center & BPO', 'callcentertraining'],
+        ['Hospitality & Food Service', 'hospitalitytraining'],
+        ['Government & Public Sector', 'governmenttraining'],
+        ['Education & Online Learning', 'educationtraining'],
+        ['Construction & Trades', 'constructiontraining'],
+        ['Sustainability & Green Tech', 'sustainabilitytraining'],
+      ],
+    },
   ];
-  column3=[
+  column3 = [
     // Header 4
-    { header: "LEADERSHIP & COMPLIANCE", entries: [
-      ["Project & Product Management", "pmtraining"],
-      ["HR & Compliance", "hrtraining"],
-      ["Legal & Regulatory", "legaltraining"],
-      ["Finance & Banking", "financeupskilling"],
-    ]},
+    {
+      header: 'LEADERSHIP & COMPLIANCE',
+      entries: [
+        ['Project & Product Management', 'pmtraining'],
+        ['HR & Compliance', 'hrtraining'],
+        ['Legal & Regulatory', 'legaltraining'],
+        ['Finance & Banking', 'financeupskilling'],
+      ],
+    },
     // Header 5
-    { header: "CUSTOMER & RETAIL", entries: [
-      ["Customer Success", "customersuccess"],
-      ["Retail & E-commerce", "retailtraining"]
-    ]},
+    {
+      header: 'CUSTOMER & RETAIL',
+      entries: [
+        ['Customer Success', 'customersuccess'],
+        ['Retail & E-commerce', 'retailtraining'],
+      ],
+    },
     // Header 6
-    { header: "SPECIALIZED FIELDS", entries: [
-      ["Gaming & Esports", "gamingtraining"]
-    ]}
-  ]
+    {
+      header: 'SPECIALIZED FIELDS',
+      entries: [['Gaming & Esports', 'gamingtraining']],
+    },
+  ];
   padColumn(column: any[]): any[] {
     const paddedColumn = [];
     let totalEntries = 0;
 
     for (const section of column) {
       paddedColumn.push(section);
-      totalEntries += 1; 
+      totalEntries += 1;
       for (const entry of section.entries) {
         paddedColumn.push(entry);
         totalEntries += 1;
@@ -99,7 +114,7 @@ export class LlheaderComponent implements OnInit {
     }
 
     while (totalEntries < 12) {
-      paddedColumn.push(["", ""]);
+      paddedColumn.push(['', '']);
       totalEntries += 1;
     }
 
@@ -108,7 +123,6 @@ export class LlheaderComponent implements OnInit {
   paddedColumn1 = this.padColumn(this.column1);
   paddedColumn2 = this.padColumn(this.column2);
   paddedColumn3 = this.padColumn(this.column3);
-
 
   @HostListener('window:scroll', [])
   onScroll(): void {
@@ -126,8 +140,8 @@ export class LlheaderComponent implements OnInit {
     this.userRole = 'EMP';
   }
   onScrollToFeature(sectionId) {
-    if(this.location.path()=='/know-all') {
-      this.router.navigate(['/'])
+    if (this.location.path() == '/know-all') {
+      this.router.navigate(['/']);
     }
     setTimeout(() => {
       document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
@@ -145,9 +159,9 @@ export class LlheaderComponent implements OnInit {
   }
   redirectTo(path) {
     this.router.navigate([path]);
-    if(path=='/'){
+    if (path == '/') {
       setTimeout(() => {
-         this.onScrollToFeature('aiUpskilling')
+        this.onScrollToFeature('aiUpskilling');
       }, 100);
     }
   }

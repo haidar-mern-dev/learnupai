@@ -108,7 +108,7 @@ location.path()==''||location.path().includes('know-all')||location.path().inclu
     </div>
 </header>
 } @else{
-<header class="d-flex align-items-center justify-content-between flex-wrap">
+<header class="d-flex align-items-center justify-content-between flex-wrap" [ngClass]="{'scrolled': isScrolled}">
     <div class=" d-flex align-items-center">
         <div class="logo">
             <a>
