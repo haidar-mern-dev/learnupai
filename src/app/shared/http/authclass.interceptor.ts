@@ -26,6 +26,7 @@ import { AccountService } from './account.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { CommonsnackbarComponent } from '../components/toastr/commonsnackbar/commonsnackbar.component';
 import { Router } from '@angular/router';
+import * as Sentry from '@sentry/angular';
 
 @Injectable()
 export class AuthorisationInterceptor implements HttpInterceptor {
@@ -101,6 +102,7 @@ export class AuthorisationInterceptor implements HttpInterceptor {
           },
           (error: HttpErrorResponse) => {
             // this.ngxService.stop();
+            Sentry.captureException(error);
             throw error;
           }
         ),
@@ -129,6 +131,7 @@ export class AuthorisationInterceptor implements HttpInterceptor {
               panelClass: 'll-snackbar',
             });
           }
+          Sentry.captureException(error);
           return throwError(() => error);
         })
       );
@@ -142,6 +145,7 @@ export class AuthorisationInterceptor implements HttpInterceptor {
           },
           (error: HttpErrorResponse) => {
             // this.ngxService.stop();
+            Sentry.captureException(error);
             throw error;
           }
         ),
@@ -158,6 +162,7 @@ export class AuthorisationInterceptor implements HttpInterceptor {
               panelClass: 'll-snackbar',
             });
             this.router.navigate(['/signin']);
+            Sentry.captureException(error);
             return throwError(() => error);
           }
           this.snackBar.openFromComponent(CommonsnackbarComponent, {
@@ -172,6 +177,7 @@ export class AuthorisationInterceptor implements HttpInterceptor {
             },
             panelClass: 'll-snackbar',
           });
+          Sentry.captureException(error);
           return throwError(() => error);
         })
       );
