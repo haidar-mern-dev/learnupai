@@ -62,6 +62,7 @@
 
     p {
       margin-top: 10px;
+      margin-bottom: 20px;
       font-family: Inter;
       color: #242d34;
       font-size: 20px;
@@ -115,6 +116,68 @@
       // border-radius: 10px;
       // box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
     }
+  }
+}
+.trusted-logos {
+  margin-top: -60px;
+  text-align: center;
+  overflow: hidden;
+  background: rgba(248, 249, 251, 0.8); // Semi-transparent background
+  backdrop-filter: blur(1px); // Add blur effect
+  max-width: 100%;
+  padding-bottom: 5vw;
+  position: relative; // Ensure the backdrop-filter works properly
+
+  @include mixins.smdevice {
+    margin-top: 10px;
+    padding-bottom: 15px;
+  }
+
+  p {
+    position: relative;
+    right: 4%;
+    font-family: Inter;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: -0.1px;
+    text-align: center;
+    color: #8A9399;
+    margin-bottom: 30px;
+  }
+
+  .logos {
+    width: 100%;
+    display: flex;
+    overflow: hidden;
+    position: relative;
+
+    .logo-slider {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      min-width: 200%; // Double the width to accommodate duplicated logos
+      animation: scroll-logos 20s linear infinite;
+
+      img {
+        height: 30px;
+        filter: grayscale(1);
+        transition: filter 0.3s ease-in-out;
+
+        &:hover {
+          filter: grayscale(0);
+        }
+      }
+    }
+  }
+}
+
+@keyframes scroll-logos {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%); // Move the slider by 50% of its width
   }
 }
 .know-all-section {
