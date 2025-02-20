@@ -177,6 +177,12 @@
   .image-placeholder {
     max-width: 40%;
     text-align: center;
+    @include mixins.smdevice{
+      max-width: 100%;
+      img{
+        max-width: 100%;
+      }
+    }
   }
 }
 .desgined-design-makers {
@@ -238,6 +244,12 @@
   .image-placeholder {
     max-width: 40%;
     text-align: center;
+    @include mixins.smdevice{
+      max-width: 100%;
+      img{
+        max-width: 100%;
+      }
+    }
   }
 }
 

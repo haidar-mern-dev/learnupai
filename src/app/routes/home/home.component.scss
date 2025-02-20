@@ -228,7 +228,7 @@
   padding: 80px 5.7vw 80px 7.7vw;
   background: #fff;
   @include mixins.smdevice {
-    flex-direction: column-reverse;
+    flex-direction: column;
     align-items: stretch;
     padding: 30px 15px;
   }
@@ -293,7 +293,7 @@
   background: #fff;
 
   @include mixins.smdevice {
-    flex-direction: column;
+    flex-direction: column-reverse;
     padding: 30px 15px;
   }
   .text-content {
