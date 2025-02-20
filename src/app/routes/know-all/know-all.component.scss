@@ -75,37 +75,6 @@
     }
   }
 
-  .trusted-logos {
-    margin-top: 60px;
-
-    p {
-      //styleName: Text S/Medium;
-      font-family: Inter;
-      font-size: 12px;
-      font-weight: 500;
-      line-height: 20px;
-      letter-spacing: -0.10000000149011612px;
-      text-align: left;
-      text-underline-position: from-font;
-      text-decoration-skip-ink: none;
-    }
-
-    .logos {
-      display: flex;
-      gap: 15px;
-
-      img {
-        height: 30px;
-        filter: grayscale(1);
-        transition: filter 0.3s ease;
-
-        &:hover {
-          filter: grayscale(0);
-        }
-      }
-    }
-  }
-
   .visual-content {
     text-align: end;
     padding-top: 5vh;
@@ -122,11 +91,11 @@
   margin-top: -60px;
   text-align: center;
   overflow: hidden;
-  background: rgba(248, 249, 251, 0.8); // Semi-transparent background
-  backdrop-filter: blur(1px); // Add blur effect
+  background: rgba(248, 249, 251, 0.8);
+  backdrop-filter: blur(1px);
   max-width: 100%;
   padding-bottom: 5vw;
-  position: relative; // Ensure the backdrop-filter works properly
+  position: relative;
 
   @include mixins.smdevice {
     margin-top: 10px;
@@ -156,7 +125,7 @@
       display: flex;
       align-items: center;
       gap: 30px;
-      min-width: 200%; // Double the width to accommodate duplicated logos
+      min-width: 200%;
       animation: scroll-logos 20s linear infinite;
 
       img {
@@ -177,7 +146,7 @@
     transform: translateX(0%);
   }
   100% {
-    transform: translateX(-50%); // Move the slider by 50% of its width
+    transform: translateX(-50%);
   }
 }
 .know-all-section {

@@ -92,11 +92,11 @@
   margin-top: -60px;
   text-align: center;
   overflow: hidden;
-  background: rgba(248, 249, 251, 0.8); // Semi-transparent background
-  backdrop-filter: blur(1px); // Add blur effect
+  background: rgba(248, 249, 251, 0.8);
+  backdrop-filter: blur(1px);
   max-width: 100%;
   padding-bottom: 5vw;
-  position: relative; // Ensure the backdrop-filter works properly
+  position: relative;
 
   @include mixins.smdevice {
     margin-top: 10px;
@@ -126,7 +126,7 @@
       display: flex;
       align-items: center;
       gap: 30px;
-      min-width: 200%; // Double the width to accommodate duplicated logos
+      min-width: 200%;
       animation: scroll-logos 20s linear infinite;
 
       img {
