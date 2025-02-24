@@ -7,7 +7,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0vw 0px 7vw 7.7vw;
+  padding: 0vw 0px 0VW 7.7vw;
   background-color: #f9fafc;
   border-top: 1px solid rgba($color: #eaebf0, $alpha: 1);
   .container {
@@ -76,37 +76,6 @@
     }
   }
 
-  .trusted-logos {
-    margin-top: 60px;
-
-    p {
-      //styleName: Text S/Medium;
-      font-family: Inter;
-      font-size: 12px;
-      font-weight: 500;
-      line-height: 20px;
-      letter-spacing: -0.10000000149011612px;
-      text-align: left;
-      text-underline-position: from-font;
-      text-decoration-skip-ink: none;
-    }
-
-    .logos {
-      display: flex;
-      gap: 15px;
-
-      img {
-        height: 30px;
-        filter: grayscale(1);
-        transition: filter 0.3s ease;
-
-        &:hover {
-          filter: grayscale(0);
-        }
-      }
-    }
-  }
-
   .visual-content {
     text-align: start;
     overflow: hidden;
@@ -114,9 +83,69 @@
       max-width: 100%;
       height: auto;
       overflow: hidden;
-      // border-radius: 10px;
-      // box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
     }
+  }
+}
+.trusted-logos {
+  margin-top: -60px;
+  text-align: center;
+  overflow: hidden;
+  background: rgba(248, 249, 251, 0.8);
+  backdrop-filter: blur(1px);
+  max-width: 100%;
+  padding-bottom: 5vw;
+  position: relative;
+
+  @include mixins.smdevice {
+    margin-top: 10px;
+    padding-bottom: 15px;
+  }
+
+  p {
+    position: relative;
+    right: 4%;
+    font-family: Inter;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: -0.1px;
+    text-align: center;
+    color: #8A9399;
+    margin-bottom: 30px;
+  }
+
+  .logos {
+    width: 100%;
+    display: flex;
+    overflow: hidden;
+    position: relative;
+
+    .logo-slider {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      min-width: 200%;
+      animation: scroll-logos 20s linear infinite;
+
+      img {
+        height: 30px;
+        filter: grayscale(1);
+        transition: filter 0.3s ease-in-out;
+
+        &:hover {
+          filter: grayscale(0);
+        }
+      }
+    }
+  }
+}
+
+@keyframes scroll-logos {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
   }
 }
 .upskilling-section {
