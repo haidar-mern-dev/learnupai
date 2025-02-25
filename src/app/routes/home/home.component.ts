@@ -36,6 +36,6 @@ export class HomeComponent implements OnInit {
   }
 
   redirectToDemo(): void {
-    window.open('https://meetings.hubspot.com/edward-daniel', '_blank');
+    window.open('https://calendly.com/learnupai/intro', '_blank');
   }
 }
