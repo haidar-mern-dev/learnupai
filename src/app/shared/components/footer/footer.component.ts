@@ -18,7 +18,7 @@ export class FooterComponent implements OnInit {
     this.isKnowAll = this.location.path().toLowerCase().includes('know-all');
   }
   redirectToDemo(): void {
-    window.open('https://meetings.hubspot.com/edward-daniel', '_blank');
+    window.open('https://calendly.com/learnupai/intro', '_blank');
   }
   onScrollToFeature(sectionId) {
     if(this.location.path()=='/know-all') {
