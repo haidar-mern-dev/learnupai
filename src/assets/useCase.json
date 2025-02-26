@@ -2,14 +2,26 @@
     {
       "id": "techsalestraining",
       "preHeader":"Sales Training",
-      "header": "Ramp Your Tech Sales Team 10x Faster",
-      "subHeader": "Empower your sales reps with AI-curated, data-driven learning paths designed to master complex tech products.",
-      "smarterUpskillingSubHeader": "Supercharge your sales training with our AI Course Creation that rapidly generates customized modules covering advanced product insights, buyer psychology, and negotiation tactics. With Content Customization tailored to your market and an Analytics & Insights Dashboard that monitors real-time progress, every rep gets the tools to close deals confidently.",
+      "header": "Ramp Your Sales Team 5x Faster",
+      "subHeader": "Transform prompts or upload content to generate customized learning paths—in minutes. Make your reps experts on your products.",
+      "smarterUpskillingSubHeader": "Supercharge your sales training with our AI Course Creation that rapidly generates customized modules covering advanced product insights, buyer persona, industry and market. With Content Customization tailored to your market and an Analytics & Insights Dashboard that monitors real-time progress.",
       "improvesAccountability": "Track each rep’s performance with real-time dashboards and targeted, AI-generated sales quizzes.",
       "fasterUpskilling": "Automate and continuously update training modules to ensure your team always has the latest strategies at their fingertips.",
       "empoweredEmployees": "Foster a culture of high performance and confidence with personalized learning that adapts to each rep’s needs.",
       "heroImage": "../../assets/images/UsecaseHeroImages/Images/Sales-Training-for-Tech-Companies.png"
     },
+    {
+      "id": "salestraining",
+      "preHeader":"Sales Training",
+      "header": "Ramp Your Sales Team 5x Faster",
+      "subHeader": "Transform prompts or upload content to generate customized learning paths—in minutes. Make your reps experts on your products.",
+      "smarterUpskillingSubHeader": "Supercharge your sales training with our AI Course Creation that rapidly generates customized modules covering advanced product insights, buyer persona, industry and market. With Content Customization tailored to your market and an Analytics & Insights Dashboard that monitors real-time progress.",
+      "improvesAccountability": "Track each rep’s performance with real-time dashboards and targeted, AI-generated sales quizzes.",
+      "fasterUpskilling": "Automate and continuously update training modules to ensure your team always has the latest strategies at their fingertips.",
+      "empoweredEmployees": "Foster a culture of high performance and confidence with personalized learning that adapts to each rep’s needs.",
+      "heroImage": "../../assets/images/UsecaseHeroImages/Images/Sales-Training-for-Tech-Companies.png"
+    },
+    
     {
       "id": "techupskilling",
       "preHeader":"Tech Upskilling",
