@@ -8,7 +8,10 @@ Sentry.init({
   dsn: 'https://4d8e9e1db304f1a0750ca4f7f3333096@o4508827757969408.ingest.us.sentry.io/4508852216922112',
   integrations: [
     Sentry.browserTracingIntegration(),
-    Sentry.replayIntegration(),
+    Sentry.replayIntegration({
+      maskAllText: false,
+      blockAllMedia: false,
+    }),
   ],
   // Tracing
   tracesSampleRate: 1.0, //  Capture 100% of the transactions
