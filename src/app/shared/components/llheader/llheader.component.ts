@@ -56,7 +56,7 @@ export class LlheaderComponent implements OnInit {
     {
       header: 'BUSINESS & SALES',
       entries: [
-        ['Sales for Tech Companies', 'techsalestraining'],
+        ['Sales Training', 'salestraining'],
         ['Marketing & Growth', 'marketingtraining'],
         ['Product Sales for Tech', 'techproductsales'],
         ['Cyber Sales', 'cybersalestraining'],
