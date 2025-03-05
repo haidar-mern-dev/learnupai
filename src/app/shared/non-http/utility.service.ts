@@ -1,6 +1,6 @@
 import { Inject, Injectable, PLATFORM_ID } from '@angular/core';
 import { ROLES } from '../constants/roles';
-import { BehaviorSubject, Observable } from 'rxjs';
+import { BehaviorSubject, Observable, Subject } from 'rxjs';
 import { isPlatformBrowser } from '@angular/common';
 import { CapitalizePipe } from '../pipes/capitalize.pipe';
 
@@ -9,7 +9,7 @@ import { CapitalizePipe } from '../pipes/capitalize.pipe';
 })
 export class UtilityService {
   private capitalize: CapitalizePipe;
-
+  public aiClose = new Subject<any>();
   public organisationDetailsSubject: BehaviorSubject<any>;
   public organisationDetails: Observable<any>;
   public retrivedContentData = new BehaviorSubject<any>(null);

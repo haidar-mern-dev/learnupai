@@ -6,6 +6,9 @@
 <section
     [ngClass]="{'router-scroll-wrapper': (location.path() !== ''&&!location.path().includes('know-all')&&!location.path().includes('use-case')), 'p-l-0 p-r-0': location.path() === '/learning-plans/generate' || location.path() === '/inbox'}">
     <router-outlet></router-outlet>
+    @if(location.path()!==''){
+        <app-aibot></app-aibot>
+    }
 </section>
 } @else {
 <router-outlet></router-outlet>
