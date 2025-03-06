@@ -25,10 +25,10 @@ import {
   RouterLink,
   Event as NavigationEvent,
 } from '@angular/router';
-// import { BotService } from '../../../http/bot.service';
-// import { MixpanelService } from '../../../mixpanel.service';
+import { BotService } from '../../../../shared/http/bot.service';
+import { MixpanelService } from '../../../mixpanel.service';
 import { MarkdownComponent } from 'ngx-markdown';
-// import { UtilityService } from '../../../utility.service';
+import { UtilityService } from '../../../../shared/non-http/utility.service';
 
 @Component({
   selector: 'app-aiconversations',
@@ -38,7 +38,7 @@ import { MarkdownComponent } from 'ngx-markdown';
   styleUrl: './aiconversations.component.scss',
 })
 export class AiconversationsComponent implements OnInit {
-  public currentUser: any = null;
+  public currentUser: UserInfo = null;
   @Input() aiConversationArray = [];
   public aiQueryForm: FormGroup;
   @ViewChild('AIBotScrollableArea') private AIBotScrollableArea: ElementRef;
@@ -53,10 +53,10 @@ export class AiconversationsComponent implements OnInit {
     private userTokenSVC: UsertokenService,
     @Inject(PLATFORM_ID) private platformId: Object,
     private router: Router,
-    // private botSVC: BotService,
+    private botSVC: BotService,
     private location: Location,
-    // private mixpanelSVC: MixpanelService,
-    // private util: UtilityService
+    private mixpanelSVC: MixpanelService,
+    private util: UtilityService
   ) {
     if (isPlatformBrowser(this.platformId)) {
       this.userTokenSVC.currentUser.subscribe((x) => {
@@ -79,18 +79,18 @@ export class AiconversationsComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    // this.botSVC.aiChats.subscribe((item) => {
-    //   if (item) {
-    //     this.aiConversationArray = item?.payload?.queries;
-    //   }
-    // });
-    // this.util.commandAction.subscribe((res) => {
-    //   if (res === 'aiopen') {
-    //     setTimeout(() => {
-    //       document.getElementById('autoInput').focus();
-    //     }, 500);
-    //   }
-    // });
+    this.botSVC.aiChats.subscribe((item) => {
+      if (item) {
+        this.aiConversationArray = item?.payload?.queries;
+      }
+    });
+    this.util.commandAction.subscribe((res) => {
+      if (res === 'aiopen') {
+        setTimeout(() => {
+          document.getElementById('autoInput').focus();
+        }, 500);
+      }
+    });
   }
 
   scrollToLatestChat(): void {
@@ -140,21 +140,21 @@ export class AiconversationsComponent implements OnInit {
     this.aiQueryForm.patchValue({
       query: '',
     });
-  //   this.botSVC
-  //     .onSendQueryToAI(query, contentId === null ? false : true)
-  //     .subscribe(
-  //       (res) => {
-  //         this.mixpanelSVC.trackEvent('learn_later_ai');
-  //         this.aiConversationArray.push({
-  //           author_type: 'BOT',
-  //           value: res['payload']['response_text'],
-  //         });
-  //         this.scrollToLatestMessage();
-  //         this.isQueryProcessing = false;
-  //       },
-  //       (error) => {
-  //         this.isQueryProcessing = false;
-  //       }
-  //     );
+    this.botSVC
+      .onSendQueryToAI(query, contentId === null ? false : true)
+      .subscribe(
+        (res) => {
+          this.mixpanelSVC.trackEvent('learn_later_ai');
+          this.aiConversationArray.push({
+            author_type: 'BOT',
+            value: res['payload']['response_text'],
+          });
+          this.scrollToLatestMessage();
+          this.isQueryProcessing = false;
+        },
+        (error) => {
+          this.isQueryProcessing = false;
+        }
+      );
   }
 }
