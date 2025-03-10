@@ -72,6 +72,10 @@ export class LearningplanService {
     return this.httpClient.post('api/quiz/content-mcq', payload);
   }
 
+  onSubmitQuiz(payload: object) {
+    return this.httpClient.post('api/quiz/content-mcq/submit', payload);
+  }
+
   onCheckIfAnyLPExist() {
     return this.httpClient.get('api/learning-plan/count');
   }

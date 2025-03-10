@@ -47,13 +47,26 @@
             margin-bottom: 10px;
             transition: background-color 0.4s ease-in-out,
               border-color 0.4s ease-in-out;
-            &.active {
+            &.selected {
               background: rgba(242, 245, 254, 1);
               border-color: rgba(8, 61, 246, 1);
               transition: background-color 0.4s ease-in-out,
                 border-color 0.4s ease-in-out;
               .check {
                 background: rgba(8, 61, 246, 1);
+                &:after {
+                  opacity: 1;
+                  transition: opacity 0.4s ease-in-out;
+                }
+              }
+            }
+            &.failed {
+              background: rgba(242, 245, 254, 1);
+              border-color: #f60808;
+              transition: background-color 0.4s ease-in-out,
+                border-color 0.4s ease-in-out;
+              .check {
+                background: #f60808;
                 &:after {
                   opacity: 1;
                   transition: opacity 0.4s ease-in-out;
@@ -89,6 +102,18 @@
           }
         }
       }
+    }
+  }
+  .footer {
+    &.has-errors {
+      p {
+        opacity: 1;
+      }
+    }
+    p {
+      color: #f60808;
+      font-size: 1.2rem;
+      opacity: 0;
     }
   }
 }

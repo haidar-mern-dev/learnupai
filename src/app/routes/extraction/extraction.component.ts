@@ -63,7 +63,7 @@ export class ExtractionComponent implements OnInit, OnDestroy {
   private learningPlanSVC = inject(LearningplanService);
   private location = inject(Location);
   public dialog = inject(MatDialog);
-
+  public isQuizRequired = false;
   public referenceId = null;
   public receivedContent = null;
   public isExtractionFullscreen = false;
@@ -90,6 +90,9 @@ export class ExtractionComponent implements OnInit, OnDestroy {
   summaryContentAudioElement: ElementRef<HTMLAudioElement>;
   public summaryContentAudioPlaying = false;
   public isSummaryContentAudioLoaded = false;
+  currentVolume: number = 1;
+  allowedSpeeds: number[] = [0.25, 0.5, 0.75, 1, 1.5, 2, 3, 4, 5];
+  currentSpeed: number = 1;
 
   @HostListener('click', ['$event'])
   onClick(event: MouseEvent) {
@@ -152,22 +155,36 @@ export class ExtractionComponent implements OnInit, OnDestroy {
         this.utilitySVC.commandAction.next(null);
       }
       if (res === 'paudio') {
-        // if (this.summaryContentAudioPlaying) {
-        //   this.onSummaryContentPaused();
-        //   this.summaryContentAudioElement.nativeElement.pause();
-        // } else if (this.summaryContentAudioElement) {
-        //   this.onSummaryContentPlaying();
-        //   this.summaryContentAudioElement.nativeElement.play();
-        // }
+        if (this.summaryContentAudioPlaying) {
+          this.onSummaryContentPaused();
+          this.summaryContentAudioElement.nativeElement.pause();
+        } else if (this.summaryContentAudioElement) {
+          this.onSummaryContentPlaying();
+          this.summaryContentAudioElement.nativeElement.play();
+        }
+      }
+      if (res === 'paudioc') {
+        if (this.extractedContentAudioPlaying) {
+          this.onExtractedContentPaused();
+          this.extractedContentAudioElement.nativeElement.pause();
+        } else if (this.extractedContentAudioElement) {
+          this.onExtractedContentPlaying();
+          this.extractedContentAudioElement.nativeElement.play();
+        }
       }
       if (res === 'moveToInbox') {
         // this.onSaveContentToLibrary('INBOX')
         // this.utilitySVC.commandAction.next(null);
       }
       if (res === 'oaudio') {
-        // if (this.retrivedContentData?.web_content_type !== 'X_THREAD') {
-        //   this.onListenToContent('summary');
-        // }
+        if (this.receivedContent?.web_content_type !== 'X_THREAD') {
+          this.onListentContent('summary');
+        }
+      }
+      if (res === 'oaudioc') {
+        if (this.receivedContent?.web_content_type !== 'X_THREAD') {
+          this.onListentContent('extracted');
+        }
       }
       if (res === 'archive') {
         // this.onOpenArchiveConfirmationDialog();
@@ -184,14 +201,20 @@ export class ExtractionComponent implements OnInit, OnDestroy {
         // this.onPreviousContent();
         // this.utilitySVC.aiClose.next('close');
       }
-      // if (this.summaryContentAudioElement) {
-      //   if (res === 'voli') {
-      //     this.increaseV();
-      //   }
-      //   if (res === 'vold') {
-      //     this.decreaseV();
-      //   }
-      // }
+      if (this.summaryContentAudioElement) {
+        if (res === 'voli') {
+          this.increaseV();
+        }
+        if (res === 'vold') {
+          this.decreaseV();
+        }
+        if (res === 'speedi') {
+          this.increaseSpeed();
+        }
+        if (res === 'speedd') {
+          this.decreaseSpeed();
+        }
+      }
       if (res === 'edit_title') {
         // this.editTitleCommand();
         this.utilitySVC.commandAction.next(null);
@@ -215,6 +238,60 @@ export class ExtractionComponent implements OnInit, OnDestroy {
     this.utilitySVC.commandAction.next(null);
   }
 
+  increaseV() {
+    if (this.currentVolume < 1) {
+      this.currentVolume = Math.min(1, this.currentVolume + 0.1);
+      if (this.summaryContentAudioElement) {
+        this.summaryContentAudioElement.nativeElement.volume =
+          this.currentVolume;
+      } else if (this.extractedContentAudioElement) {
+        this.extractedContentAudioElement.nativeElement.volume =
+          this.currentVolume;
+      }
+    }
+  }
+
+  decreaseV() {
+    if (this.currentVolume > 0) {
+      this.currentVolume = Math.max(0, this.currentVolume - 0.1);
+      if (this.summaryContentAudioElement) {
+        this.summaryContentAudioElement.nativeElement.volume =
+          this.currentVolume;
+      } else if (this.extractedContentAudioElement) {
+        this.extractedContentAudioElement.nativeElement.volume =
+          this.currentVolume;
+      }
+    }
+  }
+
+  increaseSpeed() {
+    const currentIndex = this.allowedSpeeds.indexOf(this.currentSpeed);
+    if (currentIndex < this.allowedSpeeds.length - 1) {
+      this.currentSpeed = this.allowedSpeeds[currentIndex + 1];
+      if (this.summaryContentAudioElement) {
+        this.summaryContentAudioElement.nativeElement.playbackRate =
+          this.currentSpeed;
+      } else if (this.extractedContentAudioElement) {
+        this.extractedContentAudioElement.nativeElement.playbackRate =
+          this.currentSpeed;
+      }
+    }
+  }
+
+  decreaseSpeed() {
+    const currentIndex = this.allowedSpeeds.indexOf(this.currentSpeed);
+    if (currentIndex > 0) {
+      this.currentSpeed = this.allowedSpeeds[currentIndex - 1];
+      if (this.summaryContentAudioElement) {
+        this.summaryContentAudioElement.nativeElement.playbackRate =
+          this.currentSpeed;
+      } else if (this.extractedContentAudioElement) {
+        this.extractedContentAudioElement.nativeElement.playbackRate =
+          this.currentSpeed;
+      }
+    }
+  }
+
   copyToClipboard() {
     // Check if the Clipboard API is supported
     // if (!this.activeListingDirectory) {
@@ -222,7 +299,9 @@ export class ExtractionComponent implements OnInit, OnDestroy {
     //     'activeListingDirectory'
     //   );
     // }
-    let text = `${window.location.href}?triggerFrom=${'this.activeListingDirectory'}`;
+    let text = `${
+      window.location.href
+    }?triggerFrom=${'this.activeListingDirectory'}`;
     if (navigator.clipboard) {
       navigator.clipboard
         .writeText(text)
@@ -294,7 +373,7 @@ export class ExtractionComponent implements OnInit, OnDestroy {
             this.isSummaryAudioGenAPILoading = false;
           },
           error: () => {
-            this.isExtractedAudioGenAPILoading = false;
+            this.isSummaryAudioGenAPILoading = false;
           },
         });
       } else {
@@ -380,6 +459,7 @@ export class ExtractionComponent implements OnInit, OnDestroy {
           let { payload } = res;
           if (this.learningPlanIdForContentProgress !== null) {
             this.receivedContent = payload['content'];
+            this.isQuizRequired = payload['isQuizRequired'];
           } else {
             this.receivedContent = payload;
           }
@@ -492,7 +572,22 @@ export class ExtractionComponent implements OnInit, OnDestroy {
       contentId: this.receivedContent['id'],
     };
     const dialogRef = this.dialog.open(QuizdialogComponent, dialogConfig);
-    dialogRef.afterClosed().subscribe((status) => {});
+    dialogRef.afterClosed().subscribe((status) => {
+      if (status) {
+        this.snackBar.openFromComponent(CommonsnackbarComponent, {
+          duration: 3000,
+          horizontalPosition: 'center',
+          verticalPosition: 'top',
+          data: {
+            message:
+              'You have passed the quiz, please proceed to the next content',
+            type: 'success',
+          },
+          panelClass: 'll-snackbar',
+        });
+        this.onGetExtractedContent(this.referenceId);
+      }
+    });
   }
 
   ngOnDestroy(): void {

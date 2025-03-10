@@ -60,7 +60,8 @@ export class LearningplanslistComponent implements OnInit, OnDestroy {
         this.organisationDetails = JSON.parse(
           localStorage.getItem('organisationDetails')
         );
-        this.onCheckIfAnyLPExist();
+        // this.onCheckIfAnyLPExist();
+        this.onGetLearningPlans();
       });
     }
   }

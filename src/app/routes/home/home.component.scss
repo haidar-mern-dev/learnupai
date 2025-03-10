@@ -7,18 +7,25 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0vw 0px 7vw 7.7vw;
+  flex-direction: column;
+  padding: 0vw 0px 0px 7.7vw; // Original padding-left for .hero-section
   background-color: #f9fafc;
   border-top: 1px solid rgba($color: #eaebf0, $alpha: 1);
+
+  @include mixins.smdevice {
+    padding: 0 15px;
+  }
+
   .container {
     display: grid;
     grid-template-columns: 1fr 1.5fr;
-    // gap: 40px;
     max-width: 100%;
     margin: 0 auto;
+
     @include mixins.smdevice {
       display: flex;
       flex-direction: column-reverse;
+      padding: 0;
     }
   }
 
@@ -28,9 +35,10 @@
     flex-direction: column;
     justify-content: center;
     align-items: flex-start;
+
     @include mixins.smdevice {
       align-items: stretch;
-      padding: 0 7.7vw 0 0;
+      padding: 0;
     }
 
     h1 {
@@ -41,6 +49,7 @@
       text-align: left;
       text-underline-position: from-font;
       text-decoration-skip-ink: none;
+
       @include mixins.smdevice {
         font-family: Inter;
         font-size: 28px;
@@ -67,36 +76,7 @@
     }
   }
 
-  .trusted-logos {
-    margin-top: 60px;
 
-    p {
-      //styleName: Text S/Medium;
-      font-family: Inter;
-      font-size: 12px;
-      font-weight: 500;
-      line-height: 20px;
-      letter-spacing: -0.10000000149011612px;
-      text-align: left;
-      text-underline-position: from-font;
-      text-decoration-skip-ink: none;
-    }
-
-    .logos {
-      display: flex;
-      gap: 15px;
-
-      img {
-        height: 30px;
-        filter: grayscale(1);
-        transition: filter 0.3s ease;
-
-        &:hover {
-          filter: grayscale(0);
-        }
-      }
-    }
-  }
 
   .visual-content {
     text-align: start;
@@ -104,17 +84,81 @@
     img {
       max-width: 100%;
       height: auto;
-      // border-radius: 10px;
-      // box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      z-index: 1;
     }
   }
 }
+.trusted-logos {
+  margin-top: 12vh;
+  text-align: center;
+  overflow: hidden;
+  background: rgba(248, 249, 251, 0.8);
+  backdrop-filter: blur(1px);
+  max-width: 100%;
+  padding-bottom: 5vw;
+  position: relative;
+
+  @include mixins.smdevice {
+    margin-top: 10px;
+    padding-bottom: 15px;
+  }
+
+  p {
+    position: relative;
+    right: 4%;
+    font-family: Inter;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: -0.1px;
+    text-align: center;
+    color: #8A9399;
+    margin-bottom: 30px;
+  }
+
+  .logos {
+    width: 100%;
+    display: flex;
+    overflow: hidden;
+    position: relative;
+
+    .logo-slider {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      min-width: 200%;
+      animation: scroll-logos 20s linear infinite;
+
+      img {
+        height: 30px;
+        filter: grayscale(1);
+        transition: filter 0.3s ease-in-out;
+
+        &:hover {
+          filter: grayscale(0);
+        }
+      }
+    }
+  }
+}
+
+@keyframes scroll-logos {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%); // Move the slider by 50% of its width
+  }
+}
+
 .upskilling-section {
   display: flex;
   flex-direction: column;
   padding: 80px 7.7vw;
   background: #ffffff;
-
+  @include mixins.smdevice {
+    padding: 30px 15px;
+  }
   h1 {
     align-self: center;
     font-family: Inter;
@@ -137,6 +181,8 @@
     @include mixins.smdevice {
       flex-direction: column;
       align-items: flex-start;
+      margin-top: 30px;
+      padding: 0;
     }
 
     .text-content {
@@ -182,7 +228,10 @@
           align-items: center;
           gap: 10px;
           padding: 0 10px 0 4px;
-          svg {
+          .svg-container {
+            background: #f5faff;
+            padding: 8px;
+            border-radius: 50%;
             margin-right: 10px;
           }
         }
@@ -209,10 +258,11 @@
   display: flex;
   justify-content: space-between;
   padding: 80px 5.7vw 80px 7.7vw;
-  background: #FFF;
+  background: #fff;
   @include mixins.smdevice {
-    flex-direction: column-reverse;
+    flex-direction: column;
     align-items: stretch;
+    padding: 30px 15px;
   }
   .text-content {
     display: flex;
@@ -263,16 +313,20 @@
   .image-placeholder {
     width: 40%;
     text-align: center;
+    @include mixins.smdevice {
+      width: 100%;
+    }
   }
 }
 .learning-plans {
   display: flex;
   justify-content: space-between;
   padding: 80px 7.7vw;
-  background: #FFF;
+  background: #fff;
 
   @include mixins.smdevice {
-    flex-direction: column;
+    flex-direction: column-reverse;
+    padding: 30px 15px;
   }
   .text-content {
     width: 43%;
@@ -303,7 +357,7 @@
       font-size: 16px;
       font-weight: 600;
     }
-    .learning-plan-text-container{
+    .learning-plan-text-container {
       display: flex;
       flex-direction: row;
       gap: 0px;
@@ -318,7 +372,7 @@
     text-align: center;
     // overflow: hidden;
     @include mixins.smdevice {
-      margin-top: 4vh;
+      margin-top: 0;
       max-width: 100%;
       max-height: 50%;
     }
@@ -332,6 +386,7 @@
 
   @include mixins.smdevice {
     flex-direction: column-reverse;
+    padding: 30px 15px;
   }
   .text-content {
     width: 50%;

@@ -47,6 +47,7 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
   public isLearningPlanContentLoading = true;
   public existingUsersList = [];
   public isAnyoneContentApproved = false;
+  public isLearningPlanGenerationFailed = false;
 
   ngOnInit(): void {
     if (isPlatformBrowser(this.platformId)) {
@@ -106,13 +107,24 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
       this.firebaseLearningPlanContentData = updatedData;
       if (
         this.firebaseLearningPlanContentData &&
-        this.firebaseLearningPlanContentData.value &&
-        this.firebaseLearningPlanContentData.value.event_type ===
-          'learningplan_content_populated'
+        this.firebaseLearningPlanContentData.value
       ) {
-        localStorage.removeItem('canListenFirebase');
-        this.canListenFirebase = false;
-        this.onGetLearningPlanDetails(true);
+        if (
+          this.firebaseLearningPlanContentData.value.event_type ===
+          'learningplan_content_populated'
+        ) {
+          localStorage.removeItem('canListenFirebase');
+          this.canListenFirebase = false;
+          this.onGetLearningPlanDetails(true);
+        }
+        if (
+          this.firebaseLearningPlanContentData.value.event_type ===
+          'learningplan_failed'
+        ) {
+          localStorage.removeItem('canListenFirebase');
+          this.canListenFirebase = false;
+          this.isLearningPlanGenerationFailed = true;
+        }
       }
     });
     this.firebaseSVC.subscribeToData(
