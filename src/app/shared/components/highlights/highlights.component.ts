@@ -443,12 +443,13 @@ showTooltip(event: MouseEvent, index?): void {
       const dialogConfig = new MatDialogConfig();
       dialogConfig.data = {
         notebooks: this.availableNotebook,
-        contentId: this.recivedContent['_id'],
+        contentId: this.recivedContent['id'],
         isNotebookAlreadyAssigned: this.recivedContent['category']
           ? true
           : false,
         isNotebook: true,
         unique_id: highlightId,
+        text: this.hoveredElement.innerHTML
       };
       dialogConfig.panelClass = 'assign-category-holder';
       dialogConfig.width = '614px';
@@ -461,7 +462,7 @@ showTooltip(event: MouseEvent, index?): void {
         this.hideTooltip();
         if (result) {
           let payload = {
-            id: this.recivedContent['_id'],
+            id: this.recivedContent['id'],
             category: result['categoryId'],
           };
           // this.contentSVC.onUpdateContent(payload).subscribe((res) => {
@@ -663,7 +664,7 @@ showTooltip(event: MouseEvent, index?): void {
       if (this.commentsMap[highlightId]) {
         setTimeout(() => {
           const payload = {
-            content_id: this.recivedContent['_id'],
+            content_id: this.recivedContent['id'],
             highlight_id: highlightId,
             comment_id: this.commentsMap[highlightId].id || null,
           };
@@ -823,7 +824,7 @@ showTooltip(event: MouseEvent, index?): void {
       }
       const payload = {
         highlight_id: highlightId,
-        content_id: this.recivedContent['_id'],
+        content_id: this.recivedContent['id'],
         comment: text,
         comment_id: this.currentCommentID || null,
       };
@@ -841,7 +842,7 @@ showTooltip(event: MouseEvent, index?): void {
               highlight['unique_id'] === highlightId &&
               !highlight?.noteCatalogue
             ) {
-              highlight.noteCatalogue = res['payload']['_id'];
+              highlight.noteCatalogue = res['payload']['id'];
             }
           });
           this.newContent.emit(this.recivedContent);
@@ -939,7 +940,7 @@ showTooltip(event: MouseEvent, index?): void {
         this.commentsMap[highlightId].text = this.commentText;
         const payload = {
           highlight_id: highlightId,
-          content_id: this.recivedContent['_id'],
+          content_id: this.recivedContent['id'],
           comment: this.commentText,
           comment_id: this.currentCommentID || null,
         };
@@ -957,7 +958,7 @@ showTooltip(event: MouseEvent, index?): void {
                 highlight['unique_id'] === highlightId &&
                 !highlight?.noteCatalogue
               ) {
-                highlight.noteCatalogue = res['payload']['_id'];
+                highlight.noteCatalogue = res['payload']['id'];
               }
             });
             this.newContent.emit(this.recivedContent);

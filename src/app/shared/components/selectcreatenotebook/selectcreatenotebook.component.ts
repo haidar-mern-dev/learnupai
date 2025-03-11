@@ -1,10 +1,10 @@
 import { Component, ElementRef, Inject, ViewChild } from '@angular/core';
 import { FormGroup, FormControl, Validators, FormsModule } from '@angular/forms';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { UserInfo } from 'os';
 import { UsertokenService } from '../../http/usertoken.service';
 import { CommonModule } from '@angular/common';
 import { ContentService } from '../../http/content.service';
+import { NotepadService } from '../../http/notepad.service';
 
 @Component({
   selector: 'app-selectcreatenotebook',
@@ -36,7 +36,8 @@ export class SelectcreatenotebookComponent {
     public dialogRef: MatDialogRef<SelectcreatenotebookComponent>,
     @Inject(MAT_DIALOG_DATA) ReceivedData,
     private userTokenSVC: UsertokenService,
-    private contentSVC: ContentService
+    private contentSVC: ContentService,
+    private notepad: NotepadService
   ) {
     this.receivedData = ReceivedData;
     this.userTokenSVC.currentUser.subscribe((x) => {
@@ -58,10 +59,13 @@ export class SelectcreatenotebookComponent {
 
   onAssigntoNotebook() {
     let payload = {
-      content_id: this.receivedData['contentId'],
-      unique_id: this.receivedData['unique_id'],
-      notebook_id: this.selectedNotebookObj.id,
-    };
+      source: `<p>${this.receivedData['text']}</p>`,
+      type: 'CONTENT_HIGHLIGHT',
+      notePadId: this.receivedData['contentId']
+    }
+    this.notepad.createNewNote(payload).subscribe(res => {
+      this.dialogRef.close(true);
+    })
     // this.contentSVC.onAddHighlightToNotebook(payload).subscribe((res) => {
     //   this.dialogRef.close(true);
     // });
@@ -92,7 +96,7 @@ export class SelectcreatenotebookComponent {
   }
 
   onSelectNotebook(notebook: object) {
-    this.selectedNotebookObj.id = notebook['_id'];
+    this.selectedNotebookObj.id = notebook['id'];
     this.selectedNotebookObj.name = notebook['name'];
     this.canShowNotebook = false;
   }
@@ -128,7 +132,7 @@ export class SelectcreatenotebookComponent {
         this.newNotebookForm.setValue({
           name: ''
         });
-        this.selectedNotebookObj.id =  res['payload']['_id'];
+        this.selectedNotebookObj.id =  res['payload']['id'];
         this.selectedNotebookObj.name = res['payload']['name'];
         this.isNewNotebookFormVisible = false;
         this.onAssigntoNotebook();
