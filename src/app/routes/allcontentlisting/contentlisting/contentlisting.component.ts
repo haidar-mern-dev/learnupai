@@ -111,7 +111,7 @@ export class ContentlistingComponent implements OnInit, AfterViewInit {
       this.router.navigate(
         [
           `/content/${
-            learningPlanId !== null ? contentId : receivedRefId
+            learningPlanId !== null && contentId  ? contentId : receivedRefId
           }/${receivedTitle}`,
         ],
         {

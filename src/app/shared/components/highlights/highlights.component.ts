@@ -251,7 +251,7 @@ showTooltip(event: MouseEvent, index?): void {
         this.isTooltipPositionSet = true;
       }
     }, 50);
-  } else if (event.target instanceof HTMLElement && (event.target.classList.contains('highlighted-text') || event.target.classList.contains('highligh'))) {
+  } else if (event.target instanceof HTMLElement && (event.target.classList.contains('highlighted-text') || event.target.classList.contains('highlight'))) {
     // Handling hover over existing highlight
     this.hoveredHighlight = true;
     this.tooltipVisible = true;

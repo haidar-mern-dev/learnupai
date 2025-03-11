@@ -1,6 +1,6 @@
 <div class="maincontent" *ngIf="notebookDetailsData">
 	<div class="header">
-		<h1 contenteditable="true">{{ notebookDetailsData.name }}</h1>
+		<h1 contenteditable="true" (blur)="updateNoteTitle($event)">{{ notebookDetailsData.name }}</h1>
 		<ul class="meta">
 			<li>{{ notebookDetailsData.createdAt | date: 'mediumDate' }}</li>
 		</ul>
@@ -20,8 +20,8 @@
 					</svg>
 				</div>
 
-				<div class="cdk-drag-disabled" [attr.contenteditable]="note.item_type === 'scribble'"
-					(keydown)="handleKeydown($event, note)" (blur)="updateNote(note.item_id, $event.target['innerText'], note)">
+				<div class="cdk-drag-disabled" [attr.contenteditable]="note.type === 'STANDARD'  ? true : false"
+					(keydown)="handleKeydown($event, note)" (blur)="handleNoteBlur($event, note)">
 
 					<!-- Dynamic Tag Rendering -->
 					<ng-container [ngSwitch]="note.tag">
@@ -69,10 +69,10 @@
 			<!-- Placeholder for adding a new note -->
 		</div>
 		<div class="add-note" contenteditable="true" [attr.placeholder]="hasContent ? '' : 'Start typing to add a note'"
-			(focus)="clearPlaceholder($event)" (input)="onKeyPress($event)" (blur)="saveNewNote($event.target['innerText'])">
+			(focus)="clearPlaceholder($event)" (input)="onKeyPress($event)" (blur)="saveNewNote($event.target['innerText'], $event)">
 		</div>
 	</div>
 	<div *ngIf="!notebookDetailsData" class="add-note" contenteditable="true"
 		[attr.placeholder]="hasContent ? '' : 'Start typing to add a note'" (focus)="clearPlaceholder($event)"
-		(input)="onKeyPress($event)" (blur)="saveNewNote($event.target['innerText'])">
+		(input)="onKeyPress($event)" (blur)="saveNewNote($event.target['innerText'], $event)">
 	</div>

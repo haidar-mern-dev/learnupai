@@ -5,6 +5,7 @@ import {
   ElementRef,
   HostListener,
   Inject,
+  OnInit,
   PLATFORM_ID,
   Renderer2,
   ViewChild,
@@ -28,54 +29,8 @@ import { NotepadService } from '../../http/notepad.service';
   templateUrl: './listbookdetails.component.html',
   styleUrl: './listbookdetails.component.scss',
 })
-export class ListbookdetailsComponent {
+export class ListbookdetailsComponent implements OnInit {
   public notebookDetailsData = null;
-  public notebookDetailsData1: any = {
-    name: 'My Notebook',
-    createdAt: new Date().toISOString(),
-    notes: [
-      {
-        item_id: 'note1',
-        item_type: 'scribble',
-        tag: 'p',
-        main: 'This is the first note.',
-        style: '',
-        comments: ['Great point!', 'Need more details.'],
-      },
-      {
-        item_id: 'note2',
-        item_type: 'scribble',
-        tag: 'h2',
-        main: 'Important Heading',
-        style: 'font-weight: bold;',
-        comments: ['Looks good!', 'Maybe change the font size.'],
-      },
-      {
-        item_id: 'note3',
-        item_type: 'scribble',
-        tag: 'ul',
-        main: 'Item 1\nItem 2\nItem 3',
-        style: '',
-        comments: ['Consider adding more items.', 'Nice formatting.'],
-      },
-      {
-        item_id: 'note4',
-        item_type: 'scribble',
-        tag: 'ol',
-        main: 'Step 1\nStep 2\nStep 3',
-        style: '',
-        comments: ['Make Step 2 clearer.', 'Good structure!'],
-      },
-      {
-        item_id: 'note5',
-        item_type: 'highlight',
-        tag: 'p',
-        main: 'Random paragraph text goes here.',
-        style: '',
-        comments: ['I like this!', 'Maybe rephrase the second sentence.'],
-      },
-    ],
-  };
   public notebookId = null;
   tooltipVisible = false;
   tooltipPosition = {
@@ -182,27 +137,18 @@ export class ListbookdetailsComponent {
     }
   }
 
+  ngOnInit(): void {
+    
+  }
+
   onDragStart(event: any, note: any) {
-    // Get the root element of the dragged item
     const dragElement = event.source.getRootElement();
-    // Modify the dragged element preview
     dragElement.innerHTML = note.main; // Set the content of the dragged element
-    // Optionally style the drag preview element
     dragElement.style.backgroundColor = 'transparent';
     dragElement.style.border = 'none';
     dragElement.style.padding = '0';
     dragElement.style.fontSize = '16px';
     dragElement.style.color = '#000';
-  }
-
-  onDragMoved(event: any) {
-    // Here you can handle any logic during the drag move
-    // This is optional based on your requirements
-  }
-
-  onDragEnded(event: any) {
-    // Here you can handle any logic after the drag has ended
-    // This can include resetting any changes made during drag start
   }
 
   enableInput(noteIndex: number, subIndex: number): void {
@@ -246,9 +192,107 @@ export class ListbookdetailsComponent {
   }
 
   onGetNotebookDetails(id) {
-    this.content.onGetNotepadDetails(id).subscribe((res: any) => {
-      this.notebookDetailsData = res.payload;
-    })
+    this.content.onGetNotepadDetails(id).subscribe((response: any) => {
+      this.notebookDetailsData = response.payload;
+      if (response.success && response.payload) {
+        const notebook = {
+          name: response.payload[0].notePad.name, // Set default or fetch from metadata
+          createdAt: response.payload[0].notePad.createdAt,
+          notes: [],
+          originalPayload: response.payload
+        };
+        response.payload.forEach(item => {
+          const elements = this.splitHtmlElements(item.source, item.id, item.type);
+          notebook.notes.push(...elements);
+        });
+
+        this.notebookDetailsData = notebook;
+      }
+    });
+  }
+
+  splitHtmlElements(html: string, parentId: string, type) {
+    const tempDiv = document.createElement('div');
+    tempDiv.innerHTML = html.trim();
+    const elements = [];
+    let index = 0;
+    Array.from(tempDiv.children).forEach(element => {
+      const tag = element.tagName.toLowerCase();
+      let content = '';
+      if (tag === 'ul' || tag === 'ol') {
+        content = Array.from(element.querySelectorAll('li'))
+          .map(li => li.textContent || '')
+          .join('\n');
+      } else {
+        content = element.innerHTML;
+      }
+      elements.push({
+        item_id: `${parentId}`,
+        parent_id: parentId,
+        type: 'STANDARD',
+        tag: tag,
+        main: content,
+        comments: [],
+        originalIndex: index,
+      });
+      index++;
+    });
+    return elements;
+  }
+
+  combineElementsToHtml(elements): string {
+    let html = '';
+    const sortedElements = [...elements].sort((a, b) => a.originalIndex - b.originalIndex);
+    sortedElements.forEach(element => {
+      if (element.tag === 'ul' || element.tag === 'ol') {
+        html += `<${element.tag}>`;
+        const items = element.main.split('\n');
+        items.forEach(item => {
+          if (item.trim()) {
+            html += `<li>${item.trim()}</li>`;
+          }
+        });
+        html += `</${element.tag}>`;
+      } else {
+        html += `<${element.tag}>${element.main}</${element.tag}>`;
+      }
+    });
+    return html;
+  }
+
+  parseHtmlSource(html: string): { tag: string, content: string } {
+    const tempDiv = document.createElement('div');
+    tempDiv.innerHTML = html.trim();
+    const firstChild = tempDiv.firstElementChild;
+    if (!firstChild) {
+      return { tag: 'p', content: html }; // Default to paragraph if parsing fails
+    }
+    const tag = firstChild.tagName.toLowerCase();
+    if (tag === 'ul' || tag === 'ol') {
+      const items = Array.from(firstChild.querySelectorAll('li'))
+        .map(li => li.textContent || '')
+        .join('\n');
+      return { tag, content: items };
+    } else {
+      return { tag, content: firstChild.innerHTML };
+    }
+  }
+
+  generateHtmlSource(note: any): string {
+    let html = '';
+    if (note.tag === 'ul' || note.tag === 'ol') {
+      html = `<${note.tag}>`;
+      const items = note.main.split('\n');
+      items.forEach(item => {
+        if (item.trim()) {
+          html += `<li>${item.trim()}</li>`;
+        }
+      });
+      html += `</${note.tag}>`;
+    } else {
+      html = `<${note.tag}>${note.main}</${note.tag}>`;
+    }
+    return html;
   }
 
   isValidUrl(text: string): boolean {
@@ -276,6 +320,7 @@ export class ListbookdetailsComponent {
 
   changeTag(note: any, newTag: string): void {
     note.tag = newTag; // Change the tag dynamically
+    note.source = this.generateHtmlSource(note)
     this.isMenuOpen = null; // Close the menu after selecting an option
   }
 
@@ -294,54 +339,54 @@ export class ListbookdetailsComponent {
   }
 
   updateNote(item_id, text, note) {
+    if (text === note.main) return;
     this.noteText = text;
     this.notebookId = item_id;
+    note.main = text;
     // this.save();
+    const relatedNotes = this.notebookDetailsData.notes.filter(
+      n => n.parent_id === note.parent_id
+    );
+    const updatedHtml = this.combineElementsToHtml(relatedNotes);
     const payload = {
-      id: item_id,
-      text: text,
-      notebook_id: this.notebookId,
-      style: {
-        'background-color': note.style,
-      },
-      scribble_type: 'TEXT',
-    };
+      id: note.parent_id,
+      source: updatedHtml
+    }
+    this.notepad.updateNote(payload).subscribe();
   }
 
-  handleKeydown(event: KeyboardEvent, note: any) {
+  handleKeydown(event: KeyboardEvent, note) {
     if (event.key === 'Enter') {
-      event.preventDefault(); // Stop the default Enter behavior
+      event.preventDefault(); // Prevent default Enter behavior
       const selection = window.getSelection();
       const range = selection?.getRangeAt(0);
-      // Check if the cursor is at the end of the text
-      if (range && range.endOffset === note.main.length) {
-        this.createNewNote(event, note.item_id); // Function to create a new note
+      if (range && range.endOffset === (note.main ? note.main.length : 0)) {
+        this.createNewNote(event, note.item_id, (event.target as HTMLElement).innerText);
       }
     }
   }
 
-  createNewNote(event: KeyboardEvent,currentNoteId: string) {
-    // Find index of the current note
+  createNewNote(event: KeyboardEvent, currentNoteId, text) {
     event.preventDefault();
     const currentIndex = this.notebookDetailsData.notes.findIndex(
       (note) => note.item_id === currentNoteId
     );
 
     if (currentIndex !== -1) {
-      // Create a new blank note object
       const newNote = {
-        item_id: this.generateUniqueId(), // Function to generate a unique ID
-        item_type: 'scribble',
-        tag: 'p', // Default to paragraph
-        main: 'Type here to save...', // Empty content
-        style: '',
-        comments: [], // Empty comments array
+        source: `<p>'Type here to save...'</p>`,
+        type: 'STANDARD',
+        notePadId: this.notebookId,
+        item_id: '',
+        tag: 'p',
+        main: 'Type here to save...',
+        comments: [],
+        originalIndex: this.notebookDetailsData.notes.length,
+        isNew: true
       };
 
-      // Insert the new note after the current note
       this.notebookDetailsData.notes.splice(currentIndex + 1, 0, newNote);
 
-      // Delay focus to allow Angular to update the DOM
       setTimeout(() => {
         const newNoteElements = document.querySelectorAll(
           '.highlight-content .cdk-drag-disabled'
@@ -356,11 +401,35 @@ export class ListbookdetailsComponent {
         selection?.addRange(range);
         newNoteElement.addEventListener('keydown', (e: KeyboardEvent) => {
           if (e.key === 'Enter') {
-            this.createNewNote(e, newNote.item_id);
+            this.createNewNote(e, newNote.item_id, (e.target as HTMLElement).innerText);
           }
         });
         }
       }, 0);
+    }
+  }
+
+  updateNoteTitle(event) {
+    const payload = {
+      id: this.notebookId,
+      name: (event.target as HTMLElement).innerText,
+      description: 'Update Title'
+    }
+    this.content.onUpdateNotepad(payload).subscribe((res: any) => {
+      this.notebookDetailsData.name = res.payload.notePad.name;
+    });
+  }
+
+  handleNoteBlur(event: any, note) {
+    const text = (event.target as HTMLElement).innerText;
+    if (note.isNew) {
+      if (text.trim() !== '') {
+        note.main = text;
+        this.saveNewNote(text, event);
+        note.isNew = false; // Prevent further new note creation on blur
+      }
+    } else {
+      this.updateNote(note.parent_id, text, note);
     }
   }
 
@@ -693,7 +762,7 @@ export class ListbookdetailsComponent {
   }
 
   // Save new note when user types
-  saveNewNote(text: string) {
+  saveNewNote(text: string, event) {
     if (text.trim() !== '') {
       // this.notebookDetailsData.notes.push({
       //   item_id: Date.now().toString(),
@@ -703,13 +772,25 @@ export class ListbookdetailsComponent {
       //   style: '',
       // });
       const payload = {
-        title: '',
-        source: '',
-        type: '',
-        notePadId: ''
-      }
+        source: `<p>${text}</p>`,
+        type: 'STANDARD',
+        notePadId: this.notebookId
+      };
+      event.preventDefault();
       this.notepad.createNewNote(payload).subscribe((res: any) => {
+        (event.target as HTMLElement).innerHTML = '';
+        this.hasContent = false;
         console.log(res)
+        const newNote = {
+          item_id: res.payload.id,
+          parent_id: res.payload.id,
+          type: 'STANDARD',
+          tag: 'p',
+          main: text,
+          comments: [],
+          originalIndex: this.notebookDetailsData.notes.length
+        };
+        this.notebookDetailsData.notes.push(newNote);
       })
     }
   }
