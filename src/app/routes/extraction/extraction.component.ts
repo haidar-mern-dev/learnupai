@@ -19,7 +19,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { UtilityService } from '../../shared/non-http/utility.service';
 import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
 import { HighlightsComponent } from '../../shared/components/highlights/highlights.component';
-import { Subject } from 'rxjs';
+import { lastValueFrom, Subject } from 'rxjs';
 import { HighlightService } from '../../shared/services/highlight.service';
 import { UsertokenService } from '../../shared/http/usertoken.service';
 import { UserInfo } from '../../shared/models/userinfo';
@@ -455,14 +455,21 @@ export class ExtractionComponent implements OnInit, OnDestroy {
     this.contentSVC
       .onGetExtractedContent(refId, this.learningPlanIdForContentProgress)
       .subscribe({
-        next: (res: any) => {
+        next: async (res: any) => {
           let { payload } = res;
+          const pay = {
+            userId: res.payload.updatedBy,
+            contentId: res.payload.id
+          }
           if (this.learningPlanIdForContentProgress !== null) {
             this.receivedContent = payload['content'];
             this.isQuizRequired = payload['isQuizRequired'];
+            // this.loadHighlights(pay);
           } else {
             this.receivedContent = payload;
+            // this.loadHighlights(pay);
           }
+          this.receivedContent.highlights = await this.loadHighlights(pay);
           switch (this.receivedContent.kind) {
             case 'YOUTUBE_VIDEO':
               this.sanitizedIframeUrl =
@@ -487,6 +494,16 @@ export class ExtractionComponent implements OnInit, OnDestroy {
           }
         },
       });
+  }
+
+  async loadHighlights(pay: any): Promise<any> {
+    try {
+      const highlight = await lastValueFrom(this.highlights.getAllcontenthighlight(pay));
+      return highlight['payload'];
+    } catch (error) {
+      console.error('Error loading highlights:', error);
+      return null;
+    }
   }
 
   retrivedContentDataF = (event) => {

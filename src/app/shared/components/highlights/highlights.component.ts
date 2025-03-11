@@ -122,161 +122,145 @@ export class HighlightsComponent implements AfterViewInit, OnInit {
   }
 
   ngAfterViewInit(): void {
-  if (!this.isExtractedFullscreen && !this.isSummaryFullscreen) {
-    return;
+    setTimeout(() => {
+      const container = document.querySelector('.highlight-content');
+      if (!container) {
+        console.error('Container element not found!');
+        return;
+      }
+      const paragraphs = container.querySelectorAll('p');
+      paragraphs.forEach((paragraph) => {
+        let fullText = paragraph.innerText;
+        console.log('Processing paragraph:', fullText);
+        const paragraphHighlights = this.recivedContent.highlights
+          .filter((highlight) => fullText.includes(highlight.text))
+          .map((highlight) => {
+            const occurrenceIndex = fullText.indexOf(highlight.text);
+            return { ...highlight, occurrenceIndex };
+          })
+          .filter((h) => h.occurrenceIndex !== -1)
+          .sort((a, b) => b.occurrenceIndex - a.occurrenceIndex);
+        paragraphHighlights.forEach((highlight) => {
+          const effectiveStart =
+            highlight.occurrenceIndex + highlight.startIndex;
+          const effectiveEnd = highlight.occurrenceIndex + highlight.endIndex;
+          if (effectiveStart < 0 || effectiveEnd > fullText.length) {
+            console.warn('Invalid indices for highlight:', highlight);
+            return;
+          }
+          const beforeText = fullText.slice(0, effectiveStart);
+          const highlightedText = fullText.slice(effectiveStart, effectiveEnd);
+          const afterText = fullText.slice(effectiveEnd);
+
+          const spanHtml = `<span data-unique-id="${highlight.id}" 
+          class="highlighted-text" 
+          style="background-color: ${
+            highlight.style?.color || 'yellow'
+          }; display: inline;">
+          ${highlightedText}</span>`;
+
+          fullText = beforeText + spanHtml + afterText;
+        });
+
+        paragraph.innerHTML = fullText;
+      });
+      console.log('Updated HTML:', container.innerHTML);
+    }, 1000);
   }
 
-  if (this.recivedContent?.highlights?.length > 0) {
-    setTimeout(() => {
+  showTooltip(event: MouseEvent, index?): void {
+    const selection = window.getSelection();
+    if (selection && selection.toString().length > 0) {
+      this.selectedRange = selection.getRangeAt(0);
+      this.selectedText = selection.toString();
+
+      const startContainer = this.selectedRange.startContainer;
+      const endContainer = this.selectedRange.endContainer;
+      const startOffset = this.selectedRange.startOffset;
+      const endOffset = this.selectedRange.endOffset;
+
+      let startIndex = 0;
+      let endIndex = 0;
+
+      // **Get plain text content without <span>**
       const container = document.querySelector('p.highlight-content');
       if (!container) return;
 
-      const walker = document.createNodeIterator(container, NodeFilter.SHOW_TEXT);
+      const walker = document.createNodeIterator(
+        container,
+        NodeFilter.SHOW_TEXT
+      );
       let node = walker.nextNode();
       let currentIndex = 0;
 
-      this.recivedContent.highlights.forEach((highlight, index) => {
-        let range = document.createRange();
-        let startFound = false, endFound = false;
-        let highlightNodes: Node[] = [];
+      while (node) {
+        const textLength = node.textContent.length;
 
-        while (node && (!startFound || !endFound)) {
-          const nodeText = node.textContent || '';
-          const nodeLength = nodeText.length;
-
-          // Move to next node if it's before the highlight
-          if (currentIndex + nodeLength <= highlight.startIndex) {
-            currentIndex += nodeLength;
-            node = walker.nextNode();
-            continue;
-          }
-
-          // Set the start position
-          if (!startFound && highlight.startIndex >= currentIndex) {
-            range.setStart(node, highlight.startIndex - currentIndex);
-            startFound = true;
-          }
-
-          // Set the end position
-          if (startFound && !endFound && highlight.endIndex <= currentIndex + nodeLength) {
-            range.setEnd(node, highlight.endIndex - currentIndex);
-            endFound = true;
-          }
-
-          highlightNodes.push(node);
-          node = walker.nextNode();
-          currentIndex += nodeLength;
+        // Find the start index
+        if (node === startContainer) {
+          startIndex = currentIndex + startOffset;
         }
 
-        // **Fix for multi-node highlights**
-        if (startFound && endFound) {
-          const span = document.createElement('span');
-          span.style.backgroundColor = highlight.style['color'];
-          span.dataset['uniqueId'] = highlight.id;
-          span.classList.add('highlighted-text');
-
-          try {
-            const fragment = range.extractContents(); // Extract text in range
-            span.appendChild(fragment); // Wrap in <span>
-            range.insertNode(span); // Insert back into the document
-
-            // **RESET THE ITERATOR AFTER INSERTION**
-            node = walker.nextNode();
-            currentIndex = 0; // Recalculate index from the beginning
-          } catch (error) {
-            console.error('Error highlighting text:', error);
-          }
+        // Find the end index
+        if (node === endContainer) {
+          endIndex = currentIndex + endOffset;
+          break;
         }
-      });
-    }, 1000);
-  }
-}
 
-
-showTooltip(event: MouseEvent, index?): void {
-  const selection = window.getSelection();
-  if (selection && selection.toString().length > 0) {
-    this.selectedRange = selection.getRangeAt(0);
-    this.selectedText = selection.toString();
-
-    const startContainer = this.selectedRange.startContainer;
-    const endContainer = this.selectedRange.endContainer;
-    const startOffset = this.selectedRange.startOffset;
-    const endOffset = this.selectedRange.endOffset;
-
-    let startIndex = 0;
-    let endIndex = 0;
-
-    // **Get plain text content without <span>**
-    const container = document.querySelector('p.highlight-content');
-    if (!container) return;
-
-    const walker = document.createNodeIterator(container, NodeFilter.SHOW_TEXT);
-    let node = walker.nextNode();
-    let currentIndex = 0;
-
-    while (node) {
-      const textLength = node.textContent.length;
-
-      // Find the start index
-      if (node === startContainer) {
-        startIndex = currentIndex + startOffset;
+        currentIndex += textLength;
+        node = walker.nextNode();
       }
 
-      // Find the end index
-      if (node === endContainer) {
-        endIndex = currentIndex + endOffset;
-        break;
-      }
+      console.log('Selected text:', this.selectedText);
+      console.log('Start index:', startIndex);
+      console.log('End index:', endIndex);
 
-      currentIndex += textLength;
-      node = walker.nextNode();
-    }
-
-    console.log('Selected text:', this.selectedText);
-    console.log('Start index:', startIndex);
-    console.log('End index:', endIndex);
-
-    // **Position tooltip**
-    const rect = this.selectedRange.getBoundingClientRect();
-    this.tooltipVisible = true;
-    setTimeout(() => {
-      if (this.tooltipRef && this.tooltipRef.nativeElement) {
+      // **Position tooltip**
+      const rect = this.selectedRange.getBoundingClientRect();
+      this.tooltipVisible = true;
+      setTimeout(() => {
+        if (this.tooltipRef && this.tooltipRef.nativeElement) {
+          const tooltipElement = this.tooltipRef.nativeElement as HTMLElement;
+          const tooltipHeight = tooltipElement.offsetHeight;
+          const tooltipWidth = tooltipElement.offsetWidth;
+          let top = rect.top + window.scrollY - tooltipHeight - 65;
+          let left =
+            rect.left + window.scrollX + rect.width / 2 - tooltipWidth / 2 - 20;
+          this.tooltipPosition = { x: left, y: top };
+          this.isTooltipPositionSet = true;
+        }
+      }, 50);
+    } else if (
+      event.target instanceof HTMLElement &&
+      (event.target.classList.contains('highlighted-text') ||
+        event.target.classList.contains('highlight'))
+    ) {
+      // Handling hover over existing highlight
+      this.hoveredHighlight = true;
+      this.tooltipVisible = true;
+      const rect = event.target.getBoundingClientRect();
+      setTimeout(() => {
         const tooltipElement = this.tooltipRef.nativeElement as HTMLElement;
         const tooltipHeight = tooltipElement.offsetHeight;
         const tooltipWidth = tooltipElement.offsetWidth;
         let top = rect.top + window.scrollY - tooltipHeight - 65;
-        let left = rect.left + window.scrollX + rect.width / 2 - tooltipWidth / 2 - 20;
+        let left =
+          rect.left + window.scrollX + rect.width / 2 - tooltipWidth / 2 - 10;
         this.tooltipPosition = { x: left, y: top };
+        this.commentTooltipPosition = { x: left, y: top + 40 };
         this.isTooltipPositionSet = true;
-      }
-    }, 50);
-  } else if (event.target instanceof HTMLElement && (event.target.classList.contains('highlighted-text') || event.target.classList.contains('highlight'))) {
-    // Handling hover over existing highlight
-    this.hoveredHighlight = true;
-    this.tooltipVisible = true;
-    const rect = event.target.getBoundingClientRect();
-    setTimeout(() => {
-      const tooltipElement = this.tooltipRef.nativeElement as HTMLElement;
-      const tooltipHeight = tooltipElement.offsetHeight;
-      const tooltipWidth = tooltipElement.offsetWidth;
-      let top = rect.top + window.scrollY - tooltipHeight - 65;
-      let left = rect.left + window.scrollX + rect.width / 2 - tooltipWidth / 2 - 10;
-      this.tooltipPosition = { x: left, y: top };
-      this.commentTooltipPosition = { x: left, y: top + 40 };
-      this.isTooltipPositionSet = true;
-      this.hoveredElement = event.target;
-    }, 50);
-    this.currentHighlightColor = this.rgbToHex(event.target.style.backgroundColor) || '#D9E2FF';
-  } else {
-    // Hide tooltips
-    this.tooltipVisible = false;
-    this.colorPickerVisible = false;
-    this.commentTooltipVisible = false;
-    this.currentCommentID = null;
+        this.hoveredElement = event.target;
+      }, 50);
+      this.currentHighlightColor =
+        this.rgbToHex(event.target.style.backgroundColor) || '#D9E2FF';
+    } else {
+      // Hide tooltips
+      this.tooltipVisible = false;
+      this.colorPickerVisible = false;
+      this.commentTooltipVisible = false;
+      this.currentCommentID = null;
+    }
   }
-}
-
 
   // showTooltip(event: MouseEvent, index?): void {
   //   const selection = window.getSelection();
@@ -449,7 +433,7 @@ showTooltip(event: MouseEvent, index?): void {
           : false,
         isNotebook: true,
         unique_id: highlightId,
-        text: this.hoveredElement.innerHTML
+        text: this.hoveredElement.innerHTML,
       };
       dialogConfig.panelClass = 'assign-category-holder';
       dialogConfig.width = '614px';
@@ -529,7 +513,7 @@ showTooltip(event: MouseEvent, index?): void {
         contentId: this.recivedContent['id'],
         style: {
           color: color,
-        }
+        },
       };
       this.highlight.addHighlight(payload).subscribe(
         (res: any) => {
@@ -541,9 +525,12 @@ showTooltip(event: MouseEvent, index?): void {
             startIndex: res.payload.startIndex,
             style: res.payload.style,
             text: res.payload.text,
-            user: res.payload.user.id
-          }
-          this.recivedContent['highlights'] = [...this.recivedContent['highlights'], emit]
+            user: res.payload.user.id,
+          };
+          this.recivedContent['highlights'] = [
+            ...this.recivedContent['highlights'],
+            emit,
+          ];
           this.newContent.emit(this.recivedContent);
           this.hideTooltip();
         },
