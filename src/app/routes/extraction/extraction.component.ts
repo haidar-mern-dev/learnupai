@@ -18,9 +18,12 @@ import {
 import { ActivatedRoute, Router } from '@angular/router';
 import { UtilityService } from '../../shared/non-http/utility.service';
 import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
-import { FirebaseService } from '../../shared/http/firebase.service';
-import { UserInfo } from '../../shared/models/userinfo';
+import { HighlightsComponent } from '../../shared/components/highlights/highlights.component';
+import { lastValueFrom, Subject } from 'rxjs';
+import { HighlightService } from '../../shared/services/highlight.service';
 import { UsertokenService } from '../../shared/http/usertoken.service';
+import { UserInfo } from '../../shared/models/userinfo';
+import { FirebaseService } from '../../shared/http/firebase.service';
 import {
   DomSanitizer,
   SafeHtml,
@@ -41,6 +44,7 @@ import { QuizdialogComponent } from '../../shared/components/matdialogs/quizdial
     NgxSkeletonLoaderModule,
     NgClass,
     OpenlinkinnewtabDirective,
+    HighlightsComponent,
     MatTooltipModule,
   ],
   templateUrl: './extraction.component.html',
@@ -51,6 +55,7 @@ export class ExtractionComponent implements OnInit, OnDestroy {
   private platformId = inject(PLATFORM_ID);
   private activatedRoute = inject(ActivatedRoute);
   public utilitySVC = inject(UtilityService);
+  parentClickEvent: Subject<any> = new Subject<any>();
   private firebaseSVC = inject(FirebaseService);
   public currentUser: UserInfo;
   private userTokenSVC = inject(UsertokenService);
@@ -59,9 +64,6 @@ export class ExtractionComponent implements OnInit, OnDestroy {
   private location = inject(Location);
   public dialog = inject(MatDialog);
   public isQuizRequired = false;
-
-  constructor(private router: Router, private snackBar: MatSnackBar) {}
-
   public referenceId = null;
   public receivedContent = null;
   public isExtractionFullscreen = false;
@@ -95,10 +97,17 @@ export class ExtractionComponent implements OnInit, OnDestroy {
   @HostListener('click', ['$event'])
   onClick(event: MouseEvent) {
     const targetElement = event.target as HTMLAnchorElement;
+    this.parentClickEvent.next(event)
     if (targetElement.host !== window.location.host) {
       targetElement.setAttribute('target', '_blank');
     }
   }
+
+  constructor(
+    private highlights: HighlightService,
+    private router: Router,
+    private snackBar: MatSnackBar
+  ) {}
 
   ngOnInit(): void {
     if (isPlatformBrowser(this.platformId)) {
@@ -446,14 +455,21 @@ export class ExtractionComponent implements OnInit, OnDestroy {
     this.contentSVC
       .onGetExtractedContent(refId, this.learningPlanIdForContentProgress)
       .subscribe({
-        next: (res: any) => {
+        next: async (res: any) => {
           let { payload } = res;
+          const pay = {
+            userId: res.payload.updatedBy,
+            contentId: res.payload.id
+          }
           if (this.learningPlanIdForContentProgress !== null) {
             this.receivedContent = payload['content'];
             this.isQuizRequired = payload['isQuizRequired'];
+            // this.loadHighlights(pay);
           } else {
             this.receivedContent = payload;
+            // this.loadHighlights(pay);
           }
+          this.receivedContent.highlights = await this.loadHighlights(pay);
           switch (this.receivedContent.kind) {
             case 'YOUTUBE_VIDEO':
               this.sanitizedIframeUrl =
@@ -479,6 +495,20 @@ export class ExtractionComponent implements OnInit, OnDestroy {
         },
       });
   }
+
+  async loadHighlights(pay: any): Promise<any> {
+    try {
+      const highlight = await lastValueFrom(this.highlights.getAllcontenthighlight(pay));
+      return highlight['payload'];
+    } catch (error) {
+      console.error('Error loading highlights:', error);
+      return null;
+    }
+  }
+
+  retrivedContentDataF = (event) => {
+    this.receivedContent = event;
+  };
 
   truncateHtml(html: string, maxLength: number): string {
     const tempDiv = document.createElement('div');

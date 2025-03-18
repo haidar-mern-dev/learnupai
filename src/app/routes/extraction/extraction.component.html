@@ -237,7 +237,8 @@
             <div class="received-content" [innerHTML]="receivedContent['sourceContent']">
             </div>
             } @else {
-            <div class="received-content p-b-50" [innerHTML]="receivedContent['sourceContent']"></div>
+                <app-highlights [parentClickEvent]="parentClickEvent" [id]="receivedContent['id']" [recivedContent]="receivedContent" [content]="receivedContent['sourceContent']" [isExtractedFullscreen]="isExtractionFullscreen"></app-highlights>
+            <!-- <div class="received-content p-b-50" [innerHTML]="receivedContent['sourceContent']"></div> -->
             }
         </div>
         <div class="extracted-content summary">
@@ -333,13 +334,15 @@
             </div>
             }
             @if (!isSummaryFullscreen) {
+                <!-- <app-highlights [recivedContent]="receivedContent" [content]="truncateHtml(receivedContent['summary'], 700)" [isSummaryFullscreen]="isSummaryFullscreen"></app-highlights> -->
             @if (!receivedContent['summary']) {
             <p>Summary generation in progress...</p>
             } @else {
             <div class="received-content" [innerHTML]="receivedContent['summary']"></div>
             }
             } @else {
-            <div class="received-content p-b-50" [innerHTML]="receivedContent['summary']"></div>
+                <app-highlights [parentClickEvent]="parentClickEvent" [id]="receivedContent['id']" [recivedContent]="receivedContent" [content]="receivedContent['summary']" [isSummaryFullscreen]="isSummaryFullscreen" (newContent)="retrivedContentDataF($event)"></app-highlights>
+            <!-- <div class="received-content p-b-50" [innerHTML]="receivedContent['summary']"></div> -->
             }
         </div>
     </div>

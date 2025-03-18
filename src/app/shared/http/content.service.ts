@@ -30,7 +30,22 @@ export class ContentService {
     return this.httpClient.post('api/content/list/paginated', payload);
   }
 
-  getUseCaseDataById() {
+  onGetNotepadDetails(id) {
+    return this.httpClient.get(`api/notepad/id/${id}/notes`);
+  }
+
+  onGetNotepadList(payload: object) {
+    return this.httpClient.post('api/notepad/list', payload);
+  }
+
+  onAddNewNotepad(payload: object) {
+    return this.httpClient.post("api/notepad", payload);
+  }
+
+  onUpdateNotepad(payload: object) {
+    return this.httpClient.patch('api/notepad', payload);
+  }
+  getUseCaseDataById(){
     return this.httpClient.get('assets/useCase.json');
   }
 

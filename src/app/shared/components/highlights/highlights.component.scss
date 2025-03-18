@@ -1,0 +1,226 @@
+.highlight {
+  cursor: pointer !important;
+  padding: 0px;
+}
+
+::ng-deep {
+  .dark-theme {
+    .highlight {
+      color: #fff !important;
+    }
+  }
+}
+
+
+.tooltip {
+  position: absolute;
+  background-color: white;
+  border: 1px solid #ccc;
+  padding: 10px;
+  border-radius: 60px;
+  background: var(--Shades-Dark, #242d34);
+  box-shadow: 0px 5px 10px 0px rgba(0, 0, 0, 0.15);
+  z-index: 10;
+  opacity: 1;
+  max-width: 145px !important;
+  width: unset !important;
+  height: 36px !important;
+  display: flex !important;
+  align-items: center;
+  flex-direction: row;
+  gap: 10px;
+  transition: opacity 0.3s, visibility 0.3s;
+  opacity: 0;
+  visibility: hidden;
+  span {
+    color: white;
+    cursor: pointer;
+  }
+  &.show {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+.tooltip-highlight {
+  max-width: 100% !important;
+}
+
+.add-notes {
+  width: unset !important;
+  background: var(--Shades-Dark, #242d34);
+  color: #fff;
+  border: 0px;
+}
+
+.color-picker {
+  width: 32px !important;
+  height: 32px;
+  border-radius: 50%;
+  background-color: #36424c;
+  border: 0;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  padding: 0.397px 0px;
+  .color-display {
+    width: 18px !important;
+    height: 18px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+}
+
+.tooltip textarea {
+  width: 100% !important;
+  box-sizing: border-box;
+  margin-bottom: 10px;
+}
+
+.comment {
+  color: #666;
+}
+
+.comment-tooltip {
+  position: absolute;
+  max-width: 300px;
+  border-radius: 16px;
+  border: 1px solid var(--Shades-Dividers, #DFDFDF);
+  background: var(--Shades-White, #FFF);
+  box-shadow: 0px 5px 10px 0px rgba(0, 0, 0, 0.05);
+  padding: 16px;
+  width: 300px;
+  z-index: 1000;
+}
+
+.comment-textarea {
+  width: 100%;
+  height: 80px;
+  border: none;
+  font-size: 14px;
+  outline: none;
+  resize: none;
+  margin-bottom: 12px;
+}
+
+.chat-icon {
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  color: #fff;
+  transition: fill 0.3s ease;
+  text-align: center;
+  vertical-align: text-bottom;
+  margin-left: 5px;
+}
+
+.chat-icon:hover svg path {
+  color: #fff !important;
+}
+
+.tooltipm {
+  position: absolute;
+  width: unset !important;
+  color: #fff;
+  background: #454E54;
+  border-radius: 4px;
+  font-size: 12px;
+  max-width: 300px;
+  white-space: normal;
+  display: inline-flex;
+  padding: 0px 8px;
+  justify-content: center;
+  align-items: center;
+}
+
+.add-circle {
+  color: #fff;
+  cursor: pointer;
+}
+
+.comment-actions {
+  display: flex !important;
+  justify-content: flex-end;
+  margin-top: 16px;
+  gap: 15px;
+  font-family: "Sora", sans-serif;
+  font-weight: 600;
+}
+
+.cancel-button {
+  background: none;
+  border: none;
+  color: var(--Shades-Strong, #667480);
+  font-size: 14px;
+  cursor: pointer;
+  width: 50px !important;
+}
+
+.save-button {
+  background: linear-gradient(90deg, #2F82FF 100%, #083DF6 100%);
+  border: none;
+  color: white;
+  font-size: 14px;
+  padding: 8px 16px;
+  border-radius: 60px;
+  width: 65px !important;
+  height: 35px;
+  cursor: pointer;
+  display: flex !important;
+  align-items: center;
+}
+
+.save-button:hover {
+  background-color: #005bb5;
+}
+
+.color-picker-option {
+  position: absolute;
+  display: flex !important;
+  flex-wrap: wrap;
+  width: 188px !important;
+  height: 105px;
+  border-radius: 16px;
+  border: 1px solid var(--Shades-Dividers, #dfdfdf);
+  background: var(--Shades-White, #fff);
+  box-shadow: 0px 4px 16px 0px rgba(0, 0, 0, 0.1);
+  padding: 10px;
+  z-index: 1001;
+  transition: opacity 0.3s, visibility 0.3s;
+  opacity: 0;
+  visibility: hidden;
+  gap: 10px;
+  .color-option {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    border-radius: 100%;
+    margin: 2px;
+    position: relative;
+    .material-icons {
+      color: #242D34;
+    }
+  }
+  &.show {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+.color-option.selected::before {
+  content: '';
+  position: absolute;
+  top: -7px;
+  left: -7.2px;
+  width: 44px;
+  height: 44px;
+  border: 2px solid #E6E6E6;
+  border-radius: 50%;
+}
+
+.selected-color {
+  width: 32px;
+  border: 1px solid #E6E6E6;
+}

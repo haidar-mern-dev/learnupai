@@ -14,8 +14,10 @@ import { LibraryComponent } from './routes/library/library.component';
 import { UseronboardComponent } from './routes/account/useronboard/useronboard.component';
 import { ForgotpasswordComponent } from './routes/account/forgotpassword/forgotpassword.component';
 import { RequestpasswordresetComponent } from './routes/account/requestpasswordreset/requestpasswordreset.component';
+import { ListbookComponent } from './shared/components/listbook/listbook.component';
 import { ExtractionComponent } from './routes/extraction/extraction.component';
 import { guestGuard } from './shared/guards/guest.guard';
+import { ListbookdetailsComponent } from './shared/components/listbookdetails/listbookdetails.component';
 import { ContactusComponent } from './routes/contactus/contactus.component';
 import { HomeComponent } from './routes/home/home.component';
 import { KnowAllComponent } from './routes/know-all/know-all.component';
@@ -76,6 +78,14 @@ export const routes: Routes = [
   {
     path: 'inbox',
     component: InboxComponent,
+  },
+  {
+    path: 'notepad',
+    component: ListbookComponent
+  },
+  {
+    path: 'notepad/:id',
+    component: ListbookdetailsComponent
   },
   {
     path: 'library',

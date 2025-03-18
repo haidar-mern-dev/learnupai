@@ -60,7 +60,11 @@ export class ContentlistingComponent implements OnInit, AfterViewInit {
       this.platform = navigator?.userAgent?.toLowerCase()?.includes('mac')
         ? 'mac'
         : 'windows';
-      this.onGetContentListing();
+        if (this.triggerFrom !== 'notepad') {
+          this .onGetContentListing();
+        } else {
+          this.getNotebook();
+        }
       this.utilitySVC.commandAction.subscribe(async (res) => {
         if (res === 'pastec') {
           const clipboardData = await navigator.clipboard.readText();
@@ -69,6 +73,17 @@ export class ContentlistingComponent implements OnInit, AfterViewInit {
         }
       })
     }
+  }
+
+  getNotebook() {
+    this.contentSVC.onGetNotepadList({searchKey: null}).subscribe((res) => {
+      this.allListingData = [
+        ...this.allListingData,
+        ...res['payload']
+      ];
+      this.isContentListLoading = false;
+      console.log(this.allListingData)
+    })
   }
 
   ngAfterViewInit(): void {
@@ -84,26 +99,30 @@ export class ContentlistingComponent implements OnInit, AfterViewInit {
   onRouteToExtractionPage(
     title: string,
     refId: string,
-    learningPlanId: string,
-    contentId: string
+    learningPlanId?: string,
+    contentId?: string
   ) {
     let receivedTitle = title
       .toLowerCase()
       .replaceAll(' ', '-')
       .replace(/[^\w\-]/g, '');
     let receivedRefId = refId;
-    this.router.navigate(
-      [
-        `/content/${
-          learningPlanId !== null ? contentId : receivedRefId
-        }/${receivedTitle}`,
-      ],
-      {
-        queryParams: {
-          learningplanid: learningPlanId,
-        },
-      }
-    );
+    if (this.triggerFrom !== 'notepad') {
+      this.router.navigate(
+        [
+          `/content/${
+            learningPlanId !== null && contentId  ? contentId : receivedRefId
+          }/${receivedTitle}`,
+        ],
+        {
+          queryParams: {
+            learningplanid: learningPlanId,
+          },
+        }
+      );
+    } else {
+      this.router.navigate([`/notepad/${receivedRefId}`]);
+    }
   }
 
   openCommand() {
