@@ -64,13 +64,13 @@
     }
   }
   .ai-icon {
-    width: 60px;
-    height: 60px;
+    width: 80px;
+    height: 80px;
     @include mixins.border-radius(13px);
     margin-top: 15px;
-    box-shadow: 0px 2px 8px 0px rgba(0, 0, 0, 0.05),
-      0px 4px 16px 0px rgba(0, 0, 0, 0.05), 0px 8px 32px 0px rgba(0, 0, 0, 0.05),
-      0px 40px 80px 0px rgba(145, 158, 171, 0.16);
+    // box-shadow: 0px 2px 8px 0px rgba(0, 0, 0, 0.05),
+    //   0px 4px 16px 0px rgba(0, 0, 0, 0.05), 0px 8px 32px 0px rgba(0, 0, 0, 0.05),
+    //   0px 40px 80px 0px rgba(145, 158, 171, 0.16);
     background: var(--llagentColor3);
     border: 0;
     padding: 0 7px;
@@ -89,8 +89,9 @@
     @include mixins.tablet {
       margin: 0 0 0 15px;
     }
-    svg {
-      width: 100%;
+    img {
+      height: 60px;
+      // width: 100%;
     }
   }
 }

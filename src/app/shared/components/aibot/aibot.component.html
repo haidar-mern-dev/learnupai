@@ -5,15 +5,11 @@
         @if (!currentUser.payload.user.preference || (currentUser.payload.user.preference.theme === null ||
         currentUser.payload.user.preference.theme.name === 'Light'))
         {
-        <p class="m-r-20">Ask <img src="../../../../assets/images/ll-ai-full.svg" alt="" style="margin-left: -10px;">
+        <p class="m-r-20">Ask <img src="../../../../assets/images/learnup-logo.svg" alt="" style="margin-left: -10px;">
             anything...</p>
         }
-        @if (currentUser.payload.user.preference && currentUser.payload.user.preference.theme &&
-        currentUser.payload.user.preference.theme.name === 'Dark') {
-        <p class="m-r-20" style="color: #fff;">Ask LearnLater.AI anything...</p>
-        }
         } @else {
-        <p class="m-r-20">Ask <img src="../../../../assets/images/ll-ai-full.svg" alt="" style="margin-left: -10px;">
+        <p class="m-r-20">Ask <img src="../../../../assets/images/learnup-logo.svg" alt="" style="margin-left: -10px;">
             anything...</p>
         }
     </div>
@@ -22,83 +18,13 @@
     currentUser.payload.user.preference.theme.name === 'Light'))
     {
     <button class="ai-icon" (click)="onShowBot()" id="aibotTriggerBtn">
-        <svg viewBox="8 10 36 14" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-                <linearGradient id="paint0_linear_1109_796" x1="26.0002" y1="23.9338" x2="41.507" y2="10.0966"
-                    gradientUnits="userSpaceOnUse">
-                    <stop stop-color="#083DF6" />
-                    <stop offset="1" stop-color="#2FE6FF" />
-                </linearGradient>
-                <linearGradient id="paint1_linear_1109_796" x1="26.0005" y1="23.9343" x2="41.5074" y2="10.0971"
-                    gradientUnits="userSpaceOnUse">
-                    <stop stop-color="#083DF6" />
-                    <stop offset="1" stop-color="#2FE6FF" />
-                </linearGradient>
-                <filter id="filter0_d_1109_796" x="0.0770664" y="-4.76837e-07" width="29.7582" height="34.4445"
-                    filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-                    <feFlood flood-opacity="0" result="BackgroundImageFix" />
-                    <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0"
-                        result="hardAlpha" />
-                    <feOffset dy="3.33333" />
-                    <feGaussianBlur stdDeviation="6.66667" />
-                    <feComposite in2="hardAlpha" operator="out" />
-                    <feColorMatrix type="matrix" values="0 0 0 0 0.176471 0 0 0 0 0.858824 0 0 0 0 1 0 0 0 0.2 0" />
-                    <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_1109_796" />
-                    <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_1109_796" result="shape" />
-                </filter>
-            </defs>
-            <path d="M19.5935 23.9342V20.894H22.5391V23.9342H19.5935Z" fill="#083DF6" />
-            <path d="M41.3186 23.9338V10.063H43.9999V23.9338H41.3186Z" fill="url(#paint0_linear_1109_796)" />
-            <path
-                d="M25.3176 23.9343L30.0193 10.0635H34.3999L39.2337 23.9343H36.4769L32.3795 11.9066L33.3425 12.3246H30.9822L31.9641 11.9066L27.9989 23.9343H25.3176ZM28.6031 20.2481L29.4528 17.968H35.0419L35.8727 20.2481H28.6031Z"
-                fill="url(#paint1_linear_1109_796)" />
-            <path d="M8 10H11.0916V24H8V10Z" fill="#242D34" />
-            <path d="M8 24L8 20.8889L16.5019 20.8889L16.5019 24L8 24Z" fill="#242D34" />
-            <g filter="url(#filter0_d_1109_796)">
-                <path d="M13.4104 10H16.502V17.7778H13.4104L13.4104 10Z" fill="#083DF6" />
-            </g>
-        </svg>
+        <img src="../../../../assets/images/floating-chat-icon-lu.svg" alt="">
     </button>
-    }
-    @if (currentUser.payload.user.preference && currentUser.payload.user.preference.theme &&
+}
+@if (currentUser.payload.user.preference && currentUser.payload.user.preference.theme &&
     currentUser.payload.user.preference.theme.name === 'Dark') {
-    <button class="ai-icon dark" (click)="onShowBot()">
-        <svg viewBox="8 10.07 35.998 14" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-                <linearGradient id="paint0_linear_1550_1128" x1="25.998" y1="24.0037" x2="41.5048" y2="10.1664"
-                    gradientUnits="userSpaceOnUse">
-                    <stop stop-color="#083DF6" />
-                    <stop offset="1" stop-color="#2FE6FF" />
-                </linearGradient>
-                <linearGradient id="paint1_linear_1550_1128" x1="25.9993" y1="24.0037" x2="41.5062" y2="10.1664"
-                    gradientUnits="userSpaceOnUse">
-                    <stop stop-color="#083DF6" />
-                    <stop offset="1" stop-color="#2FE6FF" />
-                </linearGradient>
-                <filter id="filter0_d_1550_1128" x="0.0768223" y="0.070312" width="29.7565" height="34.444"
-                    filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-                    <feFlood flood-opacity="0" result="BackgroundImageFix" />
-                    <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0"
-                        result="hardAlpha" />
-                    <feOffset dy="3.33333" />
-                    <feGaussianBlur stdDeviation="6.66667" />
-                    <feComposite in2="hardAlpha" operator="out" />
-                    <feColorMatrix type="matrix" values="0 0 0 0 0.176471 0 0 0 0 0.858824 0 0 0 0 1 0 0 0 0.2 0" />
-                    <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_1550_1128" />
-                    <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_1550_1128" result="shape" />
-                </filter>
-            </defs>
-            <path d="M19.5938 24.005V20.9648H22.5393V24.005H19.5938Z" fill="#55A3FF" />
-            <path d="M41.3164 24.0037V10.1328H43.9977V24.0037H41.3164Z" fill="url(#paint0_linear_1550_1128)" />
-            <path
-                d="M25.3164 24.0037L30.018 10.1328H34.3987L39.2325 24.0037H36.4757L32.3783 11.9759L33.3413 12.394H30.981L31.9629 11.9759L27.9977 24.0037H25.3164ZM28.6019 20.3174L29.4516 18.0373H35.0407L35.8715 20.3174H28.6019Z"
-                fill="url(#paint1_linear_1550_1128)" />
-            <path d="M8 10.0703H11.0916V24.0703H8V10.0703Z" fill="#EBEBEB" />
-            <path d="M8 24.0703L8 20.9592L16.5019 20.9592L16.5019 24.0703L8 24.0703Z" fill="#EBEBEB" />
-            <g filter="url(#filter0_d_1550_1128)">
-                <path d="M13.4102 10.0703H16.5018V17.8481H13.4102L13.4102 10.0703Z" fill="#55A3FF" />
-            </g>
-        </svg>
+        <button class="ai-icon dark" (click)="onShowBot()">
+        <img src="../../../../assets/images/floating-chat-icon-lu.svg" alt="">
     </button>
     }
     } @else {
@@ -262,10 +188,10 @@
         <div class="title d-flex justify-content-between align-items-center">
             @if (currentUser.payload.user.preference && currentUser.payload.user.preference.theme &&
             currentUser.payload.user.preference.theme.name === 'Light') {
-            <img src="../../../../assets/images/ll-ai-full.svg" alt="">
+            <img src="../../../../assets/images/learnup-logo.svg" alt="">
             }
             @if (!currentUser.payload.user.preference) {
-            <img src="../../../../assets/images/ll-ai-full.svg" alt="">
+            <img src="../../../../assets/images/learnup-logo.svg" alt="">
             }
             @if (currentUser.payload.user.preference && currentUser.payload.user.preference.theme &&
             currentUser.payload.user.preference.theme.name === 'Dark') {
