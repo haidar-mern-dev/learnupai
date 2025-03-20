@@ -1,16 +1,12 @@
 <div [ngClass]="{'hide-trigger': isShowChatBot, 'short-visible-ai': isShortCutVisible}"
     class="aibot-triggerer d-flex align-items-end">
-    <div class="info d-flex align-items-center" [ngClass]="{'hide-info': canHideAAITriggerString}">
+    <div class="info d-flex align-items-center m-b-10" [ngClass]="{'hide-info': canHideAAITriggerString}">
         @if (currentUser) {
         @if (!currentUser.payload.user.preference || (currentUser.payload.user.preference.theme === null ||
         currentUser.payload.user.preference.theme.name === 'Light'))
         {
-        <p class="m-r-20">Ask <img src="../../../../assets/images/learnup-logo.svg" alt="" style="margin-left: -10px;">
-            anything...</p>
+        <p class="m-r-20">Ask LearnUp.AI anything...</p>
         }
-        } @else {
-        <p class="m-r-20">Ask <img src="../../../../assets/images/learnup-logo.svg" alt="" style="margin-left: -10px;">
-            anything...</p>
         }
     </div>
     @if (currentUser) {
@@ -20,7 +16,7 @@
     <button class="ai-icon" (click)="onShowBot()" id="aibotTriggerBtn">
         <img src="../../../../assets/images/floating-chat-icon-lu.svg" alt="">
     </button>
-}
+    }
 @if (currentUser.payload.user.preference && currentUser.payload.user.preference.theme &&
     currentUser.payload.user.preference.theme.name === 'Dark') {
         <button class="ai-icon dark" (click)="onShowBot()">
@@ -28,7 +24,7 @@
     </button>
     }
     } @else {
-    <button class="ai-icon" (click)="onShowBot()">
+    <!-- <button class="ai-icon" (click)="onShowBot()">
         <svg viewBox="8 10 36 14" xmlns="http://www.w3.org/2000/svg">
             <defs>
                 <linearGradient id="paint0_linear_1109_796" x1="26.0002" y1="23.9338" x2="41.507" y2="10.0966"
@@ -65,7 +61,7 @@
                 <path d="M13.4104 10H16.502V17.7778H13.4104L13.4104 10Z" fill="#083DF6" />
             </g>
         </svg>
-    </button>
+    </button> -->
     }
 </div>
 
