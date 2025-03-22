@@ -46,6 +46,12 @@
             </defs>
         </svg>
     </div>
+    @if (learningPlanKind === 'IMMEDIATE' && isPublishFlow) {
+    <div class="due-date-picker m-b-15">
+        <p>Choose Due Date</p>
+        <input type="date" [min]="minDueDate" placeholder="Due Date" #dueDate (change)="onChangeDueDate(dueDate.value)">
+    </div>
+    }
     <div class="accordion-users-container d-flex flex-column justify-content-between">
         <div class="content" [ngClass]="{'disabled': isPersonalPlan}">
             @if (!isTeamsUsersLoading) {
