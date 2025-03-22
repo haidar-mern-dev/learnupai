@@ -12,7 +12,7 @@
             @if (content.estimatedReadMinute !== null && content.kind === 'ARTICLE') {
             <span class="duration">{{ content.estimatedReadMinute }} min read</span>
             }
-            <span class="content-type">{{ utilitySVC.onGetFormattedContentType(content.contentType) }}</span>
+            <span class="content-type">{{ utilitySVC.onGetFormattedContentType(content.kind) }}</span>
             @if (content.createdAt) {
             <span class="due-date p-r-0 p-l-0">
                 <svg width="14" height="15" viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg">
