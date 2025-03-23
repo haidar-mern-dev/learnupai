@@ -16,7 +16,7 @@
     ),
     #16181b;
   .title {
-    margin-bottom: 20px;
+    margin-bottom: 10px;
     h2 {
       font-size: 1.4rem;
       font-weight: 400;
@@ -64,6 +64,23 @@
         color: #f8f8f8;
         font-size: 1.4rem;
       }
+    }
+  }
+  .due-date-picker {
+    p {
+      margin: 0;
+      color: rgba(248, 248, 248, 1);
+      font-size: 1.4rem;
+    }
+    input {
+      width: 30%;
+      padding: 5px 10px;
+      background-color: #fff;
+      box-shadow: none;
+      border: 1px solid #fff;
+      font-size: 1.4rem;
+      color: #313131;
+      border-radius: 4px;
     }
   }
   .accordion-users-container {

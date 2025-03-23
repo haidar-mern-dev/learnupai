@@ -18,7 +18,7 @@ import {
 import { ActivatedRoute, Router } from '@angular/router';
 import { UtilityService } from '../../shared/non-http/utility.service';
 import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
-import { HighlightsComponent } from '../../shared/components/highlights/highlights.component';
+// import { HighlightsComponent } from '../../shared/components/highlights/highlights.component';
 import { lastValueFrom, Subject } from 'rxjs';
 import { HighlightService } from '../../shared/services/highlight.service';
 import { UsertokenService } from '../../shared/http/usertoken.service';
@@ -44,7 +44,7 @@ import { QuizdialogComponent } from '../../shared/components/matdialogs/quizdial
     NgxSkeletonLoaderModule,
     NgClass,
     OpenlinkinnewtabDirective,
-    HighlightsComponent,
+    // HighlightsComponent,
     MatTooltipModule,
   ],
   templateUrl: './extraction.component.html',
@@ -98,7 +98,7 @@ export class ExtractionComponent implements OnInit, OnDestroy {
   @HostListener('click', ['$event'])
   onClick(event: MouseEvent) {
     const targetElement = event.target as HTMLAnchorElement;
-    this.parentClickEvent.next(event)
+    this.parentClickEvent.next(event);
     if (targetElement.host !== window.location.host) {
       targetElement.setAttribute('target', '_blank');
     }
@@ -461,8 +461,8 @@ export class ExtractionComponent implements OnInit, OnDestroy {
           let { payload } = res;
           const pay = {
             userId: res.payload.updatedBy,
-            contentId: res.payload.id
-          }
+            contentId: res.payload.id,
+          };
           if (this.learningPlanIdForContentProgress !== null) {
             this.receivedContent = payload['content'];
             this.isQuizRequired = payload['isQuizRequired'];
@@ -502,7 +502,9 @@ export class ExtractionComponent implements OnInit, OnDestroy {
 
   async loadHighlights(pay: any): Promise<any> {
     try {
-      const highlight = await lastValueFrom(this.highlights.getAllcontenthighlight(pay));
+      const highlight = await lastValueFrom(
+        this.highlights.getAllcontenthighlight(pay)
+      );
       return highlight['payload'];
     } catch (error) {
       console.error('Error loading highlights:', error);
