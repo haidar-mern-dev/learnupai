@@ -93,6 +93,7 @@ export class ExtractionComponent implements OnInit, OnDestroy {
   currentVolume: number = 1;
   allowedSpeeds: number[] = [0.25, 0.5, 0.75, 1, 1.5, 2, 3, 4, 5];
   currentSpeed: number = 1;
+  public route;
 
   @HostListener('click', ['$event'])
   onClick(event: MouseEvent) {
@@ -116,6 +117,7 @@ export class ExtractionComponent implements OnInit, OnDestroy {
         this.currentUser = x;
       });
       this.activatedRoute.queryParams.subscribe((queryParams) => {
+        this.route = queryParams;
         if (queryParams['learningplanid']) {
           this.learningPlanIdForContentProgress = queryParams['learningplanid'];
         }
@@ -469,7 +471,9 @@ export class ExtractionComponent implements OnInit, OnDestroy {
             this.receivedContent = payload;
             // this.loadHighlights(pay);
           }
-          this.receivedContent.highlights = await this.loadHighlights(pay);
+          if (!this.route['learningplanid']) {
+            this.receivedContent.highlights = await this.loadHighlights(pay);
+          }
           switch (this.receivedContent.kind) {
             case 'YOUTUBE_VIDEO':
               this.sanitizedIframeUrl =
