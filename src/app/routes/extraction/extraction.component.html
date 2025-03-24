@@ -237,7 +237,7 @@
             <div class="received-content" [innerHTML]="receivedContent['sourceContent']">
             </div>
             } @else {
-                <!-- @if (!route['learningplanid']) {
+                <!-- @if (!route['learningplanid'] && this.currentUser.payload.user.role !== 'SUPER_ADMIN') {
                     <app-highlights [parentClickEvent]="parentClickEvent" [id]="receivedContent['id']" [recivedContent]="receivedContent" [content]="receivedContent['sourceContent']" [isExtractedFullscreen]="isExtractionFullscreen"></app-highlights>
                 } @else {
                     <div class="received-content p-b-50" [innerHTML]="receivedContent['sourceContent']"></div>
@@ -346,7 +346,7 @@
             <div class="received-content" [innerHTML]="receivedContent['summary']"></div>
             }
             } @else {
-                <!-- @if (!route['learningplanid']) {
+                <!-- @if (!route['learningplanid'] && this.currentUser.payload.user.role !== 'SUPER_ADMIN') {
                     <app-highlights [parentClickEvent]="parentClickEvent" [id]="receivedContent['id']" [recivedContent]="receivedContent" [content]="receivedContent['summary']" [isSummaryFullscreen]="isSummaryFullscreen" (newContent)="retrivedContentDataF($event)"></app-highlights>
                 } @else {
                     <div class="received-content p-b-50" [innerHTML]="receivedContent['summary']"></div>

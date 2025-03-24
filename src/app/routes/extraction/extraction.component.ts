@@ -471,7 +471,7 @@ export class ExtractionComponent implements OnInit, OnDestroy {
             this.receivedContent = payload;
             // this.loadHighlights(pay);
           }
-          if (!this.route['learningplanid']) {
+          if (!this.route['learningplanid']  && this.currentUser.payload.user.role !== 'SUPER_ADMIN') {
             this.receivedContent.highlights = await this.loadHighlights(pay);
           }
           switch (this.receivedContent.kind) {
