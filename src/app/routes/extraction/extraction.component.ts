@@ -18,7 +18,7 @@ import {
 import { ActivatedRoute, Router } from '@angular/router';
 import { UtilityService } from '../../shared/non-http/utility.service';
 import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
-// import { HighlightsComponent } from '../../shared/components/highlights/highlights.component';
+import { HighlightsComponent } from '../../shared/components/highlights/highlights.component';
 import { lastValueFrom, Subject } from 'rxjs';
 import { HighlightService } from '../../shared/services/highlight.service';
 import { UsertokenService } from '../../shared/http/usertoken.service';
@@ -44,7 +44,7 @@ import { QuizdialogComponent } from '../../shared/components/matdialogs/quizdial
     NgxSkeletonLoaderModule,
     NgClass,
     OpenlinkinnewtabDirective,
-    // HighlightsComponent,
+    HighlightsComponent,
     MatTooltipModule,
   ],
   templateUrl: './extraction.component.html',
