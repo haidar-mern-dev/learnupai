@@ -335,7 +335,7 @@ export class GeneratelearningplanComponent implements OnInit {
         case 'IMMEDIATE':
           this.createLearningPlanPayload.kind = option.value;
           if (!option.isSelected) {
-            this.botMessageIndex = 4;
+            // this.botMessageIndex = 4;
             option.isSelected = true;
             this.chatHistory.push({
               type: 'user',
