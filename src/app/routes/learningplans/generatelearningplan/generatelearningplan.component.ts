@@ -468,7 +468,6 @@ export class GeneratelearningplanComponent implements OnInit {
 
   onContinueFromUserSelection() {
     this.chatActiveStep = 3;
-    console.log('test');
     setTimeout(() => {
       this.onSendBotMessage();
     }, 100);
