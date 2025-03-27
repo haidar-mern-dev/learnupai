@@ -85,6 +85,17 @@
       background: #ffffff;
       border-radius: 60px;
     }
+    .approval-status {
+      @extend .duration;
+      &.approved {
+        color: rgb(57, 110, 31);
+        border-color: rgb(57, 110, 31);
+      }
+      &.pending {
+        color: #f5a554;
+        border-color: #f5a554;
+      }
+    }
   }
   .delete-button,
   .share-button {

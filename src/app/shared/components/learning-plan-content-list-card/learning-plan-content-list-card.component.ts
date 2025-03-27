@@ -81,7 +81,7 @@ export class LearningPlanContentListCardComponent implements OnInit {
     event.stopPropagation();
     let payload = {
       learningPlanId: this.learningPlanDetails.id,
-      contentId: this.content.contentId,
+      contentId: this.content.id,
       isApproved: false,
     };
     this.learningPlanSVC.onApproveRejectLearningPlanContent(payload).subscribe({

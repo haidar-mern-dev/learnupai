@@ -11,7 +11,7 @@ import { UsertokenService } from '../../../http/usertoken.service';
 import { UserInfo } from '../../../models/userinfo';
 import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
 import { LearningplanService } from '../../../http/learningplan.service';
-
+import moment from 'moment';
 @Component({
   selector: 'app-manageaudience',
   imports: [MatExpansionModule, NgxSkeletonLoaderModule, NgClass],
@@ -39,13 +39,21 @@ export class ManageaudiencedialogComponent implements OnInit {
     learningPlanId: null,
     userIds: [],
     teamIds: [],
+    dueDate: null,
   };
   public isPersonalPlan = false;
+  public learningPlanKind = null;
+  public minDueDate = '';
 
   constructor(
     private dialogRef: MatDialogRef<ManageaudiencedialogComponent>,
     @Inject(MAT_DIALOG_DATA) ReceivedData
   ) {
+    this.learningPlanKind = ReceivedData['kind'];
+    if (this.learningPlanKind !== 'IMMEDIATE' || !this.isPublishFlow) {
+      delete this.manageLPAudiencePayload.dueDate;
+    }
+    this.minDueDate = moment().add('1', 'day').format('YYYY-MM-DD');
     this.manageLPAudiencePayload.learningPlanId =
       ReceivedData['learningPlanId'];
     this.isPublishFlow = ReceivedData['isPublishFlow'];
@@ -142,6 +150,10 @@ export class ManageaudiencedialogComponent implements OnInit {
     return this.selectedUserIds.has(user.id);
   }
 
+  onChangeDueDate(dueDate) {
+    this.manageLPAudiencePayload.dueDate = dueDate;
+  }
+
   onAddRemoveAudience() {
     this.isTeamsUsersLoading = true;
     this.learningPlanSVC
@@ -174,6 +186,9 @@ export class ManageaudiencedialogComponent implements OnInit {
           next: (res) => {
             this.isTeamsUsersLoading = false;
             if (this.isPublishFlow) {
+              if (this.learningPlanKind === 'IMMEDIATE') {
+                delete this.manageLPAudiencePayload.dueDate;
+              }
               this.onAddRemoveAudience();
             } else {
               this.onCloseDialog(true);

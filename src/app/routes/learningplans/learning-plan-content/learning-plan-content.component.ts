@@ -7,7 +7,7 @@ import {
 } from '@angular/core';
 import { LearningPlanContentListCardComponent } from '../../../shared/components/learning-plan-content-list-card/learning-plan-content-list-card.component';
 import { LearningplanService } from '../../../shared/http/learningplan.service';
-import { isPlatformBrowser } from '@angular/common';
+import { DatePipe, isPlatformBrowser } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { FirebaseService } from '../../../shared/http/firebase.service';
 import { UserInfo } from '../../../shared/models/userinfo';
@@ -24,6 +24,7 @@ import { MatTooltipModule } from '@angular/material/tooltip';
     LearningPlanContentListCardComponent,
     NgxSkeletonLoaderModule,
     MatTooltipModule,
+    DatePipe,
   ],
   templateUrl: './learning-plan-content.component.html',
   styleUrl: './learning-plan-content.component.scss',
@@ -139,6 +140,7 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
       learningPlanId: this.learningPlanId,
       isPublishFlow: isPublishFlowEnabled,
       existingUsersList: this.existingUsersList,
+      kind: this.learningPlan.kind,
     };
     const dialogRef = this.dialog.open(
       ManageaudiencedialogComponent,

@@ -1,0 +1,121 @@
+<div>
+  <p class="highlight-content" (mouseup)="!isHighlightGettingAdded ? showTooltip($event) : $event.stopPropagation()" [innerHTML]="mainContent"></p>
+  <div #tooltip *ngIf="tooltipVisible" [ngStyle]="{ 'top.px': tooltipPosition.y, 'left.px': tooltipPosition.x }"
+    class="tooltip" [ngClass]="{
+      'tooltip-highlight': hoveredHighlight,
+      show: isTooltipPositionSet
+    }">
+    @if (!hoveredHighlight) {
+    <span (mouseenter)="showElementTooltip('highlight')" (mouseleave)="hideElementTooltip()" (click)="addHighlight()">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
+        <g clip-path="url(#clip0_2098_14203)">
+          <path
+            d="M2.44156 12.295L4.25379 6.08164C4.25952 6.06047 4.26658 6.03963 4.27495 6.0192C4.3061 5.94245 4.35286 5.87787 4.40974 5.82683L9.68449 0.552037C9.89124 0.345284 10.2265 0.345284 10.4332 0.552037C10.6399 0.758791 10.6399 1.09397 10.4332 1.30072L5.51343 6.22047L12.1765 12.8835L17.0962 7.96375C17.303 7.757 17.6382 7.757 17.8449 7.96375C18.0516 8.17051 18.0516 8.50569 17.8449 8.71244L12.5702 13.9872C12.5191 14.0441 12.4545 14.0909 12.3778 14.122C12.3574 14.1304 12.3365 14.1374 12.3154 14.1432L6.10201 15.9554L4.60971 17.4477C4.44089 17.6165 4.17999 17.6515 3.97271 17.533L0.266801 15.4154C-0.03628 15.2422 -0.0917212 14.8282 0.15511 14.5814L2.44156 12.295ZM5.97626 14.8892L11.1699 13.3744L5.02261 7.22709L3.50781 12.4207L5.97626 14.8892ZM5.07486 15.4852L2.91181 13.3221L1.39394 14.84L4.14691 16.4131L5.07486 15.4852Z"
+            fill="white" />
+        </g>
+        <defs>
+          <clipPath id="clip0_2098_14203">
+            <rect width="18" height="18" fill="white" />
+          </clipPath>
+        </defs>
+      </svg>
+    </span>
+    } @else {
+    <button (mouseenter)="showElementTooltip('color-picker')" (mouseleave)="hideElementTooltip()" class="color-picker"
+      (click)="showColorPicker()">
+      <span class="color-display" [ngStyle]="{ 'background-color': currentHighlightColor }"></span>
+    </button>
+    @if (!commentsMap[hoveredElement?.id]?.commentAdded) {
+    <button (mouseenter)="showElementTooltip('comment')" (mouseleave)="hideElementTooltip()" class="add-notes"
+      (click)="showCommentTooltilVisible()">
+      <span> <svg xmlns="http://www.w3.org/2000/svg" class="add_notes" width="18" height="18" viewBox="0 0 18 18" fill="none">
+          <path
+            d="M13.2632 14.5361C13.114 14.5361 12.9709 14.4769 12.8654 14.3714C12.7599 14.2659 12.7007 14.1228 12.7007 13.9736V9C12.7007 8.85082 12.7599 8.70774 12.8654 8.60225C12.9709 8.49676 13.114 8.4375 13.2632 8.4375C13.4124 8.4375 13.5554 8.49676 13.6609 8.60225C13.7664 8.70774 13.8257 8.85082 13.8257 9V13.9736C13.8257 14.1228 13.7664 14.2659 13.6609 14.3714C13.5554 14.4769 13.4124 14.5361 13.2632 14.5361Z"
+            fill="white" />
+          <path
+            d="M15.75 12.0493H10.7764C10.6272 12.0493 10.4841 11.9901 10.3786 11.8846C10.2731 11.7791 10.2139 11.636 10.2139 11.4868C10.2139 11.3376 10.2731 11.1946 10.3786 11.0891C10.4841 10.9836 10.6272 10.9243 10.7764 10.9243H15.75C15.8992 10.9243 16.0423 10.9836 16.1477 11.0891C16.2532 11.1946 16.3125 11.3376 16.3125 11.4868C16.3125 11.636 16.2532 11.7791 16.1477 11.8846C16.0423 11.9901 15.8992 12.0493 15.75 12.0493Z"
+            fill="white" />
+          <path
+            d="M13.9736 4.58887H2.25C2.10082 4.58887 1.95774 4.5296 1.85225 4.42411C1.74676 4.31863 1.6875 4.17555 1.6875 4.02637C1.6875 3.87718 1.74676 3.73411 1.85225 3.62862C1.95774 3.52313 2.10082 3.46387 2.25 3.46387H13.9736C14.1228 3.46387 14.2659 3.52313 14.3714 3.62862C14.4769 3.73411 14.5361 3.87718 14.5361 4.02637C14.5361 4.17555 14.4769 4.31863 14.3714 4.42411C14.2659 4.5296 14.1228 4.58887 13.9736 4.58887Z"
+            fill="white" />
+          <path
+            d="M13.9736 4.58887H2.25C2.10082 4.58887 1.95774 4.5296 1.85225 4.42411C1.74676 4.31863 1.6875 4.17555 1.6875 4.02637C1.6875 3.87718 1.74676 3.73411 1.85225 3.62862C1.95774 3.52313 2.10082 3.46387 2.25 3.46387H13.9736C14.1228 3.46387 14.2659 3.52313 14.3714 3.62862C14.4769 3.73411 14.5361 3.87718 14.5361 4.02637C14.5361 4.17555 14.4769 4.31863 14.3714 4.42411C14.2659 4.5296 14.1228 4.58887 13.9736 4.58887Z"
+            fill="white" />
+          <path
+            d="M13.9736 7.43066H2.25C2.10082 7.43066 1.95774 7.3714 1.85225 7.26591C1.74676 7.16042 1.6875 7.01735 1.6875 6.86816C1.6875 6.71898 1.74676 6.57591 1.85225 6.47042C1.95774 6.36493 2.10082 6.30566 2.25 6.30566H13.9736C14.1228 6.30566 14.2659 6.36493 14.3714 6.47042C14.4769 6.57591 14.5361 6.71898 14.5361 6.86816C14.5361 7.01735 14.4769 7.16042 14.3714 7.26591C14.2659 7.3714 14.1228 7.43066 13.9736 7.43066Z"
+            fill="white" />
+          <path
+            d="M8.28956 10.2729H2.25C2.10082 10.2729 1.95774 10.2137 1.85225 10.1082C1.74676 10.0027 1.6875 9.85963 1.6875 9.71045C1.6875 9.56126 1.74676 9.41819 1.85225 9.3127C1.95774 9.20721 2.10082 9.14795 2.25 9.14795H8.28956C8.43875 9.14795 8.58182 9.20721 8.68731 9.3127C8.7928 9.41819 8.85206 9.56126 8.85206 9.71045C8.85206 9.85963 8.7928 10.0027 8.68731 10.1082C8.58182 10.2137 8.43875 10.2729 8.28956 10.2729Z"
+            fill="white" />
+          <path
+            d="M8.28956 13.1152H2.25C2.10082 13.1152 1.95774 13.056 1.85225 12.9505C1.74676 12.845 1.6875 12.7019 1.6875 12.5527C1.6875 12.4036 1.74676 12.2605 1.85225 12.155C1.95774 12.0495 2.10082 11.9902 2.25 11.9902H8.28956C8.43875 11.9902 8.58182 12.0495 8.68731 12.155C8.7928 12.2605 8.85206 12.4036 8.85206 12.5527C8.85206 12.7019 8.7928 12.845 8.68731 12.9505C8.58182 13.056 8.43875 13.1152 8.28956 13.1152Z"
+            fill="white" />
+        </svg> </span>
+    </button>
+    } @else {
+    <button (mouseenter)="showElementTooltip('delete-note')" (mouseleave)="hideElementTooltip()" class="add-notes"
+      (click)="deleteNote()">
+      <span class="material-icons"> backspace </span>
+    </button>
+    }
+    <span (mouseenter)="showElementTooltip('delete-highlight')" (mouseleave)="hideElementTooltip()"
+      (click)="deleteHighlight()" class="material-icons">delete</span>
+			<span (click)="addnotebook()" class="add-to-list" (mouseenter)="showElementTooltip('add-notebook')"
+      (mouseleave)="hideElementTooltip()"><svg xmlns="http://www.w3.org/2000/svg" class="add-to-list" width="18" height="18"
+        viewBox="0 0 18 18" fill="none">
+        <g clip-path="url(#clip0_2788_910)">
+          <path fill-rule="evenodd" clip-rule="evenodd"
+            d="M9 17.1C13.4735 17.1 17.1 13.4736 17.1 9C17.1 4.5265 13.4736 0.899981 9 0.899981C4.5265 0.899981 0.899981 4.5265 0.899981 9C0.899981 13.4735 4.5265 17.1 9 17.1ZM9 18C13.9705 18 18 13.9705 18 9C18 4.0294 13.9705 0 9 0C4.0294 0 0 4.0294 0 9C0 13.9705 4.0294 18 9 18Z"
+            fill="white" />
+          <path fill-rule="evenodd" clip-rule="evenodd"
+            d="M12.5999 9.00004C12.5999 9.24849 12.3984 9.45003 12.15 9.45003H5.84989C5.60134 9.45003 5.3999 9.24849 5.3999 9.00004C5.3999 8.75159 5.60134 8.55005 5.84989 8.55005H12.1499C12.3984 8.55005 12.5999 8.75159 12.5999 9.00004Z"
+            fill="white" />
+          <path fill-rule="evenodd" clip-rule="evenodd"
+            d="M9.00004 12.5999C8.75159 12.5999 8.55005 12.3984 8.55005 12.15V5.84989C8.55005 5.60134 8.75159 5.3999 9.00004 5.3999C9.24849 5.3999 9.45003 5.60134 9.45003 5.84989V12.1499C9.45003 12.3984 9.24849 12.5999 9.00004 12.5999Z"
+            fill="white" />
+        </g>
+        <defs>
+          <clipPath id="clip0_2788_910">
+            <rect width="18" height="18" fill="white" />
+          </clipPath>
+        </defs>
+      </svg></span>
+    }
+    <span (mouseenter)="showElementTooltip('close')" (mouseleave)="hideElementTooltip()" (click)="hideTooltip()"
+      class="material-icons">
+      close
+    </span>
+    <!-- <span (mouseenter)="showElementTooltip('more')" (mouseleave)="hideElementTooltip()" class="material-icons"> more_horiz </span> -->
+  </div>
+</div>
+
+<div #colorpicker *ngIf="colorPickerVisible" [ngStyle]="{
+    'top.px': colorPickerPosition.y,
+    'left.px': colorPickerPosition.x
+  }" class="color-picker-option" [ngClass]="{ show: isColorPickerPositionSet }">
+  <div class="color-option" *ngFor="let color of colors" [ngClass]="{ selected: color === currentHighlightColor }"  [ngStyle]="{ 'background-color': color }"
+    (click)="changeHighlightColor(color)">
+    @if (color === currentHighlightColor) {
+      <span class="material-icons">done</span>
+    }
+  </div>
+</div>
+
+<!-- Comment Tooltip -->
+<div #comment *ngIf="commentTooltipVisible" [ngStyle]="{
+    'top.px': commentTooltipPosition.y,
+    'left.px': commentTooltipPosition.x
+  }" class="comment-tooltip">
+  <textarea class="comment-textarea" placeholder="Add note..." [(ngModel)]="commentText"></textarea>
+  <div class="comment-actions">
+    <button class="cancel-button" (click)="hideCommentTooltip()">Cancel</button>
+    <button class="save-button" (click)="saveComment()">Save</button>
+  </div>
+</div>
+
+<div *ngIf="elementTooltipVisible" [ngStyle]="{
+    'top.px': elementTooltipPosition.y,
+    'left.px': elementTooltipPosition.x
+  }" class="tooltipm">
+  {{ elementTooltipText }}
+</div>
