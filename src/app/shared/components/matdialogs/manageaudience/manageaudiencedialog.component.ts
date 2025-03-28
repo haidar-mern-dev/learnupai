@@ -1,5 +1,13 @@
 import { isPlatformBrowser, NgClass } from '@angular/common';
-import { Component, inject, Inject, OnInit, PLATFORM_ID } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  inject,
+  Inject,
+  OnInit,
+  PLATFORM_ID,
+  ViewChild,
+} from '@angular/core';
 import {
   MAT_DIALOG_DATA,
   MatDialog,
@@ -12,13 +20,15 @@ import { UserInfo } from '../../../models/userinfo';
 import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
 import { LearningplanService } from '../../../http/learningplan.service';
 import moment from 'moment';
+import { FormsModule } from '@angular/forms';
 @Component({
   selector: 'app-manageaudience',
-  imports: [MatExpansionModule, NgxSkeletonLoaderModule, NgClass],
+  imports: [MatExpansionModule, NgxSkeletonLoaderModule, NgClass, FormsModule],
   templateUrl: './manageaudiencedialog.component.html',
   styleUrl: './manageaudiencedialog.component.scss',
 })
 export class ManageaudiencedialogComponent implements OnInit {
+  @ViewChild('hiddenDateInput') hiddenDateInput!: ElementRef;
   public dialog = inject(MatDialog);
   private platformId = inject(PLATFORM_ID);
   private userTokenSVC = inject(UsertokenService);
@@ -44,6 +54,9 @@ export class ManageaudiencedialogComponent implements OnInit {
   public isPersonalPlan = false;
   public learningPlanKind = null;
   public minDueDate = '';
+  displayValue: string = '';
+  internalDate: string = '';
+  selectedDate;
 
   constructor(
     private dialogRef: MatDialogRef<ManageaudiencedialogComponent>,
@@ -150,10 +163,6 @@ export class ManageaudiencedialogComponent implements OnInit {
     return this.selectedUserIds.has(user.id);
   }
 
-  onChangeDueDate(dueDate) {
-    this.manageLPAudiencePayload.dueDate = dueDate;
-  }
-
   onAddRemoveAudience() {
     this.isTeamsUsersLoading = true;
     this.learningPlanSVC
@@ -164,6 +173,68 @@ export class ManageaudiencedialogComponent implements OnInit {
           this.onCloseDialog(true);
         },
       });
+  }
+
+  onManualInput(value: string) {
+    // Remove non-numeric characters
+    const numericValue = value.replace(/[^0-9]/g, '');
+
+    // Format with dashes
+    let formattedValue = '';
+    if (numericValue.length > 2) {
+      formattedValue = `${numericValue.slice(0, 2)}-${numericValue.slice(
+        2,
+        4
+      )}`;
+    }
+    if (numericValue.length > 4) {
+      formattedValue = `${numericValue.slice(0, 2)}-${numericValue.slice(
+        2,
+        4
+      )}-${numericValue.slice(4, 8)}`;
+    }
+
+    // Update display
+    this.displayValue = formattedValue;
+
+    // Validate and convert date
+    if (formattedValue.length === 10) {
+      const [month, day, year] = formattedValue.split('-');
+      const parsedDate = new Date(`${year}-${month}-${day}`);
+
+      if (!isNaN(parsedDate.getTime())) {
+        // Valid date
+        this.selectedDate = `${year}-${month.padStart(2, '0')}-${day.padStart(
+          2,
+          '0'
+        )}`;
+      } else {
+        // Invalid date
+        this.selectedDate = '';
+      }
+    }
+    this.manageLPAudiencePayload.dueDate = this.selectedDate;
+  }
+
+  onDatePickerChange(event: Event) {
+    const input = event.target as HTMLInputElement;
+    const selectedDate = input.value;
+
+    if (selectedDate) {
+      // Convert YYYY-MM-DD to MM-DD-YYYY
+      const [year, month, day] = selectedDate.split('-');
+
+      // Update display value
+      this.displayValue = `${month}-${day}-${year}`;
+
+      // Keep internal date for form submissions
+      this.selectedDate = selectedDate;
+      this.manageLPAudiencePayload.dueDate = selectedDate;
+    }
+  }
+
+  openDatePicker(datePicker: HTMLInputElement) {
+    datePicker.showPicker();
   }
 
   onApproveLearningPlan() {
