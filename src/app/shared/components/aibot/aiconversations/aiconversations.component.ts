@@ -122,7 +122,7 @@ export class AiconversationsComponent implements OnInit {
     if (contentId !== null) {
       query = {
         ...this.aiQueryForm.value,
-        content_id: contentId,
+        contentId: contentId,
       };
     } else {
       query = {
@@ -133,7 +133,7 @@ export class AiconversationsComponent implements OnInit {
       };
     }
     this.aiConversationArray.push({
-      author_type: 'USER',
+      kind: 'USER',
       value: this.aiQueryForm?.get('query').value,
     });
     this.scrollToLatestMessage();
@@ -145,10 +145,11 @@ export class AiconversationsComponent implements OnInit {
       .subscribe(
         (res) => {
           this.mixpanelSVC.trackEvent('learn_later_ai');
-          this.aiConversationArray.push({
-            author_type: 'BOT',
-            value: res['payload']['response_text'],
-          });
+          this.aiConversationArray=res['payload']['queries'];
+          // this.aiConversationArray.push({
+          //   kind: 'BOT',
+          //   value: res['payload']['queries'],
+          // });
           this.scrollToLatestMessage();
           this.isQueryProcessing = false;
         },

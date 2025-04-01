@@ -465,9 +465,17 @@ export class ExtractionComponent implements OnInit, OnDestroy {
             this.receivedContent = payload['content'];
             this.isQuizRequired = payload['isQuizRequired'];
             // this.loadHighlights(pay);
+            sessionStorage.setItem(
+              'activeContentId',
+              this.receivedContent['id']
+            );
           } else {
             this.receivedContent = payload;
             // this.loadHighlights(pay);
+            sessionStorage.setItem(
+              'activeContentId',
+              this.receivedContent['id']
+            );
           }
           this.receivedContent.highlights = await this.loadHighlights(pay);
           switch (this.receivedContent.kind) {

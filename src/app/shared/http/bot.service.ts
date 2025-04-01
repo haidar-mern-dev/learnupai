@@ -13,7 +13,7 @@ export class BotService {
     if (!isFromContent) {
       return this.httpClient.post('api/chat/query', query);
     } else {
-      return this.httpClient.post('api/chat/contextual-query', query);
+      return this.httpClient.post('api/chat/content-chat', query);
     }
   }
 

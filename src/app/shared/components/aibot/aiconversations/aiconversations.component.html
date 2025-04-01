@@ -16,9 +16,9 @@
         </li>
         @for (response of aiConversationArray; track $index) {
         <li #messageElement
-            [ngClass]="{'bot align-items-end': response.author_type === 'BOT', 'user justify-content-end': response.author_type === 'USER'}"
+            [ngClass]="{'bot align-items-end': response.kind === 'BOT', 'user justify-content-end': response.kind === 'USER'}"
             class="d-flex">
-            @if (response.author_type === 'BOT') {
+            @if (response.kind === 'BOT') {
             @if (currentUser.payload.user.preference && currentUser.payload.user.preference.theme &&
             currentUser.payload.user.preference.theme.name === 'Light') {
             <img src="../../../../../assets/images/ll-ai-small.svg" alt="">
@@ -29,7 +29,7 @@
             }
             }
             <div class="message">
-                @if (response.author_type === 'BOT') {
+                @if (response.kind === 'BOT') {
                 <markdown [data]="response['value']" [disableSanitizer]="true">
                 </markdown>
                 } @else {
