@@ -26,7 +26,6 @@ import {
   Event as NavigationEvent,
 } from '@angular/router';
 import { BotService } from '../../../../shared/http/bot.service';
-import { MixpanelService } from '../../../mixpanel.service';
 import { MarkdownComponent } from 'ngx-markdown';
 import { UtilityService } from '../../../../shared/non-http/utility.service';
 
@@ -55,7 +54,6 @@ export class AiconversationsComponent implements OnInit {
     private router: Router,
     private botSVC: BotService,
     private location: Location,
-    private mixpanelSVC: MixpanelService,
     private util: UtilityService
   ) {
     if (isPlatformBrowser(this.platformId)) {
@@ -144,8 +142,7 @@ export class AiconversationsComponent implements OnInit {
       .onSendQueryToAI(query, contentId === null ? false : true)
       .subscribe(
         (res) => {
-          this.mixpanelSVC.trackEvent('learn_later_ai');
-          this.aiConversationArray=res['payload']['queries'];
+          this.aiConversationArray = res['payload']['queries'];
           // this.aiConversationArray.push({
           //   kind: 'BOT',
           //   value: res['payload']['queries'],
