@@ -24,16 +24,16 @@
           margin-right: 5px;
         }
         .message {
-          background: var(--aiChatBotTextareaBgColor);
-          color: var(--aiChatbotQuestionTextColor);
-        //   @include border-radius(16px);
+          background: #f7f8fa;
+          color: #242d34;
+          @include mixins.border-radius(16px);
         }
       }
       &.user {
         .message {
           width: 60%;
           border-radius: 24px 24px 0px 24px;
-          background: var(--aiChatBotUserMsgBgColor);
+          background: #e7ecff;
         }
       }
       markdown {
@@ -42,12 +42,12 @@
             padding: 10.5px 20px;
             margin: 0;
             line-height: 29px;
-            font-size: 1.8rem;
-            color: var(--aiChatbotQuestionTextColor);
+            font-size: 1.6rem;
+            color: #242d34;
             word-break: break-word;
           }
           a {
-            font-size: 1.8rem;
+            font-size: 1.6rem;
             color: var(--primaryLLColor);
           }
           h1,
@@ -56,8 +56,8 @@
           h4,
           h5,
           h6 {
-            font-size: 1.8rem;
-            color: var(--aiChatbotQuestionTextColor);
+            font-size: 1.6rem;
+            color: #242d34;
           }
           ul,
           ol {
@@ -67,8 +67,8 @@
             padding-left: 15px;
             li {
               line-height: 29px;
-              font-size: 1.8rem;
-              color: var(--aiChatbotQuestionTextColor);
+              font-size: 1.6rem;
+              color: #242d34;
               word-break: break-word;
               padding: 0 20px 0 0;
             }
@@ -79,8 +79,8 @@
         padding: 10.5px 20px;
         margin: 0;
         line-height: 29px;
-        font-size: 1.8rem;
-        color: var(--aiChatbotQuestionTextColor);
+        font-size: 1.6rem;
+        color: #242d34;
         word-break: break-word;
       }
     }
@@ -90,14 +90,14 @@
   width: 100%;
   height: 120px;
   border-radius: 24px;
-  background: var(--aiChatBotTextareaBgColor);
+  background: #f7f8fa;
   position: relative;
   &.is-extraction-page {
     background: var(--aiChatBotExtPageTextareaBgColor);
     position: sticky;
     bottom: 0;
     height: 52px;
-    border: 1px solid var(--aiChatBotExtPageTextareaBorderColor);
+    border: 1px solid transparent;
     form {
       textarea {
         padding: 13px 15px;
@@ -120,41 +120,41 @@
   textarea {
     width: 100%;
     height: 100%;
-    // @include positioning(absolute, $top: 0, $left: 0);
+    @include mixins.positioning(absolute, $top: 0, $left: 0);
     background: none;
     border: 0;
     resize: none;
     padding: 20px;
     z-index: 2;
-    color: var(--aiChatbotQuestionTextColor);
+    color: #242d34;
     &:focus {
       outline: none;
       & + .dummy-placeholder {
         opacity: 0.4;
-        // @include transitions(all, 0.3s, ease-in);
+        @include mixins.transitions(all, 0.3s, ease-in);
       }
     }
   }
   .dummy-placeholder {
     width: calc(100% - 40px);
-    // @include positioning(absolute, $top: 20px, $left: 20px);
+    @include mixins.positioning(absolute, $top: 20px, $left: 20px);
     margin: 0;
     font-size: 1.6rem;
-    color: var(--aiChatbotQuestionTextColor);
+    color: #242d34;
     z-index: 1;
     opacity: 1;
-    // @include transitions(all, 0.3s, ease-in);
-    // @include smdevice {
-    //   font-size: 1.4rem;
-    // }
+    @include mixins.transitions(all, 0.3s, ease-in);
+    @include mixins.smdevice {
+      font-size: 1.4rem;
+    }
   }
   .submit-btn {
     width: 40px;
     height: 40px;
-    // @include positioning(absolute, $bottom: 20px, $right: 20px);
+    @include mixins.positioning(absolute, $bottom: 20px, $right: 20px);
     z-index: 3;
-    // @include border-radius(20px);
-    background: var(--primaryLLColor);
+    @include mixins.border-radius(20px);
+    background: #083df6;
     border: 0;
     cursor: pointer;
     &:disabled {
@@ -181,7 +181,7 @@
   height: 17px;
 }
 .typing .dot {
-  animation: mercuryTypingAnimation 1.8s infinite ease-in-out;
+  animation: mercuryTypingAnimation 1.6s infinite ease-in-out;
   background-color: #6cad96; //rgba(20,105,69,.7);
   border-radius: 50%;
   height: 7px;

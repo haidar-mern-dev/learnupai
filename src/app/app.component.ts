@@ -5,9 +5,10 @@ import { CommonModule, isPlatformBrowser, Location } from '@angular/common';
 import { UsertokenService } from './shared/http/usertoken.service';
 import { UserInfo } from './shared/models/userinfo';
 import { CommandsComponent } from './shared/components/commands/commands.component';
+import { AibotComponent } from './shared/components/aibot/aibot.component';
 @Component({
   selector: 'app-root',
-  imports: [LlheaderComponent, RouterOutlet, CommonModule, CommandsComponent],
+  imports: [LlheaderComponent, RouterOutlet, CommonModule, CommandsComponent,AibotComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
 })

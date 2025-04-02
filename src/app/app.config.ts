@@ -19,6 +19,7 @@ import {
 } from '@angular/common/http';
 import { AuthorisationInterceptor } from './shared/http/authclass.interceptor';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
+import { provideMarkdown } from 'ngx-markdown';
 import { initializeApp, provideFirebaseApp } from '@angular/fire/app';
 import { getDatabase, provideDatabase } from '@angular/fire/database';
 import { environment } from '../environments/environment.development';
@@ -30,6 +31,7 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes),
     provideClientHydration(withEventReplay()),
     provideHttpClient(withInterceptorsFromDi(), withFetch()),
+    provideMarkdown(),
     {
       provide: HTTP_INTERCEPTORS,
       useClass: AuthorisationInterceptor,

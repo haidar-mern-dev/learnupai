@@ -1,20 +1,12 @@
 <div [ngClass]="{'hide-trigger': isShowChatBot, 'short-visible-ai': isShortCutVisible}"
     class="aibot-triggerer d-flex align-items-end">
-    <div class="info d-flex align-items-center" [ngClass]="{'hide-info': canHideAAITriggerString}">
+    <div class="info d-flex align-items-center m-b-10" [ngClass]="{'hide-info': canHideAAITriggerString}">
         @if (currentUser) {
         @if (!currentUser.payload.user.preference || (currentUser.payload.user.preference.theme === null ||
         currentUser.payload.user.preference.theme.name === 'Light'))
         {
-        <p class="m-r-20">Ask <img src="../../../../assets/images/ll-ai-full.svg" alt="" style="margin-left: -10px;">
-            anything...</p>
+        <p class="m-r-20">Ask LearnUp.AI anything...</p>
         }
-        @if (currentUser.payload.user.preference && currentUser.payload.user.preference.theme &&
-        currentUser.payload.user.preference.theme.name === 'Dark') {
-        <p class="m-r-20" style="color: #fff;">Ask LearnLater.AI anything...</p>
-        }
-        } @else {
-        <p class="m-r-20">Ask <img src="../../../../assets/images/ll-ai-full.svg" alt="" style="margin-left: -10px;">
-            anything...</p>
         }
     </div>
     @if (currentUser) {
@@ -22,87 +14,17 @@
     currentUser.payload.user.preference.theme.name === 'Light'))
     {
     <button class="ai-icon" (click)="onShowBot()" id="aibotTriggerBtn">
-        <svg viewBox="8 10 36 14" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-                <linearGradient id="paint0_linear_1109_796" x1="26.0002" y1="23.9338" x2="41.507" y2="10.0966"
-                    gradientUnits="userSpaceOnUse">
-                    <stop stop-color="#083DF6" />
-                    <stop offset="1" stop-color="#2FE6FF" />
-                </linearGradient>
-                <linearGradient id="paint1_linear_1109_796" x1="26.0005" y1="23.9343" x2="41.5074" y2="10.0971"
-                    gradientUnits="userSpaceOnUse">
-                    <stop stop-color="#083DF6" />
-                    <stop offset="1" stop-color="#2FE6FF" />
-                </linearGradient>
-                <filter id="filter0_d_1109_796" x="0.0770664" y="-4.76837e-07" width="29.7582" height="34.4445"
-                    filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-                    <feFlood flood-opacity="0" result="BackgroundImageFix" />
-                    <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0"
-                        result="hardAlpha" />
-                    <feOffset dy="3.33333" />
-                    <feGaussianBlur stdDeviation="6.66667" />
-                    <feComposite in2="hardAlpha" operator="out" />
-                    <feColorMatrix type="matrix" values="0 0 0 0 0.176471 0 0 0 0 0.858824 0 0 0 0 1 0 0 0 0.2 0" />
-                    <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_1109_796" />
-                    <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_1109_796" result="shape" />
-                </filter>
-            </defs>
-            <path d="M19.5935 23.9342V20.894H22.5391V23.9342H19.5935Z" fill="#083DF6" />
-            <path d="M41.3186 23.9338V10.063H43.9999V23.9338H41.3186Z" fill="url(#paint0_linear_1109_796)" />
-            <path
-                d="M25.3176 23.9343L30.0193 10.0635H34.3999L39.2337 23.9343H36.4769L32.3795 11.9066L33.3425 12.3246H30.9822L31.9641 11.9066L27.9989 23.9343H25.3176ZM28.6031 20.2481L29.4528 17.968H35.0419L35.8727 20.2481H28.6031Z"
-                fill="url(#paint1_linear_1109_796)" />
-            <path d="M8 10H11.0916V24H8V10Z" fill="#242D34" />
-            <path d="M8 24L8 20.8889L16.5019 20.8889L16.5019 24L8 24Z" fill="#242D34" />
-            <g filter="url(#filter0_d_1109_796)">
-                <path d="M13.4104 10H16.502V17.7778H13.4104L13.4104 10Z" fill="#083DF6" />
-            </g>
-        </svg>
+        <img src="../../../../assets/images/floating-chat-icon-lu.svg" alt="">
     </button>
     }
-    @if (currentUser.payload.user.preference && currentUser.payload.user.preference.theme &&
+@if (currentUser.payload.user.preference && currentUser.payload.user.preference.theme &&
     currentUser.payload.user.preference.theme.name === 'Dark') {
-    <button class="ai-icon dark" (click)="onShowBot()">
-        <svg viewBox="8 10.07 35.998 14" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-                <linearGradient id="paint0_linear_1550_1128" x1="25.998" y1="24.0037" x2="41.5048" y2="10.1664"
-                    gradientUnits="userSpaceOnUse">
-                    <stop stop-color="#083DF6" />
-                    <stop offset="1" stop-color="#2FE6FF" />
-                </linearGradient>
-                <linearGradient id="paint1_linear_1550_1128" x1="25.9993" y1="24.0037" x2="41.5062" y2="10.1664"
-                    gradientUnits="userSpaceOnUse">
-                    <stop stop-color="#083DF6" />
-                    <stop offset="1" stop-color="#2FE6FF" />
-                </linearGradient>
-                <filter id="filter0_d_1550_1128" x="0.0768223" y="0.070312" width="29.7565" height="34.444"
-                    filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-                    <feFlood flood-opacity="0" result="BackgroundImageFix" />
-                    <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0"
-                        result="hardAlpha" />
-                    <feOffset dy="3.33333" />
-                    <feGaussianBlur stdDeviation="6.66667" />
-                    <feComposite in2="hardAlpha" operator="out" />
-                    <feColorMatrix type="matrix" values="0 0 0 0 0.176471 0 0 0 0 0.858824 0 0 0 0 1 0 0 0 0.2 0" />
-                    <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_1550_1128" />
-                    <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_1550_1128" result="shape" />
-                </filter>
-            </defs>
-            <path d="M19.5938 24.005V20.9648H22.5393V24.005H19.5938Z" fill="#55A3FF" />
-            <path d="M41.3164 24.0037V10.1328H43.9977V24.0037H41.3164Z" fill="url(#paint0_linear_1550_1128)" />
-            <path
-                d="M25.3164 24.0037L30.018 10.1328H34.3987L39.2325 24.0037H36.4757L32.3783 11.9759L33.3413 12.394H30.981L31.9629 11.9759L27.9977 24.0037H25.3164ZM28.6019 20.3174L29.4516 18.0373H35.0407L35.8715 20.3174H28.6019Z"
-                fill="url(#paint1_linear_1550_1128)" />
-            <path d="M8 10.0703H11.0916V24.0703H8V10.0703Z" fill="#EBEBEB" />
-            <path d="M8 24.0703L8 20.9592L16.5019 20.9592L16.5019 24.0703L8 24.0703Z" fill="#EBEBEB" />
-            <g filter="url(#filter0_d_1550_1128)">
-                <path d="M13.4102 10.0703H16.5018V17.8481H13.4102L13.4102 10.0703Z" fill="#55A3FF" />
-            </g>
-        </svg>
+        <button class="ai-icon dark" (click)="onShowBot()">
+        <img src="../../../../assets/images/floating-chat-icon-lu.svg" alt="">
     </button>
     }
     } @else {
-    <button class="ai-icon" (click)="onShowBot()">
+    <!-- <button class="ai-icon" (click)="onShowBot()">
         <svg viewBox="8 10 36 14" xmlns="http://www.w3.org/2000/svg">
             <defs>
                 <linearGradient id="paint0_linear_1109_796" x1="26.0002" y1="23.9338" x2="41.507" y2="10.0966"
@@ -139,11 +61,11 @@
                 <path d="M13.4104 10H16.502V17.7778H13.4104L13.4104 10Z" fill="#083DF6" />
             </g>
         </svg>
-    </button>
+    </button> -->
     }
 </div>
 
-<!-- @if (currentUser === null) {
+@if (currentUser === null) {
 <div class="aibot-guestuser" [ngClass]="{'show-bot': isShowChatBot}">
     <div class="content d-flex align-items-center flex-column">
         <svg xmlns="http://www.w3.org/2000/svg" width="208" height="50" viewBox="0 0 208 50" fill="none">
@@ -255,126 +177,17 @@
         </button>
     </div>
 </div>
-} @else { -->
-<!-- @if(!currentUser.payload.permissions.includes('ai.query')) { -->
-<div class="aibot-guestuser" [ngClass]="{'show-bot': isShowChatBot}">
-    <div class="content d-flex align-items-center flex-column">
-        <svg xmlns="http://www.w3.org/2000/svg" width="208" height="50" viewBox="0 0 208 50" fill="none">
-            <path d="M160.422 29.9156V26.0068H164.233V29.9156H160.422Z" fill="#083DF6" />
-            <path
-                d="M152.228 29.9155V16.65H154.915V22.2689H154.842C154.842 20.3634 155.249 18.922 156.064 17.9448C156.878 16.9676 158.075 16.479 159.655 16.479H160.143V19.435H159.215C158.075 19.435 157.187 19.7445 156.552 20.3634C155.933 20.966 155.624 21.8455 155.624 23.0018V29.9155H152.228Z"
-                fill="#083DF6" />
-            <path
-                d="M143.015 30.3799C141.875 30.3799 140.874 30.1845 140.01 29.7936C139.163 29.4027 138.455 28.8815 137.885 28.2301C137.331 27.5623 136.908 26.8213 136.615 26.0069C136.338 25.1926 136.199 24.362 136.199 23.5151V23.0509C136.199 22.1714 136.338 21.3245 136.615 20.5102C136.908 19.6795 137.331 18.9466 137.885 18.3115C138.455 17.66 139.155 17.147 139.986 16.7724C140.817 16.3815 141.777 16.186 142.869 16.186C144.302 16.186 145.499 16.5036 146.46 17.1388C147.437 17.7577 148.17 18.5802 148.659 19.6062C149.147 20.616 149.391 21.7072 149.391 22.8799V24.1014H137.641V22.0248H147.266L146.216 23.0509C146.216 22.204 146.093 21.4792 145.849 20.8766C145.605 20.274 145.23 19.8098 144.725 19.4841C144.237 19.1584 143.618 18.9955 142.869 18.9955C142.119 18.9955 141.484 19.1665 140.963 19.5085C140.442 19.8505 140.043 20.3473 139.766 20.9988C139.505 21.6339 139.375 22.3994 139.375 23.2952C139.375 24.1258 139.505 24.8668 139.766 25.5183C140.027 26.1535 140.426 26.6584 140.963 27.033C141.501 27.3913 142.185 27.5704 143.015 27.5704C143.846 27.5704 144.522 27.4076 145.043 27.0818C145.564 26.7398 145.898 26.3245 146.045 25.8359H149.172C148.976 26.748 148.602 27.546 148.048 28.2301C147.494 28.9141 146.786 29.4434 145.922 29.818C145.075 30.1926 144.106 30.3799 143.015 30.3799Z"
-                fill="#083DF6" />
-            <path
-                d="M132.395 30.0864C131.173 30.0864 130.163 29.9317 129.365 29.6223C128.583 29.2965 127.997 28.7591 127.606 28.0099C127.215 27.2444 127.02 26.2183 127.02 24.9317L127.044 12.9121H130.22L130.196 25.1516C130.196 25.803 130.367 26.3079 130.709 26.6662C131.067 27.0083 131.572 27.1793 132.224 27.1793H134.3V30.0864H132.395ZM124.919 19.1418V16.6499H134.3V19.1418H124.919Z"
-                fill="#083DF6" />
-            <path
-                d="M120.304 29.9156V25.9823H119.742V21.6093C119.742 20.8439 119.555 20.2738 119.181 19.8992C118.806 19.5246 118.228 19.3373 117.446 19.3373C117.039 19.3373 116.55 19.3455 115.98 19.3618C115.41 19.3781 114.832 19.4025 114.246 19.4351C113.676 19.4513 113.163 19.4758 112.707 19.5083V16.6256C113.081 16.593 113.505 16.5605 113.977 16.5279C114.449 16.4953 114.93 16.479 115.418 16.479C115.923 16.4627 116.395 16.4546 116.835 16.4546C118.203 16.4546 119.335 16.6337 120.231 16.992C121.143 17.3504 121.827 17.9122 122.283 18.6777C122.755 19.4432 122.992 20.4448 122.992 21.6826V29.9156H120.304ZM116.029 30.2576C115.068 30.2576 114.221 30.0866 113.488 29.7445C112.772 29.4025 112.21 28.9139 111.803 28.2787C111.412 27.6436 111.216 26.8781 111.216 25.9823C111.216 25.0051 111.452 24.2071 111.925 23.5882C112.413 22.9693 113.089 22.5051 113.952 22.1957C114.832 21.8862 115.858 21.7315 117.031 21.7315H120.109V23.7592H116.982C116.2 23.7592 115.597 23.9546 115.174 24.3455C114.767 24.7201 114.563 25.2087 114.563 25.8113C114.563 26.4139 114.767 26.9025 115.174 27.2771C115.597 27.6517 116.2 27.839 116.982 27.839C117.454 27.839 117.886 27.7576 118.277 27.5947C118.684 27.4155 119.018 27.1224 119.278 26.7152C119.555 26.2918 119.71 25.7217 119.742 25.0051L120.573 25.9579C120.492 26.8862 120.264 27.668 119.889 28.3032C119.531 28.9383 119.026 29.4269 118.374 29.769C117.739 30.0947 116.957 30.2576 116.029 30.2576Z"
-                fill="#083DF6" />
-            <path d="M99.0322 29.9155V12.0815H102.501V29.9155H99.0322ZM102.013 29.9155V26.8617H109.708V29.9155H102.013Z"
-                fill="#083DF6" />
-            <path
-                d="M82.9224 29.9157V16.6502H85.6097V22.3424H85.3654C85.3654 20.9906 85.5445 19.8668 85.9028 18.971C86.2611 18.059 86.7905 17.3749 87.4908 16.9189C88.2074 16.4629 89.095 16.2349 90.1537 16.2349H90.3002C91.88 16.2349 93.0771 16.7479 93.8915 17.774C94.7058 18.7837 95.113 20.2984 95.113 22.3179V29.9157H91.7172V22.0248C91.7172 21.2105 91.481 20.5508 91.0087 20.046C90.5527 19.5411 89.9175 19.2886 89.1032 19.2886C88.2725 19.2886 87.5966 19.5492 87.0755 20.0704C86.5706 20.5753 86.3181 21.2593 86.3181 22.1225V29.9157H82.9224Z"
-                fill="#242D34" />
-            <path
-                d="M72.7349 29.9155V16.65H75.4222V22.2689H75.3489C75.3489 20.3634 75.756 18.922 76.5704 17.9448C77.3847 16.9676 78.5818 16.479 80.1616 16.479H80.6502V19.435H79.7219C78.5818 19.435 77.6942 19.7445 77.059 20.3634C76.4401 20.966 76.1306 21.8455 76.1306 23.0018V29.9155H72.7349Z"
-                fill="#242D34" />
-            <path
-                d="M66.4102 29.9156V25.9823H65.8484V21.6093C65.8484 20.8439 65.6611 20.2738 65.2865 19.8992C64.9119 19.5246 64.3337 19.3373 63.5519 19.3373C63.1448 19.3373 62.6562 19.3455 62.0861 19.3618C61.5161 19.3781 60.9379 19.4025 60.3516 19.4351C59.7816 19.4513 59.2685 19.4758 58.8125 19.5083V16.6256C59.1871 16.593 59.6105 16.5605 60.0829 16.5279C60.5552 16.4953 61.0356 16.479 61.5242 16.479C62.0291 16.4627 62.5014 16.4546 62.9412 16.4546C64.3093 16.4546 65.4412 16.6337 66.337 16.992C67.249 17.3504 67.9331 17.9122 68.3891 18.6777C68.8614 19.4432 69.0976 20.4448 69.0976 21.6826V29.9156H66.4102ZM62.135 30.2576C61.1741 30.2576 60.3272 30.0866 59.5943 29.7445C58.8776 29.4025 58.3158 28.9139 57.9086 28.2787C57.5177 27.6436 57.3223 26.8781 57.3223 25.9823C57.3223 25.0051 57.5584 24.2071 58.0307 23.5882C58.5193 22.9693 59.1952 22.5051 60.0584 22.1957C60.9379 21.8862 61.964 21.7315 63.1366 21.7315H66.2148V23.7592H63.0878C62.306 23.7592 61.7034 23.9546 61.2799 24.3455C60.8728 24.7201 60.6692 25.2087 60.6692 25.8113C60.6692 26.4139 60.8728 26.9025 61.2799 27.2771C61.7034 27.6517 62.306 27.839 63.0878 27.839C63.5601 27.839 63.9917 27.7576 64.3826 27.5947C64.7897 27.4155 65.1236 27.1224 65.3842 26.7152C65.6611 26.2918 65.8158 25.7217 65.8484 25.0051L66.679 25.9579C66.5975 26.8862 66.3695 27.668 65.9949 28.3032C65.6366 28.9383 65.1317 29.4269 64.4803 29.769C63.8451 30.0947 63.0633 30.2576 62.135 30.2576Z"
-                fill="#242D34" />
-            <path
-                d="M49.1597 30.3799C48.0197 30.3799 47.018 30.1845 46.1548 29.7936C45.3079 29.4027 44.5995 28.8815 44.0294 28.2301C43.4757 27.5623 43.0522 26.8213 42.7591 26.0069C42.4822 25.1926 42.3438 24.362 42.3438 23.5151V23.0509C42.3438 22.1714 42.4822 21.3245 42.7591 20.5102C43.0522 19.6795 43.4757 18.9466 44.0294 18.3115C44.5995 17.66 45.2998 17.147 46.1304 16.7724C46.961 16.3815 47.9219 16.186 49.0132 16.186C50.4464 16.186 51.6435 16.5036 52.6044 17.1388C53.5816 17.7577 54.3145 18.5802 54.8031 19.6062C55.2917 20.616 55.536 21.7072 55.536 22.8799V24.1014H43.7851V22.0248H53.4106L52.3601 23.0509C52.3601 22.204 52.2379 21.4792 51.9936 20.8766C51.7493 20.274 51.3747 19.8098 50.8698 19.4841C50.3812 19.1584 49.7623 18.9955 49.0132 18.9955C48.264 18.9955 47.6288 19.1665 47.1076 19.5085C46.5864 19.8505 46.1874 20.3473 45.9105 20.9988C45.65 21.6339 45.5197 22.3994 45.5197 23.2952C45.5197 24.1258 45.65 24.8668 45.9105 25.5183C46.1711 26.1535 46.5701 26.6584 47.1076 27.033C47.6451 27.3913 48.3291 27.5704 49.1597 27.5704C49.9904 27.5704 50.6663 27.4076 51.1874 27.0818C51.7086 26.7398 52.0425 26.3245 52.1891 25.8359H55.3161C55.1207 26.748 54.7461 27.546 54.1923 28.2301C53.6386 28.9141 52.9301 29.4434 52.0669 29.818C51.22 30.1926 50.2509 30.3799 49.1597 30.3799Z"
-                fill="#242D34" />
-            <path d="M30.1318 29.9155V12.0815H33.6009V29.9155H30.1318ZM33.1123 29.9155V26.8617H40.8078V29.9155H33.1123Z"
-                fill="#242D34" />
-            <g filter="url(#filter0_d_878_7164)">
-                <path d="M188.531 29.9155V12.0815H192V29.9155H188.531Z" fill="url(#paint0_linear_878_7164)" />
-            </g>
-            <g filter="url(#filter1_d_878_7164)">
-                <path
-                    d="M167.828 29.9155L173.911 12.0815H179.579L185.833 29.9155H182.266L176.965 14.4513L178.211 14.9887H175.157L176.428 14.4513L171.297 29.9155H167.828ZM172.079 25.1761L173.178 22.2444H180.41L181.485 25.1761H172.079Z"
-                    fill="url(#paint1_linear_878_7164)" />
-            </g>
-            <path d="M9 12H13V30H9V12Z" fill="#242D34" />
-            <path d="M9 30L9 26L20 26L20 30L9 30Z" fill="#242D34" />
-            <g filter="url(#filter2_d_878_7164)">
-                <path d="M16 12H20V22H16L16 12Z" fill="#083DF6" />
-            </g>
-            <defs>
-                <filter id="filter0_d_878_7164" x="172.531" y="0.081543" width="35.4692" height="49.834"
-                    filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-                    <feFlood flood-opacity="0" result="BackgroundImageFix" />
-                    <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0"
-                        result="hardAlpha" />
-                    <feOffset dy="4" />
-                    <feGaussianBlur stdDeviation="8" />
-                    <feComposite in2="hardAlpha" operator="out" />
-                    <feColorMatrix type="matrix" values="0 0 0 0 0.176471 0 0 0 0 0.858824 0 0 0 0 1 0 0 0 0.2 0" />
-                    <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_878_7164" />
-                    <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_878_7164" result="shape" />
-                </filter>
-                <filter id="filter1_d_878_7164" x="151.828" y="0.081543" width="50.0049" height="49.834"
-                    filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-                    <feFlood flood-opacity="0" result="BackgroundImageFix" />
-                    <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0"
-                        result="hardAlpha" />
-                    <feOffset dy="4" />
-                    <feGaussianBlur stdDeviation="8" />
-                    <feComposite in2="hardAlpha" operator="out" />
-                    <feColorMatrix type="matrix" values="0 0 0 0 0.176471 0 0 0 0 0.858824 0 0 0 0 1 0 0 0 0.2 0" />
-                    <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_878_7164" />
-                    <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_878_7164" result="shape" />
-                </filter>
-                <filter id="filter2_d_878_7164" x="0" y="0" width="36" height="42" filterUnits="userSpaceOnUse"
-                    color-interpolation-filters="sRGB">
-                    <feFlood flood-opacity="0" result="BackgroundImageFix" />
-                    <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0"
-                        result="hardAlpha" />
-                    <feOffset dy="4" />
-                    <feGaussianBlur stdDeviation="8" />
-                    <feComposite in2="hardAlpha" operator="out" />
-                    <feColorMatrix type="matrix" values="0 0 0 0 0.176471 0 0 0 0 0.858824 0 0 0 0 1 0 0 0 0.2 0" />
-                    <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_878_7164" />
-                    <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_878_7164" result="shape" />
-                </filter>
-                <linearGradient id="paint0_linear_878_7164" x1="168.712" y1="29.9155" x2="188.663" y2="12.0001"
-                    gradientUnits="userSpaceOnUse">
-                    <stop stop-color="#083DF6" />
-                    <stop offset="1" stop-color="#2FE6FF" />
-                </linearGradient>
-                <linearGradient id="paint1_linear_878_7164" x1="168.712" y1="29.9155" x2="188.663" y2="12.0001"
-                    gradientUnits="userSpaceOnUse">
-                    <stop stop-color="#083DF6" />
-                    <stop offset="1" stop-color="#2FE6FF" />
-                </linearGradient>
-            </defs>
-        </svg>
-        <!-- <p>Upgrade to premium for accessing LearnLater AI chat bot</p> -->
-        <!-- <app-upgradeaccountpanel></app-upgradeaccountpanel> -->
-    </div>
-    <div class="close-btn-holder d-flex justify-content-end">
-        <button class="close-bt d-flex justify-content-center align-items-center" (click)="onCloseBot()">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                <path
-                    d="M16.9997 9.17C16.8123 8.98375 16.5589 8.87921 16.2947 8.87921C16.0305 8.87921 15.7771 8.98375 15.5897 9.17L11.9997 12.71L8.4597 9.17C8.27234 8.98375 8.01889 8.87921 7.7547 8.87921C7.49052 8.87921 7.23707 8.98375 7.0497 9.17C6.95598 9.26297 6.88158 9.37357 6.83081 9.49543C6.78004 9.61729 6.75391 9.74799 6.75391 9.88C6.75391 10.012 6.78004 10.1427 6.83081 10.2646C6.88158 10.3864 6.95598 10.497 7.0497 10.59L11.2897 14.83C11.3827 14.9237 11.4933 14.9981 11.6151 15.0489C11.737 15.0997 11.8677 15.1258 11.9997 15.1258C12.1317 15.1258 12.2624 15.0997 12.3843 15.0489C12.5061 14.9981 12.6167 14.9237 12.7097 14.83L16.9997 10.59C17.0934 10.497 17.1678 10.3864 17.2186 10.2646C17.2694 10.1427 17.2955 10.012 17.2955 9.88C17.2955 9.74799 17.2694 9.61729 17.2186 9.49543C17.1678 9.37357 17.0934 9.26297 16.9997 9.17Z"
-                    fill="#667480" />
-            </svg>
-        </button>
-    </div>
-</div>
-<!-- } -->
- <!-- @else { -->
+} @else {
+
 <div class="aibot-user" [ngClass]="{'show-bot': isShowChatBot, 'full-screen': isFullscreen}">
     <div class="content">
         <div class="title d-flex justify-content-between align-items-center">
             @if (currentUser.payload.user.preference && currentUser.payload.user.preference.theme &&
             currentUser.payload.user.preference.theme.name === 'Light') {
-            <img src="../../../../assets/images/ll-ai-full.svg" alt="">
+            <img src="../../../../assets/images/learnup-logo.svg" alt="">
             }
             @if (!currentUser.payload.user.preference) {
-            <img src="../../../../assets/images/ll-ai-full.svg" alt="">
+            <img src="../../../../assets/images/learnup-logo.svg" alt="">
             }
             @if (currentUser.payload.user.preference && currentUser.payload.user.preference.theme &&
             currentUser.payload.user.preference.theme.name === 'Dark') {
@@ -566,7 +379,7 @@
                         <g clip-path="url(#clip0_964_3804)">
                             <path fill-rule="evenodd" clip-rule="evenodd"
                                 d="M12.0003 13.414L17.6573 19.071C17.8459 19.2532 18.0985 19.354 18.3607 19.3517C18.6229 19.3494 18.8737 19.2443 19.0591 19.0588C19.2445 18.8734 19.3497 18.6226 19.352 18.3604C19.3543 18.0982 19.2535 17.8456 19.0713 17.657L13.4143 12L19.0713 6.34303C19.2535 6.15443 19.3543 5.90182 19.352 5.63963C19.3497 5.37743 19.2445 5.12662 19.0591 4.94121C18.8737 4.7558 18.6229 4.65063 18.3607 4.64835C18.0985 4.64607 17.8459 4.74687 17.6573 4.92903L12.0003 10.586L6.34331 4.92903C6.15386 4.75137 5.90272 4.65439 5.64304 4.65861C5.38336 4.66283 5.1355 4.76791 4.95192 4.95162C4.76834 5.13533 4.66343 5.38326 4.6594 5.64295C4.65537 5.90263 4.75252 6.1537 4.93031 6.34303L10.5863 12L4.92931 17.657C4.8338 17.7493 4.75762 17.8596 4.70521 17.9816C4.6528 18.1036 4.62522 18.2348 4.62406 18.3676C4.62291 18.5004 4.64821 18.6321 4.69849 18.755C4.74877 18.8779 4.82302 18.9895 4.91692 19.0834C5.01081 19.1773 5.12246 19.2516 5.24536 19.3018C5.36825 19.3521 5.49993 19.3774 5.63271 19.3763C5.76549 19.3751 5.89671 19.3475 6.01872 19.2951C6.14072 19.2427 6.25106 19.1665 6.34331 19.071L12.0003 13.414Z"
-                                                                     fill="#667480" />
+                                fill="#667480" />
                         </g>
                         <defs>
                             <clipPath id="clip0_964_3804">
@@ -590,5 +403,5 @@
         </button>
     </div>
 </div>
-<!-- } -->
-<!-- } -->
+
+}

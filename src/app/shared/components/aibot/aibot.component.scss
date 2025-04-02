@@ -1,5 +1,4 @@
-@import "../../../../assets/scss/helpers/mixins";
-
+@use "../../../../assets/scss/helpers/mixins" as mixins;
 ::ng-deep {
   body.is-public-url {
     .aibot-triggerer {
@@ -12,25 +11,25 @@
 }
 
 .aibot-triggerer {
-  @include positioning(fixed, $right: 30px, $bottom: 65px);
-  @include transitions(all, 0.4s, ease-in-out);
+  @include mixins.positioning(fixed, $right: 30px, $bottom: 65px);
+  @include mixins.transitions(all, 0.4s, ease-in-out);
   z-index: 99999;
-  @include smdevice {
+  @include mixins.smdevice {
     bottom: 10px;
   }
   &.hide-trigger {
     right: -50vw;
-    @include transitions(all, 0.4s, ease-in-out);
-    @include smdevice {
+    @include mixins.transitions(all, 0.4s, ease-in-out);
+    @include mixins.smdevice {
       right: auto;
       left: -120vw;
     }
   }
-  @include smdevice {
+  @include mixins.smdevice {
     right: 10px;
     flex-direction: row !important;
   }
-  @include tablet {
+  @include mixins.tablet {
     right: 15px;
     flex-direction: row !important;
   }
@@ -41,21 +40,21 @@
     background: var(--llagentColor3);
     height: 50px;
     padding: 0 20px;
-    @include border-radius(100px);
+    @include mixins.border-radius(100px);
     display: flex;
     align-items: center;
-    @include transitions(all, 0.4s, ease-in);
+    @include mixins.transitions(all, 0.4s, ease-in);
     opacity: 1;
     position: relative;
     right: 0;
     margin-right: 20px;
     &.hide-info {
       width: 0;
-      @include transitions(all, 0.4s, ease-in);
+      @include mixins.transitions(all, 0.4s, ease-in);
       opacity: 0;
       right: -200vw;
     }
-    @include smdevice {
+    @include mixins.smdevice {
       padding: 0 10px;
     }
     p {
@@ -65,13 +64,13 @@
     }
   }
   .ai-icon {
-    width: 60px;
-    height: 60px;
-    @include border-radius(13px);
+    width: 80px;
+    height: 80px;
+    @include mixins.border-radius(13px);
     margin-top: 15px;
-    box-shadow: 0px 2px 8px 0px rgba(0, 0, 0, 0.05),
-      0px 4px 16px 0px rgba(0, 0, 0, 0.05), 0px 8px 32px 0px rgba(0, 0, 0, 0.05),
-      0px 40px 80px 0px rgba(145, 158, 171, 0.16);
+    // box-shadow: 0px 2px 8px 0px rgba(0, 0, 0, 0.05),
+    //   0px 4px 16px 0px rgba(0, 0, 0, 0.05), 0px 8px 32px 0px rgba(0, 0, 0, 0.05),
+    //   0px 40px 80px 0px rgba(145, 158, 171, 0.16);
     background: var(--llagentColor3);
     border: 0;
     padding: 0 7px;
@@ -84,34 +83,35 @@
         0px 8px 32px 0px rgba(0, 0, 0, 0.05),
         0px 40px 80px 0px rgba(145, 158, 171, 0.16);
     }
-    @include smdevice {
+    @include mixins.smdevice {
       margin: 0 0 0 15px;
     }
-    @include tablet {
+    @include mixins.tablet {
       margin: 0 0 0 15px;
     }
-    svg {
-      width: 100%;
+    img {
+      height: 60px;
+      // width: 100%;
     }
   }
 }
 
 .aibot-guestuser {
   width: 19vw;
-  @include positioning(fixed, $right: -50vw, $bottom: 30px);
-  @include transitions(all, 0.4s, ease-in-out);
+  @include mixins.positioning(fixed, $right: -50vw, $bottom: 30px);
+  @include mixins.transitions(all, 0.4s, ease-in-out);
   z-index: 9999999;
-  @include smdevice {
+  @include mixins.smdevice {
     width: calc(100% - 20px);
     right: -200vw;
   }
-  @include tablet {
+  @include mixins.tablet {
     width: 250px;
   }
   &.show-bot {
     right: 10px;
     left: auto;
-    @include transitions(all, 0.4s, ease-in);
+    @include mixins.transitions(all, 0.4s, ease-in);
   }
   .content {
     padding: 30px;
@@ -119,32 +119,32 @@
     box-shadow: 0px 2px 8px 0px rgba(0, 0, 0, 0.05),
       0px 4px 16px 0px rgba(0, 0, 0, 0.05), 0px 8px 32px 0px rgba(0, 0, 0, 0.05),
       0px 40px 80px 0px rgba(145, 158, 171, 0.16);
-    @include border-radius(24px);
-    @include smdevice {
+    @include mixins.border-radius(24px);
+    @include mixins.smdevice {
       padding: 15px;
     }
-    @include tablet {
+    @include mixins.tablet {
       padding: 0 10px;
     }
     .login {
       color: var(--llagentColor2);
       font-weight: 500;
       font-size: 1vw;
-      @include transitions(all, 0.3s, ease-in);
+      @include mixins.transitions(all, 0.3s, ease-in);
       margin-right: 20px;
-      @include smdevice {
+      @include mixins.smdevice {
         font-size: 14px;
         margin-right: 10px;
       }
-      @include tablet {
+      @include mixins.tablet {
         font-size: 16px;
       }
-      @include customRes(1025px, 1200px) {
+      @include mixins.customRes(1025px, 1200px) {
         font-size: 16px;
       }
     }
     .signup {
-      @include customRes(1025px, 1200px) {
+      @include mixins.customRes(1025px, 1200px) {
         font-size: 16px;
       }
     }
@@ -160,12 +160,12 @@
     button {
       width: 60px;
       height: 60px;
-      @include border-radius(16px);
+      @include mixins.border-radius(16px);
       box-shadow: 0px 2px 8px 0px rgba(0, 0, 0, 0.05),
         0px 4px 16px 0px rgba(0, 0, 0, 0.05),
         0px 8px 32px 0px rgba(0, 0, 0, 0.05),
         0px 40px 80px 0px rgba(145, 158, 171, 0.16);
-      background: var(--llagentColor3);
+      background: #FFF;
       border: 0;
       svg {
         margin: 0;
@@ -177,20 +177,20 @@
 .aibot-user {
   width: 30vw;
   height: calc(100% - 140px);
-  @include positioning(fixed, $right: -31vw, $bottom: 90px);
-  @include transitions(all, 0.4s, ease-in-out);
+  @include mixins.positioning(fixed, $right: -31vw, $bottom: 90px);
+  @include mixins.transitions(all, 0.4s, ease-in-out);
   z-index: 999999;
-  @include smdevice {
+  @include mixins.smdevice {
     right: -120vw;
     width: calc(100% - 30px);
   }
-  @include tablet {
+  @include mixins.tablet {
     width: 60vw;
     right: -200vw;
   }
   &.full-screen {
     width: calc(100% - 60px);
-    @include smdevice {
+    @include mixins.smdevice {
       width: 100%;
       height: 100%;
       right: 0 !important;
@@ -199,12 +199,12 @@
   }
   &.show-bot {
     right: 15px;
-    @include transitions(all, 0.4s, ease-in);
+    @include mixins.transitions(all, 0.4s, ease-in);
   }
   .content {
     height: 100%;
-    background: var(--aiChatBotBgColor);
-    @include border-radius(24px);
+    background: #FFF;
+    @include mixins.border-radius(24px);
     padding: 25px 20px;
     // box-shadow: 0px 2px 8px 0px rgba(0, 0, 0, 0.05),
     //   0px 4px 16px 0px rgba(0, 0, 0, 0.05), 0px 8px 32px 0px rgba(0, 0, 0, 0.05),
@@ -229,12 +229,12 @@
     button {
       width: 50px;
       height: 50px;
-      @include border-radius(16px);
+      @include mixins.border-radius(16px);
       box-shadow: 0px 2px 8px 0px rgba(0, 0, 0, 0.05),
         0px 4px 16px 0px rgba(0, 0, 0, 0.05),
         0px 8px 32px 0px rgba(0, 0, 0, 0.05),
         0px 40px 80px 0px rgba(145, 158, 171, 0.16);
-      background: var(--llagentColor3);
+      background: #FFF;
       border: 0;
       svg {
         margin: 0;

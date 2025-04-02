@@ -467,9 +467,17 @@ export class ExtractionComponent implements OnInit, OnDestroy {
             this.receivedContent = payload['content'];
             this.isQuizRequired = payload['isQuizRequired'];
             // this.loadHighlights(pay);
+            sessionStorage.setItem(
+              'activeContentId',
+              this.receivedContent['id']
+            );
           } else {
             this.receivedContent = payload;
             // this.loadHighlights(pay);
+            sessionStorage.setItem(
+              'activeContentId',
+              this.receivedContent['id']
+            );
           }
           if (!this.route['learningplanid']  && this.currentUser.payload.user.role !== 'SUPER_ADMIN') {
             this.receivedContent.highlights = await this.loadHighlights(pay);

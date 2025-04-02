@@ -10,18 +10,18 @@
             <img src="../../../../assets/images/ll-ai-small-dark.png" alt="">
             }
             <div class="message">
-                <p>I'm LearnLater.AI, ask me anything!
+                <p>I'm LearnUp.AI, ask me anything!
                 </p>
             </div>
         </li>
         @for (response of aiConversationArray; track $index) {
         <li #messageElement
-            [ngClass]="{'bot align-items-end': response.author_type === 'BOT', 'user justify-content-end': response.author_type === 'USER'}"
+            [ngClass]="{'bot align-items-end': response.kind === 'BOT', 'user justify-content-end': response.kind === 'USER'}"
             class="d-flex">
-            @if (response.author_type === 'BOT') {
+            @if (response.kind === 'BOT') {
             @if (currentUser.payload.user.preference && currentUser.payload.user.preference.theme &&
             currentUser.payload.user.preference.theme.name === 'Light') {
-            <img src="../../../../assets/images/ll-ai-small.svg" alt="">
+            <img src="../../../../../assets/images/ll-ai-small.svg" alt="">
             }
             @if (currentUser.payload.user.preference && currentUser.payload.user.preference.theme &&
             currentUser.payload.user.preference.theme.name === 'Dark') {
@@ -29,7 +29,7 @@
             }
             }
             <div class="message">
-                @if (response.author_type === 'BOT') {
+                @if (response.kind === 'BOT') {
                 <markdown [data]="response['value']" [disableSanitizer]="true">
                 </markdown>
                 } @else {
@@ -57,7 +57,7 @@
         currentUser.payload.user.preference.theme.name === 'Light'))
         {
         <p class="dummy-placeholder">
-            Ask <img src="../../../../assets/images/ll-ai-full.svg" alt="" style="margin-left: -10px;"> about
+            Ask LearnUp.AI about
             this content or anything
             else...
         </p>
@@ -65,7 +65,7 @@
         @if (currentUser.payload.user.preference && currentUser.payload.user.preference.theme &&
         currentUser.payload.user.preference.theme.name === 'Dark') {
         <p class="dummy-placeholder">
-            Ask LearnLater.AI about
+            Ask LearnUp.AI about
             this content or anything
             else...
         </p>
