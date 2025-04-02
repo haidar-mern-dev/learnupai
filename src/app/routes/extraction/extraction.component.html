@@ -25,6 +25,9 @@
                     </svg>
                     <span>Created on {{ receivedContent['createdAt'] | date: 'mediumDate' }}</span>
                 </li>
+                <li class="d-flex align-items-center">
+                    <span>{{ receivedContent['domain'] }}</span>
+                </li>
             </ul>
         </div>
         <div class="approve-reject-other d-flex">
@@ -237,11 +240,13 @@
             <div class="received-content" [innerHTML]="receivedContent['sourceContent']">
             </div>
             } @else {
-                @if (!route['learningplanid'] && this.currentUser.payload.user.role !== 'SUPER_ADMIN') {
-                    <app-highlights [parentClickEvent]="parentClickEvent" [id]="receivedContent['id']" [recivedContent]="receivedContent" [content]="receivedContent['sourceContent']" [isExtractedFullscreen]="isExtractionFullscreen"></app-highlights>
-                } @else {
-                    <div class="received-content p-b-50" [innerHTML]="receivedContent['sourceContent']"></div>
-                }
+            @if (!route['learningplanid'] && this.currentUser.payload.user.role !== 'SUPER_ADMIN') {
+            <app-highlights [parentClickEvent]="parentClickEvent" [id]="receivedContent['id']"
+                [recivedContent]="receivedContent" [content]="receivedContent['sourceContent']"
+                [isExtractedFullscreen]="isExtractionFullscreen"></app-highlights>
+            } @else {
+            <div class="received-content p-b-50" [innerHTML]="receivedContent['sourceContent']"></div>
+            }
             <!-- <app-highlights [parentClickEvent]="parentClickEvent" [id]="receivedContent['id']" [recivedContent]="receivedContent" [content]="receivedContent['sourceContent']" [isExtractedFullscreen]="isExtractionFullscreen"></app-highlights> -->
             <!-- <div class="received-content p-b-50" [innerHTML]="receivedContent['sourceContent']"></div> -->
             }
@@ -346,11 +351,14 @@
             <div class="received-content" [innerHTML]="receivedContent['summary']"></div>
             }
             } @else {
-                @if (!route['learningplanid'] && this.currentUser.payload.user.role !== 'SUPER_ADMIN') {
-                    <app-highlights [parentClickEvent]="parentClickEvent" [id]="receivedContent['id']" [recivedContent]="receivedContent" [content]="receivedContent['summary']" [isSummaryFullscreen]="isSummaryFullscreen" (newContent)="retrivedContentDataF($event)"></app-highlights>
-                } @else {
-                    <div class="received-content p-b-50" [innerHTML]="receivedContent['summary']"></div>
-                }
+            @if (!route['learningplanid'] && this.currentUser.payload.user.role !== 'SUPER_ADMIN') {
+            <app-highlights [parentClickEvent]="parentClickEvent" [id]="receivedContent['id']"
+                [recivedContent]="receivedContent" [content]="receivedContent['summary']"
+                [isSummaryFullscreen]="isSummaryFullscreen"
+                (newContent)="retrivedContentDataF($event)"></app-highlights>
+            } @else {
+            <div class="received-content p-b-50" [innerHTML]="receivedContent['summary']"></div>
+            }
             <!-- <app-highlights [parentClickEvent]="parentClickEvent" [id]="receivedContent['id']"
                 [recivedContent]="receivedContent" [content]="receivedContent['summary']"
                 [isSummaryFullscreen]="isSummaryFullscreen"
@@ -444,11 +452,14 @@
             <div class="received-content" [innerHTML]="receivedContent['transcript']">
             </div>
             } @else {
-                @if (!route['learningplanid'] && this.currentUser.payload.user.role !== 'SUPER_ADMIN') {
-                    <app-highlights [parentClickEvent]="parentClickEvent" [id]="receivedContent['id']" [recivedContent]="receivedContent" [content]="receivedContent['transcript']" [isSummaryFullscreen]="isSummaryFullscreen" (newContent)="retrivedContentDataF($event)"></app-highlights>
-                } @else {
-                    <div class="received-content p-b-50" [innerHTML]="receivedContent['transcript']"></div>
-                }
+            @if (!route['learningplanid'] && this.currentUser.payload.user.role !== 'SUPER_ADMIN') {
+            <app-highlights [parentClickEvent]="parentClickEvent" [id]="receivedContent['id']"
+                [recivedContent]="receivedContent" [content]="receivedContent['transcript']"
+                [isSummaryFullscreen]="isSummaryFullscreen"
+                (newContent)="retrivedContentDataF($event)"></app-highlights>
+            } @else {
+            <div class="received-content p-b-50" [innerHTML]="receivedContent['transcript']"></div>
+            }
             }
         </div>
         <div class="extracted-content summary">
@@ -509,11 +520,14 @@
             <div class="received-content" [innerHTML]="receivedContent['summary']"></div>
             }
             } @else {
-                @if (!route['learningplanid'] && this.currentUser.payload.user.role !== 'SUPER_ADMIN') {
-                    <app-highlights [parentClickEvent]="parentClickEvent" [id]="receivedContent['id']" [recivedContent]="receivedContent" [content]="receivedContent['summary']" [isSummaryFullscreen]="isSummaryFullscreen" (newContent)="retrivedContentDataF($event)"></app-highlights>
-                } @else {
-                    <div class="received-content p-b-50" [innerHTML]="receivedContent['summary']"></div>
-                }
+            @if (!route['learningplanid'] && this.currentUser.payload.user.role !== 'SUPER_ADMIN') {
+            <app-highlights [parentClickEvent]="parentClickEvent" [id]="receivedContent['id']"
+                [recivedContent]="receivedContent" [content]="receivedContent['summary']"
+                [isSummaryFullscreen]="isSummaryFullscreen"
+                (newContent)="retrivedContentDataF($event)"></app-highlights>
+            } @else {
+            <div class="received-content p-b-50" [innerHTML]="receivedContent['summary']"></div>
+            }
             }
         </div>
     </div>
