@@ -6,6 +6,36 @@
     max-width: initial;
   }
 }
+
+.input-wrapper {
+  display: flex;
+  align-items: center;
+  width: 30%;
+  background: #fff;
+  border-radius: 4px;
+}
+.date-input {
+  flex-grow: 1;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+.date-picker-native {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.date-picker-toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  margin-left: 5px;
+  font-size: 17px;
+}
 .manage-audience-wrapper {
   width: 100%;
   padding: 15px;
@@ -67,6 +97,7 @@
     }
   }
   .due-date-picker {
+    position: relative;
     p {
       margin: 0;
       color: rgba(248, 248, 248, 1);

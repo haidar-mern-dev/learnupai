@@ -49,7 +49,16 @@
     @if (learningPlanKind === 'IMMEDIATE' && isPublishFlow) {
     <div class="due-date-picker m-b-15">
         <p>Choose Due Date</p>
-        <input type="date" [min]="minDueDate" placeholder="Due Date" #dueDate (change)="onChangeDueDate(dueDate.value)">
+        <div class="input-wrapper">
+            <input type="text" [(ngModel)]="displayValue" (ngModelChange)="onManualInput($event)"
+                placeholder="MM-DD-YYYY" maxlength="10" class="date-input">
+            <input type="date" #datePicker  [min]="minDueDate" (change)="onDatePickerChange($event)" class="date-picker-native">
+            <button type="button" class="date-picker-toggle" (click)="openDatePicker(datePicker)">
+                📅
+            </button>
+        </div>
+        <!-- <input type="date" [attr.data-placeholder]="'MM-DD-YYYY'" [min]="minDueDate" class="custom-date-input" #dueDate
+            (change)="onChangeDueDate($event)"> -->
     </div>
     }
     <div class="accordion-users-container d-flex flex-column justify-content-between">
