@@ -46,13 +46,14 @@
             </defs>
         </svg>
     </div>
-    @if (learningPlanKind === 'IMMEDIATE' && isPublishFlow) {
+    @if (learningPlanKind === 'IMMEDIATE' && isPublishFlow && !isPersonalPlan) {
     <div class="due-date-picker m-b-15">
         <p>Choose Due Date</p>
         <div class="input-wrapper">
             <input type="text" [(ngModel)]="displayValue" (ngModelChange)="onManualInput($event)"
                 placeholder="MM-DD-YYYY" maxlength="10" class="date-input">
-            <input type="date" #datePicker  [min]="minDueDate" (change)="onDatePickerChange($event)" class="date-picker-native">
+            <input type="date" #datePicker [min]="minDueDate" (change)="onDatePickerChange($event)"
+                class="date-picker-native">
             <button type="button" class="date-picker-toggle" (click)="openDatePicker(datePicker)">
                 📅
             </button>

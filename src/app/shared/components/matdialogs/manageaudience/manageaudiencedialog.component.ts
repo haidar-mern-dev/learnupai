@@ -243,6 +243,7 @@ export class ManageaudiencedialogComponent implements OnInit {
       this.learningPlanSVC
         .onApprovePersonalLearningPlan({
           learningPlanId: this.manageLPAudiencePayload.learningPlanId,
+          dueDate: null,
         })
         .subscribe({
           next: (res) => {
