@@ -94,6 +94,7 @@ export class ExtractionComponent implements OnInit, OnDestroy {
   allowedSpeeds: number[] = [0.25, 0.5, 0.75, 1, 1.5, 2, 3, 4, 5];
   currentSpeed: number = 1;
   public route;
+  public lpContentId = null;
 
   @HostListener('click', ['$event'])
   onClick(event: MouseEvent) {
@@ -123,6 +124,9 @@ export class ExtractionComponent implements OnInit, OnDestroy {
         }
         if (queryParams['lpId']) {
           this.learningPlanId = queryParams['lpId'];
+        }
+        if (queryParams['lpContentId']) {
+          this.lpContentId = queryParams['lpContentId'];
         }
         if (queryParams['approvalType']) {
           this.approvalType = queryParams['approvalType'];
@@ -479,7 +483,10 @@ export class ExtractionComponent implements OnInit, OnDestroy {
               this.receivedContent['id']
             );
           }
-          if (!this.route['learningplanid']  && this.currentUser.payload.user.role !== 'SUPER_ADMIN') {
+          if (
+            !this.route['learningplanid'] &&
+            this.currentUser.payload.user.role !== 'SUPER_ADMIN'
+          ) {
             this.receivedContent.highlights = await this.loadHighlights(pay);
           }
           switch (this.receivedContent.kind) {
@@ -592,6 +599,28 @@ export class ExtractionComponent implements OnInit, OnDestroy {
     this.learningPlanSVC.onApproveRejectLearningPlanContent(payload).subscribe({
       next: (res) => {
         this.location.back();
+      },
+    });
+  }
+
+  onRejectReplaceLearningPlanContent() {
+    let payload = {
+      learningPlanContentId: this.lpContentId,
+    };
+    this.learningPlanSVC.onRejectReplaceLearningPlanContent(payload).subscribe({
+      next: (res) => {
+        const queryParams = this.activatedRoute.snapshot.queryParams;
+        const receivedTitle = res['payload']['title']
+          .toLowerCase()
+          .replaceAll(' ', '-')
+          .replace(/[^\w\-]/g, '');
+        this.router.navigate(
+          ['/content', res['payload']['referenceId'], receivedTitle],
+          {
+            queryParams: queryParams,
+            replaceUrl: true,
+          }
+        );
       },
     });
   }

@@ -69,6 +69,7 @@ export class LearningPlanContentListCardComponent implements OnInit {
             isApproved: this.content.isApproved,
             approvalType: this.learningPlanDetails.approvalType,
             lpId: this.learningPlanDetails.id,
+            lpContentId: this.content.learningPlanContentId,
           },
         });
       } else {
