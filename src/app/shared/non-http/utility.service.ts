@@ -55,13 +55,15 @@ export class UtilityService {
       case 'PDF':
         return 'PDFs';
       case 'VIDEO':
-        return 'Videos';
+        return 'Youtube Videos';
       case 'X_POST':
         return 'X Posts';
       case 'PODCAST':
         return 'Podcasts';
       case 'BLOG':
         return 'Blogs';
+      case 'LEARNUP AI GENERATED CONTENT':
+        return 'LearnUp AI Generated Content';
       default:
         return this.capitalize.transform(type);
     }

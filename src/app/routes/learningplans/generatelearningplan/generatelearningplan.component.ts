@@ -54,6 +54,7 @@ export class GeneratelearningplanComponent implements OnInit {
     'X_POST',
     'PODCAST',
     'BLOG',
+    'LEARNUP AI GENERATED CONTENT',
   ];
   public availableFrequencies = ['DAILY', 'WEEKLY', 'MONTHLY', 'QUARTERLY'];
   public predefinedQuestions = [
@@ -113,16 +114,27 @@ export class GeneratelearningplanComponent implements OnInit {
       ],
       dataType: 'approvalType',
     },
+    // {
+    //   text: 'What content types do you want the Learning Plan to consist of?',
+    //   inputType: 'checkbox',
+    //   options: [
+    //     { value: 'ARTICLE', isSelected: true },
+    //     { value: 'PDF', isSelected: true },
+    //     { value: 'VIDEO', isSelected: true },
+    //     { value: 'X_POST', isSelected: true },
+    //     { value: 'PODCAST', isSelected: true },
+    //     { value: 'BLOG', isSelected: true },
+    //   ],
+    //   dataType: 'contentKind',
+    // },
     {
       text: 'What content types do you want the Learning Plan to consist of?',
       inputType: 'checkbox',
       options: [
         { value: 'ARTICLE', isSelected: true },
-        { value: 'PDF', isSelected: true },
         { value: 'VIDEO', isSelected: true },
-        { value: 'X_POST', isSelected: true },
-        { value: 'PODCAST', isSelected: true },
         { value: 'BLOG', isSelected: true },
+        { value: 'LEARNUP AI GENERATED CONTENT', isSelected: true },
       ],
       dataType: 'contentKind',
     },
@@ -475,8 +487,9 @@ export class GeneratelearningplanComponent implements OnInit {
 
   onStartCreatingLearningPlan() {
     let payload = this.createLearningPlanPayload;
-    // delete payload['userIds'];
     delete payload['planType'];
+    console.log(payload);
+    return;
     this.learningPlanSVC
       .onCreateLearningPlan(this.createLearningPlanPayload)
       .subscribe({
