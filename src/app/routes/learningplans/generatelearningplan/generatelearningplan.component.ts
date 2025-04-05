@@ -429,7 +429,13 @@ export class GeneratelearningplanComponent implements OnInit {
       type: 'user',
       message: 'Proceed',
     });
-    this.onSendBotMessage();
+    if (this.currentUser.payload.user.role === 'EMPLOYEE') {
+      this.createLearningPlanPayload.approvalType = 'AUTO';
+      this.canStartLearningPlanCreation = true;
+      this.scrollToLatestMessage();
+    } else {
+      this.onSendBotMessage();
+    }
   }
 
   onCheckCanProceed(mainIndex: number) {
@@ -461,18 +467,6 @@ export class GeneratelearningplanComponent implements OnInit {
         },
       });
   }
-
-  // toggleUserSelection(user: any, teamid: string): void {
-  //   if (this.selectedUserIds.has(user.id)) {
-  //     this.selectedUserIds.delete(user.id);
-  //   } else {
-  //     this.selectedUserIds.add(user.id);
-  //   }
-  //   if (!this.createLearningPlanPayload.teamIds.includes(teamid)) {
-  //     this.createLearningPlanPayload.teamIds.push(teamid);
-  //   }
-  //   this.createLearningPlanPayload.userIds = [...this.selectedUserIds];
-  // }
 
   isUserSelected(user: any): boolean {
     return this.selectedUserIds.has(user.id);
