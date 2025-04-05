@@ -54,7 +54,7 @@ export class GeneratelearningplanComponent implements OnInit {
     'X_POST',
     'PODCAST',
     'BLOG',
-    'LEARNUP AI GENERATED CONTENT',
+    'LEARNUP_AI_GENERATED_CONTENT',
   ];
   public availableFrequencies = ['DAILY', 'WEEKLY', 'MONTHLY', 'QUARTERLY'];
   public predefinedQuestions = [
@@ -134,7 +134,7 @@ export class GeneratelearningplanComponent implements OnInit {
         { value: 'ARTICLE', isSelected: true },
         { value: 'VIDEO', isSelected: true },
         { value: 'BLOG', isSelected: true },
-        { value: 'LEARNUP AI GENERATED CONTENT', isSelected: true },
+        { value: 'LEARNUP_AI_GENERATED_CONTENT', isSelected: true },
       ],
       dataType: 'contentKind',
     },
@@ -488,8 +488,6 @@ export class GeneratelearningplanComponent implements OnInit {
   onStartCreatingLearningPlan() {
     let payload = this.createLearningPlanPayload;
     delete payload['planType'];
-    console.log(payload);
-    return;
     this.learningPlanSVC
       .onCreateLearningPlan(this.createLearningPlanPayload)
       .subscribe({

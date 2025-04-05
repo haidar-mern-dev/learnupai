@@ -62,7 +62,7 @@ export class UtilityService {
         return 'Podcasts';
       case 'BLOG':
         return 'Blogs';
-      case 'LEARNUP AI GENERATED CONTENT':
+      case 'LEARNUP_AI_GENERATED_CONTENT':
         return 'LearnUp AI Generated Content';
       default:
         return this.capitalize.transform(type);
