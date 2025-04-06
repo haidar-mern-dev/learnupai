@@ -174,6 +174,7 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
           this.isLearningPlanContentLoading = false;
           this.onGetLearningPlanDetails(true);
         },
+        error: () => (this.isLearningPlanContentLoading = false),
       });
   }
 
