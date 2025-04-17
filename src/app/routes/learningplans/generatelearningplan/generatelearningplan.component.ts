@@ -182,6 +182,16 @@ export class GeneratelearningplanComponent implements OnInit {
   public selectedteamIds: Set<any> = new Set();
   public selectedFreqForChat = 'Week';
 
+  @ViewChild('fileInput') fileInput: ElementRef;
+
+  public selectedFiles: Array<{
+    file: File;
+    name: string;
+    size: string;
+  }> = [];
+  uploadedFiles: File[] = [];
+  fileUploaded: boolean = false;
+
   ngOnInit(): void {
     this.chatForm = new FormGroup({
       message: new FormControl(null, Validators.required),
@@ -252,6 +262,8 @@ export class GeneratelearningplanComponent implements OnInit {
   }
 
   onSendBotMessage() {
+    if(this.fileUploaded&&(this.predefinedQuestions[this.botMessageIndex].dataType=='kind'||this.predefinedQuestions[this.botMessageIndex].dataType=='contentKind'))
+      this.botMessageIndex++;
     this.chatHistory.push({
       type: 'bot',
       message: this.predefinedQuestions[this.botMessageIndex].text,
@@ -493,4 +505,22 @@ export class GeneratelearningplanComponent implements OnInit {
         },
       });
   }
+
+  onFileSelected(event: Event): void {
+  const input = event.target as HTMLInputElement;
+
+  if (input.files) {
+    const newFiles = Array.from(input.files);
+    this.uploadedFiles.push(...newFiles);
+    this.fileUploaded = this.uploadedFiles.length > 0;
+  }
+  console.log(this.uploadedFiles);
+  
+}
+
+removeFile(index: number): void {
+  this.uploadedFiles.splice(index, 1);
+  this.fileUploaded = this.uploadedFiles.length > 0;
+}
+
 }
