@@ -4,7 +4,6 @@ import { GeneratelearningplanComponent } from './routes/learningplans/generatele
 import { SigninComponent } from './routes/account/signin/signin.component';
 import { OrganisationsListComponent } from './routes/organisations/organisationslist/organisationslist.component';
 import { OrganisationsComponent } from './routes/organisations/organisations.component';
-import { OrgdashboardComponent } from './routes/organisations/orgdashboard/orgdashboard.component';
 import { UserslistComponent } from './routes/organisations/userslist/userslist.component';
 import { LearningPlanContentComponent } from './routes/learningplans/learning-plan-content/learning-plan-content.component';
 import { TeamslistComponent } from './routes/organisations/teamslist/teamslist.component';
@@ -81,11 +80,11 @@ export const routes: Routes = [
   },
   {
     path: 'notepad',
-    component: ListbookComponent
+    component: ListbookComponent,
   },
   {
     path: 'notepad/:id',
-    component: ListbookdetailsComponent
+    component: ListbookdetailsComponent,
   },
   {
     path: 'library',
