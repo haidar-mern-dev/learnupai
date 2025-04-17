@@ -60,30 +60,27 @@ export class ContentlistingComponent implements OnInit, AfterViewInit {
       this.platform = navigator?.userAgent?.toLowerCase()?.includes('mac')
         ? 'mac'
         : 'windows';
-        if (this.triggerFrom !== 'notepad') {
-          this .onGetContentListing();
-        } else {
-          this.getNotebook();
-        }
+      if (this.triggerFrom !== 'notepad') {
+        this.onGetContentListing();
+      } else {
+        this.getNotebook();
+      }
       this.utilitySVC.commandAction.subscribe(async (res) => {
         if (res === 'pastec') {
           const clipboardData = await navigator.clipboard.readText();
           this.urlForm.get('url').setValue(clipboardData);
           this.utilitySVC.commandAction.next(null);
         }
-      })
+      });
     }
   }
 
   getNotebook() {
-    this.contentSVC.onGetNotepadList({searchKey: null}).subscribe((res) => {
-      this.allListingData = [
-        ...this.allListingData,
-        ...res['payload']
-      ];
+    this.contentSVC.onGetNotepadList({ searchKey: null }).subscribe((res) => {
+      this.allListingData = [...this.allListingData, ...res['payload']];
       this.isContentListLoading = false;
-      console.log(this.allListingData)
-    })
+      console.log(this.allListingData);
+    });
   }
 
   ngAfterViewInit(): void {
@@ -96,30 +93,20 @@ export class ContentlistingComponent implements OnInit, AfterViewInit {
     this.isHovered = state;
   }
 
-  onRouteToExtractionPage(
-    title: string,
-    refId: string,
-    learningPlanId?: string,
-    contentId?: string
-  ) {
-    let receivedTitle = title
+  onRouteToExtractionPage(data) {
+    let receivedTitle = data['title']
       .toLowerCase()
       .replaceAll(' ', '-')
       .replace(/[^\w\-]/g, '');
-    let receivedRefId = refId;
+    let receivedRefId =
+      data['learningPlanId'] === null ? data['referenceId'] : data['contentId'];
+    let learningPlanId = data['learningPlanId'];
     if (this.triggerFrom !== 'notepad') {
-      this.router.navigate(
-        [
-          `/content/${
-            learningPlanId !== null && contentId  ? contentId : receivedRefId
-          }/${receivedTitle}`,
-        ],
-        {
-          queryParams: {
-            learningplanid: learningPlanId,
-          },
-        }
-      );
+      this.router.navigate([`/content/${receivedRefId}/${receivedTitle}`], {
+        queryParams: {
+          learningplanid: learningPlanId,
+        },
+      });
     } else {
       this.router.navigate([`/notepad/${receivedRefId}`]);
     }
@@ -145,12 +132,10 @@ export class ContentlistingComponent implements OnInit, AfterViewInit {
       this.contentSVC.onExtractContent({ url }).subscribe({
         next: (res) => {
           this.isExtractionInProgress = false;
-          this.onRouteToExtractionPage(
-            res['payload']['title'],
-            res['payload']['referenceId'],
-            null,
-            null
-          );
+          this.onRouteToExtractionPage({
+            title: res['payload']['title'],
+            referenceId: res['payload']['referenceId'],
+          });
         },
         error: (error) => (this.isExtractionInProgress = false),
       });
