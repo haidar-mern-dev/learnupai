@@ -13,10 +13,11 @@ import { LearningplanService } from '../../http/learningplan.service';
 import { UserInfo } from '../../models/userinfo';
 import { UsertokenService } from '../../http/usertoken.service';
 import { DatePipe, isPlatformBrowser, NgClass } from '@angular/common';
+import { MatTooltipModule } from '@angular/material/tooltip';
 
 @Component({
   selector: 'app-learning-plan-content-list-card',
-  imports: [NgClass, DatePipe],
+  imports: [NgClass, DatePipe, MatTooltipModule],
   templateUrl: './learning-plan-content-list-card.component.html',
   styleUrl: './learning-plan-content-list-card.component.scss',
 })
@@ -86,6 +87,18 @@ export class LearningPlanContentListCardComponent implements OnInit {
       isApproved: false,
     };
     this.learningPlanSVC.onApproveRejectLearningPlanContent(payload).subscribe({
+      next: (res) => {
+        window.location.reload();
+      },
+    });
+  }
+
+  onRejectReplaceLearningPlanContent(event, content) {
+    event.stopPropagation();
+    let payload = {
+      learningPlanContentId: content.learningPlanContentId,
+    };
+    this.learningPlanSVC.onRejectReplaceLearningPlanContent(payload).subscribe({
       next: (res) => {
         window.location.reload();
       },

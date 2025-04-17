@@ -49,6 +49,8 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
   public existingUsersList = [];
   public isAnyoneContentApproved = false;
   public isLearningPlanGenerationFailed = false;
+  public totalEstimatedDuration: number = 0;
+  public formattedDuration: string = '';
 
   ngOnInit(): void {
     if (isPlatformBrowser(this.platformId)) {
@@ -90,6 +92,20 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
         next: (res) => {
           this.learningPlan = res['payload']['learningPlan'];
           this.contents = res['payload']['contents'];
+
+          this.totalEstimatedDuration = this.contents.reduce(
+            (total, content) => {
+              if (content.estimatedReadMinute) {
+                return total + content.estimatedReadMinute;
+              }
+              return total;
+            },
+            0
+          );
+
+          this.formattedDuration = this.formatDuration(
+            this.totalEstimatedDuration
+          );
           if (this.canListenFirebase) {
             this.onGetStatusofLearningPlanContentStatus();
           }
@@ -176,6 +192,25 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
         },
         error: () => (this.isLearningPlanContentLoading = false),
       });
+  }
+
+  private formatDuration(minutes: number): string {
+    if (minutes < 60) {
+      return `${minutes} min`;
+    }
+
+    const hours = Math.floor(minutes / 60);
+    const remainingMinutes = minutes % 60;
+
+    if (remainingMinutes === 0) {
+      return `${hours} hr`;
+    }
+
+    if (remainingMinutes === 1) {
+      return `${hours} hr ${remainingMinutes} min`;
+    }
+
+    return `${hours} hr ${remainingMinutes} mins`;
   }
 
   ngOnDestroy(): void {
