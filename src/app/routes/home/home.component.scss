@@ -257,7 +257,7 @@
 .improve-upskilling-section {
   display: flex;
   justify-content: space-between;
-  padding: 80px 5.7vw 80px 7.7vw;
+  padding: 80px 5.7vw 160px 7.7vw;
   background: #fff;
   @include mixins.smdevice {
     flex-direction: column;
@@ -300,6 +300,7 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
+      padding-right: 40px;
 
       h3 {
         font-weight: 600;
