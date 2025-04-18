@@ -83,4 +83,8 @@ export class LearningplanService {
   onCheckIfAnyLPExist() {
     return this.httpClient.get('api/learning-plan/count');
   }
+
+  onMarkAsDone(payload: object) {
+    return this.httpClient.patch('api/content/progress', payload);
+  }
 }

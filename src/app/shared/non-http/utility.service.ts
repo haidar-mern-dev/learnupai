@@ -74,7 +74,7 @@ export class UtilityService {
       case 'DRAFT':
         return 'Processing';
       case 'PENDING_APPROVAL':
-        return 'Approval Pending';
+        return 'Publish Pending';
       case 'APPROVED':
         return 'Active';
       case 'PAUSED':

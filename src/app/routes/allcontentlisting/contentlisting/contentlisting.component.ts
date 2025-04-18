@@ -23,6 +23,7 @@ import { UtilityService } from '../../../shared/non-http/utility.service';
 import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
 import { ShortcutComponent } from '../../../shared/components/shortcut/shortcut.component';
 import { MatDialog } from '@angular/material/dialog';
+import { LearningplanService } from '../../../shared/http/learningplan.service';
 
 @Component({
   selector: 'app-contentlisting',
@@ -37,6 +38,7 @@ export class ContentlistingComponent implements OnInit, AfterViewInit {
   private router = inject(Router);
   public utilitySVC = inject(UtilityService);
   private dialog = inject(MatDialog);
+  private learningPlanSVC = inject(LearningplanService);
 
   @Input() triggerFrom = null;
   public isHovered: boolean = false;
@@ -185,5 +187,26 @@ export class ContentlistingComponent implements OnInit, AfterViewInit {
       { rootMargin: '100px' } // Load items a little before reaching the bottom
     );
     observer.observe(this.scrollAnchor.nativeElement);
+  }
+
+  onMarkAsDone(event: any, contentId: string) {
+    event.stopPropagation();
+    this.isContentListLoading = true;
+    let payload = {
+      contentId: contentId,
+      progress: 100,
+    };
+    this.learningPlanSVC.onMarkAsDone(payload).subscribe({
+      next: (res) => {
+        this.totalRows = 0;
+        this.allListingData = [];
+        this.listingPayload = {
+          searchKey: null,
+          offset: 0,
+          pageSize: 20,
+        };
+        this.onGetContentListing();
+      },
+    });
   }
 }
