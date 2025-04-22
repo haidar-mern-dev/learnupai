@@ -196,16 +196,16 @@
   
   <section class="improve-upskilling-section">
     @if(useCaseInfo.aiUpskilling){
-      <div class="text-content">
-        <h2>How does LearnUp AI improve upskilling</h2>
-        <h4>Empower your workforce with seamless, clutter-free learning tailored to their needs.</h4>
-        <div class="checklist">
+      <div class="text-content1">
+        <h2>{{useCaseInfo.aiUpskilling.point1}}</h2>
+        <p>{{useCaseInfo.aiUpskilling.point2}}</p>
+        <!-- <div class="checklist">
             <p class="m-l-30">
               {{useCaseInfo.aiUpskilling.point1}}</p>
             <p class="m-l-30">
               {{useCaseInfo.aiUpskilling.point2}}
             </p>
-        </div>
+        </div> -->
         <button class="btn-primary" (click)="redirectToDemo()">Book a Demo</button>
       </div>
     }@else {
