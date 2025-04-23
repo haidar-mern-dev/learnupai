@@ -54,7 +54,8 @@
       @for(item of filteredLearningPlans; track $index){
       <app-learning-plan-card [planDetails]="item" (onDelete)="onDeleteLearningPlan($event)"
         (onPause)="onPauseLearningPlan($event)" (onManageAudience)="onOpenManageAudienceDialog(item.learningPlanId)"
-        [learningPlanStatus]="activeTab" [isPersonalPlan]="isPersonalPlan" [kind]="item.kind"></app-learning-plan-card>
+        (onDuplicate)="onOpenDuplicateLPDialog($event)" [learningPlanStatus]="activeTab"
+        [isPersonalPlan]="isPersonalPlan" [kind]="item.kind"></app-learning-plan-card>
       }
       } @else {
       <ngx-skeleton-loader count="1"

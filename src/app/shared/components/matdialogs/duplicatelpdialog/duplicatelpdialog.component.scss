@@ -1,0 +1,18 @@
+::ng-deep {
+  .duplicate-lp-dialog {
+    width: 50%;
+    max-width: initial;
+  }
+}
+.duplicate-lp-form-wrapper {
+  width: 100%;
+  padding: 15px;
+  .title {
+    margin-bottom: 30px;
+    h2 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin: 0 0 5px 0;
+    }
+  }
+}

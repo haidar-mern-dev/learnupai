@@ -26,6 +26,7 @@
       <div mat-menu-item class="menu-item" (click)="onManageAudienceinLearningPlan(planDetails.learningPlanId)">Manage
         Employees</div>
       }
+      <div mat-menu-item class="menu-item" (click)="onDuplicateLearningPlan(planDetails.learningPlanId)">Duplicate</div>
     </mat-menu>
     } @else {
     @if (isPersonalPlan) {
