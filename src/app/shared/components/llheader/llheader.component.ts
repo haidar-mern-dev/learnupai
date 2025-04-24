@@ -152,7 +152,7 @@ export class LlheaderComponent implements OnInit {
     this.userTokenSVC.currentUserSubject.next(null);
     sessionStorage.clear();
     localStorage.clear();
-    window.location.href = '';
+    window.location.href = '/signin';
   }
   redirectToDemo(): void {
     window.open('https://calendly.com/learnupai/intro', '_blank');
