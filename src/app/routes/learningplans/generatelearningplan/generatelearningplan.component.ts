@@ -158,6 +158,19 @@ export class GeneratelearningplanComponent implements OnInit {
     contentKind: [],
     planType: '',
   };
+  public createLearningPlanPayloadForFileUpload = {
+    organizationId: null,
+    prompt: '',
+    title: '',
+    description: 'NA',
+    kind: '',
+    frequency: null,
+    duration: null,
+    isQuizRequired: false,
+    approvalType: '',
+    contentKind: [],
+    planType: '',
+  };
   public canStartLearningPlanCreation = false;
   public organisationDetails = null;
   public getTeamMembersPayload = {
@@ -221,15 +234,25 @@ export class GeneratelearningplanComponent implements OnInit {
   }
 
   onSubmitInitialPrompt() {
-    if (this.initialPromptForm.get('prompt').value.length > 7) {
+    if (this.initialPromptForm.get('prompt').value?.length > 7) {
       this.chatHistory.push({
         type: 'user',
-        message: this.initialPromptForm.get('prompt').value,
+        message:
+          this.initialPromptForm.get('prompt').value ||
+          'Create a learning plan based on my uploaded files',
         dataType: 'prompt',
       });
-      this.createLearningPlanPayload.prompt =
-        this.initialPromptForm.get('prompt').value;
+
+      const promptText =
+        this.initialPromptForm.get('prompt').value ||
+        'Create a learning plan based on uploaded files';
+      this.createLearningPlanPayload.prompt = promptText;
+      this.createLearningPlanPayloadForFileUpload.prompt = promptText;
+
+      this.createLearningPlanPayloadForFileUpload.organizationId =
+        this.organisationDetails.id;
       this.chatActiveStep = 2;
+
       setTimeout(() => {
         this.onSendBotMessage();
       }, 100);
@@ -240,7 +263,7 @@ export class GeneratelearningplanComponent implements OnInit {
         verticalPosition: 'top',
         data: {
           message:
-            'Please provide a valid prompt for start generating the Learning Plan contents!',
+            'Please provide a valid prompt or upload files to start generating the Learning Plan!',
           type: 'error',
         },
         panelClass: 'll-snackbar',
@@ -249,13 +272,35 @@ export class GeneratelearningplanComponent implements OnInit {
   }
 
   onSendBotMessage() {
+    // Skip content kind and type selection if files are uploaded
     if (
       this.fileUploaded &&
-      (this.predefinedQuestions[this.botMessageIndex].dataType == 'kind' ||
-        this.predefinedQuestions[this.botMessageIndex].dataType ==
+      (this.predefinedQuestions[this.botMessageIndex].dataType === 'kind' ||
+        this.predefinedQuestions[this.botMessageIndex].dataType ===
           'contentKind')
-    )
-      this.botMessageIndex++;
+    ) {
+      // If we're skipping the content kind question, add default content kinds
+      if (
+        this.predefinedQuestions[this.botMessageIndex - 1].dataType ===
+        'contentKind'
+      ) {
+        // Set default content kinds for file uploads (use all available)
+        this.createLearningPlanPayload.contentKind = [
+          'ARTICLE',
+          'VIDEO',
+          'BLOG',
+          'LEARNUP_AI_GENERATED_CONTENT',
+        ];
+        this.createLearningPlanPayloadForFileUpload.contentKind = [
+          'ARTICLE',
+          'VIDEO',
+          'BLOG',
+          'LEARNUP_AI_GENERATED_CONTENT',
+        ];
+      }
+    }
+
+    // Add the regular bot message
     this.chatHistory.push({
       type: 'bot',
       message: this.predefinedQuestions[this.botMessageIndex].text,
@@ -263,6 +308,7 @@ export class GeneratelearningplanComponent implements OnInit {
       dataType: this.predefinedQuestions[this.botMessageIndex].dataType,
       inputType: this.predefinedQuestions[this.botMessageIndex].inputType,
     });
+
     this.isBotOptionsAvailable =
       this.predefinedQuestions[this.botMessageIndex].options.length > 1;
     this.botMessageIndex++;
@@ -277,19 +323,26 @@ export class GeneratelearningplanComponent implements OnInit {
         option: this.predefinedQuestions[this.botMessageIndex]?.options,
         inputType: this.predefinedQuestions[this.botMessageIndex].inputType,
       });
+
+      // Update both payloads
       switch (this.botMessageIndex) {
         case 1:
           this.createLearningPlanPayload.title =
+            this.chatForm.get('message')?.value;
+          this.createLearningPlanPayloadForFileUpload.title =
             this.chatForm.get('message')?.value;
           break;
         case 4:
         case 5:
           this.createLearningPlanPayload.duration =
             this.chatForm.get('message')?.value;
+          this.createLearningPlanPayloadForFileUpload.duration =
+            this.chatForm.get('message')?.value;
           break;
         default:
           break;
       }
+
       this.chatForm.reset();
       this.onSendBotMessage();
     }
@@ -307,56 +360,21 @@ export class GeneratelearningplanComponent implements OnInit {
       this.chatHistory[mainIndex].option.filter(
         (data) => data.isSelected === true
       ).length > 0;
+
     if (
       isOptionAlreadySelected &&
       this.chatHistory[mainIndex].inputType === 'radio'
     ) {
       return;
     }
-    if (this.availableFrequencies.includes(option.value)) {
-      option.isSelected = true;
-      this.botMessageIndex = 4;
-      let selectedFreq = 'week';
-      this.selectedFreqForChat = 'Weekly';
-      switch (option.value) {
-        case 'DAILY':
-          selectedFreq = 'day';
-          this.selectedFreqForChat = 'Daily';
-          break;
-        case 'WEEKLY':
-          selectedFreq = 'week';
-          this.selectedFreqForChat = 'Weekly';
-          break;
-        case 'MONTHLY':
-          selectedFreq = 'month';
-          this.selectedFreqForChat = 'Monthly';
-          break;
-        case 'QUARTERLY':
-          selectedFreq = 'quarter';
-          this.selectedFreqForChat = 'Quaterly';
-          break;
-        default:
-          selectedFreq = 'week';
-          this.selectedFreqForChat = 'Weekly';
-          break;
-      }
-      this.predefinedQuestions[
-        this.botMessageIndex
-      ].text = `How much time per ${selectedFreq} do you want your team to spend upskilling with this Learning Plan?`;
-      this.chatHistory.push({
-        type: 'user',
-        message: this.selectedFreqForChat,
-        inputType: this.predefinedQuestions[this.botMessageIndex].inputType,
-        // option: this.predefinedQuestions[this.botMessageIndex].options,
-      });
-      this.createLearningPlanPayload.frequency = option.value;
-      this.onSendBotMessage();
-    } else if (this.availableSources.includes(option.value)) {
+
+    if (this.chatHistory[mainIndex].inputType === 'checkbox') {
       option.isSelected = !option.isSelected;
     } else {
       switch (option.value) {
         case 'IMMEDIATE':
           this.createLearningPlanPayload.kind = option.value;
+          this.createLearningPlanPayloadForFileUpload.kind = option.value;
           if (!option.isSelected) {
             this.botMessageIndex = 4;
             option.isSelected = true;
@@ -372,6 +390,7 @@ export class GeneratelearningplanComponent implements OnInit {
           break;
         case 'ONGOING':
           this.createLearningPlanPayload.kind = option.value;
+          this.createLearningPlanPayloadForFileUpload.kind = option.value;
           if (!option.isSelected) {
             this.botMessageIndex = 2;
             option.isSelected = true;
@@ -385,13 +404,34 @@ export class GeneratelearningplanComponent implements OnInit {
             this.onSendBotMessage();
           }
           break;
+        case 'DAILY':
+        case 'WEEKLY':
+        case 'MONTHLY':
+        case 'QUARTERLY':
+          this.createLearningPlanPayload.frequency = option.value;
+          this.createLearningPlanPayloadForFileUpload.frequency = option.value;
+          this.selectedFreqForChat = this.utilitySVC.onGetFormattedLPFrequency(
+            option.value
+          );
+          if (!option.isSelected) {
+            this.botMessageIndex = 3;
+            option.isSelected = true;
+            this.chatHistory.push({
+              type: 'user',
+              message: option.value,
+              inputType:
+                this.predefinedQuestions[this.botMessageIndex].inputType,
+              option: this.predefinedQuestions[this.botMessageIndex].options,
+            });
+            this.onSendBotMessage();
+          }
+          break;
         case 'Yes':
         case 'No':
-          if (option.value === 'Yes') {
-            this.createLearningPlanPayload.isQuizRequired = true;
-          } else {
-            this.createLearningPlanPayload.isQuizRequired = false;
-          }
+          const isQuizRequired = option.value === 'Yes';
+          this.createLearningPlanPayload.isQuizRequired = isQuizRequired;
+          this.createLearningPlanPayloadForFileUpload.isQuizRequired =
+            isQuizRequired;
           if (!option.isSelected) {
             this.botMessageIndex++;
             option.isSelected = true;
@@ -400,7 +440,6 @@ export class GeneratelearningplanComponent implements OnInit {
               message: option.value,
               inputType:
                 this.predefinedQuestions[this.botMessageIndex].inputType,
-              // option: this.predefinedQuestions[this.botMessageIndex].options,
             });
             this.onSendBotMessage();
           }
@@ -412,8 +451,11 @@ export class GeneratelearningplanComponent implements OnInit {
             type: 'user',
             message: option.value,
           });
-          this.createLearningPlanPayload.approvalType =
+          const approvalType =
             option.value === 'Manually approve content' ? 'MANUAL' : 'AUTO';
+          this.createLearningPlanPayload.approvalType = approvalType;
+          this.createLearningPlanPayloadForFileUpload.approvalType =
+            approvalType;
           this.canStartLearningPlanCreation = true;
           this.scrollToLatestMessage();
           break;
@@ -427,14 +469,19 @@ export class GeneratelearningplanComponent implements OnInit {
     let contentTypes = this.chatHistory[mainIndex].option
       .filter((item) => item.isSelected)
       .map((item) => item.value);
+
     this.createLearningPlanPayload.contentKind = contentTypes;
+    this.createLearningPlanPayloadForFileUpload.contentKind = contentTypes;
+
     this.botMessageIndex = 8;
     this.chatHistory.push({
       type: 'user',
       message: 'Proceed',
     });
+
     if (this.currentUser.payload.user.role === 'EMPLOYEE') {
       this.createLearningPlanPayload.approvalType = 'AUTO';
+      this.createLearningPlanPayloadForFileUpload.approvalType = 'AUTO';
       this.canStartLearningPlanCreation = true;
       this.scrollToLatestMessage();
     } else {
@@ -484,18 +531,83 @@ export class GeneratelearningplanComponent implements OnInit {
   }
 
   onStartCreatingLearningPlan() {
-    let payload = this.createLearningPlanPayload;
-    delete payload['planType'];
-    this.learningPlanSVC
-      .onCreateLearningPlan(this.createLearningPlanPayload)
-      .subscribe({
+    // If files are uploaded, use the file upload payload
+    if (this.fileUploaded && this.uploadedFiles.length > 0) {
+      // Create FormData for multipart/form-data
+      const formData = new FormData();
+
+      // Add all the regular fields to the FormData
+      let payload = { ...this.createLearningPlanPayloadForFileUpload };
+      delete payload['planType']; // Remove planType as it's not needed
+
+      // Add each field to the FormData
+      Object.keys(payload).forEach((key) => {
+        // Handle arrays (like contentKind)
+        if (Array.isArray(payload[key])) {
+          payload[key].forEach((value, index) => {
+            formData.append(`${key}[${index}]`, value);
+          });
+        } else {
+          formData.append(key, payload[key]);
+        }
+      });
+
+      // Add each file to the FormData
+      this.uploadedFiles.forEach((file, index) => {
+        formData.append(`document`, file, file.name);
+      });
+
+      // Send the FormData to the server
+      this.learningPlanSVC.onCreateLearningPlanWithFiles(formData).subscribe({
         next: (res) => {
           localStorage.setItem('canListenFirebase', 'true');
           this.router.navigate([
             `/learning-plans/details/${res['payload']['id']}`,
           ]);
         },
+        error: (error) => {
+          this.snackBar.openFromComponent(CommonsnackbarComponent, {
+            duration: 3000,
+            horizontalPosition: 'center',
+            verticalPosition: 'top',
+            data: {
+              message:
+                'Error creating learning plan: ' +
+                (error.message || 'Unknown error'),
+              type: 'error',
+            },
+            panelClass: 'll-snackbar',
+          });
+        },
       });
+    } else {
+      // Use the regular payload for non-file uploads
+      let payload = this.createLearningPlanPayload;
+      delete payload['planType'];
+
+      this.learningPlanSVC.onCreateLearningPlan(payload).subscribe({
+        next: (res) => {
+          localStorage.setItem('canListenFirebase', 'true');
+          this.router.navigate([
+            `/learning-plans/details/${res['payload']['id']}`,
+          ]);
+        },
+        error: (error) => {
+          this.snackBar.openFromComponent(CommonsnackbarComponent, {
+            duration: 3000,
+            horizontalPosition: 'center',
+            verticalPosition: 'top',
+            data: {
+              message:
+                'Error creating learning plan: ' +
+                (error.message || 'Unknown error'),
+              type: 'error',
+            },
+            panelClass: 'll-snackbar',
+          });
+        },
+      });
+    }
   }
 
   onFileSelected(event: Event): void {

@@ -17,6 +17,10 @@ export class LearningplanService {
     return this.httpClient.post('api/learning-plan', payload);
   }
 
+  onCreateLearningPlanWithFiles(formData: FormData) {
+    return this.httpClient.post('api/learning-plan/doc', formData);
+  }
+
   onGetLearningPlans(payload: object) {
     return this.httpClient.post('api/learning-plan/list/paginated', payload);
   }
