@@ -5,7 +5,6 @@ import {
   provideZoneChangeDetection,
 } from '@angular/core';
 import { provideRouter, Router } from '@angular/router';
-
 import { routes } from './app.routes';
 import {
   provideClientHydration,
@@ -24,6 +23,8 @@ import { initializeApp, provideFirebaseApp } from '@angular/fire/app';
 import { getDatabase, provideDatabase } from '@angular/fire/database';
 import { environment } from '../environments/environment.development';
 import * as Sentry from '@sentry/angular';
+import { getStorage, provideStorage } from '@angular/fire/storage';
+import { getAuth, provideAuth } from '@angular/fire/auth';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -40,6 +41,8 @@ export const appConfig: ApplicationConfig = {
     provideAnimationsAsync(),
     provideFirebaseApp(() => initializeApp(environment.firebaseConfig)),
     provideDatabase(() => getDatabase()),
+    provideStorage(() => getStorage()),
+    provideAuth(() => getAuth()),
     {
       provide: ErrorHandler,
       useValue: Sentry.createErrorHandler(),

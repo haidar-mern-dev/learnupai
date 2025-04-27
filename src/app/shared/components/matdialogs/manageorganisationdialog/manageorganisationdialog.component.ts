@@ -8,17 +8,37 @@ import {
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { OrganisationsService } from '../../../http/organisations.service';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
+import {
+  Storage,
+  ref,
+  uploadBytesResumable,
+  getDownloadURL,
+} from '@angular/fire/storage';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { CommonModule } from '@angular/common';
+import { Auth, onAuthStateChanged } from '@angular/fire/auth';
 
 @Component({
   selector: 'app-manageorganisationdialog',
-  imports: [ReactiveFormsModule, MatSlideToggleModule],
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    MatSlideToggleModule,
+    MatProgressSpinnerModule,
+  ],
   templateUrl: './manageorganisationdialog.component.html',
   styleUrl: './manageorganisationdialog.component.scss',
 })
 export class ManageorganisationdialogComponent {
   public manageOrgForm: FormGroup;
   private organisationSVC = inject(OrganisationsService);
+  private storage = inject(Storage);
+  private auth = inject(Auth);
   public recieveData = null;
+  public selectedLogoFile: File | null = null;
+  public logoPreviewUrl: string | ArrayBuffer | null = null;
+  public isUploadingLogo: boolean = false;
+
   constructor(
     private dialogRef: MatDialogRef<ManageorganisationdialogComponent>,
     @Inject(MAT_DIALOG_DATA) ReceivedData
@@ -31,12 +51,19 @@ export class ManageorganisationdialogComponent {
       lastName: new FormControl('NA NA NA', Validators.required),
       email: new FormControl(
         { value: null, disabled: this.recieveData !== null },
-        Validators.required
+        [Validators.required, Validators.email]
       ),
       hrAdmins: new FormControl(0),
       employees: new FormControl(null, Validators.required),
       isActive: new FormControl(true, Validators.required),
+      isWhiteLabellingEnabled: new FormControl(false),
+      primaryColor: new FormControl('#FFFFFF', [
+        Validators.required,
+        Validators.pattern(/^#[0-9A-Fa-f]{6}$/),
+      ]),
+      logo: new FormControl(null),
     });
+
     if (this.recieveData !== null) {
       this.manageOrgForm.patchValue({
         name: this.recieveData['name'],
@@ -45,30 +72,112 @@ export class ManageorganisationdialogComponent {
         lastName: this.recieveData['owner']['lastName'],
         email: this.recieveData['owner']['email'],
         hrAdmins: 0,
-        employees: this.recieveData['seatCapacity']['seats'][2]['count'],
+        employees:
+          this.recieveData['seatCapacity']?.['seats']?.[2]?.['count'] ?? null,
         isActive: this.recieveData['isActive'],
+        isWhiteLabellingEnabled:
+          this.recieveData['isWhiteLabellingEnabled'] ?? false,
+        primaryColor: this.recieveData['primaryColor'] ?? '#FFFFFF',
+        logo: this.recieveData['logo'] ?? null,
       });
+      if (this.recieveData['logo']) {
+        this.logoPreviewUrl = this.recieveData['logo'];
+      }
     }
+
+    // Optional: Log auth state changes during component lifecycle
+    onAuthStateChanged(this.auth, (user) => {
+      if (user) {
+        console.log('Firebase Auth User is SIGNED IN:', user.uid);
+      } else {
+        console.log('Firebase Auth User is SIGNED OUT.');
+      }
+    });
   }
 
   onCloseDialog(status: boolean) {
     this.dialogRef.close(status);
   }
 
-  onSubmitForm() {
-    let payload = this.manageOrgForm.value;
-    if (this.recieveData !== null) {
-      payload['id'] = this.recieveData['id'];
-      // Need to fix this from Backend later
-      delete payload['firstName'];
-      delete payload['lastName'];
-      delete payload['hrAdmins'];
-      delete payload['employees'];
+  onLogoSelected(event: Event): void {
+    const element = event.currentTarget as HTMLInputElement;
+    let fileList: FileList | null = element.files;
+    if (fileList && fileList.length > 0) {
+      this.selectedLogoFile = fileList[0];
+
+      const reader = new FileReader();
+      reader.onload = (e) => (this.logoPreviewUrl = reader.result);
+      reader.readAsDataURL(this.selectedLogoFile);
+
+      this.manageOrgForm.controls['logo'].setValue(null);
+    } else {
+      this.selectedLogoFile = null;
     }
-    this.organisationSVC.onManageOrganisation(payload).subscribe({
-      next: (res) => {
-        this.onCloseDialog(true);
-      },
-    });
+  }
+
+  async onSubmitForm() {
+    if (this.manageOrgForm.invalid) {
+      this.manageOrgForm.markAllAsTouched();
+      return;
+    }
+    this.isUploadingLogo = true;
+
+    let payload = this.manageOrgForm.getRawValue();
+
+    try {
+      if (this.selectedLogoFile) {
+        const logoUrl = await this.uploadLogo();
+        payload['logo'] = logoUrl;
+      }
+
+      if (this.recieveData !== null) {
+        payload['id'] = this.recieveData['id'];
+        delete payload['firstName'];
+        delete payload['lastName'];
+        delete payload['hrAdmins'];
+        delete payload['email'];
+        delete payload['employees'];
+      } else {
+        delete payload['hrAdmins'];
+      }
+
+      this.organisationSVC.onManageOrganisation(payload).subscribe({
+        next: (res) => {
+          this.isUploadingLogo = false;
+          this.onCloseDialog(true);
+        },
+        error: (err) => {
+          this.isUploadingLogo = false;
+          console.error('Error managing organisation:', err);
+        },
+      });
+    } catch (error) {
+      this.isUploadingLogo = false;
+      console.error('Error uploading logo:', error);
+    }
+  }
+
+  private async uploadLogo(): Promise<string> {
+    console.log(
+      'Current Firebase Auth User before upload:',
+      this.auth.currentUser
+    );
+
+    if (!this.selectedLogoFile) {
+      throw new Error('No logo file selected for upload.');
+    }
+
+    const orgId = this.recieveData?.id ?? 'new';
+    const filePath = `organisations/${orgId}/logos/${Date.now()}_${
+      this.selectedLogoFile.name
+    }`;
+    const storageRef = ref(this.storage, filePath);
+
+    const uploadTask = await uploadBytesResumable(
+      storageRef,
+      this.selectedLogoFile
+    );
+    const downloadUrl = await getDownloadURL(uploadTask.ref);
+    return downloadUrl;
   }
 }
