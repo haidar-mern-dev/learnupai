@@ -37,27 +37,27 @@
       width: 70%;
       margin: auto;
       .input-container {
-      position: relative;
+        position: relative;
         display: flex;
         align-items: center;
-        
+
         .prompt-field {
-      width: 100%;
-        height: 120px;
-        resize: none;
-        box-shadow: 0px 16px 32px 0px rgba(0, 0, 0, 0.1),
-          0px 8px 16px 0px rgba(0, 0, 0, 0.1),
-          0px 4px 8px 0px rgba(0, 0, 0, 0.1);
-        background: linear-gradient(0deg, #16181b, #16181b),
-          linear-gradient(0deg, #1e2022, #1e2022);
-        padding: 20px;
-        color: rgba(217, 218, 218, 1);
-        font-size: 1.4rem;
-        border: 0;
-        @include mixins.border-radius(8px);
+          width: 100%;
+          height: 120px;
+          resize: none;
+          box-shadow: 0px 16px 32px 0px rgba(0, 0, 0, 0.1),
+            0px 8px 16px 0px rgba(0, 0, 0, 0.1),
+            0px 4px 8px 0px rgba(0, 0, 0, 0.1);
+          background: linear-gradient(0deg, #16181b, #16181b),
+            linear-gradient(0deg, #1e2022, #1e2022);
+          padding: 20px;
+          color: rgba(217, 218, 218, 1);
+          font-size: 1.4rem;
+          border: 0;
+          @include mixins.border-radius(8px);
           &::placeholder {
             color: #fff;
-      }
+          }
         }
         .upload-btn {
           position: absolute;
@@ -437,17 +437,13 @@
 }
 
 .file-preview {
-  position: absolute;
-  bottom: 130px;
-  left: 0;
-  width: 100%;
-  max-height: 150px;
-  overflow-y: auto;
+  width: 70%;
   background: white;
   border-radius: 8px;
   padding: 8px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   z-index: 10;
+  margin: 20px auto 0;
 
   .file-item {
     display: flex;

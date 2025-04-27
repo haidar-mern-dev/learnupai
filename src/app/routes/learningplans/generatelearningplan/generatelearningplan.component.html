@@ -9,49 +9,51 @@
         <div class="prompt-field-holder">
             <form [formGroup]="initialPromptForm" (ngSubmit)="onSubmitInitialPrompt()">
                 <div class="input-container">
-                <textarea formControlName="prompt" class="prompt-field"
-                    placeholder="Type your Learning Plan prompt here..."
-                    (keydown.enter)="onSubmitInitialPrompt()"></textarea>
-                    @if(uploadedFiles.length > 0) {
-                        <div class="file-preview">
-                          @for(file of uploadedFiles; track $index) {
-                            <div class="file-item">
-                              <span class="file-name">{{ file.name }}</span>
-                              <div type="button" class="remove-btn" (click)="removeFile($index)">
-                                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                  <path d="M9 3L3 9M3 3L9 9" stroke="#4F5B64" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
-                            </div>
-                            </div>
-                          }
-                        </div>
-                      }
-
+                    <textarea formControlName="prompt" class="prompt-field"
+                        placeholder="Type your Learning Plan prompt here..."
+                        (keydown.enter)="onSubmitInitialPrompt()"></textarea>
                     <button type="button" class="upload-btn" (click)="fileInput.click()">
                         <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M12 15V3M12 3L7 8M12 3L17 8" stroke="#FFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M3 15V19C3 19.5304 3.21071 20.0391 3.58579 20.4142C3.96086 20.7893 4.46957 21 5 21H19C19.5304 21 20.0391 20.7893 20.4142 20.4142C20.7893 20.0391 21 19.5304 21 19V15" stroke="#FFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M12 15V3M12 3L7 8M12 3L17 8" stroke="#FFF" stroke-width="3" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                            <path
+                                d="M3 15V19C3 19.5304 3.21071 20.0391 3.58579 20.4142C3.96086 20.7893 4.46957 21 5 21H19C19.5304 21 20.0391 20.7893 20.4142 20.4142C20.7893 20.0391 21 19.5304 21 19V15"
+                                stroke="#FFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
                         </svg>
                     </button>
 
-                    <input #fileInput type="file" style="display: none"
-                        (change)="onFileSelected($event)"
-                        multiple
+                    <input #fileInput type="file" style="display: none" (change)="onFileSelected($event)" multiple
                         accept=".pdf,.doc,.docx,.xlsx,.xls">
 
-                    
-                <button type="submit" class="d-flex align-items-center justify-content-center">
-                    <svg width="12" height="10" viewBox="0 0 12 10" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M0.5 5H11.5M11.5 5L7 0.5M11.5 5L7 9.5" stroke="#242D34" stroke-linecap="round" stroke-linejoin="round"/>
+
+                    <button type="submit" class="d-flex align-items-center justify-content-center">
+                        <svg width="12" height="10" viewBox="0 0 12 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.5 5H11.5M11.5 5L7 0.5M11.5 5L7 9.5" stroke="#242D34" stroke-linecap="round"
+                                stroke-linejoin="round" />
                         </svg>
                     </button>
                 </div>
             </form>
         </div>
+        @if(uploadedFiles.length > 0) {
+        <div class="file-preview">
+            @for(file of uploadedFiles; track $index) {
+            <div class="file-item">
+                <span class="file-name">{{ file.name }}</span>
+                <div type="button" class="remove-btn" (click)="removeFile($index)">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9 3L3 9M3 3L9 9" stroke="#4F5B64" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </div>
+            </div>
+            }
+        </div>
+        }
         <ul class="d-flex justify-content-center flex-wrap align-items-center">
             @for (prompt of predefinedPrompts; track $index) {
             <li class="cp" (click)="onPrefillPromptFromSuggestion(prompt)">{{ prompt }}</li>
-        }
+            }
             <!-- <li>
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path
