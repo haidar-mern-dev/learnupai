@@ -17,6 +17,9 @@ import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { ManageaudiencedialogComponent } from '../../../shared/components/matdialogs/manageaudience/manageaudiencedialog.component';
 import { MatSlideToggle } from '@angular/material/slide-toggle';
 import { FormsModule } from '@angular/forms';
+import { DuplicatelpdialogComponent } from '../../../shared/components/matdialogs/duplicatelpdialog/duplicatelpdialog.component';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { CommonsnackbarComponent } from '../../../shared/components/toastr/commonsnackbar/commonsnackbar.component';
 
 @Component({
   selector: 'app-learningplanslist',
@@ -36,8 +39,9 @@ export class LearningplanslistComponent implements OnInit, OnDestroy {
   private platformId = inject(PLATFORM_ID);
   private userTokenSVC = inject(UsertokenService);
   public dialog = inject(MatDialog);
-  public learningPlanCandidates = [];
+  private snackBar = inject(MatSnackBar);
 
+  public learningPlanCandidates = [];
   public activeTab: string = 'active';
   public filteredLearningPlans = [];
   public learningPlanListPayload = {
@@ -199,6 +203,34 @@ export class LearningplanslistComponent implements OnInit, OnDestroy {
     this.filteredLearningPlans = [];
     this.activeTab = 'active';
     this.onGetLearningPlans();
+  }
+
+  onOpenDuplicateLPDialog(learningPlanId: string) {
+    const dialogConfig = new MatDialogConfig();
+    dialogConfig.panelClass = 'duplicate-lp-dialog';
+    dialogConfig.data = {
+      learningPlanId: learningPlanId,
+    };
+    const dialogRef = this.dialog.open(
+      DuplicatelpdialogComponent,
+      dialogConfig
+    );
+    dialogRef.afterClosed().subscribe((payload) => {
+      if (payload) {
+        this.isLearningPlanListingLoading = true;
+        this.snackBar.openFromComponent(CommonsnackbarComponent, {
+          duration: 3000,
+          horizontalPosition: 'center',
+          verticalPosition: 'top',
+          data: {
+            message: 'Duplicated learning plan created, please check draft',
+            type: 'success',
+          },
+          panelClass: 'll-snackbar',
+        });
+        this.onGetLearningPlans();
+      }
+    });
   }
 
   ngOnDestroy(): void {

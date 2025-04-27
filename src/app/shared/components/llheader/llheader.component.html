@@ -24,13 +24,13 @@ location.path()==''||location.path().includes('know-all')||location.path().inclu
             </a>
         </div>
         <div class="navigation-bar d-flex justify-content-center">
-            <li [matMenuTriggerFor]="productMenu">Product
+            <!-- <li [matMenuTriggerFor]="productMenu">Product
                 <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M15 8.3335L10.5893 12.7442C10.2638 13.0697 9.73618 13.0697 9.41074 12.7442L5 8.3335"
                         stroke="#272D37" stroke-width="1.67" stroke-linecap="round" />
                 </svg>
 
-            </li>
+            </li> -->
             <mat-menu #productMenu="matMenu" class="productMenu">
 
                 <div mat-menu-item class="menu-item"
@@ -146,7 +146,7 @@ location.path()==''||location.path().includes('know-all')||location.path().inclu
     <mat-menu #mobileMenu="matMenu" class="productMenu">
 
 
-        <div mat-menu-item class="menu-item" [matMenuTriggerFor]="productMobileMenu">
+        <!-- <div mat-menu-item class="menu-item" [matMenuTriggerFor]="productMobileMenu">
             Product
             <svg width="20" height="20" class="m-l-5" viewBox="0 0 20 20" fill="none"
                 xmlns="http://www.w3.org/2000/svg">
@@ -163,7 +163,7 @@ location.path()==''||location.path().includes('know-all')||location.path().inclu
                     KnowAll
                 </div>
             </mat-menu>
-        </div>
+        </div> -->
         <div mat-menu-item class="menu-item" [matMenuTriggerFor]="mobileUseCaseMenu">
             Use cases
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">

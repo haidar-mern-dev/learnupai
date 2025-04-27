@@ -257,7 +257,7 @@
 .improve-upskilling-section {
   display: flex;
   justify-content: space-between;
-  padding: 80px 5.7vw 80px 7.7vw;
+  padding: 80px 5.7vw 160px 7.7vw;
   background: #fff;
   @include mixins.smdevice {
     flex-direction: column;
@@ -268,12 +268,14 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 20px;
+    gap: 40px;
     width: 65%;
+    padding-right: 10%;
     // margin-left: 15%;
     @include mixins.smdevice {
       width: 100%;
       margin-left: 0;
+      padding-right:0;
     }
     button {
       @include mixins.smdevice {
@@ -292,7 +294,7 @@
       text-decoration-skip-ink: none;
     }
     p {
-      font-size: 14px;
+      font-size: 17px;
       font-weight: 400;
       color: #4f5b64;
     }
@@ -300,6 +302,7 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
+      padding-right: 40px;
 
       h3 {
         font-weight: 600;

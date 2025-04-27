@@ -56,7 +56,7 @@ export class LlheaderComponent implements OnInit {
     {
       header: 'BUSINESS & SALES',
       entries: [
-        ['Sales Training', 'salestraining'],
+        ['Sales Enablement', 'salestraining'],
         ['Marketing & Growth', 'marketingtraining'],
         ['Product Sales for Tech', 'techproductsales'],
         ['Cyber Sales', 'cybersalestraining'],
@@ -80,8 +80,8 @@ export class LlheaderComponent implements OnInit {
     {
       header: 'LEADERSHIP & COMPLIANCE',
       entries: [
+        ['HR Onboarding & Compliance', 'hrtraining'],
         ['Project & Product Management', 'pmtraining'],
-        ['HR & Compliance', 'hrtraining'],
         ['Legal & Regulatory', 'legaltraining'],
         ['Finance & Banking', 'financeupskilling'],
       ],
@@ -90,15 +90,15 @@ export class LlheaderComponent implements OnInit {
     {
       header: 'CUSTOMER & RETAIL',
       entries: [
-        ['Customer Success', 'customersuccess'],
+        ['Customer Education', 'customersuccess'],
         ['Retail & E-commerce', 'retailtraining'],
       ],
     },
     // Header 6
-    {
-      header: 'SPECIALIZED FIELDS',
-      entries: [['Gaming & Esports', 'gamingtraining']],
-    },
+    // {
+    //   header: 'SPECIALIZED FIELDS',
+    //   entries: [['Gaming & Esports', 'gamingtraining']],
+    // },
   ];
   padColumn(column: any[]): any[] {
     const paddedColumn = [];
@@ -152,7 +152,7 @@ export class LlheaderComponent implements OnInit {
     this.userTokenSVC.currentUserSubject.next(null);
     sessionStorage.clear();
     localStorage.clear();
-    window.location.href = '';
+    window.location.href = '/signin';
   }
   redirectToDemo(): void {
     window.open('https://calendly.com/learnupai/intro', '_blank');

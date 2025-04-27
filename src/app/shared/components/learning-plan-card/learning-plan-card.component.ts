@@ -34,6 +34,7 @@ export class LearningPlanCardComponent implements OnInit {
   @Output() onDelete = new EventEmitter<any>();
   @Output() onPause = new EventEmitter<any>();
   @Output() onManageAudience = new EventEmitter<any>();
+  @Output() onDuplicate = new EventEmitter<any>();
   @Input() learningPlanStatus = null;
   @Input() isPersonalPlan = false;
   @Input() kind = 'ONGOING';
@@ -76,5 +77,9 @@ export class LearningPlanCardComponent implements OnInit {
 
   onManageAudienceinLearningPlan(id: string) {
     this.onManageAudience.emit(id);
+  }
+
+  onDuplicateLearningPlan(id: string) {
+    this.onDuplicate.emit(id);
   }
 }

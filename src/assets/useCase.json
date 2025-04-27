@@ -12,14 +12,39 @@
     },
     {
       "id": "salestraining",
-      "preHeader":"Sales Training",
-      "header": "Ramp Your Sales Team 5x Faster",
-      "subHeader": "Transform prompts or upload content to generate customized learning paths—in minutes. Make your reps experts on your products.",
+      "preHeader":"Sales Enablement",
+      "header": "Accelerate Sales Onboarding and Continuous Training.",
+      "subHeader": "Turn product updates and guides into bite-sized training that gets your reps quota-ready faster.",
       "smarterUpskillingSubHeader": "Supercharge your sales training with our AI Course Creation that rapidly generates customized modules covering advanced product insights, buyer persona, industry and market. With Content Customization tailored to your market and an Analytics & Insights Dashboard that monitors real-time progress.",
       "improvesAccountability": "Track each rep’s performance with real-time dashboards and targeted, AI-generated sales quizzes.",
       "fasterUpskilling": "Automate and continuously update training modules to ensure your team always has the latest strategies at their fingertips.",
       "empoweredEmployees": "Foster a culture of high performance and confidence with personalized learning that adapts to each rep’s needs.",
-      "heroImage": "../../assets/images/UsecaseHeroImages/Images/Sales-Training-for-Tech-Companies.png"
+      "heroImage": "../../assets/images/UsecaseHeroImages/Images/Sales-Training-for-Tech-Companies.png",
+      "learningPlanContent":{
+        "header":"Turn your sales playbooks into structured, AI-curated training.",
+        "point1":{
+          "header":"Upload your sales content",
+          "subHeader":"Drop in playbooks, pitch decks, talk tracks, or objection-handling docs."
+        },
+        "point2":{
+          "header":"Customize for roles",
+          "subHeader":"Create SDR- or AE-specific paths. Set weekly cadence and rep-level goals."
+        },
+        "point3":{
+          "header":"Add AI quizzes",
+          "subHeader":"Simulate scenarios or add quick rep-readiness checks automatically."
+        },
+        "point4":{
+          "header":"Assign & track progress",
+          "subHeader":"Track ramp speed, completion, and readiness metrics by rep or team."
+        },
+        "subHeader": "Equip reps to sell faster and smarter—with training that builds from your own material."
+      },
+      "aiUpskilling":{
+        "point1":"Shorten Ramp Time, Improve Sales Outcomes.",
+        "point2":"Sales reps don’t have time to sit through hours of generic training. LearnUp AI delivers concise, role-specific onboarding content from your materials. Track rep engagement, quiz scores, and content retention—so you know who’s ready to sell and who needs support."
+      }
+    
     },
     
     {
@@ -35,14 +60,38 @@
     },
     {
       "id": "customersuccess",
-      "preHeader":"Customer Success",
-      "header": "Transform Your Support Team into Client Champions",
-      "subHeader": "Equip your customer success team with AI-driven, personalized learning paths that enhance engagement and drive client retention.",
+      "preHeader":"Customer Education",
+      "header": "Onboard Customers at Scale with AI-Generated Training.",
+      "subHeader":"​​Educate users faster with AI‑built courses from your help center or manuals.",
       "smarterUpskillingSubHeader": "Our AI Course Creation builds a targeted curriculum covering relationship management, proactive problem solving, and advanced communication techniques. With Content Customization that mirrors your service ethos and an Analytics & Insights Dashboard tracking engagement metrics, your team will consistently deliver exceptional customer experiences.",
       "improvesAccountability": "Use real-time performance dashboards and AI quizzes to ensure every team member is meeting customer engagement standards.",
       "fasterUpskilling": "Automate continuous updates to training modules so your team always has access to the latest customer success strategies.",
       "empoweredEmployees": "Cultivate a supportive learning environment that empowers each employee to build lasting client relationships.",
-      "heroImage": "../../assets/images/UsecaseHeroImages/Images/Customer-Success-Training.png"
+      "heroImage": "../../assets/images/UsecaseHeroImages/Images/Customer-Success-Training.png",
+      "learningPlanContent":{
+        "header":"Build product education from your help docs, PDFs, and support guides.",
+        "point1":{
+          "header":"Upload knowledge base content",
+          "subHeader":"Use guides, feature documentation, or onboarding checklists."
+        },
+        "point2":{
+          "header":"Personalize by user type",
+          "subHeader":"Create separate learning paths for admins, end users, or partners."
+        },
+        "point3":{
+          "header":"Add AI-powered checkpoints",
+          "subHeader":"Test product comprehension with quizzes generated from your materials."
+        },
+        "point4":{
+          "header":"Assign & track customer progress",
+          "subHeader":"Measure engagement and completion by account, cohort, or timeline."
+        },
+        "subHeader": "Deliver scalable, high-impact onboarding that keeps users engaged and reduces support volume."
+      },
+      "aiUpskilling":{
+        "point1":"Scale Customer Onboarding with Zero Instructional Overhead.",
+        "point2":"Train customers on your product faster—without building courses from scratch. Just upload your help docs, support articles, or product guides, and LearnUp AI builds interactive onboarding paths with quizzes, tracking, and progress insights. Increase product adoption, reduce churn, and lower support tickets through automated customer education."
+      }
     },
     {
       "id": "aimltraining",
@@ -101,14 +150,38 @@
     },
     {
       "id": "hrtraining",
-      "preHeader":"HR & Compliance",
-      "header": "Streamline HR Excellence with AI-Powered Training",
-      "subHeader": "Keep your HR team agile, compliant, and effective with personalized learning paths designed for modern talent management.",
+      "preHeader":"HR Onboarding & Compliance",
+      "header": "Seamless Onboarding and Compliance Training with AI.",
+      "subHeader": "AI-powered onboarding that transforms docs into engaging, compliant training paths instantly.",
       "smarterUpskillingSubHeader": "Our AI Course Creation delivers a curriculum focused on regulatory compliance, employee engagement, conflict resolution, and innovative recruitment strategies. With Content Customization that reflects your company culture and an Analytics & Insights Dashboard monitoring learning outcomes, your HR team is empowered to lead with confidence.",
       "improvesAccountability": "Use performance dashboards and AI-generated quizzes to ensure HR best practices are met consistently.",
       "fasterUpskilling": "Rapidly adapt to regulatory changes with continuously updated, compliant training modules.",
       "empoweredEmployees": "Cultivate a forward-thinking HR team that drives organizational success through personalized learning.",
-      "heroImage": "../../assets/images/UsecaseHeroImages/Images/HR-&-Compliance-Training.png"
+      "heroImage": "../../assets/images/UsecaseHeroImages/Images/HR-&-Compliance-Training.png",
+      "learningPlanContent":{
+        "header":"Turn HR policies and compliance docs into trackable learning plans.",
+        "point1":{
+          "header":"Upload HR documents",
+          "subHeader":"Use employee handbooks, SOPs, or compliance PDFs."
+        },
+        "point2":{
+          "header":"Customize for roles or locations",
+          "subHeader":"Tailor plans for different departments or legal jurisdictions."
+        },
+        "point3":{
+          "header":"Add AI assessments",
+          "subHeader":"Auto-generate compliance quizzes to confirm understanding."
+        },
+        "point4":{
+          "header":"Assign & monitor",
+          "subHeader":"Assign to new hires and monitor completions with LMS-friendly exports."
+        },
+        "subHeader": "Save hours of manual training setup—ensure every new hire is compliant, fast."
+      },
+      "aiUpskilling":{
+        "point1":"Streamline Onboarding & Ensure Compliance at Scale.",
+        "point2":"New hires and compliance updates shouldn’t slow you down. LearnUp AI turns your internal documents—like employee handbooks, policies, and SOPs—into structured onboarding paths with AI-generated quizzes and automatic tracking. You’ll get faster ramp-up, proof of completion, and exportable SCORM content for your LMS—all without building courses manually."
+      }
     },
     {
       "id": "legaltraining",

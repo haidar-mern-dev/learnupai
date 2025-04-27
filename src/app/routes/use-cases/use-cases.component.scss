@@ -247,18 +247,53 @@
 .improve-upskilling-section {
   display: flex;
   justify-content: space-between;
-  padding: 80px 5.7vw 80px 7.7vw;
+  padding: 80px 5.7vw 160px 7.7vw;
   background: #ffffff;
   @include mixins.smdevice {
     flex-direction: column;
     align-items: stretch;
+  }
+  .text-content1 {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 40px;
+    max-width: 60%;
+    // margin-left: 15%;
+    @include mixins.smdevice {
+      width: 100%;
+      margin-left: 0;
+    }
+    button {
+      @include mixins.smdevice {
+        width: 100%;
+        margin-bottom: 20px;
+      }
+    }
+    h2 {
+      max-width: 100%;
+      font-family: Inter;
+      font-size: 32px;
+      font-weight: 600;
+      line-height: 42px;
+      letter-spacing: -0.01em;
+      text-align: left;
+      text-underline-position: from-font;
+      text-decoration-skip-ink: none;
+    }
+    p {
+      max-width: 80%;
+      font-size: 17px;
+      font-weight: 400;
+      color: #4f5b64;
+    }
   }
   .text-content {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: 20px;
-    // max-width: 70%;
+    max-width: 60%;
     // margin-left: 15%;
     @include mixins.smdevice {
       width: 100%;

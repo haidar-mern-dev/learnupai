@@ -87,4 +87,8 @@ export class LearningplanService {
   onMarkAsDone(payload: object) {
     return this.httpClient.patch('api/content/progress', payload);
   }
+
+  onCloneLearningPlan(payload: object) {
+    return this.httpClient.post('api/learning-plan/clone', payload);
+  }
 }

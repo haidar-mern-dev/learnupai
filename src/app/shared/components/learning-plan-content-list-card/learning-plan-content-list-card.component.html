@@ -9,7 +9,7 @@
             <span class="approval-status"
                 [ngClass]="{'approved' : content.isApproved, 'pending' : !content.isApproved}">{{ content.isApproved ?
                 'Approved' : 'Pending Approval' }}</span>
-            @if (content.estimatedReadMinute !== null && content.kind === 'ARTICLE') {
+            @if (content.estimatedReadMinute !== null) {
             <span class="duration">{{ content.estimatedReadMinute }} min read</span>
             }
             <span class="content-type">{{ utilitySVC.onGetFormattedContentType(content.kind) }}</span>
