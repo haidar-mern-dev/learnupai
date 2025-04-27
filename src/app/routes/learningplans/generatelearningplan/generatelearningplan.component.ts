@@ -114,19 +114,6 @@ export class GeneratelearningplanComponent implements OnInit {
       ],
       dataType: 'approvalType',
     },
-    // {
-    //   text: 'What content types do you want the Learning Plan to consist of?',
-    //   inputType: 'checkbox',
-    //   options: [
-    //     { value: 'ARTICLE', isSelected: true },
-    //     { value: 'PDF', isSelected: true },
-    //     { value: 'VIDEO', isSelected: true },
-    //     { value: 'X_POST', isSelected: true },
-    //     { value: 'PODCAST', isSelected: true },
-    //     { value: 'BLOG', isSelected: true },
-    //   ],
-    //   dataType: 'contentKind',
-    // },
     {
       text: 'What content types do you want the Learning Plan to consist of?',
       inputType: 'checkbox',
@@ -262,7 +249,12 @@ export class GeneratelearningplanComponent implements OnInit {
   }
 
   onSendBotMessage() {
-    if(this.fileUploaded&&(this.predefinedQuestions[this.botMessageIndex].dataType=='kind'||this.predefinedQuestions[this.botMessageIndex].dataType=='contentKind'))
+    if (
+      this.fileUploaded &&
+      (this.predefinedQuestions[this.botMessageIndex].dataType == 'kind' ||
+        this.predefinedQuestions[this.botMessageIndex].dataType ==
+          'contentKind')
+    )
       this.botMessageIndex++;
     this.chatHistory.push({
       type: 'bot',
@@ -507,20 +499,21 @@ export class GeneratelearningplanComponent implements OnInit {
   }
 
   onFileSelected(event: Event): void {
-  const input = event.target as HTMLInputElement;
+    const input = event.target as HTMLInputElement;
 
-  if (input.files) {
-    const newFiles = Array.from(input.files);
-    this.uploadedFiles.push(...newFiles);
+    if (input.files) {
+      const newFiles = Array.from(input.files);
+      this.uploadedFiles.push(...newFiles);
+      this.fileUploaded = this.uploadedFiles.length > 0;
+
+      // Clear the file input value to prevent the same file from being selected again
+      input.value = '';
+    }
+    console.log(this.uploadedFiles);
+  }
+
+  removeFile(index: number): void {
+    this.uploadedFiles.splice(index, 1);
     this.fileUploaded = this.uploadedFiles.length > 0;
   }
-  console.log(this.uploadedFiles);
-  
-}
-
-removeFile(index: number): void {
-  this.uploadedFiles.splice(index, 1);
-  this.fileUploaded = this.uploadedFiles.length > 0;
-}
-
 }
