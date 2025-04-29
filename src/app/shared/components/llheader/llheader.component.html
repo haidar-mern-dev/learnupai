@@ -243,7 +243,8 @@ location.path()==''||location.path().includes('know-all')||location.path().inclu
                 <rect x="72" y="48" width="24" height="24" fill="#083DF6" />
             </svg>
             } @else {
-            @if (currentUser.payload.user.organization?.branding?.logo) {
+            @if (currentUser.payload.user.organization?.branding?.logo &&
+            currentUser.payload.user.organization.isWhiteLabellingEnabled) {
             <img [src]="currentUser.payload.user.organization?.branding?.logo" alt="" style="max-width: 130px;">
             } @else {
             <svg width="180" viewBox="0 0 844 128" fill="none" xmlns="http://www.w3.org/2000/svg">

@@ -49,7 +49,12 @@ export class AppComponent implements OnInit {
       const userRole = this.currentUser.payload?.user?.role;
       const brandingColor =
         this.currentUser.payload?.user?.organization?.branding?.primaryColor;
-      if (userRole && userRole !== 'SUPER_ADMIN' && brandingColor) {
+      if (
+        userRole &&
+        userRole !== 'SUPER_ADMIN' &&
+        brandingColor &&
+        this.currentUser.payload.user.organization.isWhiteLabellingEnabled
+      ) {
         this.document.documentElement.style.setProperty(
           '--primaryColor',
           brandingColor
