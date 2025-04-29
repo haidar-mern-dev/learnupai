@@ -322,12 +322,12 @@
                 border-color 0.4s ease-in-out;
               &.active {
                 background: rgba(242, 245, 254, 1);
-                border-color: rgba(8, 61, 246, 1);
+                border-color: var(--primaryColor);
                 transition: background-color 0.4s ease-in-out,
                   border-color 0.4s ease-in-out;
                 .check {
-                  background: rgba(8, 61, 246, 1);
-                  border-color: rgba(8, 61, 246, 1);
+                  background: var(--primaryColor);
+                  border-color: var(--primaryColor);
                   transition: background-color 0.4s ease-in-out,
                     border-color 0.4s ease-in-out;
                   svg {

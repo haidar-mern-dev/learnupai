@@ -1,14 +1,8 @@
 <div class="scrollable-area" #AIBotScrollableArea [ngClass]="{'is-extraction-page': isFromExtractionPage}">
     <ul class="messages">
         <li class="bot d-flex align-items-end">
-            @if (currentUser.payload.user.preference && currentUser.payload.user.preference.theme &&
-            currentUser.payload.user.preference.theme.name === 'Light') {
-            <img src="../../../../assets/images/ll-ai-small.svg" alt="">
-            }
-            @if (currentUser.payload.user.preference && currentUser.payload.user.preference.theme &&
-            currentUser.payload.user.preference.theme.name === 'Dark') {
+            <!-- <img src="../../../../assets/images/ll-ai-small.svg" alt=""> -->
             <img src="../../../../assets/images/ll-ai-small-dark.png" alt="">
-            }
             <div class="message">
                 <p>I'm LearnUp.AI, ask me anything!
                 </p>
@@ -19,14 +13,8 @@
             [ngClass]="{'bot align-items-end': response.kind === 'BOT', 'user justify-content-end': response.kind === 'USER'}"
             class="d-flex">
             @if (response.kind === 'BOT') {
-            @if (currentUser.payload.user.preference && currentUser.payload.user.preference.theme &&
-            currentUser.payload.user.preference.theme.name === 'Light') {
             <img src="../../../../../assets/images/ll-ai-small.svg" alt="">
-            }
-            @if (currentUser.payload.user.preference && currentUser.payload.user.preference.theme &&
-            currentUser.payload.user.preference.theme.name === 'Dark') {
             <img src="../../../../assets/images/ll-ai-small-dark.png" alt="">
-            }
             }
             <div class="message">
                 @if (response.kind === 'BOT') {
@@ -44,7 +32,8 @@
 <div class="textarea-holder">
     <form [formGroup]="aiQueryForm" (ngSubmit)="onSendQueryToAI()">
         @if (!isQueryProcessing) {
-        <textarea id="autoInput" formControlName="query" (keydown.enter)="onSendQueryToAI(); $event.preventDefault();"></textarea>
+        <textarea id="autoInput" formControlName="query"
+            (keydown.enter)="onSendQueryToAI(); $event.preventDefault();"></textarea>
         }
         @if (aiQueryForm?.get('query').value.length === 0) {
         @if (!isQueryProcessing) {
@@ -53,23 +42,16 @@
             Ask a follow up question.
         </p>
         } @else {
-        @if (!currentUser.payload.user.preference || (currentUser.payload.user.preference.theme === null ||
-        currentUser.payload.user.preference.theme.name === 'Light'))
-        {
+        <!-- <p class="dummy-placeholder">
+                Ask LearnUp.AI about
+                this content or anything
+                else...
+            </p> -->
         <p class="dummy-placeholder">
             Ask LearnUp.AI about
             this content or anything
             else...
         </p>
-        }
-        @if (currentUser.payload.user.preference && currentUser.payload.user.preference.theme &&
-        currentUser.payload.user.preference.theme.name === 'Dark') {
-        <p class="dummy-placeholder">
-            Ask LearnUp.AI about
-            this content or anything
-            else...
-        </p>
-        }
         }
         }@else {
         <div class="chat-bubble">
@@ -97,7 +79,8 @@
 <div class="textarea-holder is-extraction-page">
     <form [formGroup]="aiQueryForm" (ngSubmit)="onSendQueryToAI()">
         @if (!isQueryProcessing) {
-        <textarea id="autoInput" formControlName="query" (keydown.enter)="onSendQueryToAI(); $event.preventDefault();"></textarea>
+        <textarea id="autoInput" formControlName="query"
+            (keydown.enter)="onSendQueryToAI(); $event.preventDefault();"></textarea>
         }
         @if (aiQueryForm.get('query').value.length === 0) {
         @if (!isQueryProcessing) {

@@ -3,6 +3,10 @@
 // Custom Theming for Angular Material
 // For more information: https://material.angular.io/guide/theming
 
+:root {
+  --primaryColor: rgba(8, 61, 246, 1);
+}
+
 html {
   @include mat.theme(
     (
@@ -12,7 +16,7 @@ html {
         tertiary: mat.$blue-palette,
       ),
       // typography: Roboto,
-      // density: 0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+      // density: 0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
     )
   );
 }
@@ -148,7 +152,7 @@ grammarly-extension {
     pointer-events: none;
   }
   &.primary {
-    background: rgba(8, 61, 246, 1);
+    background: var(--primaryColor);
     color: #fff;
     border: 0;
   }
@@ -160,7 +164,7 @@ grammarly-extension {
   }
   &.outline {
     background: none;
-    color: rgba(8, 61, 246, 1);
+    color: var(--primaryColor);
     border: 1px solid;
   }
 }

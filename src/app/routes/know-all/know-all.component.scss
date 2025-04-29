@@ -111,7 +111,7 @@
     line-height: 20px;
     letter-spacing: -0.1px;
     text-align: center;
-    color: #8A9399;
+    color: #8a9399;
     margin-bottom: 30px;
   }
 
@@ -209,9 +209,9 @@
   .image-placeholder {
     max-width: 40%;
     text-align: center;
-    @include mixins.smdevice{
+    @include mixins.smdevice {
       max-width: 100%;
-      img{
+      img {
         max-width: 100%;
       }
     }
@@ -276,9 +276,9 @@
   .image-placeholder {
     max-width: 40%;
     text-align: center;
-    @include mixins.smdevice{
+    @include mixins.smdevice {
       max-width: 100%;
-      img{
+      img {
         max-width: 100%;
       }
     }
@@ -289,7 +289,7 @@
   margin-top: 10px;
   height: 40px;
   padding: 0 12px;
-  background: rgba(8, 61, 246, 1);
+  background: var(--primaryColor);
   border: 0;
   color: #fff;
   border-radius: 8px;

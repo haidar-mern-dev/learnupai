@@ -68,7 +68,7 @@ header {
     .demo-btn {
       height: 40px;
       padding: 0 12px;
-      background: rgba(8, 61, 246, 1);
+      background: var(--primaryColor);
       border: 0;
       color: #fff;
       border-radius: 8px;
@@ -149,11 +149,12 @@ header {
   background: #ffffff !important;
   border-radius: 12px !important;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  @include mixins.smdevice{
+  @include mixins.smdevice {
     min-width: 90vw !important;
   }
-  .menu-category, .menu-item{
-    @include mixins.smdevice{
+  .menu-category,
+  .menu-item {
+    @include mixins.smdevice {
       font-size: 10px !important;
     }
   }
@@ -178,7 +179,7 @@ header {
   margin-bottom: 8px;
   text-transform: uppercase;
   padding: 0 12px;
-  @include mixins.smdevice{
+  @include mixins.smdevice {
     font-size: 10px;
   }
 }
@@ -195,7 +196,7 @@ header {
 }
 
 .menu-item:hover {
-  color: rgb(8, 61, 246);
+  color: var(--primaryColor);
   background-color: transparent !important;
 }
 

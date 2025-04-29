@@ -2,66 +2,16 @@
     class="aibot-triggerer d-flex align-items-end">
     <div class="info d-flex align-items-center m-b-10" [ngClass]="{'hide-info': canHideAAITriggerString}">
         @if (currentUser) {
-        @if (!currentUser.payload.user.preference || (currentUser.payload.user.preference.theme === null ||
-        currentUser.payload.user.preference.theme.name === 'Light'))
-        {
-        <p class="m-r-20">Ask LearnUp.AI anything...</p>
-        }
+        <!-- <p class="m-r-20">Ask LearnUp.AI anything...</p> -->
         }
     </div>
     @if (currentUser) {
-    @if (!currentUser.payload.user.preference || (currentUser.payload.user.preference.theme === null ||
-    currentUser.payload.user.preference.theme.name === 'Light'))
-    {
-    <button class="ai-icon" (click)="onShowBot()" id="aibotTriggerBtn">
+    <!-- <button class="ai-icon" (click)="onShowBot()" id="aibotTriggerBtn">
+            <img src="../../../../assets/images/floating-chat-icon-lu.svg" alt="">
+        </button> -->
+    <button class="ai-icon dark" (click)="onShowBot()">
         <img src="../../../../assets/images/floating-chat-icon-lu.svg" alt="">
     </button>
-    }
-@if (currentUser.payload.user.preference && currentUser.payload.user.preference.theme &&
-    currentUser.payload.user.preference.theme.name === 'Dark') {
-        <button class="ai-icon dark" (click)="onShowBot()">
-        <img src="../../../../assets/images/floating-chat-icon-lu.svg" alt="">
-    </button>
-    }
-    } @else {
-    <!-- <button class="ai-icon" (click)="onShowBot()">
-        <svg viewBox="8 10 36 14" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-                <linearGradient id="paint0_linear_1109_796" x1="26.0002" y1="23.9338" x2="41.507" y2="10.0966"
-                    gradientUnits="userSpaceOnUse">
-                    <stop stop-color="#083DF6" />
-                    <stop offset="1" stop-color="#2FE6FF" />
-                </linearGradient>
-                <linearGradient id="paint1_linear_1109_796" x1="26.0005" y1="23.9343" x2="41.5074" y2="10.0971"
-                    gradientUnits="userSpaceOnUse">
-                    <stop stop-color="#083DF6" />
-                    <stop offset="1" stop-color="#2FE6FF" />
-                </linearGradient>
-                <filter id="filter0_d_1109_796" x="0.0770664" y="-4.76837e-07" width="29.7582" height="34.4445"
-                    filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-                    <feFlood flood-opacity="0" result="BackgroundImageFix" />
-                    <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0"
-                        result="hardAlpha" />
-                    <feOffset dy="3.33333" />
-                    <feGaussianBlur stdDeviation="6.66667" />
-                    <feComposite in2="hardAlpha" operator="out" />
-                    <feColorMatrix type="matrix" values="0 0 0 0 0.176471 0 0 0 0 0.858824 0 0 0 0 1 0 0 0 0.2 0" />
-                    <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_1109_796" />
-                    <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_1109_796" result="shape" />
-                </filter>
-            </defs>
-            <path d="M19.5935 23.9342V20.894H22.5391V23.9342H19.5935Z" fill="#083DF6" />
-            <path d="M41.3186 23.9338V10.063H43.9999V23.9338H41.3186Z" fill="url(#paint0_linear_1109_796)" />
-            <path
-                d="M25.3176 23.9343L30.0193 10.0635H34.3999L39.2337 23.9343H36.4769L32.3795 11.9066L33.3425 12.3246H30.9822L31.9641 11.9066L27.9989 23.9343H25.3176ZM28.6031 20.2481L29.4528 17.968H35.0419L35.8727 20.2481H28.6031Z"
-                fill="url(#paint1_linear_1109_796)" />
-            <path d="M8 10H11.0916V24H8V10Z" fill="#242D34" />
-            <path d="M8 24L8 20.8889L16.5019 20.8889L16.5019 24L8 24Z" fill="#242D34" />
-            <g filter="url(#filter0_d_1109_796)">
-                <path d="M13.4104 10H16.502V17.7778H13.4104L13.4104 10Z" fill="#083DF6" />
-            </g>
-        </svg>
-    </button> -->
     }
 </div>
 
@@ -182,15 +132,8 @@
 <div class="aibot-user" [ngClass]="{'show-bot': isShowChatBot, 'full-screen': isFullscreen}">
     <div class="content">
         <div class="title d-flex justify-content-between align-items-center">
-            @if (currentUser.payload.user.preference && currentUser.payload.user.preference.theme &&
-            currentUser.payload.user.preference.theme.name === 'Light') {
+            <!-- <img src="../../../../assets/images/learnup-logo.svg" alt=""> -->
             <img src="../../../../assets/images/learnup-logo.svg" alt="">
-            }
-            @if (!currentUser.payload.user.preference) {
-            <img src="../../../../assets/images/learnup-logo.svg" alt="">
-            }
-            @if (currentUser.payload.user.preference && currentUser.payload.user.preference.theme &&
-            currentUser.payload.user.preference.theme.name === 'Dark') {
             <svg xmlns="http://www.w3.org/2000/svg" width="170" height="46" viewBox="0 0 170 46" fill="none">
                 <path d="M128.773 25.6463V22.6689H131.738V25.6463H128.773Z" fill="#083DF6" />
                 <path
@@ -285,30 +228,9 @@
                     </linearGradient>
                 </defs>
             </svg>
-            }
             <ul class="actions d-flex">
                 <li class="m-r-20 fullscreen-trigger" (click)="isFullscreen = !isFullscreen">
                     @if (currentUser) {
-                    @if (!currentUser.payload.user.preference || (currentUser.payload.user.preference.theme === null ||
-                    currentUser.payload.user.preference.theme.name === 'Light'))
-                    {
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                        <path
-                            d="M17.25 21H15.75C15.5511 21 15.3603 20.921 15.2197 20.7803C15.079 20.6397 15 20.4489 15 20.25C15 20.0511 15.079 19.8603 15.2197 19.7197C15.3603 19.579 15.5511 19.5 15.75 19.5H17.25C17.8467 19.5 18.419 19.2629 18.841 18.841C19.2629 18.419 19.5 17.8467 19.5 17.25V15.75C19.5 15.5511 19.579 15.3603 19.7197 15.2197C19.8603 15.079 20.0511 15 20.25 15C20.4489 15 20.6397 15.079 20.7803 15.2197C20.921 15.3603 21 15.5511 21 15.75V17.25C20.9988 18.2442 20.6033 19.1973 19.9003 19.9003C19.1973 20.6033 18.2442 20.9988 17.25 21Z"
-                            fill="#667480" />
-                        <path
-                            d="M3.75 9C3.55109 9 3.36032 8.92098 3.21967 8.78033C3.07902 8.63968 3 8.44891 3 8.25V6.75C3.00119 5.7558 3.39666 4.80267 4.09966 4.09966C4.80267 3.39666 5.7558 3.00119 6.75 3L8.25 3C8.44891 3 8.63968 3.07902 8.78033 3.21967C8.92098 3.36032 9 3.55109 9 3.75C9 3.94891 8.92098 4.13968 8.78033 4.28033C8.63968 4.42098 8.44891 4.5 8.25 4.5H6.75C6.15326 4.5 5.58097 4.73705 5.15901 5.15901C4.73705 5.58097 4.5 6.15326 4.5 6.75V8.25C4.5 8.44891 4.42098 8.63968 4.28033 8.78033C4.13968 8.92098 3.94891 9 3.75 9Z"
-                            fill="#667480" />
-                        <path
-                            d="M8.25 21H6.75C5.7558 20.9988 4.80267 20.6033 4.09966 19.9003C3.39666 19.1973 3.00119 18.2442 3 17.25L3 15.75C3 15.5511 3.07902 15.3603 3.21967 15.2197C3.36032 15.079 3.55109 15 3.75 15C3.94891 15 4.13968 15.079 4.28033 15.2197C4.42098 15.3603 4.5 15.5511 4.5 15.75V17.25C4.5 17.8467 4.73705 18.419 5.15901 18.841C5.58097 19.2629 6.15326 19.5 6.75 19.5H8.25C8.44891 19.5 8.63968 19.579 8.78033 19.7197C8.92098 19.8603 9 20.0511 9 20.25C9 20.4489 8.92098 20.6397 8.78033 20.7803C8.63968 20.921 8.44891 21 8.25 21Z"
-                            fill="#667480" />
-                        <path
-                            d="M20.25 9C20.0511 9 19.8603 8.92098 19.7197 8.78033C19.579 8.63968 19.5 8.44891 19.5 8.25V6.75C19.5 6.15326 19.2629 5.58097 18.841 5.15901C18.419 4.73705 17.8467 4.5 17.25 4.5H15.75C15.5511 4.5 15.3603 4.42098 15.2197 4.28033C15.079 4.13968 15 3.94891 15 3.75C15 3.55109 15.079 3.36032 15.2197 3.21967C15.3603 3.07902 15.5511 3 15.75 3H17.25C18.2442 3.00119 19.1973 3.39666 19.9003 4.09966C20.6033 4.80267 20.9988 5.7558 21 6.75V8.25C21 8.44891 20.921 8.63968 20.7803 8.78033C20.6397 8.92098 20.4489 9 20.25 9Z"
-                            fill="#667480" />
-                    </svg>
-                    }
-                    @if (currentUser.payload.user.preference && currentUser.payload.user.preference.theme &&
-                    currentUser.payload.user.preference.theme.name === 'Dark') {
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
                         <path
                             d="M17.25 21H15.75C15.5511 21 15.3603 20.921 15.2197 20.7803C15.079 20.6397 15 20.4489 15 20.25C15 20.0511 15.079 19.8603 15.2197 19.7197C15.3603 19.579 15.5511 19.5 15.75 19.5H17.25C17.8467 19.5 18.419 19.2629 18.841 18.841C19.2629 18.419 19.5 17.8467 19.5 17.25V15.75C19.5 15.5511 19.579 15.3603 19.7197 15.2197C19.8603 15.079 20.0511 15 20.25 15C20.4489 15 20.6397 15.079 20.7803 15.2197C20.921 15.3603 21 15.5511 21 15.75V17.25C20.9988 18.2442 20.6033 19.1973 19.9003 19.9003C19.1973 20.6033 18.2442 20.9988 17.25 21Z"
@@ -323,7 +245,6 @@
                             d="M20.25 9C20.0511 9 19.8603 8.92098 19.7197 8.78033C19.579 8.63968 19.5 8.44891 19.5 8.25V6.75C19.5 6.15326 19.2629 5.58097 18.841 5.15901C18.419 4.73705 17.8467 4.5 17.25 4.5H15.75C15.5511 4.5 15.3603 4.42098 15.2197 4.28033C15.079 4.13968 15 3.94891 15 3.75C15 3.55109 15.079 3.36032 15.2197 3.21967C15.3603 3.07902 15.5511 3 15.75 3H17.25C18.2442 3.00119 19.1973 3.39666 19.9003 4.09966C20.6033 4.80267 20.9988 5.7558 21 6.75V8.25C21 8.44891 20.921 8.63968 20.7803 8.78033C20.6397 8.92098 20.4489 9 20.25 9Z"
                             fill="#ADB8BF" />
                     </svg>
-                    }
                     } @else {
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
                         <path
@@ -343,24 +264,6 @@
                 </li>
                 <li (click)="onCloseBot()">
                     @if (currentUser) {
-                    @if (!currentUser.payload.user.preference || (currentUser.payload.user.preference.theme === null ||
-                    currentUser.payload.user.preference.theme.name === 'Light'))
-                    {
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                        <g clip-path="url(#clip0_964_3804)">
-                            <path fill-rule="evenodd" clip-rule="evenodd"
-                                d="M12.0003 13.414L17.6573 19.071C17.8459 19.2532 18.0985 19.354 18.3607 19.3517C18.6229 19.3494 18.8737 19.2443 19.0591 19.0588C19.2445 18.8734 19.3497 18.6226 19.352 18.3604C19.3543 18.0982 19.2535 17.8456 19.0713 17.657L13.4143 12L19.0713 6.34303C19.2535 6.15443 19.3543 5.90182 19.352 5.63963C19.3497 5.37743 19.2445 5.12662 19.0591 4.94121C18.8737 4.7558 18.6229 4.65063 18.3607 4.64835C18.0985 4.64607 17.8459 4.74687 17.6573 4.92903L12.0003 10.586L6.34331 4.92903C6.15386 4.75137 5.90272 4.65439 5.64304 4.65861C5.38336 4.66283 5.1355 4.76791 4.95192 4.95162C4.76834 5.13533 4.66343 5.38326 4.6594 5.64295C4.65537 5.90263 4.75252 6.1537 4.93031 6.34303L10.5863 12L4.92931 17.657C4.8338 17.7493 4.75762 17.8596 4.70521 17.9816C4.6528 18.1036 4.62522 18.2348 4.62406 18.3676C4.62291 18.5004 4.64821 18.6321 4.69849 18.755C4.74877 18.8779 4.82302 18.9895 4.91692 19.0834C5.01081 19.1773 5.12246 19.2516 5.24536 19.3018C5.36825 19.3521 5.49993 19.3774 5.63271 19.3763C5.76549 19.3751 5.89671 19.3475 6.01872 19.2951C6.14072 19.2427 6.25106 19.1665 6.34331 19.071L12.0003 13.414Z"
-                                fill="#667480" />
-                        </g>
-                        <defs>
-                            <clipPath id="clip0_964_3804">
-                                <rect width="24" height="24" fill="white" />
-                            </clipPath>
-                        </defs>
-                    </svg>
-                    }
-                    @if (currentUser.payload.user.preference && currentUser.payload.user.preference.theme &&
-                    currentUser.payload.user.preference.theme.name === 'Dark') {
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
                         <g clip-path="url(#clip0_1550_930)">
                             <path fill-rule="evenodd" clip-rule="evenodd"
@@ -373,7 +276,6 @@
                             </clipPath>
                         </defs>
                     </svg>
-                    }
                     } @else {
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
                         <g clip-path="url(#clip0_964_3804)">
