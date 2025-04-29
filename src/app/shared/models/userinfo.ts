@@ -12,18 +12,11 @@ export interface UserInfo {
       firstName: string;
       lastName: string;
       id: string;
-      preference: {
-        theme: {
-          name: string;
-          fontFamily: string;
-          fontSize: string;
-        };
-        language: {
-          code: string;
-        };
-        voice: {
-          code: string;
-          speed: string;
+      organization: {
+        isWhiteLabellingEnabled: boolean;
+        branding: {
+          logo: string;
+          primaryColor: string;
         };
       };
     };
