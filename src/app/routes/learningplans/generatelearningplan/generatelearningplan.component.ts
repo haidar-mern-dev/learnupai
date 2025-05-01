@@ -286,15 +286,15 @@ export class GeneratelearningplanComponent implements OnInit {
       ) {
         // Set default content kinds for file uploads (use all available)
         this.createLearningPlanPayload.contentKind = [
-          'ARTICLE',
-          'VIDEO',
-          'BLOG',
+          // 'ARTICLE',
+          // 'VIDEO',
+          // 'BLOG',
           'LEARNUP_AI_GENERATED_CONTENT',
         ];
         this.createLearningPlanPayloadForFileUpload.contentKind = [
-          'ARTICLE',
-          'VIDEO',
-          'BLOG',
+          // 'ARTICLE',
+          // 'VIDEO',
+          // 'BLOG',
           'LEARNUP_AI_GENERATED_CONTENT',
         ];
       }
@@ -308,8 +308,16 @@ export class GeneratelearningplanComponent implements OnInit {
       dataType: this.predefinedQuestions[this.botMessageIndex].dataType,
       inputType: this.predefinedQuestions[this.botMessageIndex].inputType,
     };
-    if (this.fileUploaded && this.botMessageIndex === 1) {
-      botMsgObj.option = [{ value: 'IMMEDIATE', isSelected: false }];
+    if (this.fileUploaded) {
+      if (this.botMessageIndex === 1) {
+        botMsgObj.option = [{ value: 'IMMEDIATE', isSelected: false }];
+      }
+      if (this.botMessageIndex === 7) {
+        botMsgObj.option = [
+          { value: 'LEARNUP_AI_GENERATED_CONTENT', isSelected: true },
+        ];
+        botMsgObj.dataType = 'contentKind';
+      }
     }
     this.chatHistory.push(botMsgObj);
     this.isBotOptionsAvailable =
@@ -544,6 +552,7 @@ export class GeneratelearningplanComponent implements OnInit {
       delete payload['planType'];
       delete payload['kind'];
       delete payload['frequency'];
+      delete payload['contentKind'];
 
       // Add each field to the FormData
       Object.keys(payload).forEach((key) => {
