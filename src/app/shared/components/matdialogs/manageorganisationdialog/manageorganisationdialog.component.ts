@@ -77,11 +77,11 @@ export class ManageorganisationdialogComponent {
         isActive: this.recieveData['isActive'],
         isWhiteLabellingEnabled:
           this.recieveData['isWhiteLabellingEnabled'] ?? false,
-        primaryColor: this.recieveData['primaryColor'] ?? '#FFFFFF',
-        logo: this.recieveData['logo'] ?? null,
+        primaryColor: this.recieveData['branding']['primaryColor'] ?? '#FFFFFF',
+        logo: this.recieveData['branding']['logo'] ?? null,
       });
-      if (this.recieveData['logo']) {
-        this.logoPreviewUrl = this.recieveData['logo'];
+      if (this.recieveData['branding']['logo']) {
+        this.logoPreviewUrl = this.recieveData['branding']['logo'];
       }
     }
 

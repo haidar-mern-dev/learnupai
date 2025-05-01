@@ -144,7 +144,7 @@
         opacity: 0px;
         border: 1px solid #d1dafe;
         background: #e7ecff;
-        color: #083df6;
+        color: var(--primaryColor);
         font-weight: 500;
         display: flex;
         align-items: center;
@@ -212,7 +212,7 @@
         }
         &:hover {
           svg path {
-            fill: #083df6;
+            fill: var(--primaryColor);
           }
         }
       }

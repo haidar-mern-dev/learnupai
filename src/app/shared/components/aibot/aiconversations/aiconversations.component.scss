@@ -154,7 +154,7 @@
     @include mixins.positioning(absolute, $bottom: 20px, $right: 20px);
     z-index: 3;
     @include mixins.border-radius(20px);
-    background: #083df6;
+    background: var(--primaryColor);
     border: 0;
     cursor: pointer;
     &:disabled {

@@ -32,7 +32,7 @@
     .subtitle {
       font-size: 12px;
       font-weight: 600;
-      color: #083df6;
+      color: var(--primaryColor);
       margin-bottom: 10px;
       @include mixins.smdevice {
         font-size: 14px;
