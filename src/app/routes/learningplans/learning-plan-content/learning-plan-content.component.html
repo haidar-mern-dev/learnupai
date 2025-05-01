@@ -116,7 +116,7 @@
                 Publish Learning Plan
             </button>
             } @else {
-            @if (learningPlan.status !== 'DRAFT') {
+            @if (learningPlan.status !== 'DRAFT' && learningPlan.status !== 'APPROVED') {
             <button class="learn-theme-btn primary" type="button" (click)="onApprovePersonalLearningPlan()">
                 Publish Learning Plan
             </button>
