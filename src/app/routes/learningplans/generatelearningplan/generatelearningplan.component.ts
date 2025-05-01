@@ -301,14 +301,17 @@ export class GeneratelearningplanComponent implements OnInit {
     }
 
     // Add the regular bot message
-    this.chatHistory.push({
+    let botMsgObj = {
       type: 'bot',
       message: this.predefinedQuestions[this.botMessageIndex].text,
       option: this.predefinedQuestions[this.botMessageIndex]?.options,
       dataType: this.predefinedQuestions[this.botMessageIndex].dataType,
       inputType: this.predefinedQuestions[this.botMessageIndex].inputType,
-    });
-
+    };
+    if (this.fileUploaded && this.botMessageIndex === 1) {
+      botMsgObj.option = [{ value: 'IMMEDIATE', isSelected: false }];
+    }
+    this.chatHistory.push(botMsgObj);
     this.isBotOptionsAvailable =
       this.predefinedQuestions[this.botMessageIndex].options.length > 1;
     this.botMessageIndex++;
