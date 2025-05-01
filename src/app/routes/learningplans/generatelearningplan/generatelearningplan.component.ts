@@ -541,7 +541,9 @@ export class GeneratelearningplanComponent implements OnInit {
 
       // Add all the regular fields to the FormData
       let payload = { ...this.createLearningPlanPayloadForFileUpload };
-      delete payload['planType']; // Remove planType as it's not needed
+      delete payload['planType'];
+      delete payload['kind'];
+      delete payload['frequency'];
 
       // Add each field to the FormData
       Object.keys(payload).forEach((key) => {
