@@ -13,7 +13,7 @@
 .aibot-triggerer {
   @include mixins.positioning(fixed, $right: 30px, $bottom: 65px);
   @include mixins.transitions(all, 0.4s, ease-in-out);
-  z-index: 99999;
+  z-index: 999999;
   @include mixins.smdevice {
     bottom: 10px;
   }
@@ -48,6 +48,7 @@
     position: relative;
     right: 0;
     margin-right: 20px;
+    z-index: 99999;
     &.hide-info {
       width: 0;
       @include mixins.transitions(all, 0.4s, ease-in);
@@ -64,8 +65,8 @@
     }
   }
   .ai-icon {
-    width: 80px;
-    height: 80px;
+    width: 50px;
+    height: 50px;
     @include mixins.border-radius(13px);
     margin-top: 15px;
     // box-shadow: 0px 2px 8px 0px rgba(0, 0, 0, 0.05),
@@ -88,10 +89,6 @@
     }
     @include mixins.tablet {
       margin: 0 0 0 15px;
-    }
-    img {
-      height: 60px;
-      // width: 100%;
     }
   }
 }
@@ -165,7 +162,7 @@
         0px 4px 16px 0px rgba(0, 0, 0, 0.05),
         0px 8px 32px 0px rgba(0, 0, 0, 0.05),
         0px 40px 80px 0px rgba(145, 158, 171, 0.16);
-      background: #FFF;
+      background: #fff;
       border: 0;
       svg {
         margin: 0;
@@ -203,7 +200,7 @@
   }
   .content {
     height: 100%;
-    background: #FFF;
+    background: #fff;
     @include mixins.border-radius(24px);
     padding: 25px 20px;
     // box-shadow: 0px 2px 8px 0px rgba(0, 0, 0, 0.05),
@@ -234,7 +231,7 @@
         0px 4px 16px 0px rgba(0, 0, 0, 0.05),
         0px 8px 32px 0px rgba(0, 0, 0, 0.05),
         0px 40px 80px 0px rgba(145, 158, 171, 0.16);
-      background: #FFF;
+      background: #fff;
       border: 0;
       svg {
         margin: 0;
