@@ -14,6 +14,16 @@
                     <span>{{ utilitySVC.onGetReadTime(receivedContent['additionalInfo']['wordCount']) }}</span>
                 </li>
                 }
+                @if (receivedContent.kind === 'LEARNUP_AI_GENERATED_CONTENT') {
+                <li class="d-flex align-items-center">
+                    <svg width="12" height="14" viewBox="0 0 12 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M6.00033 0.666626C9.22208 0.666626 11.8337 3.27821 11.8337 6.49996C11.8337 9.72171 9.22208 12.3333 6.00033 12.3333C2.77858 12.3333 0.166992 9.72171 0.166992 6.49996C0.166992 3.27821 2.77858 0.666626 6.00033 0.666626ZM6.00033 1.83329C4.76265 1.83329 3.57566 2.32496 2.70049 3.20013C1.82532 4.0753 1.33366 5.26228 1.33366 6.49996C1.33366 7.73764 1.82532 8.92462 2.70049 9.79979C3.57566 10.675 4.76265 11.1666 6.00033 11.1666C7.238 11.1666 8.42499 10.675 9.30016 9.79979C10.1753 8.92462 10.667 7.73764 10.667 6.49996C10.667 5.26228 10.1753 4.0753 9.30016 3.20013C8.42499 2.32496 7.238 1.83329 6.00033 1.83329ZM6.00033 2.99996C6.1432 2.99998 6.28111 3.05243 6.38788 3.14738C6.49465 3.24232 6.56286 3.37315 6.57958 3.51504L6.58366 3.58329V6.25846L8.16274 7.83754C8.26736 7.94252 8.3281 8.08338 8.33263 8.23152C8.33715 8.37965 8.28512 8.52396 8.1871 8.63512C8.08908 8.74629 7.95242 8.81597 7.80488 8.83003C7.65734 8.84408 7.50999 8.80145 7.39274 8.71079L7.33791 8.66238L5.58791 6.91238C5.49725 6.82164 5.43902 6.70354 5.42224 6.57638L5.41699 6.49996V3.58329C5.41699 3.42858 5.47845 3.28021 5.58785 3.17081C5.69724 3.06142 5.84562 2.99996 6.00033 2.99996Z"
+                            fill="#4F5B64" />
+                    </svg>
+                    <span>{{ receivedContent.estimatedReadMinute }} min read</span>
+                </li>
+                }
                 <li class="d-flex align-items-center">
                     <svg width="14" height="15" viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path
@@ -153,7 +163,8 @@
             </ul>
         </div>
     </div>
-    @if (receivedContent.kind === 'ARTICLE' || receivedContent.kind === 'PDF') {
+    @if (receivedContent.kind === 'ARTICLE' || receivedContent.kind === 'PDF' || receivedContent.kind ===
+    'LEARNUP_AI_GENERATED_CONTENT') {
     <div class="extracted-content-summary-holder d-flex justify-content-between"
         [ngClass]="{'is-extracted-fullscreen': isExtractionFullscreen, 'is-summary-fullscreen': isSummaryFullscreen}">
         <div class="extracted-content">

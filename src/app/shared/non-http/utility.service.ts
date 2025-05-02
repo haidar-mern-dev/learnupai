@@ -43,6 +43,8 @@ export class UtilityService {
         return 'Youtube Video';
       case 'X_THREAD':
         return 'Twitter Thread';
+      case 'LEARNUP_AI_GENERATED_CONTENT':
+        return 'LearnUp AI Content';
       default:
         return 'Article';
     }
