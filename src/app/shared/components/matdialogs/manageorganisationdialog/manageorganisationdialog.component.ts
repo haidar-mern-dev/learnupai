@@ -57,7 +57,7 @@ export class ManageorganisationdialogComponent {
       employees: new FormControl(null, Validators.required),
       isActive: new FormControl(true, Validators.required),
       isWhiteLabellingEnabled: new FormControl(false),
-      primaryColor: new FormControl('#FFFFFF', [
+      primaryColor: new FormControl('#083df6', [
         Validators.required,
         Validators.pattern(/^#[0-9A-Fa-f]{6}$/),
       ]),
@@ -77,10 +77,17 @@ export class ManageorganisationdialogComponent {
         isActive: this.recieveData['isActive'],
         isWhiteLabellingEnabled:
           this.recieveData['isWhiteLabellingEnabled'] ?? false,
-        primaryColor: this.recieveData['branding']['primaryColor'] ?? '#FFFFFF',
-        logo: this.recieveData['branding']['logo'] ?? null,
+        primaryColor: this.recieveData['branding']
+          ? this.recieveData['branding']['primaryColor']
+          : '#083df6',
+        logo: this.recieveData['branding']
+          ? this.recieveData['branding']['logo']
+          : null,
       });
-      if (this.recieveData['branding']['logo']) {
+      if (
+        this.recieveData['branding'] &&
+        this.recieveData['branding']['logo']
+      ) {
         this.logoPreviewUrl = this.recieveData['branding']['logo'];
       }
     }

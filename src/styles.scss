@@ -12,7 +12,7 @@ html {
         tertiary: mat.$blue-palette,
       ),
       // typography: Roboto,
-      // density: 0,
+      // density: 0,,
     )
   );
 }
@@ -33,7 +33,7 @@ html {
   --primaryFont: "Inter", sans-serif;
   --secondaryFont: "Sora", sans-serif;
   --bodyColor: rgba(247, 248, 250, 1);
-  --primaryColor: rgba(8, 61, 246, 1);
+  --primaryColor: #083df6;
 }
 
 html,
