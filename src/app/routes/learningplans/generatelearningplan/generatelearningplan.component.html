@@ -8,9 +8,10 @@
         </div>
         <div class="prompt-field-holder">
             <form [formGroup]="initialPromptForm" (ngSubmit)="onSubmitInitialPrompt()">
-                <div class="input-container">
+                <div class="input-container" [ngClass]="{'drag-active': isDragging}" (dragover)="onDragOver($event)"
+                    (dragleave)="onDragLeave($event)" (drop)="onFileDrop($event)">
                     <textarea formControlName="prompt" class="prompt-field"
-                        placeholder="Type your Learning Plan prompt here..."
+                        placeholder="Type your Learning Plan prompt here or drag & drop files..."
                         (keydown.enter)="onSubmitInitialPrompt()"></textarea>
                     <button type="button" class="upload-btn" (click)="$event.stopPropagation(); fileInput.click()">
                         <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -24,7 +25,6 @@
 
                     <input #fileInput type="file" style="display: none" (change)="onFileSelected($event)"
                         accept=".pdf,.doc,.docx,.xlsx,.xls">
-
 
                     <button type="submit" class="d-flex align-items-center justify-content-center">
                         <svg width="12" height="10" viewBox="0 0 12 10" fill="none" xmlns="http://www.w3.org/2000/svg">

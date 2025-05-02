@@ -25,10 +25,11 @@ import { UsertokenService } from '../../../shared/http/usertoken.service';
 import { UserInfo } from '../../../shared/models/userinfo';
 import { CommonsnackbarComponent } from '../../../shared/components/toastr/commonsnackbar/commonsnackbar.component';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { DragDropModule } from '@angular/cdk/drag-drop';
 
 @Component({
   selector: 'app-generatelearningplan',
-  imports: [NgClass, ReactiveFormsModule, MatExpansionModule],
+  imports: [NgClass, ReactiveFormsModule, MatExpansionModule, DragDropModule],
   templateUrl: './generatelearningplan.component.html',
   styleUrl: './generatelearningplan.component.scss',
 })
@@ -191,6 +192,9 @@ export class GeneratelearningplanComponent implements OnInit {
   }> = [];
   uploadedFiles: File[] = [];
   fileUploaded: boolean = false;
+
+  // Track drag state for visual feedback
+  isDragging = false;
 
   ngOnInit(): void {
     this.chatForm = new FormGroup({
@@ -641,5 +645,29 @@ export class GeneratelearningplanComponent implements OnInit {
   removeFile(index: number): void {
     this.uploadedFiles.splice(index, 1);
     this.fileUploaded = this.uploadedFiles.length > 0;
+  }
+
+  // Handle file drop event
+  onFileDrop(event: DragEvent) {
+    event.preventDefault();
+    this.isDragging = false;
+
+    if (event.dataTransfer.files && event.dataTransfer.files.length > 0) {
+      const newFiles = Array.from(event.dataTransfer.files);
+      this.uploadedFiles.push(...newFiles);
+      this.fileUploaded = this.uploadedFiles.length > 0;
+    }
+  }
+
+  // Handle drag over event to prevent browser default behavior
+  onDragOver(event: DragEvent) {
+    event.preventDefault();
+    this.isDragging = true;
+  }
+
+  // Handle drag leave event
+  onDragLeave(event: DragEvent) {
+    event.preventDefault();
+    this.isDragging = false;
   }
 }

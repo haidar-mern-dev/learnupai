@@ -40,6 +40,29 @@
         position: relative;
         display: flex;
         align-items: center;
+        transition: all 0.3s ease;
+
+        &.drag-active {
+          border: 2px dashed #083df6;
+          border-radius: 8px;
+          background-color: rgba(8, 61, 246, 0.05);
+
+          .prompt-field {
+            background: transparent;
+          }
+
+          &::after {
+            content: "Drop files here";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 18px;
+            color: #083df6;
+            font-weight: 500;
+            pointer-events: none;
+          }
+        }
 
         .prompt-field {
           width: 100%;
@@ -422,6 +445,10 @@
         font-size: 1.4rem;
         border: 0;
         @include mixins.border-radius(8px);
+        &.prompt-field {
+          position: relative;
+          z-index: 1;
+        }
       }
       button {
         width: 40px;
