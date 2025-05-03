@@ -153,6 +153,11 @@
             &:last-child {
               margin: 0;
             }
+            svg {
+              path {
+                fill: #4f5b64;
+              }
+            }
           }
         }
       }
