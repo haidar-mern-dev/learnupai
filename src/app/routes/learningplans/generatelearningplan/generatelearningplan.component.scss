@@ -106,6 +106,7 @@
         border: 0;
         box-shadow: none;
         @include mixins.positioning(absolute, $bottom: 20px, $right: 20px);
+        z-index: 9;
       }
     }
     ul {
@@ -451,13 +452,14 @@
         }
       }
       button {
-        width: 40px;
-        height: 40px;
+        width: 35px;
+        height: 35px;
         background: rgba(255, 255, 255, 1);
         @include mixins.border-radius(8px);
         border: 0;
         box-shadow: none;
         @include mixins.positioning(absolute, $bottom: 20px, $right: 20px);
+        z-index: 9;
       }
     }
   }
