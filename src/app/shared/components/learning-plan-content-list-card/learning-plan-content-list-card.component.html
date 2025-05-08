@@ -30,7 +30,7 @@
     </div>
     @if (currentUser.payload.user.role !== 'EMPLOYEE' || learningPlanDetails.isPersonalPlan) {
     <div class="buttons">
-        @if (!content.isApproved) {
+        @if (!content.isApproved && content.kind !== 'LEARNUP_AI_GENERATED_CONTENT') {
         <button matTooltip="Reject & Replace" [matTooltipPosition]="'above'"
             (click)="onRejectReplaceLearningPlanContent($event, content)">
             <svg style="width: 18px;" fill="#083DF6" xmlns="http://www.w3.org/2000/svg" width="800px" height="800px"
