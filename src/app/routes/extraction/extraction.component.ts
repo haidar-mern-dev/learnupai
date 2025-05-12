@@ -35,6 +35,8 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { QuizdialogComponent } from '../../shared/components/matdialogs/quizdialog/quizdialog.component';
+import { NgxEditorComponent, NgxEditorMenuComponent, Editor } from 'ngx-editor';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-extraction',
@@ -44,6 +46,9 @@ import { QuizdialogComponent } from '../../shared/components/matdialogs/quizdial
     NgClass,
     OpenlinkinnewtabDirective,
     MatTooltipModule,
+    NgxEditorComponent,
+    NgxEditorMenuComponent,
+    FormsModule,
   ],
   templateUrl: './extraction.component.html',
   styleUrl: './extraction.component.scss',
@@ -93,6 +98,9 @@ export class ExtractionComponent implements OnInit, OnDestroy {
   currentSpeed: number = 1;
   public route;
   public lpContentId = null;
+  public sourceContentEditor: Editor;
+  public sourceContentForEditor = '';
+  public isSourceContentEditorOpen = false;
 
   @HostListener('click', ['$event'])
   onClick(event: MouseEvent) {
@@ -111,6 +119,7 @@ export class ExtractionComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     if (isPlatformBrowser(this.platformId)) {
+      this.sourceContentEditor = new Editor();
       this.isBrowser = true;
       this.userTokenSVC.currentUser.subscribe((x) => {
         this.currentUser = x;
@@ -465,6 +474,7 @@ export class ExtractionComponent implements OnInit, OnDestroy {
             userId: res.payload.updatedBy,
             contentId: res.payload.id,
           };
+          this.sourceContentForEditor = res['payload']['sourceContent'];
           if (this.learningPlanIdForContentProgress !== null) {
             this.receivedContent = payload['content'];
             this.isQuizRequired = payload['isQuizRequired'];
@@ -649,10 +659,11 @@ export class ExtractionComponent implements OnInit, OnDestroy {
   }
 
   onEditSourceContent() {
-    console.log('Clicked');
+    this.isSourceContentEditorOpen = true;
   }
 
   ngOnDestroy(): void {
+    this.sourceContentEditor.destroy();
     this.firebaseSVC.unsubscribeFromData(
       `users/${this.currentUser.payload.user.id}/contents/${this.receivedContent['id']}`
     );

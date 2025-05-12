@@ -1,5 +1,30 @@
 @use "../../../assets/scss/helpers/mixins" as mixins;
 
+.wysiwg-editor {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: #fff;
+  z-index: 999;
+  padding: 40px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  .title {
+    font-size: 1.8rem;
+    font-weight: 600;
+    font-family: var(--secondaryFont);
+    color: rgba(36, 45, 52, 1);
+    margin-bottom: 12px;
+  }
+  .editor-scroller {
+    flex: 1;
+    overflow-y: auto;
+  }
+}
 .extraction-wrapper {
   width: 100%;
   height: 100%;
