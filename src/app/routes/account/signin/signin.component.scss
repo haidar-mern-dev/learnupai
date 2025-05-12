@@ -13,6 +13,7 @@
   .brand-logo {
     width: 200px;
     @include mixins.positioning(absolute, $left: 40px, $top: 10px);
+    cursor: pointer;
   }
   .form-container {
     width: 100%;
