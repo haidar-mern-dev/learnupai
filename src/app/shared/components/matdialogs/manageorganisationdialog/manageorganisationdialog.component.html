@@ -97,7 +97,7 @@
 
             <!-- Logo Upload -->
             <div class="lu-form-group">
-                <label>Logo</label>
+                <label>Logo (Note: Maximum Width is 164px and Maximum Height is 25px)</label>
                 <div class="d-flex align-items-center">
                     <!-- Logo Preview -->
                     @if (logoPreviewUrl) {
@@ -114,9 +114,9 @@
                         {{ logoPreviewUrl ? 'Change Logo' : 'Upload Logo' }}
                     </button>
                 </div>
-                @if (selectedLogoFile) {
+                <!-- @if (selectedLogoFile) {
                 <small class="text-muted d-block mt-1">Selected: {{ selectedLogoFile.name }}</small>
-                }
+                } -->
             </div>
         </div>
         <!-- Submit Button & Spinner -->

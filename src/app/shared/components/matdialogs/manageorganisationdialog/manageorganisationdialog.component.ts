@@ -17,6 +17,8 @@ import {
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { CommonModule } from '@angular/common';
 import { Auth, onAuthStateChanged } from '@angular/fire/auth';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { CommonsnackbarComponent } from '../../toastr/commonsnackbar/commonsnackbar.component';
 
 @Component({
   selector: 'app-manageorganisationdialog',
@@ -34,6 +36,8 @@ export class ManageorganisationdialogComponent {
   private organisationSVC = inject(OrganisationsService);
   private storage = inject(Storage);
   private auth = inject(Auth);
+  private snackBar = inject(MatSnackBar);
+
   public recieveData = null;
   public selectedLogoFile: File | null = null;
   public logoPreviewUrl: string | ArrayBuffer | null = null;
@@ -109,14 +113,41 @@ export class ManageorganisationdialogComponent {
   onLogoSelected(event: Event): void {
     const element = event.currentTarget as HTMLInputElement;
     let fileList: FileList | null = element.files;
+
     if (fileList && fileList.length > 0) {
       this.selectedLogoFile = fileList[0];
 
       const reader = new FileReader();
-      reader.onload = (e) => (this.logoPreviewUrl = reader.result);
-      reader.readAsDataURL(this.selectedLogoFile);
+      reader.onload = (e: ProgressEvent<FileReader>) => {
+        const img = new Image();
+        img.src = e.target?.result as string;
 
-      this.manageOrgForm.controls['logo'].setValue(null);
+        img.onload = () => {
+          const width = img.width;
+          const height = img.height;
+
+          if (width <= 164 && height <= 25) {
+            this.logoPreviewUrl = e.target?.result as string;
+            this.manageOrgForm.controls['logo'].setValue(null);
+          } else {
+            this.snackBar.openFromComponent(CommonsnackbarComponent, {
+              duration: 3000,
+              horizontalPosition: 'center',
+              verticalPosition: 'top',
+              data: {
+                message:
+                  'Logo dimensions are not within the allowed size (164px x 25px)',
+                type: 'error',
+              },
+              panelClass: 'll-snackbar',
+            });
+            this.logoPreviewUrl = null;
+            this.manageOrgForm.controls['logo'].setValue(null);
+          }
+        };
+      };
+
+      reader.readAsDataURL(this.selectedLogoFile);
     } else {
       this.selectedLogoFile = null;
     }
@@ -163,15 +194,9 @@ export class ManageorganisationdialogComponent {
   }
 
   private async uploadLogo(): Promise<string> {
-    console.log(
-      'Current Firebase Auth User before upload:',
-      this.auth.currentUser
-    );
-
     if (!this.selectedLogoFile) {
       throw new Error('No logo file selected for upload.');
     }
-
     const orgId = this.recieveData?.id ?? 'new';
     const filePath = `organisations/${orgId}/logos/${Date.now()}_${
       this.selectedLogoFile.name
