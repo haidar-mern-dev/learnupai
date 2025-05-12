@@ -648,6 +648,10 @@ export class ExtractionComponent implements OnInit, OnDestroy {
     });
   }
 
+  onEditSourceContent() {
+    console.log('Clicked');
+  }
+
   ngOnDestroy(): void {
     this.firebaseSVC.unsubscribeFromData(
       `users/${this.currentUser.payload.user.id}/contents/${this.receivedContent['id']}`
