@@ -7,12 +7,21 @@
 .manage-org-form-wrapper {
   width: 100%;
   padding: 15px;
+  display: flex;
+  flex-direction: column;
   .title {
     margin-bottom: 20px;
     h2 {
       font-size: 1.8rem;
       font-weight: 600;
       margin: 0;
+    }
+  }
+  form {
+    flex: 1;
+    .scroller {
+      max-height: 65vh;
+      overflow-y: auto;
     }
   }
 }

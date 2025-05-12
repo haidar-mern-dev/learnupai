@@ -15,117 +15,110 @@
                 stroke-linejoin="round" />
         </svg>
     </div>
-
     <form [formGroup]="manageOrgForm" (ngSubmit)="onSubmitForm()">
-        <!-- Name -->
-        <div class="lu-form-group">
-            <label>Name <span class="text-danger">*</span></label>
-            <input type="text" class="lu-form-control" formControlName="name" />
-            @if (manageOrgForm.controls['name'].invalid && (manageOrgForm.controls['name'].dirty ||
-            manageOrgForm.controls['name'].touched)) {
-            <small class="text-danger">Name is required.</small>
-            }
-        </div>
-
-        <!-- Address (Optional based on usage) -->
-        <!-- <div class="lu-form-group">
-            <label>Address</label>
-            <input type="text" class="lu-form-control" formControlName="address">
-        </div> -->
-
-        <!-- Account Owner Name -->
-        <div class="lu-form-group">
-            <label>Account Owner Name <span class="text-danger">*</span></label>
-            <input type="text" class="lu-form-control" formControlName="firstName" />
-            @if (manageOrgForm.controls['firstName'].invalid && (manageOrgForm.controls['firstName'].dirty ||
-            manageOrgForm.controls['firstName'].touched)) {
-            <small class="text-danger">Owner first name is required.</small>
-            }
-        </div>
-
-        <!-- Account Owner Email -->
-        <div class="lu-form-group">
-            <label>Account Owner Email <span class="text-danger">*</span></label>
-            <input type="email" class="lu-form-control" formControlName="email" />
-            @if (manageOrgForm.controls['email'].invalid && (manageOrgForm.controls['email'].dirty ||
-            manageOrgForm.controls['email'].touched)) {
-            <small class="text-danger">
-                @if (manageOrgForm.controls['email'].errors?.['required']) {
-                Email is required.
-                } @else if (manageOrgForm.controls['email'].errors?.['email']) {
-                Please enter a valid email address.
+        <div class="scroller">
+            <!-- Name -->
+            <div class="lu-form-group">
+                <label>Name <span class="text-danger">*</span></label>
+                <input type="text" class="lu-form-control" formControlName="name" />
+                @if (manageOrgForm.controls['name'].invalid && (manageOrgForm.controls['name'].dirty ||
+                manageOrgForm.controls['name'].touched)) {
+                <small class="text-danger">Name is required.</small>
                 }
-            </small>
-            }
-        </div>
-
-        <!-- Seats -->
-        <div class="lu-form-group">
-            <label>Seats <span class="text-danger">*</span></label>
-            <input type="number" class="lu-form-control" formControlName="employees" />
-            @if (manageOrgForm.controls['employees'].invalid && (manageOrgForm.controls['employees'].dirty ||
-            manageOrgForm.controls['employees'].touched)) {
-            <small class="text-danger">Number of seats is required.</small>
-            }
-        </div>
-
-        <!-- Account Status -->
-        <div class="lu-form-group d-flex flex-column">
-            <label>Account Status</label>
-            <mat-slide-toggle class="custom-toggle" formControlName="isActive"></mat-slide-toggle>
-        </div>
-
-        <hr class="my-3"> <!-- Separator -->
-
-        <!-- White Labelling Enabled -->
-        <div class="lu-form-group d-flex flex-column">
-            <label>Enable White Labelling</label>
-            <mat-slide-toggle class="custom-toggle" formControlName="isWhiteLabellingEnabled"></mat-slide-toggle>
-        </div>
-
-        <!-- Primary Color -->
-        <div class="lu-form-group">
-            <label>Primary Color <span class="text-danger">*</span></label>
-            <div class="d-flex align-items-center">
-                <input type="color" class="lu-form-control form-control-color me-2" formControlName="primaryColor"
-                    style="width: 50px; height: 38px; padding: 0.2rem;">
             </div>
-            @if (manageOrgForm.controls['primaryColor'].invalid && (manageOrgForm.controls['primaryColor'].dirty ||
-            manageOrgForm.controls['primaryColor'].touched)) {
-            <small class="text-danger">
-                @if (manageOrgForm.controls['primaryColor'].errors?.['required']) {
-                Primary color is required.
-                } @else if (manageOrgForm.controls['primaryColor'].errors?.['pattern']) {
-                Please enter a valid hex color code (e.g., #RRGGBB).
+            <!-- Account Owner Name -->
+            <div class="lu-form-group">
+                <label>Account Owner Name <span class="text-danger">*</span></label>
+                <input type="text" class="lu-form-control" formControlName="firstName" />
+                @if (manageOrgForm.controls['firstName'].invalid && (manageOrgForm.controls['firstName'].dirty ||
+                manageOrgForm.controls['firstName'].touched)) {
+                <small class="text-danger">Owner first name is required.</small>
                 }
-            </small>
-            }
-        </div>
-
-        <!-- Logo Upload -->
-        <div class="lu-form-group">
-            <label>Logo</label>
-            <div class="d-flex align-items-center">
-                <!-- Logo Preview -->
-                @if (logoPreviewUrl) {
-                <img [src]="logoPreviewUrl" alt="Logo Preview" class="logo-preview me-3"
-                    style="max-width: 100px; max-height: 50px; border: 1px solid #ccc; padding: 2px;">
-                }
-
-                <!-- Hidden File Input -->
-                <input type="file" #logoInput hidden accept="image/png, image/jpeg, image/gif, image/svg+xml"
-                    (change)="onLogoSelected($event)">
-
-                <!-- Custom Upload Button -->
-                <button type="button" class="learn-theme-btn secondary" (click)="logoInput.click()">
-                    {{ logoPreviewUrl ? 'Change Logo' : 'Upload Logo' }}
-                </button>
             </div>
-            @if (selectedLogoFile) {
-            <small class="text-muted d-block mt-1">Selected: {{ selectedLogoFile.name }}</small>
-            }
-        </div>
 
+            <!-- Account Owner Email -->
+            <div class="lu-form-group">
+                <label>Account Owner Email <span class="text-danger">*</span></label>
+                <input type="email" class="lu-form-control" formControlName="email" />
+                @if (manageOrgForm.controls['email'].invalid && (manageOrgForm.controls['email'].dirty ||
+                manageOrgForm.controls['email'].touched)) {
+                <small class="text-danger">
+                    @if (manageOrgForm.controls['email'].errors?.['required']) {
+                    Email is required.
+                    } @else if (manageOrgForm.controls['email'].errors?.['email']) {
+                    Please enter a valid email address.
+                    }
+                </small>
+                }
+            </div>
+
+            <!-- Seats -->
+            <div class="lu-form-group">
+                <label>Seats <span class="text-danger">*</span></label>
+                <input type="number" class="lu-form-control" formControlName="employees" />
+                @if (manageOrgForm.controls['employees'].invalid && (manageOrgForm.controls['employees'].dirty ||
+                manageOrgForm.controls['employees'].touched)) {
+                <small class="text-danger">Number of seats is required.</small>
+                }
+            </div>
+
+            <!-- Account Status -->
+            <div class="lu-form-group d-flex flex-column">
+                <label>Account Status</label>
+                <mat-slide-toggle class="custom-toggle" formControlName="isActive"></mat-slide-toggle>
+            </div>
+
+            <hr class="my-3"> <!-- Separator -->
+
+            <!-- White Labelling Enabled -->
+            <div class="lu-form-group d-flex flex-column">
+                <label>Enable White Labelling</label>
+                <mat-slide-toggle class="custom-toggle" formControlName="isWhiteLabellingEnabled"></mat-slide-toggle>
+            </div>
+
+            <!-- Primary Color -->
+            <div class="lu-form-group">
+                <label>Primary Color <span class="text-danger">*</span></label>
+                <div class="d-flex align-items-center">
+                    <input type="color" class="lu-form-control form-control-color me-2" formControlName="primaryColor"
+                        style="width: 50px; height: 38px; padding: 0.2rem;">
+                </div>
+                @if (manageOrgForm.controls['primaryColor'].invalid && (manageOrgForm.controls['primaryColor'].dirty ||
+                manageOrgForm.controls['primaryColor'].touched)) {
+                <small class="text-danger">
+                    @if (manageOrgForm.controls['primaryColor'].errors?.['required']) {
+                    Primary color is required.
+                    } @else if (manageOrgForm.controls['primaryColor'].errors?.['pattern']) {
+                    Please enter a valid hex color code (e.g., #RRGGBB).
+                    }
+                </small>
+                }
+            </div>
+
+            <!-- Logo Upload -->
+            <div class="lu-form-group">
+                <label>Logo</label>
+                <div class="d-flex align-items-center">
+                    <!-- Logo Preview -->
+                    @if (logoPreviewUrl) {
+                    <img [src]="logoPreviewUrl" alt="Logo Preview" class="logo-preview me-3"
+                        style="max-width: 100px; max-height: 50px; border: 1px solid #ccc; padding: 2px;">
+                    }
+
+                    <!-- Hidden File Input -->
+                    <input type="file" #logoInput hidden accept="image/png, image/jpeg, image/gif, image/svg+xml"
+                        (change)="onLogoSelected($event)">
+
+                    <!-- Custom Upload Button -->
+                    <button type="button" class="learn-theme-btn secondary" (click)="logoInput.click()">
+                        {{ logoPreviewUrl ? 'Change Logo' : 'Upload Logo' }}
+                    </button>
+                </div>
+                @if (selectedLogoFile) {
+                <small class="text-muted d-block mt-1">Selected: {{ selectedLogoFile.name }}</small>
+                }
+            </div>
+        </div>
         <!-- Submit Button & Spinner -->
         <div class="d-flex justify-content-end align-items-center m-t-15">
             @if (isUploadingLogo) {

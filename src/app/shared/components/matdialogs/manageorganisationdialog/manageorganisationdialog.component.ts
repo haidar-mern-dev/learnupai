@@ -144,8 +144,6 @@ export class ManageorganisationdialogComponent {
         delete payload['hrAdmins'];
         delete payload['email'];
         delete payload['employees'];
-      } else {
-        delete payload['hrAdmins'];
       }
 
       this.organisationSVC.onManageOrganisation(payload).subscribe({
