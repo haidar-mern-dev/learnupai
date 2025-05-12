@@ -13,6 +13,9 @@ import { UtilityService } from '../../non-http/utility.service';
 import { UsertokenService } from '../../http/usertoken.service';
 import { UserInfo } from '../../models/userinfo';
 import { DatePipe, isPlatformBrowser } from '@angular/common';
+import { LearningplanService } from '../../http/learningplan.service';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { CommonsnackbarComponent } from '../toastr/commonsnackbar/commonsnackbar.component';
 
 @Component({
   selector: 'app-learning-plan-card',
@@ -24,6 +27,9 @@ export class LearningPlanCardComponent implements OnInit {
   public utilitySVC = inject(UtilityService);
   private userTokenSVC = inject(UsertokenService);
   private platformId = inject(PLATFORM_ID);
+  private learningPlanSVC = inject(LearningplanService);
+  private snackBar = inject(MatSnackBar);
+  private router = inject(Router);
 
   title!: string;
   status!: string;
@@ -40,7 +46,7 @@ export class LearningPlanCardComponent implements OnInit {
   @Input() kind = 'ONGOING';
   public currentUser: UserInfo;
 
-  constructor(private router: Router) {}
+  constructor() {}
   ngOnInit(): void {
     this.title = this.planDetails.title;
     this.status = this.planDetails.status;
@@ -58,7 +64,8 @@ export class LearningPlanCardComponent implements OnInit {
     if (
       !(
         event.target?.classList.contains('menu-button') ||
-        event.target?.classList.contains('menu-button-svg')
+        event.target?.classList.contains('menu-button-svg') ||
+        event.target?.closest('.mat-mdc-menu-trigger')
       )
     ) {
       this.router.navigate([
@@ -81,5 +88,52 @@ export class LearningPlanCardComponent implements OnInit {
 
   onDuplicateLearningPlan(id: string) {
     this.onDuplicate.emit(id);
+  }
+
+  exportScorm(learningPlanId: string): void {
+    if (!learningPlanId) {
+      console.error('Learning Plan ID is missing.');
+      this.showSnackbar('Error: Learning Plan ID is missing.', 'error');
+      return;
+    }
+
+    this.showSnackbar('Exporting SCORM package...', 'info');
+
+    this.learningPlanSVC.onExportScorm(learningPlanId).subscribe({
+      next: (blob) => {
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `scorm_export_${learningPlanId}.zip`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        window.URL.revokeObjectURL(url);
+        this.showSnackbar('SCORM package downloaded successfully.', 'success');
+      },
+      error: (error) => {
+        console.error('Error exporting SCORM:', error);
+        this.showSnackbar(
+          'Error exporting SCORM package. Please try again.',
+          'error'
+        );
+      },
+    });
+  }
+
+  private showSnackbar(
+    message: string,
+    type: 'success' | 'error' | 'info'
+  ): void {
+    this.snackBar.openFromComponent(CommonsnackbarComponent, {
+      duration: 3000,
+      horizontalPosition: 'center',
+      verticalPosition: 'top',
+      data: {
+        message: message,
+        type: type,
+      },
+      panelClass: 'll-snackbar',
+    });
   }
 }

@@ -1,5 +1,6 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -94,5 +95,19 @@ export class LearningplanService {
 
   onCloneLearningPlan(payload: object) {
     return this.httpClient.post('api/learning-plan/clone', payload);
+  }
+
+  onExportScorm(learningPlanId: string): Observable<Blob> {
+    const payload = { learningPlanId: learningPlanId };
+    // Define the headers
+    const headers = new HttpHeaders({
+      Accept: 'application/zip', // Set the Accept header
+    });
+
+    // Make the POST request with payload, headers, and responseType
+    return this.httpClient.post('/api/learning-plan/export/scorm', payload, {
+      headers: headers, // Pass the defined headers
+      responseType: 'blob', // Still expect a Blob response
+    });
   }
 }
