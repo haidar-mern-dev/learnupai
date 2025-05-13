@@ -386,7 +386,9 @@
     .learning-plan-text-container {
       display: flex;
       flex-direction: row;
-      // gap: 0px;
+      .learning-plan-text {
+        width: calc(100% - 26px);
+      }
     }
     p {
       color: #4f5b64;

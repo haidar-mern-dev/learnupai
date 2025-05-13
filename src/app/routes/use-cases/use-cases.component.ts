@@ -11,37 +11,36 @@ import { ActivatedRoute } from '@angular/router';
 @Component({
   selector: 'app-use-cases',
   imports: [
-      FaqComponent,
-      FooterComponent,
-      PricingPlanComponent,
-      MoreFeaturesComponent,
-      MatExpansionModule,],
+    FaqComponent,
+    FooterComponent,
+    PricingPlanComponent,
+    MoreFeaturesComponent,
+    MatExpansionModule,
+  ],
   templateUrl: './use-cases.component.html',
-  styleUrl: './use-cases.component.scss'
+  styleUrl: './use-cases.component.scss',
 })
 export class UseCasesComponent implements OnInit {
-
   public deviceType = '';
   private deviceTypeSVC = inject(DevicetypesService);
   private contentSVC = inject(ContentService);
   private activatedRoute = inject(ActivatedRoute);
-  private useCaseId:any='';
-  public useCaseInfo: any={};
+  private useCaseId: any = '';
+  public useCaseInfo: any = {};
 
   ngOnInit(): void {
     this.deviceType = this.deviceTypeSVC.getDeviceType();
     this.useCaseId = this.activatedRoute.snapshot.paramMap.get('id');
-    this.contentSVC.getUseCaseDataById().subscribe((data:any) => {
-      this.useCaseInfo =data.find((useCase) => useCase.id===this.useCaseId)
+    this.contentSVC.getUseCaseDataById().subscribe((data: any) => {
+      this.useCaseInfo = data.find((useCase) => useCase.id === this.useCaseId);
       window.scrollTo({
         top: 0,
         behavior: 'smooth',
       });
-    })
+    });
   }
 
   redirectToDemo(): void {
     window.open('https://calendly.com/learnupai/intro', '_blank');
   }
-
 }
