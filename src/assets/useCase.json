@@ -106,13 +106,33 @@
   {
     "id": "cybersecuritytraining",
     "preHeader": "Cybersecurity",
-    "header": "Defend Your Digital Assets with Proactive Cyber Training",
-    "subHeader": "Arm your security team with AI-curated learning paths that stay ahead of evolving threats and compliance demands.",
+    "header": "Build Cyber Resilience Through Continuous AI-Powered Training",
+    "subHeader": "Turn your internal playbooks, policies, or a simple prompt into tailored cybersecurity learning paths. Automate threat readiness, compliance alignment, and secure practices—without manual course creation.",
     "smarterUpskillingSubHeader": "Our AI Course Creation delivers a curriculum that covers threat analysis, incident response, encryption techniques, and regulatory compliance. With highly targeted Content Customization and an Analytics & Insights Dashboard that highlights security metrics, your team is always prepared for the latest cyber challenges.",
     "improvesAccountability": "Monitor security proficiency with real-time dashboards and AI-generated vulnerability assessments.",
     "fasterUpskilling": "Quickly update training content to reflect emerging cyber threats and best practices.",
     "empoweredEmployees": "Instill a proactive security mindset with tailored, on-demand training that boosts confidence under pressure.",
-    "heroImage": "../../assets/images/UsecaseHeroImages/Images/Cybersecurity-Training.png"
+    "heroImage": "../../assets/images/UsecaseHeroImages/Images/Cybersecurity-Training.png",
+    "learningPlanContent": {
+      "header": "Build product education from your help docs, PDFs, and support guides.",
+      "point1": {
+        "header": "Upload or Prompt",
+        "subHeader": "Upload your security policies, SOC 2/ISO docs, or enter a prompt like “Train engineers on OWASP Top 10 vulnerabilities.”"
+      },
+      "point2": {
+        "header": "Customize the Plan",
+        "subHeader": "Choose content formats, set training frequencies, and align learning paths by roles."
+      },
+      "point3": {
+        "header": "Auto-Generate Assessments",
+        "subHeader": "Create technical quizzes and scenario-based challenges instantly. Reinforce secure practices and test retention with zero prep time."
+      },
+      "point4": {
+        "header": "Assign & Track Progress",
+        "subHeader": "Deploy role-specific plans across teams and monitor engagement, completion rates, and quiz scores with real-time analytics."
+      },
+      "subHeader": "Whether you’re training for compliance or building breach-resistant culture, LearnUp AI makes cybersecurity education proactive, scalable, and audit-ready."
+    }
   },
   {
     "id": "financeupskilling",

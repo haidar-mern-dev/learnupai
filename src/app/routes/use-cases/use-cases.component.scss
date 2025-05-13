@@ -348,7 +348,7 @@
 .learning-plans {
   display: flex;
   justify-content: space-between;
-  padding: 0 7.7vw 80px 7.7vw;
+  padding: 50px 7.7vw 80px 7.7vw;
   background: #fff;
 
   @include mixins.smdevice {
