@@ -96,7 +96,6 @@ export class ContentlistingComponent implements OnInit, AfterViewInit {
   }
 
   onRouteToExtractionPage(data) {
-    debugger;
     let receivedTitle = data['title']
       .toLowerCase()
       .replaceAll(' ', '-')
