@@ -96,12 +96,15 @@ export class ContentlistingComponent implements OnInit, AfterViewInit {
   }
 
   onRouteToExtractionPage(data) {
+    debugger;
     let receivedTitle = data['title']
       .toLowerCase()
       .replaceAll(' ', '-')
       .replace(/[^\w\-]/g, '');
     let receivedRefId =
-      data['learningPlanId'] === null ? data['referenceId'] : data['contentId'];
+      !data['learningPlanId'] || data['learningPlanId'] === null
+        ? data['referenceId']
+        : data['contentId'];
     let learningPlanId = data['learningPlanId'];
     if (this.triggerFrom !== 'notepad') {
       this.router.navigate([`/content/${receivedRefId}/${receivedTitle}`], {
