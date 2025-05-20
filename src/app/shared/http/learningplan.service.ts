@@ -105,7 +105,7 @@ export class LearningplanService {
     });
 
     // Make the POST request with payload, headers, and responseType
-    return this.httpClient.post('/api/learning-plan/export/scorm', payload, {
+    return this.httpClient.post('api/learning-plan/export/scorm', payload, {
       headers: headers, // Pass the defined headers
       responseType: 'blob', // Still expect a Blob response
     });
@@ -119,7 +119,7 @@ export class LearningplanService {
     });
 
     // Make the POST request with payload, headers, and responseType
-    return this.httpClient.post('/api/learning-plan/export/pdf', payload, {
+    return this.httpClient.post('api/learning-plan/export/pdf', payload, {
       headers: headers, // Pass the defined headers
       responseType: 'blob', // Still expect a Blob response
     });
