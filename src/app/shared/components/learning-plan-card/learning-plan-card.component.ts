@@ -92,7 +92,6 @@ export class LearningPlanCardComponent implements OnInit {
 
   exportScorm(learningPlanId: string): void {
     if (!learningPlanId) {
-      console.error('Learning Plan ID is missing.');
       this.showSnackbar('Error: Learning Plan ID is missing.', 'error');
       return;
     }
@@ -117,6 +116,26 @@ export class LearningPlanCardComponent implements OnInit {
           'Error exporting SCORM package. Please try again.',
           'error'
         );
+      },
+    });
+  }
+
+  onExportPDF(learningPlanId: string): void {
+    this.learningPlanSVC.onExportPDF(learningPlanId).subscribe({
+      next: (blob) => {
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `scorm_export_${learningPlanId}.zip`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        window.URL.revokeObjectURL(url);
+        this.showSnackbar('PDF downloaded successfully.', 'success');
+      },
+      error: (error) => {
+        console.error('Error exporting SCORM:', error);
+        this.showSnackbar('Error exporting PDF. Please try again.', 'error');
       },
     });
   }

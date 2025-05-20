@@ -110,4 +110,18 @@ export class LearningplanService {
       responseType: 'blob', // Still expect a Blob response
     });
   }
+
+  onExportPDF(learningPlanId: string): Observable<Blob> {
+    const payload = { learningPlanId: learningPlanId };
+    // Define the headers
+    const headers = new HttpHeaders({
+      Accept: 'application/pdf', // Set the Accept header
+    });
+
+    // Make the POST request with payload, headers, and responseType
+    return this.httpClient.post('/api/learning-plan/export/pdf', payload, {
+      headers: headers, // Pass the defined headers
+      responseType: 'blob', // Still expect a Blob response
+    });
+  }
 }

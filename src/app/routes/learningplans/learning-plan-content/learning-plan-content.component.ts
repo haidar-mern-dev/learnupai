@@ -17,6 +17,9 @@ import { UtilityService } from '../../../shared/non-http/utility.service';
 import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { ManageaudiencedialogComponent } from '../../../shared/components/matdialogs/manageaudience/manageaudiencedialog.component';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import { MatMenuModule } from '@angular/material/menu';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { CommonsnackbarComponent } from '../../../shared/components/toastr/commonsnackbar/commonsnackbar.component';
 
 @Component({
   selector: 'app-learning-plan-content',
@@ -25,6 +28,7 @@ import { MatTooltipModule } from '@angular/material/tooltip';
     NgxSkeletonLoaderModule,
     MatTooltipModule,
     DatePipe,
+    MatMenuModule,
   ],
   templateUrl: './learning-plan-content.component.html',
   styleUrl: './learning-plan-content.component.scss',
@@ -38,6 +42,7 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
   private userTokenSVC = inject(UsertokenService);
   public utilitySVC = inject(UtilityService);
   public dialog = inject(MatDialog);
+  private snackBar = inject(MatSnackBar);
 
   public learningPlanId = null;
   public learningPlan = null;
@@ -211,6 +216,72 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
     }
 
     return `${hours} hr ${remainingMinutes} mins`;
+  }
+
+  exportScorm(learningPlanId: string): void {
+    if (!learningPlanId) {
+      this.showSnackbar('Error: Learning Plan ID is missing.', 'error');
+      return;
+    }
+
+    this.showSnackbar('Exporting SCORM package...', 'info');
+
+    this.learningPlanSVC.onExportScorm(learningPlanId).subscribe({
+      next: (blob) => {
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `scorm_export_${learningPlanId}.zip`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        window.URL.revokeObjectURL(url);
+        this.showSnackbar('SCORM package downloaded successfully.', 'success');
+      },
+      error: (error) => {
+        console.error('Error exporting SCORM:', error);
+        this.showSnackbar(
+          'Error exporting SCORM package. Please try again.',
+          'error'
+        );
+      },
+    });
+  }
+
+  onExportPDF(learningPlanId: string): void {
+    this.learningPlanSVC.onExportPDF(learningPlanId).subscribe({
+      next: (blob) => {
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `scorm_export_${learningPlanId}.zip`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        window.URL.revokeObjectURL(url);
+        this.showSnackbar('PDF downloaded successfully.', 'success');
+      },
+      error: (error) => {
+        console.error('Error exporting SCORM:', error);
+        this.showSnackbar('Error exporting PDF. Please try again.', 'error');
+      },
+    });
+  }
+
+  private showSnackbar(
+    message: string,
+    type: 'success' | 'error' | 'info'
+  ): void {
+    this.snackBar.openFromComponent(CommonsnackbarComponent, {
+      duration: 3000,
+      horizontalPosition: 'center',
+      verticalPosition: 'top',
+      data: {
+        message: message,
+        type: type,
+      },
+      panelClass: 'll-snackbar',
+    });
   }
 
   ngOnDestroy(): void {
