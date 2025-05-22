@@ -124,4 +124,8 @@ export class LearningplanService {
       responseType: 'blob', // Still expect a Blob response
     });
   }
+
+  onUpdateLPAIContent(payload: object) {
+    return this.httpClient.put('api/content/ai', payload);
+  }
 }

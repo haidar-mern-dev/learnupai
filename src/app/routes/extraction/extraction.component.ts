@@ -101,6 +101,7 @@ export class ExtractionComponent implements OnInit, OnDestroy {
   public sourceContentEditor: Editor;
   public sourceContentForEditor = '';
   public isSourceContentEditorOpen = false;
+  public aiContentUpdateInProgress = false;
 
   @HostListener('click', ['$event'])
   onClick(event: MouseEvent) {
@@ -660,6 +661,20 @@ export class ExtractionComponent implements OnInit, OnDestroy {
 
   onEditSourceContent() {
     this.isSourceContentEditorOpen = true;
+  }
+
+  onUpdateLPAIContent() {
+    this.aiContentUpdateInProgress = true;
+    this.learningPlanSVC
+      .onUpdateLPAIContent({
+        contentId: this.receivedContent['id'],
+        sourceContent: this.sourceContentForEditor,
+      })
+      .subscribe({
+        next: (res) => {
+          window.location.reload();
+        },
+      });
   }
 
   ngOnDestroy(): void {
