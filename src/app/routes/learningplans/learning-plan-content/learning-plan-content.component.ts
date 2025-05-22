@@ -249,6 +249,11 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
   }
 
   onExportPDF(learningPlanId: string): void {
+    if (!learningPlanId) {
+      this.showSnackbar('Error: Learning Plan ID is missing.', 'error');
+      return;
+    }
+    this.showSnackbar('Exporting PDF...', 'info');
     this.learningPlanSVC.onExportPDF(learningPlanId).subscribe({
       next: (blob) => {
         const url = window.URL.createObjectURL(blob);
