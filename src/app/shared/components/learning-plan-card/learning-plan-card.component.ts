@@ -126,7 +126,7 @@ export class LearningPlanCardComponent implements OnInit {
         const url = window.URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `scorm_export_${learningPlanId}.zip`;
+        a.download = `export${learningPlanId}.pdf`;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
