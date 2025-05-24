@@ -102,6 +102,9 @@ export class ExtractionComponent implements OnInit, OnDestroy {
   public sourceContentForEditor = '';
   public isSourceContentEditorOpen = false;
   public aiContentUpdateInProgress = false;
+  public summaryContentEditor: Editor;
+  public summaryContentForEditor = '';
+  public isSummaryContentEditorOpen = false;
 
   @HostListener('click', ['$event'])
   onClick(event: MouseEvent) {
@@ -121,6 +124,7 @@ export class ExtractionComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     if (isPlatformBrowser(this.platformId)) {
       this.sourceContentEditor = new Editor();
+      this.summaryContentEditor = new Editor();
       this.isBrowser = true;
       this.userTokenSVC.currentUser.subscribe((x) => {
         this.currentUser = x;
@@ -476,6 +480,7 @@ export class ExtractionComponent implements OnInit, OnDestroy {
             contentId: res.payload.id,
           };
           this.sourceContentForEditor = res['payload']['sourceContent'];
+          this.summaryContentForEditor = res['payload']['summary'];
           if (this.learningPlanIdForContentProgress !== null) {
             this.receivedContent = payload['content'];
             this.isQuizRequired = payload['isQuizRequired'];
@@ -663,18 +668,27 @@ export class ExtractionComponent implements OnInit, OnDestroy {
     this.isSourceContentEditorOpen = true;
   }
 
-  onUpdateLPAIContent() {
+  onEditSummaryContent() {
+    this.isSummaryContentEditorOpen = true;
+  }
+
+  onUpdateLPAIContent(type: string) {
     this.aiContentUpdateInProgress = true;
-    this.learningPlanSVC
-      .onUpdateLPAIContent({
-        contentId: this.receivedContent['id'],
-        sourceContent: this.sourceContentForEditor,
-      })
-      .subscribe({
-        next: (res) => {
-          window.location.reload();
-        },
-      });
+    let payload = {
+      contentId: this.receivedContent['id'],
+    };
+    if (type === 'source') {
+      payload['sourceContent'] = this.sourceContentForEditor;
+      payload['summary'] = null;
+    } else {
+      payload['sourceContent'] = null;
+      payload['summary'] = this.summaryContentForEditor;
+    }
+    this.learningPlanSVC.onUpdateLPAIContent(payload).subscribe({
+      next: (res) => {
+        window.location.reload();
+      },
+    });
   }
 
   ngOnDestroy(): void {
