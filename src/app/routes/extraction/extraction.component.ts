@@ -37,6 +37,7 @@ import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { QuizdialogComponent } from '../../shared/components/matdialogs/quizdialog/quizdialog.component';
 import { NgxEditorComponent, NgxEditorMenuComponent, Editor } from 'ngx-editor';
 import { FormsModule } from '@angular/forms';
+import { FeedbackdialogComponent } from '../../shared/components/matdialogs/feedbackdialog/feedbackdialog.component';
 
 @Component({
   selector: 'app-extraction',
@@ -688,6 +689,31 @@ export class ExtractionComponent implements OnInit, OnDestroy {
       next: (res) => {
         window.location.reload();
       },
+    });
+  }
+
+  onOpenFeedbackDialog() {
+    const dialogConfig = new MatDialogConfig();
+    dialogConfig.panelClass = 'content-feedback-lp-dialog';
+    dialogConfig.data = {
+      contentId: this.receivedContent['id'],
+    };
+    const dialogRef = this.dialog.open(FeedbackdialogComponent, dialogConfig);
+    dialogRef.afterClosed().subscribe((payload) => {
+      if (payload) {
+        this.snackBar.openFromComponent(CommonsnackbarComponent, {
+          duration: 3000,
+          horizontalPosition: 'center',
+          verticalPosition: 'top',
+          data: {
+            message: 'Feedback submitted successfully!',
+            type: 'success',
+          },
+          panelClass: 'll-snackbar',
+        });
+        this.receivedContent = null;
+        this.onGetExtractedContent(this.referenceId);
+      }
     });
   }
 

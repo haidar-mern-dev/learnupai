@@ -139,6 +139,10 @@
                 </button>
             </div>
             }
+            @if (currentUser.payload.user.role === 'EMPLOYEE') {
+            <button class="learn-theme-btn primary" type="button" (click)="onOpenFeedbackDialog()">Submit
+                Feedback</button>
+            }
             <ul class="actions d-flex">
                 <!-- <li>
                     <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">

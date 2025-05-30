@@ -1,5 +1,6 @@
 @use "@angular/material" as mat;
 @use "./assets/scss/helpers/spacing";
+@use "ngx-bar-rating/themes/br-stars-theme";
 // Custom Theming for Angular Material
 // For more information: https://material.angular.io/guide/theming
 
@@ -12,7 +13,7 @@ html {
         tertiary: mat.$blue-palette,
       ),
       // typography: Roboto,
-      // density: 0,,
+      // density: 0,,,,,,,,,,,,
     )
   );
 }

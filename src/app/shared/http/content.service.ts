@@ -39,17 +39,21 @@ export class ContentService {
   }
 
   onAddNewNotepad(payload: object) {
-    return this.httpClient.post("api/notepad", payload);
+    return this.httpClient.post('api/notepad', payload);
   }
 
   onUpdateNotepad(payload: object) {
     return this.httpClient.patch('api/notepad', payload);
   }
-  getUseCaseDataById(){
+  getUseCaseDataById() {
     return this.httpClient.get('assets/useCase.json');
   }
 
-  onListentContent(payload) {
+  onListentContent(payload: object) {
     return this.httpClient.post('api/content/artifact', payload);
+  }
+
+  onSubmitContentFeedback(payload: object) {
+    return this.httpClient.post('api/content/feedback', payload);
   }
 }
