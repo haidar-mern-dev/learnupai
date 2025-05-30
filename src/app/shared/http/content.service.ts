@@ -56,4 +56,8 @@ export class ContentService {
   onSubmitContentFeedback(payload: object) {
     return this.httpClient.post('api/content/feedback', payload);
   }
+
+  onAddContentToLP(payload: object) {
+    return this.httpClient.post('api/learning-plan/content', payload);
+  }
 }

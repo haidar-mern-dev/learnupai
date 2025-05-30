@@ -1,0 +1,39 @@
+<div class="add-content-to-lp-form-wrapper">
+    <div class="title d-flex align-items-center justify-content-between">
+        <div class="left">
+            <h2>Add Content</h2>
+        </div>
+        <svg class="close cp" (click)="onCloseDialog(false)" width="40" height="40" viewBox="0 0 40 40" fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="20" fill="#F7F8FA" />
+            <g clip-path="url(#clip0_3723_2704)">
+                <path fill-rule="evenodd" clip-rule="evenodd"
+                    d="M20.001 21.0606L24.2437 25.3034C24.3852 25.44 24.5746 25.5156 24.7713 25.5139C24.9679 25.5122 25.156 25.4333 25.2951 25.2942C25.4341 25.1552 25.513 24.9671 25.5147 24.7704C25.5164 24.5738 25.4408 24.3843 25.3042 24.2429L21.0615 20.0001L25.3042 15.7574C25.4408 15.6159 25.5164 15.4265 25.5147 15.2298C25.513 15.0332 25.4341 14.8451 25.2951 14.706C25.156 14.5669 24.9679 14.4881 24.7713 14.4864C24.5746 14.4846 24.3852 14.5602 24.2437 14.6969L20.001 18.9396L15.7582 14.6969C15.6161 14.5636 15.4278 14.4909 15.233 14.494C15.0383 14.4972 14.8524 14.576 14.7147 14.7138C14.577 14.8516 14.4983 15.0375 14.4953 15.2323C14.4923 15.4271 14.5651 15.6154 14.6985 15.7574L18.9405 20.0001L14.6977 24.2429C14.6261 24.312 14.5689 24.3948 14.5296 24.4863C14.4903 24.5778 14.4696 24.6762 14.4688 24.7758C14.4679 24.8754 14.4869 24.9742 14.5246 25.0663C14.5623 25.1585 14.618 25.2422 14.6884 25.3127C14.7588 25.3831 14.8426 25.4388 14.9348 25.4765C15.0269 25.5142 15.1257 25.5332 15.2253 25.5323C15.3249 25.5314 15.4233 25.5107 15.5148 25.4714C15.6063 25.4321 15.689 25.375 15.7582 25.3034L20.001 21.0606Z"
+                    fill="#242D34" />
+            </g>
+            <defs>
+                <clipPath id="clip0_3723_2704">
+                    <rect width="18" height="18" fill="white" transform="translate(11 11)" />
+                </clipPath>
+            </defs>
+        </svg>
+    </div>
+    @if (!lpAddContentInProgress) {
+    <form [formGroup]="addContentLPForm" (ngSubmit)="onAddContentToLP()">
+        <div class="lu-form-group">
+            <label>Title</label>
+            <textarea class="lu-form-control" formControlName="title"></textarea>
+        </div>
+        <div class="lu-form-group">
+            <label>URL</label>
+            <input class="lu-form-control" formControlName="url" />
+        </div>
+        <div class="d-flex justify-content-end m-t-15">
+            <button type="submit" class="learn-theme-btn primary" [disabled]="!addContentLPForm.valid">Add
+                Content</button>
+        </div>
+    </form>
+    } @else {
+    <ngx-skeleton-loader count="1" [theme]="{ height: '100px', 'background-color': '#c4dbfe', }"></ngx-skeleton-loader>
+    }
+</div>

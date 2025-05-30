@@ -20,6 +20,7 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { CommonsnackbarComponent } from '../../../shared/components/toastr/commonsnackbar/commonsnackbar.component';
+import { AddcontenttolpdialogComponent } from '../../../shared/components/matdialogs/addcontenttolpdialog/addcontenttolpdialog.component';
 
 @Component({
   selector: 'app-learning-plan-content',
@@ -286,6 +287,33 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
         type: type,
       },
       panelClass: 'll-snackbar',
+    });
+  }
+
+  onOpenAddContentToLPDialog() {
+    const dialogConfig = new MatDialogConfig();
+    dialogConfig.panelClass = 'add-content-to-lp-dialog';
+    dialogConfig.data = {
+      learningPlanId: this.learningPlanId,
+    };
+    const dialogRef = this.dialog.open(
+      AddcontenttolpdialogComponent,
+      dialogConfig
+    );
+    dialogRef.afterClosed().subscribe((payload) => {
+      if (payload) {
+        this.snackBar.openFromComponent(CommonsnackbarComponent, {
+          duration: 3000,
+          horizontalPosition: 'center',
+          verticalPosition: 'top',
+          data: {
+            message: 'Content added successfully!',
+            type: 'success',
+          },
+          panelClass: 'll-snackbar',
+        });
+        this.onGetLearningPlanDetails(true);
+      }
     });
   }
 

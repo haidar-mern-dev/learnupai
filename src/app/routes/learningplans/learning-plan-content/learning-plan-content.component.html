@@ -88,6 +88,11 @@
 
                 Add content
             </button> -->
+            @if (learningPlan.status === 'PENDING_APPROVAL') {
+            <button class="learn-theme-btn primary" type="button" (click)="onOpenAddContentToLPDialog()">
+                Add Content
+            </button>
+            }
             @if (learningPlan.status === 'PENDING_APPROVAL' && !isAnyoneContentApproved) {
             <button class="learn-theme-btn primary" style="opacity: 0.7; cursor: default;" type="button"
                 [matTooltip]="'Please approve atleast one of your content to publish the Learning Plan'">
