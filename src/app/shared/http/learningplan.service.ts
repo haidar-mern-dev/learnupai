@@ -125,6 +125,20 @@ export class LearningplanService {
     });
   }
 
+  onExportXAPI(learningPlanId: string): Observable<Blob> {
+    const payload = { learningPlanId: learningPlanId };
+    // Define the headers
+    const headers = new HttpHeaders({
+      Accept: 'application/zip', // Set the Accept header for zip file
+    });
+
+    // Make the POST request with payload, headers, and responseType
+    return this.httpClient.post('api/learning-plan/export/xapi', payload, {
+      headers: headers, // Pass the defined headers
+      responseType: 'blob', // Expect a Blob response
+    });
+  }
+
   onUpdateLPAIContent(payload: object) {
     return this.httpClient.put('api/content/ai', payload);
   }
