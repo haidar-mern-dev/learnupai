@@ -66,7 +66,6 @@
             <mat-menu #learningCarmenu class="learning-card-menus">
                 <div mat-menu-item class="menu-item" (click)="exportScorm(learningPlanId)">Export SCORM</div>
                 <div mat-menu-item class="menu-item" (click)="onExportPDF(learningPlanId)">Export PDF</div>
-                <div mat-menu-item class="menu-item" (click)="onExportXAPI(learningPlanId)">Export xAPI</div>
             </mat-menu>
             @if (learningPlan.status === 'APPROVED') {
             <button class="users-button" type="button" (click)="onOpenManageAudienceDialog(false)">
