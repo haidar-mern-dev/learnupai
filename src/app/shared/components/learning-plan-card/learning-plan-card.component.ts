@@ -145,6 +145,31 @@ export class LearningPlanCardComponent implements OnInit {
     });
   }
 
+  onExportXAPI(learningPlanId: string): void {
+    if (!learningPlanId) {
+      this.showSnackbar('Error: Learning Plan ID is missing.', 'error');
+      return;
+    }
+    this.showSnackbar('Exporting xAPI package...', 'info');
+    this.learningPlanSVC.onExportXAPI(learningPlanId).subscribe({
+      next: (blob) => {
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `xapi_export_${learningPlanId}.zip`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        window.URL.revokeObjectURL(url);
+        this.showSnackbar('xAPI package downloaded successfully.', 'success');
+      },
+      error: (error) => {
+        console.error('Error exporting xAPI:', error);
+        this.showSnackbar('Error exporting xAPI package. Please try again.', 'error');
+      },
+    });
+  }
+
   private showSnackbar(
     message: string,
     type: 'success' | 'error' | 'info'
