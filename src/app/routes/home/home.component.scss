@@ -8,7 +8,7 @@
   align-items: center;
   justify-content: space-between;
   flex-direction: column;
-  padding: 0vw 0px 0px 7.7vw; // Original padding-left for .hero-section
+  padding: 3vw 0px 3px 7.7vw; // Original padding-left for .hero-section
   background-color: #f9fafc;
   border-top: 1px solid rgba($color: #eaebf0, $alpha: 1);
 
@@ -35,6 +35,7 @@
     flex-direction: column;
     justify-content: center;
     align-items: flex-start;
+    padding-right: 20px;
 
     @include mixins.smdevice {
       align-items: stretch;
@@ -77,12 +78,10 @@
   }
 
   .visual-content {
-    text-align: start;
-
     img {
       max-width: 100%;
       height: auto;
-      z-index: 1;
+      border-radius: 20px;
     }
   }
 }
