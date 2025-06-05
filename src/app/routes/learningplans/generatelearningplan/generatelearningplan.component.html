@@ -13,6 +13,28 @@
                     <textarea formControlName="prompt" class="prompt-field"
                         placeholder="Type your Learning Plan prompt here or drag & drop files..."
                         (keydown.enter)="onSubmitInitialPrompt()"></textarea>
+
+                    <!-- Model selector dropdown positioned at bottom left -->
+                    <div class="model-selector">
+                        <div class="model-dropdown-toggle" (click)="toggleModelDropdown()">
+                            <span>{{ selectedModel.name }}</span>
+                            <svg width="10" height="6" viewBox="0 0 10 6" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M1 1L5 5L9 1" stroke="#FFF" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                        @if (isModelDropdownOpen) {
+                        <div class="model-dropdown-menu">
+                            @for (model of availableModels; track model.id) {
+                            <div class="model-dropdown-item" (click)="selectModel(model)">
+                                {{ model.name }}
+                            </div>
+                            }
+                        </div>
+                        }
+                    </div>
+
                     <button type="button" class="upload-btn" (click)="$event.stopPropagation(); fileInput.click()">
                         <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M12 15V3M12 3L7 8M12 3L17 8" stroke="#FFF" stroke-width="3" stroke-linecap="round"

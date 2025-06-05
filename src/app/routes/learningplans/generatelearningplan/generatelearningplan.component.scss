@@ -10,6 +10,67 @@
   box-shadow: 0px 4px 8px -2px rgba(9, 30, 66, 0.25),
     0px 0px 0px 1px rgba(9, 30, 66, 0.08);
   @include mixins.border-radius(8px);
+
+  // Updated model selector styles with bottom left positioning
+  .model-selector {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    z-index: 10;
+
+    .model-dropdown-toggle {
+      display: flex;
+      align-items: center;
+      background: rgba(36, 45, 52, 0.7);
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 1.2rem;
+      cursor: pointer;
+
+      span {
+        margin-right: 8px;
+      }
+
+      &:hover {
+        background: rgba(36, 45, 52, 0.9);
+      }
+    }
+
+    .model-dropdown-menu {
+      position: absolute;
+      bottom: 100%;
+      left: 0;
+      margin-bottom: 4px;
+      background: #16181b;
+      border-radius: 6px;
+      box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+      width: 180px;
+      z-index: 11;
+
+      .model-dropdown-item {
+        padding: 10px 12px;
+        color: #fff;
+        font-size: 1.2rem;
+        cursor: pointer;
+
+        &:hover {
+          background: rgba(255, 255, 255, 0.1);
+        }
+
+        &:first-child {
+          border-top-left-radius: 6px;
+          border-top-right-radius: 6px;
+        }
+
+        &:last-child {
+          border-bottom-left-radius: 6px;
+          border-bottom-right-radius: 6px;
+        }
+      }
+    }
+  }
+
   .initial-prompt-holder {
     width: 80%;
     @include mixins.positioning(absolute, $top: 50%, $left: 50%);

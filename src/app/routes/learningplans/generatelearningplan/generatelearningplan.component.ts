@@ -42,6 +42,16 @@ export class GeneratelearningplanComponent implements OnInit {
   private userTokenSVC = inject(UsertokenService);
   private snackBar = inject(MatSnackBar);
 
+  // Add model selection properties
+  public availableModels = [
+    { id: 'gpt-4', name: 'GPT-4' },
+    { id: 'gpt-3.5-turbo', name: 'GPT-3.5 Turbo' },
+    { id: 'claude-3', name: 'Claude 3' },
+    { id: 'gemini-pro', name: 'Gemini Pro' },
+  ];
+  public selectedModel = this.availableModels[0];
+  public isModelDropdownOpen = false;
+
   public predefinedPrompts = [
     'I want to learn about SEO Marketing',
     'LLMs and big AI Companies',
@@ -669,5 +679,16 @@ export class GeneratelearningplanComponent implements OnInit {
   onDragLeave(event: DragEvent) {
     event.preventDefault();
     this.isDragging = false;
+  }
+
+  // Add method to toggle dropdown
+  toggleModelDropdown() {
+    this.isModelDropdownOpen = !this.isModelDropdownOpen;
+  }
+
+  // Add method to select model
+  selectModel(model: any) {
+    this.selectedModel = model;
+    this.isModelDropdownOpen = false;
   }
 }
