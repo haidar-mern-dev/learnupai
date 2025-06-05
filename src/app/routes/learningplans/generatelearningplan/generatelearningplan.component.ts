@@ -9,6 +9,7 @@ import {
   QueryList,
   ViewChild,
   ViewChildren,
+  AfterViewInit,
 } from '@angular/core';
 import {
   FormControl,
@@ -34,7 +35,7 @@ import { DragDropModule } from '@angular/cdk/drag-drop';
   templateUrl: './generatelearningplan.component.html',
   styleUrl: './generatelearningplan.component.scss',
 })
-export class GeneratelearningplanComponent implements OnInit {
+export class GeneratelearningplanComponent implements OnInit, AfterViewInit {
   private platformId = inject(PLATFORM_ID);
   public utilitySVC = inject(UtilityService);
   private learningPlanSVC = inject(LearningplanService);
@@ -55,6 +56,9 @@ export class GeneratelearningplanComponent implements OnInit {
 
   // Reference to the dropdown element
   @ViewChild('modelDropdown') modelDropdown: ElementRef;
+
+  // Reference to the textarea element
+  @ViewChild('promptTextarea') promptTextarea: ElementRef;
 
   public predefinedPrompts = [
     'I want to learn about SEO Marketing',
@@ -245,10 +249,53 @@ export class GeneratelearningplanComponent implements OnInit {
     });
   }
 
+  ngAfterViewInit() {
+    // Set up auto-resize for textarea
+    this.setupTextareaAutoResize();
+  }
+
+  // Set up auto-resize for textarea
+  setupTextareaAutoResize() {
+    if (this.promptTextarea && this.promptTextarea.nativeElement) {
+      const textarea = this.promptTextarea.nativeElement;
+
+      // Initial adjustment
+      this.adjustTextareaHeight(textarea);
+
+      // Listen for form value changes
+      this.initialPromptForm.get('prompt').valueChanges.subscribe((value) => {
+        this.adjustTextareaHeight(textarea);
+      });
+    }
+  }
+
+  // Adjust textarea height based on content
+  adjustTextareaHeight(textarea: HTMLTextAreaElement) {
+    // Reset height to auto to get the correct scrollHeight
+    textarea.style.height = 'auto';
+
+    // Calculate new height (with minimum of 120px)
+    const newHeight = Math.max(120, textarea.scrollHeight);
+
+    // Set new height
+    textarea.style.height = `${newHeight}px`;
+
+    // Add bottom padding to ensure no overlap with model selector
+    const bottomPadding = 60; // Adjust based on the height of your model selector
+    textarea.style.paddingBottom = `${bottomPadding}px`;
+  }
+
   onPrefillPromptFromSuggestion(prompt: string) {
     this.initialPromptForm.patchValue({
       prompt: prompt,
     });
+
+    // Ensure textarea is resized after prefilling
+    setTimeout(() => {
+      if (this.promptTextarea && this.promptTextarea.nativeElement) {
+        this.adjustTextareaHeight(this.promptTextarea.nativeElement);
+      }
+    }, 0);
   }
 
   onSubmitInitialPrompt() {
