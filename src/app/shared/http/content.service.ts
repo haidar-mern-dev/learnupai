@@ -45,6 +45,7 @@ export class ContentService {
   onUpdateNotepad(payload: object) {
     return this.httpClient.patch('api/notepad', payload);
   }
+
   getUseCaseDataById() {
     return this.httpClient.get('assets/useCase.json');
   }
@@ -59,5 +60,9 @@ export class ContentService {
 
   onAddContentToLP(payload: object) {
     return this.httpClient.post('api/learning-plan/content', payload);
+  }
+
+  onImproveContent(payload: any) {
+    return this.httpClient.patch('api/content/replace', payload);
   }
 }

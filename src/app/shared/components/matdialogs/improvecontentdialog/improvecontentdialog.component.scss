@@ -1,0 +1,21 @@
+::ng-deep {
+  .improve-content-dialog {
+    width: 50%;
+    max-width: initial;
+  }
+}
+
+.improve-content-form-wrapper {
+  width: 100%;
+  padding: 15px;
+
+  .title {
+    margin-bottom: 15px;
+
+    h2 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin: 0 0 5px 0;
+    }
+  }
+}

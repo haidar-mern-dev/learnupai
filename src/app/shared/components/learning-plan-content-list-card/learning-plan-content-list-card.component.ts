@@ -14,6 +14,8 @@ import { UserInfo } from '../../models/userinfo';
 import { UsertokenService } from '../../http/usertoken.service';
 import { DatePipe, isPlatformBrowser, NgClass } from '@angular/common';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import { MatDialog } from '@angular/material/dialog';
+import { ImprovecontentdialogComponent } from '../matdialogs/improvecontentdialog/improvecontentdialog.component';
 
 @Component({
   selector: 'app-learning-plan-content-list-card',
@@ -27,6 +29,7 @@ export class LearningPlanContentListCardComponent implements OnInit {
   private learningPlanSVC = inject(LearningplanService);
   private userTokenSVC = inject(UsertokenService);
   private platformId = inject(PLATFORM_ID);
+  private dialog = inject(MatDialog);
 
   @Input() index: number = 0;
   @Output() delete = new EventEmitter<void>();
@@ -102,6 +105,23 @@ export class LearningPlanContentListCardComponent implements OnInit {
       next: (res) => {
         window.location.reload();
       },
+    });
+  }
+
+  onImproveContent(event, contentId: string) {
+    event.stopPropagation();
+    const dialogRef = this.dialog.open(ImprovecontentdialogComponent, {
+      width: '50%',
+      panelClass: 'improve-content-dialog',
+      data: {
+        contentId: contentId,
+      },
+    });
+
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result) {
+        window.location.reload();
+      }
     });
   }
 }
