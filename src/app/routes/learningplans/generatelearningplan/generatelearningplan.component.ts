@@ -2,6 +2,7 @@ import { isPlatformBrowser, NgClass } from '@angular/common';
 import {
   Component,
   ElementRef,
+  HostListener,
   inject,
   OnInit,
   PLATFORM_ID,
@@ -51,6 +52,9 @@ export class GeneratelearningplanComponent implements OnInit {
   ];
   public selectedModel = this.availableModels[0];
   public isModelDropdownOpen = false;
+
+  // Reference to the dropdown element
+  @ViewChild('modelDropdown') modelDropdown: ElementRef;
 
   public predefinedPrompts = [
     'I want to learn about SEO Marketing',
@@ -682,13 +686,27 @@ export class GeneratelearningplanComponent implements OnInit {
   }
 
   // Add method to toggle dropdown
-  toggleModelDropdown() {
+  toggleModelDropdown(event: Event) {
+    event.stopPropagation(); // Prevent the document click event from firing
     this.isModelDropdownOpen = !this.isModelDropdownOpen;
   }
 
   // Add method to select model
-  selectModel(model: any) {
+  selectModel(model: any, event: Event) {
+    event.stopPropagation(); // Prevent the document click event from firing
     this.selectedModel = model;
     this.isModelDropdownOpen = false;
+  }
+
+  // Add HostListener to detect clicks outside the dropdown
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: MouseEvent) {
+    // Check if dropdown is open and click is outside the dropdown
+    if (this.isModelDropdownOpen) {
+      const dropdownElement = this.modelDropdown?.nativeElement;
+      if (dropdownElement && !dropdownElement.contains(event.target)) {
+        this.isModelDropdownOpen = false;
+      }
+    }
   }
 }

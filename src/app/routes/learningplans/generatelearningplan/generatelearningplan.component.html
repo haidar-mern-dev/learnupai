@@ -15,8 +15,8 @@
                         (keydown.enter)="onSubmitInitialPrompt()"></textarea>
 
                     <!-- Model selector dropdown positioned at bottom left -->
-                    <div class="model-selector">
-                        <div class="model-dropdown-toggle" (click)="toggleModelDropdown()">
+                    <div class="model-selector" #modelDropdown>
+                        <div class="model-dropdown-toggle" (click)="toggleModelDropdown($event)">
                             <span>{{ selectedModel.name }}</span>
                             <svg width="10" height="6" viewBox="0 0 10 6" fill="none"
                                 xmlns="http://www.w3.org/2000/svg">
@@ -27,7 +27,7 @@
                         @if (isModelDropdownOpen) {
                         <div class="model-dropdown-menu">
                             @for (model of availableModels; track model.id) {
-                            <div class="model-dropdown-item" (click)="selectModel(model)">
+                            <div class="model-dropdown-item" (click)="selectModel(model, $event)">
                                 {{ model.name }}
                             </div>
                             }
