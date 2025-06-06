@@ -19,7 +19,7 @@
     "improvesAccountability": "Track each rep’s performance with real-time dashboards and targeted, AI-generated sales quizzes.",
     "fasterUpskilling": "Automate and continuously update training modules to ensure your team always has the latest strategies at their fingertips.",
     "empoweredEmployees": "Foster a culture of high performance and confidence with personalized learning that adapts to each rep’s needs.",
-    "heroImage": "../../assets/images/UsecaseHeroImages/Images/Sales-Training-for-Tech-Companies.png",
+    "heroImage": "../../assets/images/UsecaseHeroImages/Images/Sales-Training-for-Tech-Companies.gif",
     "learningPlanContent": {
       "header": "Turn your sales playbooks into structured, AI-curated training.",
       "point1": {
@@ -55,7 +55,7 @@
     "improvesAccountability": "Monitor individual coding milestones and assess learning with real-time progress dashboards and AI-generated coding challenges.",
     "fasterUpskilling": "Speed up technical mastery by automating curriculum updates that integrate the latest language features and frameworks.",
     "empoweredEmployees": "Create a dynamic learning environment that boosts confidence and technical competence through tailored, interactive content.",
-    "heroImage": "../../assets/images/UsecaseHeroImages/Images/Tech-Upskilling-for-Software-Engineers.png"
+    "heroImage": "../../assets/images/UsecaseHeroImages/Images/Tech-Upskilling-for-Software-Engineers.gif"
   },
   {
     "id": "customersuccess",
@@ -112,7 +112,7 @@
     "improvesAccountability": "Monitor security proficiency with real-time dashboards and AI-generated vulnerability assessments.",
     "fasterUpskilling": "Quickly update training content to reflect emerging cyber threats and best practices.",
     "empoweredEmployees": "Instill a proactive security mindset with tailored, on-demand training that boosts confidence under pressure.",
-    "heroImage": "../../assets/images/UsecaseHeroImages/Images/Cybersecurity-Training.png",
+    "heroImage": "../../assets/images/UsecaseHeroImages/Images/Cybersecurity-Training.gif",
     "learningPlanContent": {
       "header": "Build product education from your help docs, PDFs, and support guides.",
       "point1": {
