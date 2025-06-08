@@ -142,4 +142,8 @@ export class LearningplanService {
   onUpdateLPAIContent(payload: object) {
     return this.httpClient.put('api/content/ai', payload);
   }
+
+  onToggleSummaryVisiblity(payload: object) {
+    return this.httpClient.patch('api/learning-plan', payload);
+  }
 }

@@ -106,6 +106,7 @@ export class ExtractionComponent implements OnInit, OnDestroy {
   public summaryContentEditor: Editor;
   public summaryContentForEditor = '';
   public isSummaryContentEditorOpen = false;
+  public isSummaryEnabled = true;
 
   @HostListener('click', ['$event'])
   onClick(event: MouseEvent) {
@@ -485,6 +486,7 @@ export class ExtractionComponent implements OnInit, OnDestroy {
           if (this.learningPlanIdForContentProgress !== null) {
             this.receivedContent = payload['content'];
             this.isQuizRequired = payload['isQuizRequired'];
+            this.isSummaryEnabled = payload['isSummaryEnabled'];
             // this.loadHighlights(pay);
             sessionStorage.setItem(
               'activeContentId',

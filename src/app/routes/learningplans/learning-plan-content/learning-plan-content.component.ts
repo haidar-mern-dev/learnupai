@@ -294,7 +294,10 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
       },
       error: (error) => {
         console.error('Error exporting xAPI:', error);
-        this.showSnackbar('Error exporting xAPI package. Please try again.', 'error');
+        this.showSnackbar(
+          'Error exporting xAPI package. Please try again.',
+          'error'
+        );
       },
     });
   }
@@ -339,6 +342,28 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
         });
         this.onGetLearningPlanDetails(true);
       }
+    });
+  }
+
+  onToggleSummaryVisiblity() {
+    let payload = {
+      learningPlanId: this.learningPlanId,
+      isSummaryEnabled: !this.learningPlan.isSummaryEnabled,
+    };
+    this.learningPlanSVC.onToggleSummaryVisiblity(payload).subscribe({
+      next: (res) => {
+        this.snackBar.openFromComponent(CommonsnackbarComponent, {
+          duration: 3000,
+          horizontalPosition: 'center',
+          verticalPosition: 'top',
+          data: {
+            message: 'Learning Plan content summary visibly updated',
+            type: 'success',
+          },
+          panelClass: 'll-snackbar',
+        });
+        this.onGetLearningPlanDetails(true);
+      },
     });
   }
 
