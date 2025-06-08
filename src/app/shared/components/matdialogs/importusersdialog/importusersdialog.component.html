@@ -1,0 +1,37 @@
+<div class="import-users-dialog-wrapper">
+    <div class="title d-flex align-items-center justify-content-between m-b-10">
+        <h2 class="m-b-0">Import Users</h2>
+        <svg class="close cp" (click)="onCloseDialog(false)" width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M12 4L4 12" stroke="#4F5B64" stroke-width="2" stroke-linecap="round" />
+            <path d="M4 4L12 12" stroke="#4F5B64" stroke-width="2" stroke-linecap="round" />
+        </svg>
+    </div>
+    <button type="button" class="learn-theme-btn outline m-b-20" (click)="downloadCSVTemplate()">
+        Download Sample CSV Template
+    </button>
+
+    @if (!importInProgress) {
+    <form [formGroup]="importUsersForm" (ngSubmit)="onImportUsers()">
+        <div class="file-drop-zone" (drop)="onDrop($event)" (dragover)="onDragOver($event)"
+            (dragleave)="onDragLeave($event)" [ngClass]="{ 'dragover': isDragOver }">
+            <div class="file-drop-label">
+                Drag &amp; Drop your file here or
+            </div>
+            <button type="button" class="select-file-btn" (click)="fileInput.click()" [disabled]="importInProgress">
+                Select File
+            </button>
+            <input type="file" accept=".csv" #fileInput style="display: none" (change)="onFileSelected($event)"
+                [disabled]="importInProgress" />
+            @if (selectedFileName) {
+            <small class="text-muted d-block mt-2">Selected: {{ selectedFileName }}</small>
+            }
+        </div>
+        <div class="d-flex justify-content-end m-t-15">
+            <button type="submit" class="learn-theme-btn primary"
+                [disabled]="!importUsersForm.valid || importInProgress">
+                {{ importInProgress ? 'Importing...' : 'Import Users' }}
+            </button>
+        </div>
+    </form>
+    }
+</div>

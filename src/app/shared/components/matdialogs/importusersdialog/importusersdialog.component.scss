@@ -1,0 +1,84 @@
+// Match dialog width and padding conventions
+::ng-deep {
+  .import-users-dialog-wrapper {
+    width: 50%;
+    max-width: initial;
+    padding: 15px;
+    .title {
+      margin-bottom: 20px;
+      h2 {
+        font-size: 1.6rem;
+        font-weight: 600;
+        margin: 0;
+      }
+    }
+  }
+}
+.import-users-dialog-wrapper {
+  width: 100%;
+  padding: 15px;
+  .lu-form-group {
+    margin-bottom: 20px;
+  }
+  small.text-muted {
+    color: #888;
+    font-size: 0.95rem;
+  }
+  .d-flex {
+    gap: 10px;
+  }
+}
+
+.import-users-dialog-wrapper {
+  width: 100%;
+  padding: 15px;
+
+  .file-drop-zone {
+    border: 2px dashed #d1d5db;
+    background: #fafaff;
+    border-radius: 10px;
+    padding: 40px 20px 24px 20px;
+    text-align: center;
+    margin-bottom: 22px;
+    position: relative;
+    transition: border-color 0.3s, background 0.3s;
+    cursor: pointer;
+
+    &.dragover {
+      border-color: #1976d2;
+      background: #eaf2ff;
+    }
+
+    .file-drop-label {
+      font-size: 1.15rem;
+      color: #222;
+      margin-bottom: 16px;
+      font-weight: 500;
+    }
+
+    .select-file-btn {
+      background: #1976d2;
+      color: #fff;
+      font-weight: 600;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 24px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      margin-bottom: 10px;
+      margin-top: 0;
+      transition: background 0.2s;
+      outline: none;
+    }
+    .select-file-btn:disabled {
+      background: #90caf9;
+      cursor: not-allowed;
+    }
+    .text-muted {
+      color: #718096;
+      font-size: 0.97rem;
+      margin-top: 12px;
+      display: block;
+    }
+  }
+}

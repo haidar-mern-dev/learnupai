@@ -2,9 +2,11 @@ import { isPlatformBrowser } from '@angular/common';
 import { Component, inject, OnInit, PLATFORM_ID } from '@angular/core';
 import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { ManageuserdialogComponent } from '../../../shared/components/matdialogs/manageuserdialog/manageuserdialog.component';
+import { ImportusersdialogComponent } from '../../../shared/components/matdialogs/importusersdialog/importusersdialog.component';
 import { OrganisationsService } from '../../../shared/http/organisations.service';
 import { UtilityService } from '../../../shared/non-http/utility.service';
 import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
+
 @Component({
   selector: 'app-userslist',
   imports: [NgxSkeletonLoaderModule],
@@ -40,7 +42,7 @@ export class UserslistComponent implements OnInit {
           this.onOpenManageUserDialog(null);
           this.utilitySVC.commandAction.next(null);
         }
-      })
+      });
     }
   }
 
@@ -65,6 +67,22 @@ export class UserslistComponent implements OnInit {
         this.onGetUsersList();
       }
     });
+  }
+
+  onOpenImportUsersDialog() {
+    this.dialog
+      .open(ImportusersdialogComponent, {
+        width: '600px',
+        autoFocus: false,
+        disableClose: false,
+        data: {}, // pass any data if required
+      })
+      .afterClosed()
+      .subscribe((refresh) => {
+        if (refresh) {
+          // Refresh user list or show notification if needed
+        }
+      });
   }
 
   onGetUsersList() {

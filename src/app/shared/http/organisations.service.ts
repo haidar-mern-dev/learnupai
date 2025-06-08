@@ -54,4 +54,10 @@ export class OrganisationsService {
   onGetTeamDetailsById(teamId) {
     return this.httpClient.get(`api/team/id/${teamId}`);
   }
+
+  getUserImportTemplate() {
+    return this.httpClient.get('api/user/import/template', {
+      responseType: 'blob',
+    });
+  }
 }
