@@ -21,11 +21,11 @@ export class ImportusersdialogComponent {
   public importInProgress = false;
   public selectedFileName: string | null = null;
   isDragOver = false;
+  private organisationSVC = inject(OrganisationsService);
 
   constructor(
     private dialogRef: MatDialogRef<ImportusersdialogComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: any,
-    private organisationSVC: OrganisationsService
+    @Inject(MAT_DIALOG_DATA) public data: any
   ) {
     this.importUsersForm = new FormGroup({
       file: new FormControl(null, Validators.required),
@@ -47,10 +47,29 @@ export class ImportusersdialogComponent {
 
   onImportUsers() {
     this.importInProgress = true;
-    setTimeout(() => {
+    const file = this.importUsersForm.get('file')?.value;
+
+    if (!file) {
       this.importInProgress = false;
-      this.onCloseDialog(true);
-    }, 1000);
+      return;
+    }
+
+    this.organisationSVC.importUsersCSV(file).subscribe({
+      next: () => {
+        this.importInProgress = false;
+        this.onCloseDialog(true);
+        // Optionally, display a toast/snackbar for success!
+      },
+      error: (error) => {
+        this.importInProgress = false;
+        // Handle different error status codes (400, 401, 500) as needed
+        if (error.status === 400) {
+          alert('File import error. Please check your CSV format.');
+        } else {
+          alert('Import failed. Please try again or contact support.');
+        }
+      },
+    });
   }
 
   downloadCSVTemplate() {

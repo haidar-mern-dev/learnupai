@@ -60,4 +60,14 @@ export class OrganisationsService {
       responseType: 'blob',
     });
   }
+
+  /**
+   * Import users via CSV file.
+   * @param file CSV File object
+   */
+  importUsersCSV(file: File) {
+    const formData = new FormData();
+    formData.append('file', file);
+    return this.httpClient.post('api/user/import', formData);
+  }
 }
