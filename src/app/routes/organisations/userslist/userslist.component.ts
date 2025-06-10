@@ -101,4 +101,15 @@ export class UserslistComponent implements OnInit {
   onEditUser(user: object) {
     this.onOpenManageUserDialog(user);
   }
+
+  onDeleteUser(userId: string) {
+    this.isUserListLoading = true;
+    this.organisationSVC.onDeleteUser(userId).subscribe({
+      next: (res) => {
+        this.onResetFiltersAndPagination();
+        this.usersList = [];
+        this.onGetUsersList();
+      },
+    });
+  }
 }

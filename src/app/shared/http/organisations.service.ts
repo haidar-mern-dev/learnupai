@@ -61,13 +61,17 @@ export class OrganisationsService {
     });
   }
 
-  /**
-   * Import users via CSV file.
-   * @param file CSV File object
-   */
   importUsersCSV(file: File) {
     const formData = new FormData();
     formData.append('file', file);
     return this.httpClient.post('api/user/import', formData);
+  }
+
+  onDeleteUser(userId: string) {
+    return this.httpClient.delete(`api/user/id/${userId}`);
+  }
+
+  onDeleteTeam(teamId: string) {
+    return this.httpClient.delete(`api/team/id/${teamId}`);
   }
 }

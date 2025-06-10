@@ -15,7 +15,6 @@ import { Router, RouterLink } from '@angular/router';
 export class TeamslistComponent implements OnInit {
   private platformId = inject(PLATFORM_ID);
   private organisationSVC = inject(OrganisationsService);
-  private router = inject(Router);
 
   public dialog = inject(MatDialog);
   public teamListPayload = {
@@ -64,5 +63,16 @@ export class TeamslistComponent implements OnInit {
 
   onEditTeam(team: object) {
     this.onOpenManageTeamDialog(team);
+  }
+
+  onDeleteTeam(teamId: string) {
+    this.isTeamListLoading = true;
+    this.organisationSVC.onDeleteTeam(teamId).subscribe({
+      next: (res) => {
+        this.teamList = [];
+        this.onGetTeamList();
+      },
+      error: () => (this.isTeamListLoading = false),
+    });
   }
 }
