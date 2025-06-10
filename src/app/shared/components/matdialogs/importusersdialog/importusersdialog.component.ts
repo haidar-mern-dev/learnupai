@@ -8,11 +8,12 @@ import {
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { OrganisationsService } from '../../../http/organisations.service';
 import { NgClass } from '@angular/common';
+import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
 
 @Component({
   selector: 'app-importusersdialog',
   standalone: true,
-  imports: [ReactiveFormsModule, NgClass],
+  imports: [ReactiveFormsModule, NgClass, NgxSkeletonLoaderModule],
   templateUrl: './importusersdialog.component.html',
   styleUrl: './importusersdialog.component.scss',
 })

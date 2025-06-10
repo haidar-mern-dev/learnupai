@@ -80,7 +80,9 @@ export class UserslistComponent implements OnInit {
       .afterClosed()
       .subscribe((refresh) => {
         if (refresh) {
-          // Refresh user list or show notification if needed
+          this.onResetFiltersAndPagination();
+          this.usersList = [];
+          this.onGetUsersList();
         }
       });
   }
