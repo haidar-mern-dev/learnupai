@@ -2,9 +2,10 @@ import { Component, inject, OnInit, PLATFORM_ID } from '@angular/core';
 import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { ManageteamdialogComponent } from '../../../shared/components/matdialogs/manageteamdialog/manageteamdialog.component';
 import { isPlatformBrowser } from '@angular/common';
-import { OrganisationsService } from '../../../shared/http/organisations.service';
 import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
 import { Router, RouterLink } from '@angular/router';
+import Swal from 'sweetalert2';
+import { OrganisationsService } from '../../../shared/http/organisations.service';
 
 @Component({
   selector: 'app-teamslist',
@@ -65,14 +66,56 @@ export class TeamslistComponent implements OnInit {
     this.onOpenManageTeamDialog(team);
   }
 
-  onDeleteTeam(teamId: string) {
-    this.isTeamListLoading = true;
-    this.organisationSVC.onDeleteTeam(teamId).subscribe({
-      next: (res) => {
-        this.teamList = [];
-        this.onGetTeamList();
-      },
-      error: () => (this.isTeamListLoading = false),
-    });
+  async onDeleteTeam(teamId: string): Promise<void> {
+    try {
+      const result = await Swal.fire({
+        title: 'Are you sure?',
+        text: 'This action cannot be undone. The team will be permanently deleted.',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#d33',
+        cancelButtonColor: '#3085d6',
+        confirmButtonText: 'Yes, delete team',
+        cancelButtonText: 'Cancel',
+        reverseButtons: true,
+      });
+
+      if (result.isConfirmed) {
+        // Show loading state
+        Swal.fire({
+          title: 'Deleting team...',
+          allowOutsideClick: false,
+          didOpen: () => {
+            Swal.showLoading();
+          },
+        });
+
+        // Call the delete team API
+        await this.organisationSVC.onDeleteTeam(teamId).toPromise();
+
+        // Remove team from local array to update UI immediately
+        this.teamList = this.teamList.filter((team) => team.id !== teamId);
+
+        // Show success message
+        await Swal.fire({
+          title: 'Deleted!',
+          text: 'Team has been successfully deleted.',
+          icon: 'success',
+          confirmButtonText: 'OK',
+        });
+
+        // Optionally refresh the entire list from server
+        // this.onGetTeamList();
+      }
+    } catch (error) {
+      // Handle error
+      await Swal.fire({
+        title: 'Error!',
+        text: 'Failed to delete team. Please try again.',
+        icon: 'error',
+        confirmButtonText: 'OK',
+      });
+      console.error('Error deleting team:', error);
+    }
   }
 }

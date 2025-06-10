@@ -3,9 +3,10 @@ import { Component, inject, OnInit, PLATFORM_ID } from '@angular/core';
 import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { ManageuserdialogComponent } from '../../../shared/components/matdialogs/manageuserdialog/manageuserdialog.component';
 import { ImportusersdialogComponent } from '../../../shared/components/matdialogs/importusersdialog/importusersdialog.component';
-import { OrganisationsService } from '../../../shared/http/organisations.service';
 import { UtilityService } from '../../../shared/non-http/utility.service';
 import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
+import Swal from 'sweetalert2';
+import { OrganisationsService } from '../../../shared/http/organisations.service';
 
 @Component({
   selector: 'app-userslist',
@@ -102,14 +103,53 @@ export class UserslistComponent implements OnInit {
     this.onOpenManageUserDialog(user);
   }
 
-  onDeleteUser(userId: string) {
-    this.isUserListLoading = true;
-    this.organisationSVC.onDeleteUser(userId).subscribe({
-      next: (res) => {
-        this.onResetFiltersAndPagination();
-        this.usersList = [];
+  async onDeleteUser(userId: string): Promise<void> {
+    try {
+      const result = await Swal.fire({
+        title: 'Are you sure?',
+        text: 'This action cannot be undone. The user will be permanently deleted.',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#d33',
+        cancelButtonColor: '#3085d6',
+        confirmButtonText: 'Yes, delete user',
+        cancelButtonText: 'Cancel',
+        reverseButtons: true,
+      });
+
+      if (result.isConfirmed) {
+        // Show loading state
+        Swal.fire({
+          title: 'Deleting user...',
+          allowOutsideClick: false,
+          didOpen: () => {
+            Swal.showLoading();
+          },
+        });
+
+        // Call the delete user API
+        await this.organisationSVC.onDeleteUser(userId).toPromise();
+
+        // Show success message
+        await Swal.fire({
+          title: 'Deleted!',
+          text: 'User has been successfully deleted.',
+          icon: 'success',
+          confirmButtonText: 'OK',
+        });
+
+        // Optionally refresh the entire list from server
         this.onGetUsersList();
-      },
-    });
+      }
+    } catch (error) {
+      // Handle error
+      await Swal.fire({
+        title: 'Error!',
+        text: 'Failed to delete user. Please try again.',
+        icon: 'error',
+        confirmButtonText: 'OK',
+      });
+      console.error('Error deleting user:', error);
+    }
   }
 }
