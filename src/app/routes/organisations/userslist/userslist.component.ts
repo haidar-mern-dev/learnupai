@@ -6,6 +6,7 @@ import { ImportusersdialogComponent } from '../../../shared/components/matdialog
 import { UtilityService } from '../../../shared/non-http/utility.service';
 import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
 import Swal from 'sweetalert2';
+import { firstValueFrom } from 'rxjs';
 import { OrganisationsService } from '../../../shared/http/organisations.service';
 
 @Component({
@@ -127,8 +128,11 @@ export class UserslistComponent implements OnInit {
           },
         });
 
-        // Call the delete user API
-        await this.organisationSVC.onDeleteUser(userId).toPromise();
+        // Call the delete user API using firstValueFrom
+        await firstValueFrom(this.organisationSVC.onDeleteUser(userId));
+
+        // Remove user from local array to update UI immediately
+        this.usersList = this.usersList.filter((user) => user.id !== userId);
 
         // Show success message
         await Swal.fire({
@@ -139,7 +143,7 @@ export class UserslistComponent implements OnInit {
         });
 
         // Optionally refresh the entire list from server
-        this.onGetUsersList();
+        // this.onGetUserList();
       }
     } catch (error) {
       // Handle error

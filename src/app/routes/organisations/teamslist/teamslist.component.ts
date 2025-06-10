@@ -5,6 +5,7 @@ import { isPlatformBrowser } from '@angular/common';
 import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
 import { Router, RouterLink } from '@angular/router';
 import Swal from 'sweetalert2';
+import { firstValueFrom } from 'rxjs';
 import { OrganisationsService } from '../../../shared/http/organisations.service';
 
 @Component({
@@ -90,8 +91,8 @@ export class TeamslistComponent implements OnInit {
           },
         });
 
-        // Call the delete team API
-        await this.organisationSVC.onDeleteTeam(teamId).toPromise();
+        // Call the delete team API using firstValueFrom
+        await firstValueFrom(this.organisationSVC.onDeleteTeam(teamId));
 
         // Remove team from local array to update UI immediately
         this.teamList = this.teamList.filter((team) => team.id !== teamId);
