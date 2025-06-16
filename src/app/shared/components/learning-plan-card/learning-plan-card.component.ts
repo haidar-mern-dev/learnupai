@@ -16,6 +16,7 @@ import { DatePipe, isPlatformBrowser } from '@angular/common';
 import { LearningplanService } from '../../http/learningplan.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { CommonsnackbarComponent } from '../toastr/commonsnackbar/commonsnackbar.component';
+import posthog from 'posthog-js';
 
 @Component({
   selector: 'app-learning-plan-card',
@@ -56,6 +57,27 @@ export class LearningPlanCardComponent implements OnInit {
     if (isPlatformBrowser(this.platformId)) {
       this.userTokenSVC.currentUser.subscribe((x) => {
         this.currentUser = x;
+        // PostHog: Track course_started event
+        const orgDetails = JSON.parse(
+          localStorage.getItem('organisationDetails')
+        );
+        posthog.capture('course_started', {
+          user_id: x?.payload?.user?.id,
+          team_id: orgDetails?.id,
+          course_id: this.planDetails.learningPlanId,
+          course_title: this.planDetails.title,
+          status: this.planDetails.status,
+        });
+        // If course is completed, track course_completed event
+        if (this.planDetails.status === 'COMPLETED') {
+          posthog.capture('course_completed', {
+            user_id: x?.payload?.user?.id,
+            team_id: orgDetails?.id,
+            course_id: this.planDetails.learningPlanId,
+            course_title: this.planDetails.title,
+            completed: true,
+          });
+        }
       });
     }
   }
