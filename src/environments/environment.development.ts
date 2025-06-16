@@ -1,6 +1,6 @@
 export const environment = {
   production: false,
-  baseAPIUrl: 'https://devapi.learnupai.com/',
+  baseAPIUrl: 'http://localhost:3000/',
   firebaseConfig: {
     projectId: 'learnupai-dev',
     appId: '1:791343064377:web:867c76975bd9baa9a7b4e8',

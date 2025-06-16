@@ -1,5 +1,6 @@
 import { bootstrapApplication } from '@angular/platform-browser';
 import * as Sentry from '@sentry/angular';
+import posthog from 'posthog-js';
 
 import { appConfig } from './app/app.config';
 import { AppComponent } from './app/app.component';
@@ -23,6 +24,10 @@ Sentry.init({
   // Session Replay
   replaysSessionSampleRate: 0.1, // This sets the sample rate at 10%. You may want to change it to 100% while in development and then sample at a lower rate in production.
   replaysOnErrorSampleRate: 1.0, // If you're not already sampling the entire session, change the sample rate to 100% when sampling sessions where errors occur.
+});
+
+posthog.init('phc_qzqqbfTrfT0JGbmtsiPtH6gXvaDeXd2Xn5PRo2opx7r', {
+  api_host: 'https://us.i.posthog.com', // Change if self-hosted
 });
 
 bootstrapApplication(AppComponent, appConfig).catch((err) =>

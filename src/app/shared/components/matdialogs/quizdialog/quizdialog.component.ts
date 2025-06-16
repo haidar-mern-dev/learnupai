@@ -5,6 +5,7 @@ import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { CommonsnackbarComponent } from '../../toastr/commonsnackbar/commonsnackbar.component';
 import { NgClass } from '@angular/common';
+import posthog from 'posthog-js';
 
 @Component({
   selector: 'app-quizdialog',
@@ -98,6 +99,21 @@ export class QuizdialogComponent {
       this.hasIncorrectAnswers = this.quizSubmitResponse.some(
         (ans) => !ans.isCorrect
       );
+      // PostHog: Track quiz_completed event
+      const userInfo = JSON.parse(localStorage.getItem('userInfo'));
+      const orgDetails = JSON.parse(
+        localStorage.getItem('organisationDetails')
+      );
+      posthog.capture('quiz_completed', {
+        user_id: userInfo?.payload?.user?.id,
+        team_id: orgDetails?.id,
+        quiz_id: this.mcqContentPayload?.id,
+        org_id: orgDetails?.id,
+        org_name: orgDetails?.name,
+        score: this.quizSubmitResponse.filter((ans) => ans.isCorrect).length,
+        total_questions: this.quizSubmitResponse.length,
+        passed: !this.hasIncorrectAnswers,
+      });
       if (!this.hasIncorrectAnswers) {
         this.onCloseDialog(true);
       }
