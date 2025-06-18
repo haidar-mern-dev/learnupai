@@ -214,6 +214,10 @@ export class GeneratelearningplanComponent implements OnInit, AfterViewInit {
   // Track drag state for visual feedback
   isDragging = false;
 
+  // New properties for paste content detection
+  private readonly WORD_THRESHOLD = 300;
+  public isProcessingPastedContent = false;
+
   ngOnInit(): void {
     this.chatForm = new FormGroup({
       message: new FormControl(null, Validators.required),
@@ -243,7 +247,7 @@ export class GeneratelearningplanComponent implements OnInit, AfterViewInit {
     this.utilitySVC.commandAction.subscribe(async (res) => {
       if (res === 'pastec') {
         const clipboardData = await navigator.clipboard.readText();
-        this.initialPromptForm.get('prompt').setValue(clipboardData);
+        this.handlePastedContent(clipboardData);
         this.utilitySVC.commandAction.next(null);
       }
     });
@@ -252,6 +256,122 @@ export class GeneratelearningplanComponent implements OnInit, AfterViewInit {
   ngAfterViewInit() {
     // Set up auto-resize for textarea
     this.setupTextareaAutoResize();
+    // Set up paste event listener
+    this.setupPasteEventListener();
+  }
+
+  // Set up paste event listener for textarea
+  setupPasteEventListener() {
+    if (this.promptTextarea && this.promptTextarea.nativeElement) {
+      const textarea = this.promptTextarea.nativeElement;
+
+      textarea.addEventListener('paste', (event: ClipboardEvent) => {
+        event.preventDefault(); // Prevent default paste behavior
+
+        const pastedText = event.clipboardData?.getData('text') || '';
+        this.handlePastedContent(pastedText);
+      });
+    }
+  }
+
+  // Handle pasted content and check word count
+  handlePastedContent(pastedText: string) {
+    if (!pastedText.trim()) {
+      return;
+    }
+
+    const wordCount = this.countWords(pastedText);
+
+    if (wordCount > this.WORD_THRESHOLD) {
+      // Content exceeds threshold, convert to file
+      this.convertContentToFile(pastedText);
+    } else {
+      // Content is under threshold, paste normally
+      this.initialPromptForm.patchValue({
+        prompt: pastedText,
+      });
+
+      // Adjust textarea height after pasting
+      setTimeout(() => {
+        if (this.promptTextarea && this.promptTextarea.nativeElement) {
+          this.adjustTextareaHeight(this.promptTextarea.nativeElement);
+        }
+      }, 0);
+    }
+  }
+
+  // Count words in text
+  countWords(text: string): number {
+    return text
+      .trim()
+      .split(/\s+/)
+      .filter((word) => word.length > 0).length;
+  }
+
+  // Convert text content to file and add to uploaded files
+  convertContentToFile(content: string) {
+    this.isProcessingPastedContent = true;
+
+    try {
+      // Generate filename with timestamp
+      const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
+      const filename = `pasted-content-${timestamp}.txt`;
+
+      // Create blob and file from content
+      const blob = new Blob([content], { type: 'text/plain' });
+      const file = new File([blob], filename, { type: 'text/plain' });
+
+      // Add to uploaded files
+      this.uploadedFiles.push(file);
+      this.fileUploaded = this.uploadedFiles.length > 0;
+
+      // Clear the textarea
+      this.initialPromptForm.patchValue({
+        prompt: '',
+      });
+
+      // Show success notification
+      this.snackBar.openFromComponent(CommonsnackbarComponent, {
+        duration: 4000,
+        horizontalPosition: 'center',
+        verticalPosition: 'top',
+        data: {
+          message: `Large content (${this.countWords(
+            content
+          )} words) converted to file: ${filename}. Please provide a prompt to proceed.`,
+          type: 'success',
+        },
+        panelClass: 'll-snackbar',
+      });
+
+      // Adjust textarea height
+      setTimeout(() => {
+        if (this.promptTextarea && this.promptTextarea.nativeElement) {
+          this.adjustTextareaHeight(this.promptTextarea.nativeElement);
+        }
+      }, 0);
+    } catch (error) {
+      console.error('Error converting content to file:', error);
+
+      // Show error notification
+      this.snackBar.openFromComponent(CommonsnackbarComponent, {
+        duration: 3000,
+        horizontalPosition: 'center',
+        verticalPosition: 'top',
+        data: {
+          message: 'Error processing pasted content. Please try again.',
+          type: 'error',
+        },
+        panelClass: 'll-snackbar',
+      });
+
+      // Fallback: paste content normally
+      this.initialPromptForm.patchValue({
+        prompt: content,
+      });
+    } finally {
+      this.isProcessingPastedContent = false;
+    }
   }
 
   // Set up auto-resize for textarea
@@ -299,7 +419,10 @@ export class GeneratelearningplanComponent implements OnInit, AfterViewInit {
   }
 
   onSubmitInitialPrompt() {
-    if (this.initialPromptForm.get('prompt').value?.length > 7) {
+    if (
+      this.initialPromptForm.get('prompt').value?.length > 7 ||
+      this.fileUploaded
+    ) {
       this.chatHistory.push({
         type: 'user',
         message:
