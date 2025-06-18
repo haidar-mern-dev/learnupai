@@ -61,7 +61,7 @@
             </svg>
         </button>
         <!-- Add Due Date Button - Only show for approved learning plans -->
-        @if (isLearningPlanApproved) {
+        @if (isLearningPlanApproved && learningPlanDetails.dueDate !== null) {
         <button matTooltip="Add Due Date" [matTooltipPosition]="'above'" type="button" (click)="onAddDueDate($event)">
             <svg style="width: 18px;" fill="#083DF6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                 <path
