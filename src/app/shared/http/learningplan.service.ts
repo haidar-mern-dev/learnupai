@@ -146,4 +146,8 @@ export class LearningplanService {
   onToggleSummaryVisiblity(payload: object) {
     return this.httpClient.patch('api/learning-plan', payload);
   }
+
+  onSetDueDateToLPContent(payload: object) {
+    return this.httpClient.patch('api/learning-plan/content/due', payload);
+  }
 }

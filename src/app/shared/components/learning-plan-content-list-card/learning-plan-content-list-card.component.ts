@@ -16,6 +16,7 @@ import { DatePipe, isPlatformBrowser, NgClass } from '@angular/common';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatDialog } from '@angular/material/dialog';
 import { ImprovecontentdialogComponent } from '../matdialogs/improvecontentdialog/improvecontentdialog.component';
+import { DuedatedialogComponent } from '../matdialogs/duedatedialog/duedatedialog.component';
 
 @Component({
   selector: 'app-learning-plan-content-list-card',
@@ -49,6 +50,25 @@ export class LearningPlanContentListCardComponent implements OnInit {
 
   toggleHover(state: boolean) {
     this.isHovered = state;
+  }
+
+  // Check if learning plan is approved
+  get isLearningPlanApproved(): boolean {
+    return this.learningPlanDetails?.status === 'APPROVED';
+  }
+
+  // Get minimum date (today + 1 day)
+  get minDate(): Date {
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    return tomorrow;
+  }
+
+  // Get maximum date (content's due date)
+  get maxDate(): Date {
+    return this.learningPlanDetails?.dueDate
+      ? new Date(this.learningPlanDetails.dueDate)
+      : null;
   }
 
   onRouteToExtractionPage(title: string, refId: string) {
@@ -122,6 +142,44 @@ export class LearningPlanContentListCardComponent implements OnInit {
       if (result) {
         window.location.reload();
       }
+    });
+  }
+
+  onAddDueDate(event) {
+    event.stopPropagation();
+    const dialogRef = this.dialog.open(DuedatedialogComponent, {
+      width: '400px',
+      panelClass: 'due-date-dialog',
+      data: {
+        minDate: this.minDate,
+        maxDate: this.maxDate,
+        contentId: this.content.id,
+        learningPlanId: this.learningPlanDetails.id,
+      },
+    });
+
+    dialogRef.afterClosed().subscribe((selectedDate) => {
+      if (selectedDate) {
+        this.setDueDate(selectedDate);
+      }
+    });
+  }
+
+  private setDueDate(dueDate: Date) {
+    const payload = {
+      contentId: this.content.id,
+      learningPlanId: this.learningPlanDetails.id,
+      dueDate: dueDate.toISOString(),
+    };
+
+    // Placeholder for API call
+    this.learningPlanSVC.onSetDueDateToLPContent(payload).subscribe({
+      next: (res) => {
+        window.location.reload();
+      },
+      error: (err) => {
+        console.error('Error setting due date:', err);
+      },
     });
   }
 }

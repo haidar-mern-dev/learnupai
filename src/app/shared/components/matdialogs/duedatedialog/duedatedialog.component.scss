@@ -1,0 +1,93 @@
+::ng-deep {
+  .due-date-dialog {
+    width: 400px;
+    max-width: initial;
+
+    .mat-mdc-dialog-container {
+      padding: 0;
+    }
+  }
+
+  .due-date-dialog-wrapper {
+    .mat-mdc-form-field {
+      width: 100%;
+
+      .mat-mdc-text-field-wrapper {
+        background-color: white;
+      }
+
+      .mat-mdc-form-field-input-control input {
+        cursor: pointer;
+      }
+
+      .mat-datepicker-toggle {
+        cursor: pointer;
+      }
+    }
+  }
+}
+
+.due-date-dialog-wrapper {
+  width: 100%;
+  padding: 15px;
+
+  .title {
+    margin-bottom: 10px;
+
+    h2 {
+      font-size: 1.6rem;
+      font-weight: 600;
+      margin: 0;
+      color: #2b2d30;
+    }
+
+    .close {
+      cursor: pointer;
+      width: 14px;
+      height: 14px;
+
+      &:hover {
+        opacity: 0.7;
+      }
+    }
+  }
+
+  .content {
+    margin-bottom: 25px;
+
+    .description {
+      font-size: 1rem;
+      color: #4f5b64;
+      margin-bottom: 20px;
+    }
+
+    .lu-form-group {
+      margin-bottom: 15px;
+
+      label {
+        display: block;
+        font-size: 1.1rem;
+        font-weight: 500;
+        color: #2b2d30;
+        margin-bottom: 8px;
+      }
+
+      .date-field {
+        width: 100%;
+      }
+    }
+
+    .date-info {
+      margin-top: 8px;
+
+      small {
+        color: #666;
+        font-size: 0.9rem;
+      }
+    }
+  }
+
+  .footer {
+    gap: 10px;
+  }
+}
