@@ -312,6 +312,9 @@ export class GeneratelearningplanComponent implements OnInit, AfterViewInit {
   convertContentToFile(content: string) {
     this.isProcessingPastedContent = true;
 
+    // Disable the form control instead of using template disabled attribute
+    this.initialPromptForm.get('prompt')?.disable();
+
     try {
       // Generate filename with timestamp
       const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
@@ -371,6 +374,8 @@ export class GeneratelearningplanComponent implements OnInit, AfterViewInit {
       });
     } finally {
       this.isProcessingPastedContent = false;
+      // Re-enable the form control
+      this.initialPromptForm.get('prompt')?.enable();
     }
   }
 

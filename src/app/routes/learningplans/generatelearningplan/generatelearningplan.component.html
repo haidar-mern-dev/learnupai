@@ -13,8 +13,8 @@
                     (dragover)="onDragOver($event)" (dragleave)="onDragLeave($event)" (drop)="onFileDrop($event)">
                     <textarea #promptTextarea formControlName="prompt" class="prompt-field"
                         placeholder="Type your Learning Plan prompt here or drag & drop files... (Content over 300 words will be automatically converted to files)"
-                        (keydown.enter)="onSubmitInitialPrompt()" (input)="adjustTextareaHeight(promptTextarea)"
-                        [disabled]="isProcessingPastedContent"></textarea>
+                        (keydown.enter)="onSubmitInitialPrompt()"
+                        (input)="adjustTextareaHeight(promptTextarea)"></textarea>
 
                     <!-- Processing indicator -->
                     @if (isProcessingPastedContent) {
@@ -26,7 +26,8 @@
 
                     <!-- Model selector dropdown positioned at bottom left -->
                     <div class="model-selector" #modelDropdown>
-                        <div class="model-dropdown-toggle" (click)="toggleModelDropdown($event)">
+                        <div class="model-dropdown-toggle" (click)="toggleModelDropdown($event)"
+                            [class.disabled]="isProcessingPastedContent">
                             <span>{{ selectedModel.name }}</span>
                             <svg width="10" height="6" viewBox="0 0 10 6" fill="none"
                                 xmlns="http://www.w3.org/2000/svg">
@@ -34,7 +35,7 @@
                                     stroke-linejoin="round" />
                             </svg>
                         </div>
-                        @if (isModelDropdownOpen) {
+                        @if (isModelDropdownOpen && !isProcessingPastedContent) {
                         <div class="model-dropdown-menu">
                             @for (model of availableModels; track model.id) {
                             <div class="model-dropdown-item" (click)="selectModel(model, $event)">
@@ -46,7 +47,7 @@
                     </div>
 
                     <button type="button" class="upload-btn" (click)="$event.stopPropagation(); fileInput.click()"
-                        [disabled]="isProcessingPastedContent">
+                        [class.disabled]="isProcessingPastedContent">
                         <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M12 15V3M12 3L7 8M12 3L17 8" stroke="#FFF" stroke-width="3" stroke-linecap="round"
                                 stroke-linejoin="round" />
@@ -60,7 +61,7 @@
                         accept=".pdf,.doc,.docx,.xlsx,.xls">
 
                     <button type="submit" class="d-flex align-items-center justify-content-center"
-                        [disabled]="isProcessingPastedContent">
+                        [class.disabled]="isProcessingPastedContent">
                         <svg width="12" height="10" viewBox="0 0 12 10" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M0.5 5H11.5M11.5 5L7 0.5M11.5 5L7 9.5" stroke="#242D34" stroke-linecap="round"
                                 stroke-linejoin="round" />
