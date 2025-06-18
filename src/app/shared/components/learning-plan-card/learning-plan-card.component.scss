@@ -54,6 +54,11 @@
       line-height: 14px;
       padding: 0 5px;
       border-radius: 4px;
+      &.OVERDUE {
+        background: rgb(255, 80, 80);
+        border-color: rgb(255, 80, 80);
+        color: #fff;
+      }
     }
   }
 

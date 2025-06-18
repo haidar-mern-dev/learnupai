@@ -61,7 +61,7 @@
     }
   </div>
   <div class="card-details">
-    <div class="active-detail">
+    <div [attr.class]="'active-detail ' + status">
       {{ utilitySVC.onGetFormattedLPStatus(status) }}
     </div>
     @if (timePerWeek) {
