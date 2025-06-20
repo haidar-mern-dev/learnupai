@@ -46,10 +46,13 @@ export class GeneratelearningplanComponent implements OnInit, AfterViewInit {
 
   // Add model selection properties
   public availableModels = [
-    { id: 'gpt-4', name: 'GPT-4' },
-    { id: 'gpt-3.5-turbo', name: 'GPT-3.5 Turbo' },
-    { id: 'claude-3', name: 'Claude 3' },
-    { id: 'gemini-pro', name: 'Gemini Pro' },
+    { id: 'GEMINI_2_5_FLASH', name: 'Gemini 2.5 Flash' },
+    { id: 'GPT_4_1', name: 'GPT-4.1' },
+    { id: 'O3', name: 'O3' },
+    { id: 'CLAUDE_SONNET_4', name: 'Claude Sonnet 4' },
+    { id: 'CLAUDE_OPUS_4', name: 'Claude Opus 4' },
+    { id: 'GEMINI_2_5_PRO', name: 'Gemini 2.5 Pro' },
+    { id: 'GROK_3_BETA', name: 'grok-3-beta' },
   ];
   public selectedModel = this.availableModels[0];
   public isModelDropdownOpen = false;
@@ -176,6 +179,7 @@ export class GeneratelearningplanComponent implements OnInit, AfterViewInit {
     approvalType: '',
     contentKind: [],
     planType: '',
+    llmModelName: 'Gemini 2.5 Flash',
   };
   public createLearningPlanPayloadForFileUpload = {
     organizationId: null,
@@ -189,6 +193,7 @@ export class GeneratelearningplanComponent implements OnInit, AfterViewInit {
     approvalType: '',
     contentKind: [],
     planType: '',
+    llmModelName: 'Gemini 2.5 Flash',
   };
   public canStartLearningPlanCreation = false;
   public organisationDetails = null;
@@ -871,6 +876,8 @@ export class GeneratelearningplanComponent implements OnInit, AfterViewInit {
     event.stopPropagation(); // Prevent the document click event from firing
     this.selectedModel = model;
     this.isModelDropdownOpen = false;
+    this.createLearningPlanPayload.llmModelName = model.name;
+    this.createLearningPlanPayloadForFileUpload.llmModelName = model.name;
   }
 
   // Add HostListener to detect clicks outside the dropdown
