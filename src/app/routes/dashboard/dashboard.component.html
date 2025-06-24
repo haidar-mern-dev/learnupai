@@ -1,0 +1,60 @@
+<div class="dashboard">
+  <ng-container *ngIf="isLoading">
+    <ngx-skeleton-loader count="1" [theme]="{ height: '300px', 'background-color': '#c4dbfe' }"></ngx-skeleton-loader>
+  </ng-container>
+  <ng-container *ngIf="!isLoading">
+    <div class="dashboard-grid">
+      <!-- Team members statistics -->
+      <app-team-members-card
+        [startedPercent]="startedPercent"
+        [completedPercent]="completedPercent"
+        [infoIconSvg]="infoIconSvg"
+      ></app-team-members-card>
+
+      <!-- Average quiz Pass/Fail Rate -->
+      <app-quiz-pass-fail-card
+        [passRate]="quizDoughnutData.datasets[0].data[0]"
+        [failRate]="quizDoughnutData.datasets[0].data[1]"
+        [chartData]="quizDoughnutData"
+        [chartOptions]="quizDoughnutOptions"
+        [infoIconSvg]="infoIconSvg"
+      ></app-quiz-pass-fail-card>
+
+      <div>
+       
+        <app-adoption-rate-card
+        [activeLearners]="activeLearnersValue"
+        [invitedLearners]="invitedLearnersValue"
+        [adoptionBarData]="adoptionBarData"
+        [adoptionBarOptions]="adoptionBarOptions"
+        [adoptionRate]="60"
+        [infoIconSvg]="infoIconSvg"
+        [isLoading]="isLoading"
+        [lastUpdate]="lastUpdate"
+        (refresh)="refreshDashboard()"
+      ></app-adoption-rate-card>
+      </div>
+      <!-- Adoption Rate -->
+    
+    </div>
+    <div class="graph-grid">
+      <!-- Average completed courses -->
+      <app-completed-courses-card
+        [completedBarData]="completedBarData"
+        [completedBarOptions]="completedBarOptions"
+        [infoIconSvg]="infoIconSvg"
+        [period]="selectedPeriod"
+        (periodChange)="togglePeriod($event)"
+      ></app-completed-courses-card>
+
+      <!-- Tracking Time, Frequency & Focus -->
+      <app-time-tracking-card
+        [trackingLineData]="trackingLineData"
+        [trackingLineOptions]="trackingLineOptions"
+        [infoIconSvg]="infoIconSvg"
+        [period]="selectedTrackingPeriod"
+        (periodChange)="toggleTrackingPeriod($event)"
+      ></app-time-tracking-card>
+    </div>
+  </ng-container>
+</div> 

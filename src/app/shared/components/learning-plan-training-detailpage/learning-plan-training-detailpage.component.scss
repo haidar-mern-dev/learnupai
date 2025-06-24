@@ -1,0 +1,80 @@
+:host ::ng-deep .container {
+  min-height: unset;
+}
+
+.legend-container {
+  position: relative;
+  display: inline-block;
+  z-index: 1001;
+}
+
+.legend-trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.legend-card {
+  position: absolute;
+  top: 120%;
+  right: 0;
+  left: auto;
+  z-index: 1001;
+  display: block;
+  opacity: 1;
+  min-width: 390px;
+  background: white;
+  border: 1.5px solid #EDEDED;
+  border-radius: 8px;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.12);
+  padding: 24px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16px;
+  gap: 12px;
+}
+
+.legend-item:last-child {
+  margin-bottom: 0;
+}
+
+.status-badge {
+  border-radius: 100px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: fit-content;
+  padding: 4px 12px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.status-badge.status-completed {
+  background: #B0ED94;
+  color: #42BA0A;
+}
+.status-badge.status-progress {
+  background: #EDD294;
+  color: #D77D00;
+}
+.status-badge.status-overdue {
+  background: #EDAB94;
+  color: #D72B00;
+}
+
+.divider {
+  width: 20px;
+  height: 1px;
+  background-color: #d1d5db;
+  margin: 0 8px;
+}
+
+.status-description {
+  color: #4b5563;
+  font-size: 14px;
+  line-height: 1.4;
+}

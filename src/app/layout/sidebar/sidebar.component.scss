@@ -1,0 +1,51 @@
+.sidebar {
+  background-color: var(--card-background);
+  border-right: 1px solid var(--border-color);
+  padding: 24px 16px;
+  overflow-y: auto;
+  width: 200px;
+  height: 100%;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sidebar-nav__link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 8px;
+  transition: background-color 0.2s;
+  color:#414141;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.sidebar-nav__link:hover {
+  background-color: #F7F8FA;
+  color: #414141;
+}
+.sidebar-nav__link:hover .sidebar-nav__icon {
+  color: #414141;
+}
+
+.sidebar-nav__link--active {
+  background-color: #083DF5;
+  color: #F7F8FA;
+}
+
+.sidebar-nav__link--active .sidebar-nav__icon {
+  color: white;
+}
+
+.sidebar-nav__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #7795FF;
+} 

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Individual Progress Tracking</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container" style="background-color:white;">
+        <!-- Header Section -->
+        <div class="header">
+            <div class="header-left">
+                <h1 class="title">List of Feedbacks</h1>
+                <span class="info-icon">?</span>
+            </div>
+            <div class="header-right">
+                <button class="export-btn" style="border-color: #1F1F1F;">
+                    Export options
+                    <span class="dropdown-arrow">
+                        <svg width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M1 1L5 5L9 1" stroke="#1F1F1F" stroke-linecap="round" />
+                        </svg>
+                    </span>
+                </button>
+                <div class="refresh-group">
+                    <button class="refresh-btn" style="background-color: #083DF5;">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9.33329 10L6.66663 12.6667L9.33329 15.3333" stroke="#F7F8FA" stroke-width="1.5" />
+                            <path
+                                d="M12.0414 5.66683C12.451 6.37625 12.6666 7.18099 12.6666 8.00016C12.6666 8.81933 12.451 9.62407 12.0414 10.3335C11.6318 11.0429 11.0427 11.632 10.3333 12.0416C9.62387 12.4512 8.81913 12.6668 7.99996 12.6668"
+                                stroke="#F7F8FA" stroke-width="1.5" stroke-linecap="round" />
+                            <path d="M6.66671 6L9.33337 3.33333L6.66671 0.666667" stroke="#F7F8FA" stroke-width="1.5" />
+                            <path
+                                d="M3.95859 10.3332C3.549 9.62375 3.33337 8.81901 3.33337 7.99984C3.33337 7.18067 3.549 6.37593 3.95859 5.6665C4.36817 4.95708 4.95728 4.36797 5.66671 3.95839C6.37613 3.5488 7.18087 3.33317 8.00004 3.33317"
+                                stroke="#F7F8FA" stroke-width="1.5" stroke-linecap="round" />
+                        </svg>
+                        Refresh page
+                    </button>
+                    <div class="last-update">
+                        Last update at 3:00PM<br>
+                        06.06.2025
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div>
+            
+
+            <!-- Search and Controls -->
+            <div class="controls-section">
+                <div class="search-container">
+                    <input type="text" placeholder="Search" class="search-input"
+                        style="border:none; background:transparent; font-size:14px; font-weight:600; color:#414141; outline:none; width:85%;">
+                    <span class="search-svg-icon">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="9.16669" cy="9.1665" r="5" stroke="#7795FF" />
+                            <path
+                                d="M9.16669 6.6665C8.83838 6.6665 8.51329 6.73117 8.20998 6.85681C7.90666 6.98244 7.63107 7.16659 7.39892 7.39874C7.16677 7.63088 6.98262 7.90648 6.85699 8.2098C6.73135 8.51311 6.66669 8.8382 6.66669 9.1665"
+                                stroke="#7795FF" stroke-linecap="round" />
+                            <path d="M16.6667 16.6665L14.1667 14.1665" stroke="#7795FF" stroke-linecap="round" />
+                        </svg>
+                    </span>
+                </div>
+                <button class="add-filters-btn">
+                    <span class="add-filters-icon">
+                        <!-- Filter SVG -->
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                            <path
+                                d="M10 11.6396L10.5 11.6397V11.6396H10ZM6.6582 13.1143L6.81631 13.5886L6.81632 13.5886L6.6582 13.1143ZM6 12.6396H5.5V12.6397L6 12.6396ZM2.95989 4.95989L2.60633 5.31344L2.95989 4.95989ZM10.2929 7.70711L10.6464 8.06066L10.2929 7.70711ZM13.0401 4.95989L13.3937 5.31344L13.0401 4.95989ZM13.0401 4.95989L12.6866 4.60633L9.93934 7.35355L10.2929 7.70711L10.6464 8.06066L13.3937 5.31344L13.0401 4.95989ZM10 8.41421H9.5V11.6396H10H10.5V8.41421H10ZM10 11.6396L9.5 11.6396L9.50009 11.6399L9.6582 12.1143L9.81632 12.5886C10.2251 12.4523 10.5 12.0696 10.5 11.6397L10 11.6396ZM9.6582 12.1143L9.50009 11.6399L6.50009 12.6399L6.6582 13.1143L6.81632 13.5886L9.81632 12.5886L9.6582 12.1143ZM6.6582 13.1143L6.50009 12.6399L6.5 12.6396L6 12.6396L5.5 12.6397C5.50003 13.3219 6.16848 13.8045 6.81631 13.5886L6.6582 13.1143ZM6 12.6396H6.5V8.41421H6H5.5V12.6396H6ZM5.70711 7.70711L6.06066 7.35355L3.31344 4.60633L2.95989 4.95989L2.60633 5.31344L5.35355 8.06066L5.70711 7.70711ZM2.66699 4.25278H3.16699V3.66699H2.66699H2.16699V4.25278H2.66699ZM3.66699 2.66699V3.16699H12.333V2.66699V2.16699H3.66699V2.66699ZM13.333 3.66699H12.833V4.25278H13.333H13.833V3.66699H13.333ZM12.333 2.66699V3.16699C12.6091 3.16699 12.833 3.39085 12.833 3.66699H13.333H13.833C13.833 2.83857 13.1614 2.16699 12.333 2.16699V2.66699ZM2.66699 3.66699H3.16699C3.16699 3.39085 3.39085 3.16699 3.66699 3.16699V2.66699V2.16699C2.83857 2.16699 2.16699 2.83857 2.16699 3.66699H2.66699ZM2.95989 4.95989L3.31344 4.60633C3.21967 4.51256 3.16699 4.38539 3.16699 4.25278H2.66699H2.16699C2.16699 4.6506 2.32503 5.03214 2.60633 5.31344L2.95989 4.95989ZM6 8.41421H6.5C6.5 8.01639 6.34196 7.63486 6.06066 7.35355L5.70711 7.70711L5.35355 8.06066C5.44732 8.15443 5.5 8.28161 5.5 8.41421H6ZM10.2929 7.70711L9.93934 7.35355C9.65804 7.63486 9.5 8.01639 9.5 8.41421H10H10.5C10.5 8.28161 10.5527 8.15443 10.6464 8.06066L10.2929 7.70711ZM13.0401 4.95989L13.3937 5.31344C13.675 5.03213 13.833 4.6506 13.833 4.25278H13.333H12.833C12.833 4.38539 12.7803 4.51256 12.6866 4.60633L13.0401 4.95989Z"
+                                fill="#414141" />
+                        </svg>
+                    </span>
+                    <span class="add-filters-text">Add Filters</span>
+                    <span class="add-filters-plus">
+                        <!-- Plus SVG -->
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M10 5L10 15" stroke="#7795FF" stroke-linecap="round" />
+                            <path d="M15 10L5 10" stroke="#7795FF" stroke-linecap="round" />
+                        </svg>
+                    </span>
+                </button>
+                <div class="sort-container">
+                    <span>Sort</span>
+                    <span class="dropdown-arrow">
+                        <svg width="10" height="5" viewBox="0 0 10 5" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M1 0.500001L5 4.5L9 0.5" stroke="#414141" stroke-width="0.666667"
+                                stroke-linecap="round" />
+                        </svg>
+                    </span>
+                </div>
+            </div>
+
+            <!-- Data Table -->
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Training name</th>
+                            <th>Nr. of participants</th>
+                            <th>Nr. of feedbacks</th>
+                            <th>Average star rating</th>
+                            <th>Show all feedbacks</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Training Name here</td>
+                            <td>100</td>
+                            <td>20</td>
+                            <td>5/5 star rating</td>
+                            <td><a href="#" target="_blank"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="24" rx="4" fill="#F7F8FA"/><path d="M15 3.5H20.5M20.5 3.5V9M20.5 3.5L12.5 11.5" stroke="#083DF5"/><path d="M11.5 5.5H7.5C6.39543 5.5 5.5 6.39543 5.5 7.5V16.5C5.5 17.6046 6.39543 18.5 7.5 18.5H16.5C17.6046 18.5 18.5 17.6046 18.5 16.5V12.5" stroke="#083DF5" stroke-linecap="round"/></svg></a></td>
+                        </tr>
+                        <tr>
+                            <td>Training Name here</td>
+                            <td>100</td>
+                            <td>20</td>
+                            <td>4.5/5 star rating</td>
+                            <td><a href="#" target="_blank"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="24" rx="4" fill="#F7F8FA"/><path d="M15 3.5H20.5M20.5 3.5V9M20.5 3.5L12.5 11.5" stroke="#083DF5"/><path d="M11.5 5.5H7.5C6.39543 5.5 5.5 6.39543 5.5 7.5V16.5C5.5 17.6046 6.39543 18.5 7.5 18.5H16.5C17.6046 18.5 18.5 17.6046 18.5 16.5V12.5" stroke="#083DF5" stroke-linecap="round"/></svg></a></td>
+                        </tr>
+                        <tr>
+                            <td>Training Name here</td>
+                            <td>100</td>
+                            <td>20</td>
+                            <td>5/5 star rating</td>
+                            <td><a href="#" target="_blank"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="24" rx="4" fill="#F7F8FA"/><path d="M15 3.5H20.5M20.5 3.5V9M20.5 3.5L12.5 11.5" stroke="#083DF5"/><path d="M11.5 5.5H7.5C6.39543 5.5 5.5 6.39543 5.5 7.5V16.5C5.5 17.6046 6.39543 18.5 7.5 18.5H16.5C17.6046 18.5 18.5 17.6046 18.5 16.5V12.5" stroke="#083DF5" stroke-linecap="round"/></svg></a></td>
+                        </tr>
+                        <tr>
+                            <td>Training Name here</td>
+                            <td>100</td>
+                            <td>20</td>
+                            <td>4.5/5 star rating</td>
+                            <td><a href="#" target="_blank"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="24" rx="4" fill="#F7F8FA"/><path d="M15 3.5H20.5M20.5 3.5V9M20.5 3.5L12.5 11.5" stroke="#083DF5"/><path d="M11.5 5.5H7.5C6.39543 5.5 5.5 6.39543 5.5 7.5V16.5C5.5 17.6046 6.39543 18.5 7.5 18.5H16.5C17.6046 18.5 18.5 17.6046 18.5 16.5V12.5" stroke="#083DF5" stroke-linecap="round"/></svg></a></td>
+                        </tr>
+                        <tr>
+                            <td>Training Name here</td>
+                            <td>100</td>
+                            <td>20</td>
+                            <td>5/5 star rating</td>
+                            <td><a href="#" target="_blank"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="24" rx="4" fill="#F7F8FA"/><path d="M15 3.5H20.5M20.5 3.5V9M20.5 3.5L12.5 11.5" stroke="#083DF5"/><path d="M11.5 5.5H7.5C6.39543 5.5 5.5 6.39543 5.5 7.5V16.5C5.5 17.6046 6.39543 18.5 7.5 18.5H16.5C17.6046 18.5 18.5 17.6046 18.5 16.5V12.5" stroke="#083DF5" stroke-linecap="round"/></svg></a></td>
+                        </tr>
+                        <tr>
+                            <td>Training Name here</td>
+                            <td>100</td>
+                            <td>20</td>
+                            <td>4.5/5 star rating</td>
+                            <td><a href="#" target="_blank"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="24" rx="4" fill="#F7F8FA"/><path d="M15 3.5H20.5M20.5 3.5V9M20.5 3.5L12.5 11.5" stroke="#083DF5"/><path d="M11.5 5.5H7.5C6.39543 5.5 5.5 6.39543 5.5 7.5V16.5C5.5 17.6046 6.39543 18.5 7.5 18.5H16.5C17.6046 18.5 18.5 17.6046 18.5 16.5V12.5" stroke="#083DF5" stroke-linecap="round"/></svg></a></td>
+                        </tr>
+                        <tr>
+                            <td>Training Name here</td>
+                            <td>100</td>
+                            <td>20</td>
+                            <td>5/5 star rating</td>
+                            <td><a href="#" target="_blank"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="24" rx="4" fill="#F7F8FA"/><path d="M15 3.5H20.5M20.5 3.5V9M20.5 3.5L12.5 11.5" stroke="#083DF5"/><path d="M11.5 5.5H7.5C6.39543 5.5 5.5 6.39543 5.5 7.5V16.5C5.5 17.6046 6.39543 18.5 7.5 18.5H16.5C17.6046 18.5 18.5 17.6046 18.5 16.5V12.5" stroke="#083DF5" stroke-linecap="round"/></svg></a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,18 @@
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 42fr 25fr 32fr;
+
+  gap: 20px;
+  height: 270px;
+  padding:10px 0px;
+}
+
+.graph-grid {
+    margin-top: 20px;
+    height: 400px;
+  display: grid;
+  grid-template-columns: 40fr 60fr; 
+  gap: 20px;
+  padding: 20px 0px;
+}

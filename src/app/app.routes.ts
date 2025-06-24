@@ -21,6 +21,12 @@ import { ContactusComponent } from './routes/contactus/contactus.component';
 import { HomeComponent } from './routes/home/home.component';
 import { KnowAllComponent } from './routes/know-all/know-all.component';
 import { UseCasesComponent } from './routes/use-cases/use-cases.component';
+import { LayoutComponent } from './layout/layout.component';
+import { DashboardComponent } from './routes/dashboard/dashboard.component';
+import { EmployeeAnalyticsComponent } from './routes/employee-analytics/employee-analytics.component';
+import { FeedbackAnalyticsComponent } from './routes/feedback-analytics/feedback-analytics.component';
+import { ReportListComponent } from './routes/report-list/report-list.component';
+import { LearningPlanAnalyticsComponent } from './routes/learning-plan-analytics/learning-plan-analytics.component';
 
 export const routes: Routes = [
   {
@@ -28,6 +34,34 @@ export const routes: Routes = [
     component: HomeComponent,
     canActivate: [guestGuard],
   },
+  {
+    path: 'dashboard',
+    component: LayoutComponent,
+    children: [
+      {
+        path: '',
+        component: DashboardComponent
+      },
+      {
+        path: 'employee',
+        component: EmployeeAnalyticsComponent
+      },
+      {
+        path: 'feedback',
+        component: FeedbackAnalyticsComponent
+      },
+      {
+        path: 'reports',
+        component: ReportListComponent,
+      },
+      {
+        path: 'learning',
+        component: LearningPlanAnalyticsComponent
+      }
+    
+    ]
+  },
+ 
   {
     path: 'know-all',
     component: KnowAllComponent,

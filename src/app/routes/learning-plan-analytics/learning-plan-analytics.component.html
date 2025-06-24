@@ -1,0 +1,46 @@
+<div class="dashboard">
+    <ng-container *ngIf="isLoading">
+      <ngx-skeleton-loader count="1" [theme]="{ height: '300px', 'background-color': '#c4dbfe' }"></ngx-skeleton-loader>
+    </ng-container>
+    <ng-container *ngIf="!isLoading">
+      <div class="learning-grid">
+        <!-- Team members statistics -->
+       <app-learning-plan-training></app-learning-plan-training>
+       
+        <!-- Average quiz Pass/Fail Rate -->
+        <app-quiz-pass-fail-card
+          [passRate]="quizDoughnutData.datasets[0].data[0]"
+          [failRate]="quizDoughnutData.datasets[0].data[1]"
+          [chartData]="quizDoughnutData"
+          [chartOptions]="quizDoughnutOptions"
+          [infoIconSvg]="infoIconSvg"
+        ></app-quiz-pass-fail-card>
+  
+         
+          <app-adoption-rate-card
+          [adoptionRate]="60"
+          [infoIconSvg]="infoIconSvg"
+          [isLoading]="isLoading"
+          [lastUpdate]="lastUpdate"
+          (refresh)="fetchLearningPlanAnalytics()"
+        ></app-adoption-rate-card>
+        <!-- Adoption Rate -->
+      
+      </div>
+      <div class="learning-graph-grid">
+        <!-- Average completed courses -->
+    
+  
+        <!-- Tracking Time, Frequency & Focus -->
+        <app-time-tracking-card
+          [trackingLineData]="trackingLineData"
+          [trackingLineOptions]="trackingLineOptions"
+          [infoIconSvg]="infoIconSvg"
+        ></app-time-tracking-card>
+        <app-learning-team-members-statics
+          [startedPercent]="startedPercent"
+          [completedPercent]="completedPercent"
+        ></app-learning-team-members-statics>
+      </div>
+    </ng-container>
+  </div> 

@@ -1,6 +1,8 @@
 export const environment = {
   production: false,
-  baseAPIUrl: 'http://localhost:3000/',
+  baseAPIUrl: 'https://whpxdtrd-3000.inc1.devtunnels.ms/',
+  // baseAPIUrl: 'http://localhost:3000/',
+  // firebaseConfig: {
   firebaseConfig: {
     projectId: 'learnupai-dev',
     appId: '1:791343064377:web:867c76975bd9baa9a7b4e8',
