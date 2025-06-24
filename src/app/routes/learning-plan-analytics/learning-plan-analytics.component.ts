@@ -73,6 +73,9 @@ export class LearningPlanAnalyticsComponent implements AfterViewInit, OnInit {
   legendActive: 'learner' | 'team' | 'both' = 'learner';
   private lastApiResponse: any = null;
 
+  // Adoption rate value from API
+  adoptionRate: number = 0;
+
   // Chart data
   startedPercent = 0;
   completedPercent = 0;
@@ -264,6 +267,8 @@ export class LearningPlanAnalyticsComponent implements AfterViewInit, OnInit {
     }
   };
 
+  public members: any[] = [];
+
   constructor(private sanitizer: DomSanitizer) {
     this.infoIconSvg = INFO_ICON_SVG;
   }
@@ -321,9 +326,13 @@ export class LearningPlanAnalyticsComponent implements AfterViewInit, OnInit {
     if (!data) return;
     this.lastApiResponse = data;
     const overview = data.overview || {};
+    // Set members for training card
+    this.members = (data.payload?.details?.members || data.payload?.members || []);
     // Team Members
     this.startedPercent = overview.completionStats?.inProgress ?? 0;
     this.completedPercent = overview.completionStats?.completed ?? 0;
+    // Adoption Rate (use completionRate as adoption rate)
+    this.adoptionRate = overview.completionStats?.completionRate ?? 0;
     // Quiz Pass/Fail
     this.quizDoughnutData.datasets[0].data = [
       overview.quizPerformance?.passRate ?? 0,

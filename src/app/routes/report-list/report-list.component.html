@@ -125,7 +125,8 @@
         <div class="controls-section">
             <div class="search-container">
                 <input type="text" placeholder="Search" class="search-input"
-                    style="border:none; background:transparent; font-size:14px; font-weight:600; color:#414141; outline:none; width:85%;">
+                    style="border:none; background:transparent; font-size:14px; font-weight:600; color:#414141; outline:none; width:85%;"
+                    [(ngModel)]="searchTerm" (ngModelChange)="onSearchChange()" (keyup.enter)="onSearchChange()">
                 <span class="search-svg-icon">
                     <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <circle cx="9.16669" cy="9.1665" r="5" stroke="#7795FF" />
@@ -136,24 +137,93 @@
                     </svg>
                 </span>
             </div>
-            <button class="add-filters-btn">
-                <span class="add-filters-icon">
-                    <!-- Filter SVG -->
-                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                        <path
-                            d="M10 11.6396L10.5 11.6397V11.6396H10ZM6.6582 13.1143L6.81631 13.5886L6.81632 13.5886L6.6582 13.1143ZM6 12.6396H5.5V12.6397L6 12.6396ZM2.95989 4.95989L2.60633 5.31344L2.95989 4.95989ZM10.2929 7.70711L10.6464 8.06066L10.2929 7.70711ZM13.0401 4.95989L13.3937 5.31344L13.0401 4.95989ZM13.0401 4.95989L12.6866 4.60633L9.93934 7.35355L10.2929 7.70711L10.6464 8.06066L13.3937 5.31344L13.0401 4.95989ZM10 8.41421H9.5V11.6396H10H10.5V8.41421H10ZM10 11.6396L9.5 11.6396L9.50009 11.6399L9.6582 12.1143L9.81632 12.5886C10.2251 12.4523 10.5 12.0696 10.5 11.6397L10 11.6396ZM9.6582 12.1143L9.50009 11.6399L6.50009 12.6399L6.6582 13.1143L6.81632 13.5886L9.81632 12.5886L9.6582 12.1143ZM6.6582 13.1143L6.50009 12.6399L6.5 12.6396L6 12.6396L5.5 12.6397C5.50003 13.3219 6.16848 13.8045 6.81631 13.5886L6.6582 13.1143ZM6 12.6396H6.5V8.41421H6H5.5V12.6396H6ZM5.70711 7.70711L6.06066 7.35355L3.31344 4.60633L2.95989 4.95989L2.60633 5.31344L5.35355 8.06066L5.70711 7.70711ZM2.66699 4.25278H3.16699V3.66699H2.66699H2.16699V4.25278H2.66699ZM3.66699 2.66699V3.16699H12.333V2.66699V2.16699H3.66699V2.66699ZM13.333 3.66699H12.833V4.25278H13.333H13.833V3.66699H13.333ZM12.333 2.66699V3.16699C12.6091 3.16699 12.833 3.39085 12.833 3.66699H13.333H13.833C13.833 2.83857 13.1614 2.16699 12.333 2.16699V2.66699ZM2.66699 3.66699H3.16699C3.16699 3.39085 3.39085 3.16699 3.66699 3.16699V2.66699V2.16699C2.83857 2.16699 2.16699 2.83857 2.16699 3.66699H2.66699ZM2.95989 4.95989L3.31344 4.60633C3.21967 4.51256 3.16699 4.38539 3.16699 4.25278H2.66699H2.16699C2.16699 4.6506 2.32503 5.03214 2.60633 5.31344L2.95989 4.95989ZM6 8.41421H6.5C6.5 8.01639 6.34196 7.63486 6.06066 7.35355L5.70711 7.70711L5.35355 8.06066C5.44732 8.15443 5.5 8.28161 5.5 8.41421H6ZM10.2929 7.70711L9.93934 7.35355C9.65804 7.63486 9.5 8.01639 9.5 8.41421H10H10.5C10.5 8.28161 10.5527 8.15443 10.6464 8.06066L10.2929 7.70711ZM13.0401 4.95989L13.3937 5.31344C13.675 5.03213 13.833 4.6506 13.833 4.25278H13.333H12.833C12.833 4.38539 12.7803 4.51256 12.6866 4.60633L13.0401 4.95989Z"
+            <div class="filter-options-dropdown">
+                <button class="add-filters-btn " style="border-color: #EDEDED;" (click)="toggleFilterCard($event)">
+                    <span class="add-filters-icon">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                            <path d="M10 11.6396L10.5 11.6397V11.6396H10ZM6.6582 13.1143L6.81631 13.5886L6.81632 13.5886L6.6582 13.1143ZM6 12.6396H5.5V12.6397L6 12.6396ZM2.95989 4.95989L2.60633 5.31344L2.95989 4.95989ZM10.2929 7.70711L10.6464 8.06066L10.2929 7.70711ZM13.0401 4.95989L13.3937 5.31344L13.0401 4.95989ZM13.0401 4.95989L12.6866 4.60633L9.93934 7.35355L10.2929 7.70711L10.6464 8.06066L13.3937 5.31344L13.0401 4.95989ZM10 8.41421H9.5V11.6396H10H10.5V8.41421H10ZM10 11.6396L9.5 11.6396L9.50009 11.6399L9.6582 12.1143L9.81632 12.5886C10.2251 12.4523 10.5 12.0696 10.5 11.6397L10 11.6396ZM9.6582 12.1143L9.50009 11.6399L6.50009 12.6399L6.6582 13.1143L6.81632 13.5886L9.81632 12.5886L9.6582 12.1143ZM6.6582 13.1143L6.50009 12.6399L6.5 12.6396L6 12.6396L5.5 12.6397C5.50003 13.3219 6.16848 13.8045 6.81631 13.5886L6.6582 13.1143ZM6 12.6396H6.5V8.41421H6H5.5V12.6396H6ZM5.70711 7.70711L6.06066 7.35355L3.31344 4.60633L2.95989 4.95989L2.60633 5.31344L5.35355 8.06066L5.70711 7.70711ZM2.66699 4.25278H3.16699V3.66699H2.66699H2.16699V4.25278H2.66699ZM3.66699 2.66699V3.16699H12.333V2.66699V2.16699H3.66699V2.66699ZM13.333 3.66699H12.833V4.25278H13.333H13.833V3.66699H13.333ZM12.333 2.66699V3.16699C12.6091 3.16699 12.833 3.39085 12.833 3.66699H13.333H13.833C13.833 2.83857 13.1614 2.16699 12.333 2.16699V2.66699ZM2.66699 3.66699H3.16699C3.16699 3.39085 3.39085 3.16699 3.66699 3.16699V2.66699V2.16699C2.83857 2.16699 2.16699 2.83857 2.16699 3.66699H2.66699ZM2.95989 4.95989L3.31344 4.60633C3.21967 4.51256 3.16699 4.38539 3.16699 4.25278H2.66699H2.16699C2.16699 4.6506 2.32503 5.03214 2.60633 5.31344L2.95989 4.95989ZM6 8.41421H6.5C6.5 8.01639 6.34196 7.63486 6.06066 7.35355L5.70711 7.70711L5.35355 8.06066C5.44732 8.15443 5.5 8.28161 5.5 8.41421H6ZM10.2929 7.70711L9.93934 7.35355C9.65804 7.63486 9.5 8.01639 9.5 8.41421H10H10.5C10.5 8.28161 10.5527 8.15443 10.6464 8.06066L10.2929 7.70711ZM13.0401 4.95989L13.3937 5.31344C13.675 5.03213 13.833 4.6506 13.833 4.25278H13.333H12.833C12.833 4.38539 12.7803 4.51256 12.6866 4.60633L13.0401 4.95989Z"
                             fill="#414141" />
-                    </svg>
-                </span>
-                <span class="add-filters-text">Add Filters</span>
-                <span class="add-filters-plus">
-                    <!-- Plus SVG -->
-                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                        <path d="M10 5L10 15" stroke="#7795FF" stroke-linecap="round" />
-                        <path d="M15 10L5 10" stroke="#7795FF" stroke-linecap="round" />
-                    </svg>
-                </span>
-            </button>
+                        </svg>
+                    </span>
+                    <span class="add-filters-text">Add Filters</span>
+                    <span class="add-filters-plus">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M10 5L10 15" stroke="#7795FF" stroke-linecap="round" />
+                            <path d="M15 10L5 10" stroke="#7795FF" stroke-linecap="round" />
+                        </svg>
+                    </span>
+                </button>
+                <div class="filter-options-overlay" [class.show]="isFilterCardVisible"></div>
+                <div class="main-card" id="filterCard" [class.show]="isFilterCardVisible">
+                    <div class="form-section filter-form-grid">
+                        <h1 class="section-title">Filters</h1>
+                        <div class="field-row">
+                            <div class="field-group">
+                                <label class="field-label">Type</label>
+                                <select [(ngModel)]="filters.type" class="filter-input">
+                                    <option value="">--</option>
+                                    <option value="user">user</option>
+                                    <option value="team">team</option>
+                                    <option value="organization">organization</option>
+                                </select>
+                            </div>
+                            <div class="field-group">
+                                <label class="field-label">Status</label>
+                                <select [(ngModel)]="filters.status" class="filter-input">
+                                    <option value="">--</option>
+                                    <option value="active">active</option>
+                                    <option value="inactive">inactive</option>
+                                    <option value="success">success</option>
+                                    <option value="failed">failed</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="field-row">
+                            <div class="field-group">
+                                <label class="field-label">Frequency</label>
+                                <select [(ngModel)]="filters.frequency" class="filter-input">
+                                    <option value="">--</option>
+                                    <option value="daily">daily</option>
+                                    <option value="weekly">weekly</option>
+                                    <option value="monthly">monthly</option>
+                                </select>
+                            </div>
+                            <div class="field-group">
+                                <label class="field-label">Sort By</label>
+                                <select [(ngModel)]="filters.sortBy" class="filter-input">
+                                    <option value="createdAt">createdAt</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="field-row">
+                            <div class="field-group">
+                                <label class="field-label">Sort Order</label>
+                                <select [(ngModel)]="filters.sortOrder" class="filter-input">
+                                    <option value="asc">Ascending</option>
+                                    <option value="desc">Descending</option>
+                                </select>
+                            </div>
+                            <div class="field-group">
+                                <label class="field-label">Page</label>
+                                <input type="number" [(ngModel)]="filters.page" class="filter-input" />
+                            </div>
+                        </div>
+                        <div class="field-row">
+                            <div class="field-group">
+                                <label class="field-label">Limit</label>
+                                <input type="number" [(ngModel)]="filters.limit" class="filter-input" />
+                            </div>
+                        </div>
+                        <button class="save-button" (click)="applyFilters()">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <circle cx="8" cy="8" r="6" stroke="#F7F8FA" />
+                                <path d="M5.33342 8L7.33341 10L10.6667 6" stroke="#F7F8FA" />
+                            </svg>
+                            Apply Filters
+                        </button>
+                    </div>
+                </div>
+            </div>
             <div class="sort-container">
                 <span>Sort</span>
                 <span class="dropdown-arrow">
@@ -167,7 +237,8 @@
 
         <!-- Data Table -->
         <div class="table-container">
-            <table class="data-table">
+            <ngx-skeleton-loader *ngIf="isLoading" count="1" [theme]="{ height: '300px', 'background-color': '#c4dbfe' }"></ngx-skeleton-loader>
+            <table class="data-table" *ngIf="!isLoading">
                 <thead>
                     <tr>
                         <th style="width:80px;">
@@ -202,133 +273,18 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr>
-                        <td>
-                            <input type="checkbox" class="row-checkbox"
-                                style="width:24px; height:24px; border-radius:8px; accent-color: #083DF5; cursor: pointer;">
-                        </td>
-                        <td>Report Name here</td>
-                        <td>06.15.2025</td>
-                        <td>Sales Team</td>
-                        <td>
-                            85% Complete<br>
-                            70% Pass rate
-                        </td>
-                        <td>
-                            <button class="export-btn">Export options
-                                <span class="dropdown-arrow">
-                                    <svg width="10" height="6" viewBox="0 0 10 6" fill="none"
-                                        xmlns="http://www.w3.org/2000/svg">
-                                        <path d="M1 1L5 5L9 1" stroke="#1F1F1F" stroke-linecap="round" />
-                                    </svg>
-                                </span>
-                            </button>
-                        </td>
+                    <tr *ngIf="noReports">
+                        <td colspan="6" style="text-align:center;">No reports found.</td>
                     </tr>
-                    <tr>
+                    <tr *ngFor="let report of reports">
                         <td>
                             <input type="checkbox" class="row-checkbox"
                                 style="width:24px; height:24px; border-radius:8px; accent-color: #083DF5; cursor: pointer;">
                         </td>
-                        <td>Report Name here</td>
-                        <td>06.15.2025</td>
-                        <td>Sales Team</td>
-                        <td>
-                            85% Complete<br>
-                            70% Pass rate
-                        </td>
-                        <td>
-                            <button class="export-btn">Export options
-                                <span class="dropdown-arrow">
-                                    <svg width="10" height="6" viewBox="0 0 10 6" fill="none"
-                                        xmlns="http://www.w3.org/2000/svg">
-                                        <path d="M1 1L5 5L9 1" stroke="#1F1F1F" stroke-linecap="round" />
-                                    </svg>
-                                </span>
-                            </button>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <input type="checkbox" class="row-checkbox"
-                                style="width:24px; height:24px; border-radius:8px; accent-color: #083DF5; cursor: pointer;">
-                        </td>
-                        <td>Report Name here</td>
-                        <td>06.15.2025</td>
-                        <td>Sales Team</td>
-                        <td>
-                            85% Complete<br>
-                            70% Pass rate
-                        </td>
-                        <td>
-                            <button class="export-btn">Export options
-                                <span class="dropdown-arrow">
-                                    <svg width="10" height="6" viewBox="0 0 10 6" fill="none"
-                                        xmlns="http://www.w3.org/2000/svg">
-                                        <path d="M1 1L5 5L9 1" stroke="#1F1F1F" stroke-linecap="round" />
-                                    </svg>
-                                </span>
-                            </button>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <input type="checkbox" class="row-checkbox"
-                                style="width:24px; height:24px; border-radius:8px; accent-color: #083DF5; cursor: pointer;">
-                        </td>
-                        <td>Report Name here</td>
-                        <td>06.15.2025</td>
-                        <td>Sales Team</td>
-                        <td>
-                            85% Complete<br>
-                            70% Pass rate
-                        </td>
-                        <td>
-                            <button class="export-btn">Export options
-                                <span class="dropdown-arrow">
-                                    <svg width="10" height="6" viewBox="0 0 10 6" fill="none"
-                                        xmlns="http://www.w3.org/2000/svg">
-                                        <path d="M1 1L5 5L9 1" stroke="#1F1F1F" stroke-linecap="round" />
-                                    </svg>
-                                </span>
-                            </button>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <input type="checkbox" class="row-checkbox"
-                                style="width:24px; height:24px; border-radius:8px; accent-color: #083DF5; cursor: pointer;">
-                        </td>
-                        <td>Report Name here</td>
-                        <td>06.15.2025</td>
-                        <td>Sales Team</td>
-                        <td>
-                            85% Complete<br>
-                            70% Pass rate
-                        </td>
-                        <td>
-                            <button class="export-btn">Export options
-                                <span class="dropdown-arrow">
-                                    <svg width="10" height="6" viewBox="0 0 10 6" fill="none"
-                                        xmlns="http://www.w3.org/2000/svg">
-                                        <path d="M1 1L5 5L9 1" stroke="#1F1F1F" stroke-linecap="round" />
-                                    </svg>
-                                </span>
-                            </button>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <input type="checkbox" class="row-checkbox"
-                                style="width:24px; height:24px; border-radius:8px; accent-color: #083DF5; cursor: pointer;">
-                        </td>
-                        <td>Report Name here</td>
-                        <td>06.15.2025</td>
-                        <td>Sales Team</td>
-                        <td>
-                            85% Complete<br>
-                            70% Pass rate
-                        </td>
+                        <td>{{ report.reportName }}</td>
+                        <td>{{ report.dateGenerated | date:'MM.dd.yyyy' }}</td>
+                        <td>{{ report.audience }}</td>
+                        <td>{{ report.keyMetricsSummary }}</td>
                         <td>
                             <button class="export-btn">Export options
                                 <span class="dropdown-arrow">

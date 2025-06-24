@@ -1,4 +1,5 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { ChartData, ChartOptions } from 'chart.js';
 import { NgChartsModule } from 'ng2-charts';
 import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
@@ -6,7 +7,7 @@ import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
 @Component({
   selector: 'app-adoption-rate-card',
   standalone: true,
-  imports: [NgChartsModule, NgxSkeletonLoaderModule],
+  imports: [CommonModule, NgChartsModule, NgxSkeletonLoaderModule],
   templateUrl: './adoption-rate-card.component.html',
   styleUrls: ['./adoption-rate-card.component.scss']
 })
@@ -20,6 +21,7 @@ export class AdoptionRateCardComponent {
   @Input() isLoading: boolean = false;
   @Input() lastUpdate: Date | null = new Date();
   @Output() refresh = new EventEmitter<void>();
+  @Input() cardTitle: string = 'Adoption Rate:<br>Active vs Invited learners';
 
   onRefresh() {
     this.refresh.emit();

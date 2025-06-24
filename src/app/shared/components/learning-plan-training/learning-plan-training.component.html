@@ -7,7 +7,7 @@
                 </svg>
                 
         </span></span>
-        <span class="lp-members">Members: <a href="#" class="lp-members-count">100</a></span>
+        <span class="lp-members">Members: <a href="javascript:void(0)" class="lp-members-count">{{ members.length }}</a></span>
       </div>
       <div class="lp-header-right">
         <span class="lp-expand">Expand</span>
@@ -23,29 +23,23 @@
     </div>
     <div class="card">
         <div class="member-list">
-          <div class="member-item">
-            <div class="member-avatar">N</div>
-            <span class="member-name">Chis Emanuel Andrei</span>
-            <span class="status-badge status-completed"><span class="dot">●</span> Completed</span>
-            <span class="score">9/10</span>
-          </div>
-          <div class="member-item">
-            <div class="member-avatar">N</div>
-            <span class="member-name">Full Name and Surname</span>
-            <span class="status-badge status-progress"><span class="dot">●</span> In progress</span>
-            <span class="score">-</span>
-          </div>
-          <div class="member-item">
-            <div class="member-avatar">N</div>
-            <span class="member-name">Chis Emanuel Andrei</span>
-            <span class="status-badge status-overdue"><span class="dot">●</span> Past due date</span>
-            <span class="score">10/10</span>
-          </div>
-          <div class="member-item">
-            <div class="member-avatar">N</div>
-            <span class="member-name">Chis Emanuel Andrei</span>
-            <span class="status-badge status-overdue"><span class="dot">●</span> Past due date</span>
-            <span class="score">8/10</span>
+          <div class="member-item" *ngFor="let member of members">
+            <div class="member-avatar">{{ member.trainingMemberName ? member.trainingMemberName.charAt(0).toUpperCase() : 'N' }}</div>
+            <span class="member-name">{{ member.trainingMemberName }}</span>
+            <span class="status-badge"
+                  [ngClass]="{
+                    'status-completed': member.courseStatus === 'COMPLETED',
+                    'status-progress': member.courseStatus === 'IN_PROGRESS',
+                    'status-overdue': member.courseStatus === 'PAST_DUE',
+                    'status-notstarted': member.courseStatus === 'NOT_STARTED'
+                  }">
+              <span class="dot">●</span>
+              {{ member.courseStatus === 'COMPLETED' ? 'Completed' :
+                 member.courseStatus === 'IN_PROGRESS' ? 'In progress' :
+                 member.courseStatus === 'PAST_DUE' ? 'Past due date' :
+                 member.courseStatus === 'NOT_STARTED' ? 'Not started' : member.courseStatus }}
+            </span>
+            <span class="score">{{ member.courseScore }}</span>
           </div>
         </div>
       </div>

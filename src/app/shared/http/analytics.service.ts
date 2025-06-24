@@ -61,4 +61,20 @@ export class AnalyticsService {
     });
     return this.httpClient.get(`api/analytics/individual-progress/${organizationId}`, { params });
   }
+
+  getReports(organizationId: string) {
+    return this.httpClient.get(`api/analytics/reports/${organizationId}`);
+  }
+
+  getReportsWithFilters(organizationId: string, filters: any = {}, search: string = '') {
+    const params: any = { ...filters };
+    if (search) params.search = search;
+    // Remove empty/null params
+    Object.keys(params).forEach(key => {
+      if (params[key] === null || params[key] === '' || params[key] === undefined) {
+        delete params[key];
+      }
+    });
+    return this.httpClient.get(`api/analytics/reports/${organizationId}`, { params });
+  }
 } 

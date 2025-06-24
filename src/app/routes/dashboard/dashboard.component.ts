@@ -60,6 +60,9 @@ export class DashboardComponent implements AfterViewInit, OnInit {
   selectedTrackingPeriod: 'daily' | 'weekly' = 'daily';
   private lastApiResponse: any = null;
 
+  // Adoption rate value from API
+  adoptionRate: number = 0;
+
   constructor(private sanitizer: DomSanitizer) {
     this.infoIconSvg = INFO_ICON_SVG;
   }
@@ -134,6 +137,8 @@ export class DashboardComponent implements AfterViewInit, OnInit {
     // Adoption Rate
     this.adoptionBarData.datasets[0].data = [data.adoptionRate?.activeLearners ?? 0];
     this.adoptionBarData.datasets[1].data = [data.adoptionRate?.invitedLearners ?? 0];
+    // Set adoptionRate from API (try both possible locations)
+    this.adoptionRate = data.adoptionRate?.adoptionPercentage ?? data.adoptionPercentage ?? 0;
 
     // Completed Courses
     const dailyData = data.averageCompletedCourses?.dailyData ?? [];
