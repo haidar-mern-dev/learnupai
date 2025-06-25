@@ -6,14 +6,7 @@
             <span class="info-icon">?</span>
         </div>
         <div class="header-right">
-            <button class="export-btn" style="border-color: #1F1F1F;">
-                Export options
-                <span class="dropdown-arrow">
-                    <svg width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M1 1L5 5L9 1" stroke="#1F1F1F" stroke-linecap="round" />
-                    </svg>
-                </span>
-            </button>
+            <app-export-dropdown (export)="handleExport($event)"></app-export-dropdown>
             <div class="refresh-group">
                 <button class="refresh-btn" style="background-color: #083DF5;" (click)="refreshPage()">
                     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">

@@ -1,0 +1,102 @@
+.export-dropdown-container {
+  position: relative;
+  
+  .export-btn {
+    cursor: pointer;
+    padding: 8px 16px;
+    border: 1px solid;
+    border-radius: 4px;
+    background: white;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    
+    &:hover {
+      background: #f5f5f5;
+    }
+    
+    .dropdown-arrow {
+      display: flex;
+      align-items: center;
+    }
+  }
+  
+  .export-options-popup {
+    position: absolute;
+    top: calc(100% + 5px);
+    right: 0;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    width: 200px;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.2s ease-in-out;
+    border: 1px solid #000000;
+    
+    &.show {
+      opacity: 1;
+      visibility: visible;
+    }
+    
+    .export-popup-content {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      
+      .select-format-label {
+        font-size: 14px;
+        font-weight: 500;
+        color: #333;
+      }
+      
+      .format-options {
+        display: flex;
+        gap: 10px;
+        
+        .format-btn {
+          flex: 1;
+          padding: 8px 12px;
+          border: 1px solid #EDEDED;
+          border-radius: 4px;
+          background: white;
+          font-size: 14px;
+          cursor: pointer;
+          text-align: center;
+          
+          &:hover {
+            background: #f5f5f5;
+          }
+          
+          &.active {
+            background: #414141;
+            color: white;
+            font-weight: 500;
+          }
+        }
+      }
+      
+      .export-action-btn {
+        background: #083DF5;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        padding: 10px;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        
+        &:hover {
+          background: #062db5;
+        }
+      }
+    }
+  }
+} 

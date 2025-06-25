@@ -4,11 +4,13 @@ import { FeedbackModalComponent } from '../../components/feedback-modal/feedback
 import { AnalyticsService } from '../../shared/http/analytics.service';
 import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
 import { FormsModule } from '@angular/forms';
+import { ExportDropdownComponent, ExportFormat } from '../../shared/components/export-dropdown/export-dropdown.component';
+import { ExportService } from '../../shared/services/export.service';
 
 @Component({
   selector: 'app-feedback-analytics',
   standalone: true,
-  imports: [CommonModule, FeedbackModalComponent, NgxSkeletonLoaderModule, FormsModule],
+  imports: [CommonModule, FeedbackModalComponent, NgxSkeletonLoaderModule, FormsModule, ExportDropdownComponent],
   templateUrl: './feedback-analytics.component.html',
   styleUrl: './feedback-analytics.component.scss'
 })
@@ -34,7 +36,7 @@ export class FeedbackAnalyticsComponent implements OnInit {
   };
   searchTerm: string = '';
 
-  constructor(private analyticsService: AnalyticsService) {}
+  constructor(private analyticsService: AnalyticsService, private exportService: ExportService) {}
 
   ngOnInit() {
     this.loadFeedbackSummary();
@@ -86,6 +88,8 @@ export class FeedbackAnalyticsComponent implements OnInit {
   @HostListener('document:click', ['$event'])
   onDocumentClick(event: MouseEvent) {
     const target = event.target as HTMLElement;
+    
+    // Handle filter card closing
     const filterCard = document.getElementById('filterCard');
     const addFiltersBtn = target.closest('.add-filters-btn');
     if (filterCard && !filterCard.contains(target) && !addFiltersBtn) {
@@ -96,6 +100,17 @@ export class FeedbackAnalyticsComponent implements OnInit {
   toggleFilterCard(event: MouseEvent) {
     event.stopPropagation();
     this.isFilterCardVisible = !this.isFilterCardVisible;
+  }
+
+  handleExport(format: ExportFormat) {
+    this.exportService.exportFeedbackSummary(format.toLowerCase(), this.filters, this.searchTerm).subscribe({
+      next: (response: any) => {
+        this.exportService.downloadExportedFile(response, format, 'feedback-summary-export');
+      },
+      error: (err) => {
+        console.error('Error exporting data:', err);
+      }
+    });
   }
 
   applyFilters() {
