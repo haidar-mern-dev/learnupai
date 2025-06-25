@@ -1,0 +1,20 @@
+<div class="export-dropdown-container">
+  <button class="export-btn" style="border-color: #1F1F1F;" (click)="toggleExportOptions($event)">
+    {{ buttonLabel }}
+    <span class="dropdown-arrow">
+      <svg width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M1 1L5 5L9 1" stroke="#1F1F1F" stroke-linecap="round" />
+      </svg>
+    </span>
+  </button>
+  <div class="export-options-popup" [class.show]="isExportOptionsVisible">
+    <div class="export-popup-content">
+      <div class="select-format-label">Select format:</div>
+      <div class="format-options">
+        <button class="format-btn" [class.active]="selectedExportFormat === 'CSV'" (click)="selectExportFormat('CSV')">CSV</button>
+        <button class="format-btn" [class.active]="selectedExportFormat === 'PDF'" (click)="selectExportFormat('PDF')">PDF</button>
+      </div>
+      <button class="export-action-btn" (click)="exportData()">Export</button>
+    </div>
+  </div>
+</div> 

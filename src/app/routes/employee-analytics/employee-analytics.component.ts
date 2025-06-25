@@ -3,11 +3,13 @@ import { CommonModule } from '@angular/common';
 import { AnalyticsService } from '../../shared/http/analytics.service';
 import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
 import { FormsModule } from '@angular/forms';
+import { ExportDropdownComponent, ExportFormat } from '../../shared/components/export-dropdown/export-dropdown.component';
+import { ExportService } from '../../shared/services/export.service';
 
 @Component({
   selector: 'app-employee-analytics',
   standalone: true,
-  imports: [CommonModule, NgxSkeletonLoaderModule, FormsModule],
+  imports: [CommonModule, NgxSkeletonLoaderModule, FormsModule, ExportDropdownComponent],
   templateUrl: './employee-analytics.component.html',
   styleUrl: './employee-analytics.component.scss'
 })
@@ -35,7 +37,10 @@ export class EmployeeAnalyticsComponent implements OnInit {
     maxHours: null,
   };
 
-  constructor(private analyticsService: AnalyticsService) {}
+  constructor(
+    private analyticsService: AnalyticsService,
+    private exportService: ExportService
+  ) {}
 
   ngOnInit(): void {
     this.loadMainTable();
@@ -72,6 +77,17 @@ export class EmployeeAnalyticsComponent implements OnInit {
   toggleFilterCard(event: MouseEvent) {
     event.stopPropagation();
     this.isFilterCardVisible = !this.isFilterCardVisible;
+  }
+
+  handleExport(format: ExportFormat) {
+    this.exportService.exportIndividualProgress(format.toLowerCase(), this.filters, this.searchTerm).subscribe({
+      next: (response: any) => {
+        this.exportService.downloadExportedFile(response, format, 'employee-analytics-export');
+      },
+      error: (err) => {
+        console.error('Error exporting data:', err);
+      }
+    });
   }
 
   @HostListener('document:click', ['$event'])
