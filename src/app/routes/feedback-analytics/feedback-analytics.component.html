@@ -121,17 +121,6 @@
                         </div>
                         <div class="field-row">
                             <div class="field-group">
-                                <label class="field-label">Sort By</label>
-                                <select [(ngModel)]="filters.sortBy" class="filter-input">
-                                    <option value="">--</option>
-                                    <option value="learningPlanName">Learning Plan Name</option>
-                                    <option value="participants">Participants</option>
-                                    <option value="feedbacks">Feedbacks</option>
-                                    <option value="averageRating">Average Rating</option>
-                                    <option value="createdAt">Created At</option>
-                                </select>
-                            </div>
-                            <div class="field-group">
                                 <label class="field-label">Sort Order</label>
                                 <select [(ngModel)]="filters.sortOrder" class="filter-input">
                                     <option value="asc">Ascending</option>
@@ -181,6 +170,9 @@
                     </tr>
                 </thead>
                 <tbody>
+                    <tr *ngIf="!isLoading && (!feedbackSummary?.learningPlans || feedbackSummary.learningPlans.length === 0)">
+                        <td colspan="5" style="text-align:center;">No feedbacks found.</td>
+                    </tr>
                     <tr *ngFor="let plan of feedbackSummary?.learningPlans || []">
                         <td>{{ plan.learningPlanName }}</td>
                         <td>{{ plan.numberOfParticipants }}</td>

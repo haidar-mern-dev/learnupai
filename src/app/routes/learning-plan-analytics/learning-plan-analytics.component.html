@@ -9,22 +9,24 @@
        
         <!-- Average quiz Pass/Fail Rate -->
         <app-quiz-pass-fail-card
-          [passRate]="quizDoughnutData.datasets[0].data[0]"
-          [failRate]="quizDoughnutData.datasets[0].data[1]"
-          [chartData]="quizDoughnutData"
-          [chartOptions]="quizDoughnutOptions"
+          [quizPerformance]="quizPerformance"
           [infoIconSvg]="infoIconSvg"
         ></app-quiz-pass-fail-card>
   
          
-          <app-adoption-rate-card
+          <app-team-completed-analytics
           [adoptionRate]="adoptionRate"
           [cardTitle]="'Team members completed'"
           [infoIconSvg]="infoIconSvg"
           [isLoading]="isLoading"
           [lastUpdate]="lastUpdate"
           (refresh)="fetchLearningPlanAnalytics()"
-        ></app-adoption-rate-card>
+          [completedByTeam]="teamMembersCompleted.completedByTeam"
+          [incompletedByTeam]="teamMembersCompleted.incompletedByTeam"
+          [completionRate]="teamMembersCompleted.completionRateByTeam"
+          [incompletionRate]="100 - teamMembersCompleted.completionRateByTeam"
+        ></app-team-completed-analytics>
+
         <!-- Adoption Rate -->
       
       </div>
@@ -41,7 +43,9 @@
         <app-learning-team-members-statics
           [startedPercent]="startedPercent"
           [completedPercent]="completedPercent"
+          [averageScore]="quizPerformance.averageScore"
         ></app-learning-team-members-statics>
+      
       </div>
     </ng-container>
   </div> 

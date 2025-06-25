@@ -13,10 +13,7 @@
 
       <!-- Average quiz Pass/Fail Rate -->
       <app-quiz-pass-fail-card
-        [passRate]="quizDoughnutData.datasets[0].data[0]"
-        [failRate]="quizDoughnutData.datasets[0].data[1]"
-        [chartData]="quizDoughnutData"
-        [chartOptions]="quizDoughnutOptions"
+        [quizPerformance]="quizPerformance"
         [infoIconSvg]="infoIconSvg"
       ></app-quiz-pass-fail-card>
 
@@ -53,8 +50,8 @@
         [trackingLineData]="trackingLineData"
         [trackingLineOptions]="trackingLineOptions"
         [infoIconSvg]="infoIconSvg"
-        [period]="selectedTrackingPeriod"
-        (periodChange)="toggleTrackingPeriod($event)"
+        [selectedType]="selectedTrackingType"
+        (selectedTypeChange)="onTrackingTypeChange($event)"
       ></app-time-tracking-card>
     </div>
   </ng-container>

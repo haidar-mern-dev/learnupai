@@ -2,7 +2,7 @@
     <div class="card">
         <div class="card__header">
           <div class="card__title_wrapper">
-            <h3 class="card__title">Team members completed</h3>
+            <h3 class="card__title">Completion % on course</h3>
             <div class="info-icon" matTooltip="% of course completion">
               <svg width="12" height="13" viewBox="0 0 12 13" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M6 12.5C9.31375 12.5 12 9.81375 12 6.5C12 3.18629 9.31375 0.5 6 0.5C2.68629 0.5 0 3.18629 0 6.5C0 9.81375 2.68629 12.5 6 12.5Z" fill="#1F1F1F"/>
@@ -13,10 +13,10 @@
         </div>
         <div class="card__content card__content--statics">
           <div class="stat-item">
-            <div class="stat-item__label">Team members completed</div>
+            <div class="stat-item__label">% of course completion</div>
             <div class="custom-progress-bar light" style="position: relative;">
-              <div class="custom-progress-bar__fill" style="width: 80%"></div>
-              <span class="custom-progress-bar__text dark">80%</span>
+              <div class="custom-progress-bar__fill" [style.width.%]="completedPercent"></div>
+              <span class="custom-progress-bar__text dark">{{ completedPercent }}%</span>
             </div>
           </div>
         </div>
@@ -38,8 +38,8 @@
           <div class="stat-item">
             <div class="stat-item__label">average quiz score on completed courses</div>
             <div class="custom-progress-bar dark" style="position: relative;">
-              <div class="custom-progress-bar__fill" style="width: 98%"></div>
-              <span class="custom-progress-bar__text light">9.8</span>
+              <div class="custom-progress-bar__fill" [style.width.%]="averageScore"></div>
+              <span class="custom-progress-bar__text white">{{ averageScore }}</span>
             </div>
           </div>
         </div>

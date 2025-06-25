@@ -158,3 +158,26 @@
     background: #f5f5f5;
   }
 }
+
+.schedule-popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.18);
+  z-index: 2001;
+  min-width: 340px;
+  max-width: 90vw;
+  max-height: 90vh;
+  overflow-y: auto;
+  transition: all 0.2s ease-in-out;
+  display: none;
+  opacity: 0;
+
+  &.show {
+    display: block;
+    opacity: 1;
+  }
+}

@@ -33,7 +33,7 @@ export class AnalyticsService {
   }
 
   getLearningPlanAnalytics(organizationId: string) {
-    return this.httpClient.get(`api/analytics/learning-plan-analytics/${organizationId}`);
+    return this.httpClient.get(`api/analytics/learning-plan-analytics/${organizationId}?learningPlanId=68484ff7fc59ea162fc5c799`);
   }
 
   getFeedbackSummaryWithFilters(filters: any = {}, search: string = '') {
@@ -76,5 +76,18 @@ export class AnalyticsService {
       }
     });
     return this.httpClient.get(`api/analytics/reports/${organizationId}`, { params });
+  }
+
+  getFeedbackDetailsWithSearchAndSort(organizationId: string, learningPlanId: string, search: string = '', sortOrder: 'asc' | 'desc' = 'desc') {
+    const params: any = {};
+    if (search) params.search = search;
+    if (sortOrder) params.sortOrder = sortOrder;
+    // Remove empty/null params
+    Object.keys(params).forEach(key => {
+      if (params[key] === null || params[key] === '' || params[key] === undefined) {
+        delete params[key];
+      }
+    });
+    return this.httpClient.get(`api/analytics/feedback-details/${organizationId}/${learningPlanId}`, { params });
   }
 } 

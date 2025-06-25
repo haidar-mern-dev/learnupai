@@ -9,4 +9,5 @@ import { Component, Input } from '@angular/core';
 export class LearningTeamMembersStaticsComponent {
   @Input() startedPercent!: number;
   @Input() completedPercent!: number;
+  @Input() averageScore!: number;
 }

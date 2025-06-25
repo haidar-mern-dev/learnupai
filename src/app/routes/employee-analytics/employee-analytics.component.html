@@ -225,7 +225,6 @@
                         <tr>
                             <th>Full name</th>
                             <th>Courses enrolled</th>
-                            <th>% Completed</th>
                             <th>Current courses</th>
                             <th>Last active date</th>
                             <th>Total hours spent</th>
@@ -235,6 +234,9 @@
                         </tr>
                     </thead>
                     <tbody>
+                        <tr *ngIf="!isLoading && individualProgress.length === 0">
+                            <td colspan="9" style="text-align:center;">No members found.</td>
+                        </tr>
                         <tr *ngFor="let member of individualProgress">
                             <td>
                                 <div class="name-cell">
@@ -243,7 +245,6 @@
                                 </div>
                             </td>
                             <td>{{ member.coursesEnrolled ?? 'N/A' }}</td>
-                            <td>{{ member.completionPercentage ?? 'N/A' }}%</td>
                             <td>{{ member.currentCourses ?? 'N/A' }}</td>
                             <td>{{ member.lastActiveDate ? (member.lastActiveDate | date:'MM.dd.yyyy') : 'N/A' }}</td>
                             <td>{{ member.totalHoursSpent ?? 'N/A' }}</td>

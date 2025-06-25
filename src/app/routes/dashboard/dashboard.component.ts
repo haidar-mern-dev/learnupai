@@ -18,7 +18,7 @@ import { TeamMembersCardComponent } from '../../shared/components/team-members-c
 import { QuizPassFailCardComponent } from '../../shared/components/quiz-pass-fail-card';
 import { AdoptionRateCardComponent } from '../../shared/components/adoption-rate-card';
 import { CompletedCoursesCardComponent } from '../../shared/components/completed-courses-card';
-import { TimeTrackingCardComponent } from '../../shared/components/time-tracking-card/time-tracking-card.component';
+import { TimeTrackingCardComponent, TimeTrackingType } from '../../shared/components/time-tracking-card/time-tracking-card.component';
 import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
 Chart.register(ChartDataLabels);
 
@@ -57,11 +57,22 @@ export class DashboardComponent implements AfterViewInit, OnInit {
 
   // Add new state management properties
   selectedPeriod: 'daily' | 'weekly' = 'daily';
-  selectedTrackingPeriod: 'daily' | 'weekly' = 'daily';
+  selectedTrackingType: TimeTrackingType = { period: 'daily', view: 'learner' };
   private lastApiResponse: any = null;
 
   // Adoption rate value from API
   adoptionRate: number = 0;
+
+  // In the DashboardComponent class, add a property to hold quizPerformance:
+  quizPerformance: any = {
+    passRate: 0,
+    failRate: 0,
+    totalQuizzes: 0,
+    totalPassed: 0,
+    totalFailed: 0,
+    averageScore: 0,
+    ratingDistribution: { '1': 0, '2': 0, '3': 0, '4': 0, '5': 0 }
+  };
 
   constructor(private sanitizer: DomSanitizer) {
     this.infoIconSvg = INFO_ICON_SVG;
@@ -120,55 +131,96 @@ export class DashboardComponent implements AfterViewInit, OnInit {
   }
 
   private updateChartData(data: any) {
+    console.log('updateChartData called', data);
     if (!data) return;
     
     this.lastApiResponse = data;
 
     // Team Members
-    this.startedPercent = data.teamMemberStats?.percentageStarted ?? 0;
-    this.completedPercent = data.teamMemberStats?.percentageCompleted ?? 0;
+    this.startedPercent = data?.payload?.teamMemberStats?.percentageStarted ?? 0;
+    this.completedPercent = data?.payload?.teamMemberStats?.percentageCompleted ?? 0;
 
     // Quiz Pass/Fail
     this.quizDoughnutData.datasets[0].data = [
-      data.quizPerformance?.passRate ?? 0,
-      data.quizPerformance?.failRate ?? 0
+      data?.payload?.quizPerformance?.passRate ?? 0,
+      data?.payload?.quizPerformance?.failRate ?? 0
     ];
 
     // Adoption Rate
-    this.adoptionBarData.datasets[0].data = [data.adoptionRate?.activeLearners ?? 0];
-    this.adoptionBarData.datasets[1].data = [data.adoptionRate?.invitedLearners ?? 0];
+    this.adoptionBarData.datasets[0].data = [data?.payload?.adoptionRate?.activeLearners ?? 0];
+    this.adoptionBarData.datasets[1].data = [data?.payload?.adoptionRate?.invitedLearners ?? 0];
     // Set adoptionRate from API (try both possible locations)
-    this.adoptionRate = data.adoptionRate?.adoptionPercentage ?? data.adoptionPercentage ?? 0;
+    this.adoptionRate = data?.payload?.adoptionRate?.adoptionPercentage ?? data?.payload?.adoptionPercentage ?? 0;
 
     // Completed Courses
-    const dailyData = data.averageCompletedCourses?.dailyData ?? [];
-    this.completedBarData.labels = dailyData.map((d: any) => d.date?.slice(5) ?? '');
+    const dailyData = data?.payload?.averageCompletedCourses?.dailyData ?? [];
+    const weeklyData = data?.payload?.averageCompletedCourses?.weeklyData ?? [];
     
     if (this.selectedPeriod === 'daily') {
-      this.completedBarData.datasets[0].data = dailyData.map((d: any) => d.percentage ?? 0);
-      this.completedBarData.datasets[1].data = dailyData.map((d: any) => d.completions ?? 0);
+      this.completedBarData = {
+        ...this.completedBarData,
+        labels: dailyData.map((d: any) => d.date?.slice(5) ?? ''),
+        datasets: [
+          { ...this.completedBarData.datasets[0], data: dailyData.map((d: any) => d.percentage ?? 0) },
+          { ...this.completedBarData.datasets[1], data: dailyData.map((d: any) => d.completions ?? 0) }
+        ]
+      };
     } else {
-      // For weekly, calculate average of available data
-      const weeklyPercentage = dailyData.reduce((acc: number, curr: any) => acc + (curr.percentage ?? 0), 0) / dailyData.length;
-      const weeklyCompletions = dailyData.reduce((acc: number, curr: any) => acc + (curr.completions ?? 0), 0) / dailyData.length;
-      this.completedBarData.datasets[0].data = Array(dailyData.length).fill(weeklyPercentage);
-      this.completedBarData.datasets[1].data = Array(dailyData.length).fill(weeklyCompletions);
+      this.completedBarData = {
+        ...this.completedBarData,
+        labels: weeklyData.map((w: any) => w.week ?? ''),
+        datasets: [
+          { ...this.completedBarData.datasets[0], data: weeklyData.map((w: any) => w.percentage ?? 0) },
+          { ...this.completedBarData.datasets[1], data: weeklyData.map((w: any) => w.completions ?? 0) }
+        ]
+      };
     }
 
     // Tracking Time, Frequency & Focus
-    const weeklyTime = data.timeTrackingMetrics?.weeklyTimeDistribution ?? [];
-    if (this.selectedTrackingPeriod === 'daily') {
-      this.trackingLineData.labels = weeklyTime.map((d: any) => d.day ?? '');
-      this.trackingLineData.datasets[0].data = weeklyTime.map((d: any) => d.hours ?? 0);
-      this.trackingLineData.datasets[1].data = weeklyTime.map((d: any) => d.learners ?? 0);
-    } else {
-      // For weekly view, calculate averages
-      const avgHours = weeklyTime.reduce((acc: number, curr: any) => acc + (curr.hours ?? 0), 0) / weeklyTime.length;
-      const avgLearners = weeklyTime.reduce((acc: number, curr: any) => acc + (curr.learners ?? 0), 0) / weeklyTime.length;
-      this.trackingLineData.labels = ['Week Average'];
-      this.trackingLineData.datasets[0].data = [avgHours];
-      this.trackingLineData.datasets[1].data = [avgLearners];
+    const timeTracking = data?.payload?.timeTrackingMetrics ?? {};
+    const dailyTime = timeTracking.dailyData ?? [];
+    const weeklyTime = timeTracking.weeklyData ?? [];
+    const averageTime = timeTracking.averageData ?? [];
+    let chartLabels: string[] = [];
+    let chartDatasets: any[] = [];
+    if (this.selectedTrackingType.period === 'daily') {
+      chartLabels = dailyTime.map((d: any) => d.day ?? '');
+      chartDatasets = [
+        { ...this.trackingLineData.datasets[0], data: dailyTime.map((d: any) => d.hours ?? 0) },
+        { ...this.trackingLineData.datasets[1], data: dailyTime.map((d: any) => d.learners ?? 0) }
+      ];
+    } else if (this.selectedTrackingType.period === 'weekly') {
+      chartLabels = weeklyTime.map((w: any) => w.week ?? '');
+      chartDatasets = [
+        { ...this.trackingLineData.datasets[0], data: weeklyTime.map((w: any) => w.hours ?? 0) },
+        { ...this.trackingLineData.datasets[1], data: weeklyTime.map((w: any) => w.learners ?? 0) }
+      ];
+    } else if (this.selectedTrackingType.period === 'average') {
+      chartLabels = averageTime.map((a: any) => a.label ?? '');
+      chartDatasets = [
+        { ...this.trackingLineData.datasets[0], data: averageTime.map((a: any) => a.hours ?? 0) },
+        { ...this.trackingLineData.datasets[1], data: averageTime.map((a: any) => a.learners ?? 0) }
+      ];
     }
+    // Filter datasets based on view
+    if (this.selectedTrackingType.view === 'learner') {
+      chartDatasets[0].hidden = false;
+      chartDatasets[1].hidden = true;
+    } else if (this.selectedTrackingType.view === 'team') {
+      chartDatasets[0].hidden = true;
+      chartDatasets[1].hidden = false;
+    } else {
+      chartDatasets[0].hidden = false;
+      chartDatasets[1].hidden = false;
+    }
+    this.trackingLineData = {
+      ...this.trackingLineData,
+      labels: chartLabels,
+      datasets: chartDatasets
+    };
+
+    // Set quizPerformance from API:
+    this.quizPerformance = data?.payload?.quizPerformance ?? this.quizPerformance;
   }
 
   openExportPopup() {
@@ -235,16 +287,16 @@ export class DashboardComponent implements AfterViewInit, OnInit {
     datasets: [
       {
         label: 'Active learners',
-        data: [120],
-        backgroundColor: '#EDEDED',
+        data: [120], // This should be set dynamically
+        backgroundColor: '#7795FF', // Figma blue
         stack: 'a',
         borderRadius: [16, 0, 0, 16],
         borderSkipped: false
       },
       {
         label: 'Invited learners',
-        data: [200],
-        backgroundColor: '#7795FF',
+        data: [80], // This should be invited - active
+        backgroundColor: '#EDEDED', // Figma light gray
         stack: 'a',
         borderRadius: [0, 16, 16, 0],
         borderSkipped: false
@@ -255,18 +307,28 @@ export class DashboardComponent implements AfterViewInit, OnInit {
   adoptionBarOptions: ChartOptions<'bar'> = {
     indexAxis: 'y',
     plugins: {
-      legend: { 
-        display: true, 
+      legend: {
+        display: true,
         position: 'bottom',
         labels: {
           usePointStyle: true,
           pointStyle: 'circle',
           boxWidth: 12,
           boxHeight: 12,
-          padding: 15
+          padding: 15,
+          color: '#1F2937',
+          font: { size: 14, weight: 'bold' }
         }
       },
-      tooltip: { enabled: true }
+      tooltip: { enabled: true },
+      datalabels: {
+        display: true,
+        font: { weight: 'bold', size: 16 },
+        anchor: (ctx: any) => ctx.datasetIndex === 0 ? 'start' : 'end',
+        align: (ctx: any) => ctx.datasetIndex === 0 ? 'left' : 'right',
+        color: (ctx: any) => ctx.datasetIndex === 0 ? '#fff' : '#1F1F1F',
+        formatter: (value: number) => value
+      }
     },
     responsive: true,
     maintainAspectRatio: false,
@@ -275,7 +337,7 @@ export class DashboardComponent implements AfterViewInit, OnInit {
         stacked: true,
         display: false,
         min: 0,
-        max: 320
+        // max should be sum of active + invited
       },
       y: {
         stacked: true,
@@ -499,8 +561,8 @@ export class DashboardComponent implements AfterViewInit, OnInit {
     this.updateChartData(this.lastApiResponse);
   }
 
-  toggleTrackingPeriod(newPeriod: 'daily' | 'weekly') {
-    this.selectedTrackingPeriod = newPeriod;
+  onTrackingTypeChange(type: TimeTrackingType) {
+    this.selectedTrackingType = type;
     this.updateChartData(this.lastApiResponse);
   }
 }

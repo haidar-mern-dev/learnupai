@@ -4,7 +4,7 @@
     <div class="modal-header">
       <div class="modal-two">
         <div class="search-container">
-          <input type="text" placeholder="Search member" class="search-input">
+          <input type="text" placeholder="Search member" class="search-input" [(ngModel)]="searchTerm" (ngModelChange)="onSearchChange($event)">
           <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
             <circle cx="9.16675" cy="9.1665" r="5" stroke="#7795FF"/>
             <path d="M9.16675 6.6665C8.83844 6.6665 8.51335 6.73117 8.21004 6.85681C7.90673 6.98244 7.63113 7.16659 7.39898 7.39874C7.16683 7.63088 6.98269 7.90648 6.85705 8.2098C6.73141 8.51311 6.66675 8.8382 6.66675 9.1665" stroke="#7795FF" stroke-linecap="round"/>
@@ -12,8 +12,9 @@
           </svg>
         </div>
         <div class="sort-container">
-          <select class="sort-select">
-            <option>Sort</option>
+          <select class="sort-select" [(ngModel)]="sortOrder" (ngModelChange)="onSortChange($event)">
+            <option value="desc">Newest First</option>
+            <option value="asc">Oldest First</option>
           </select>
         </div>
       </div>
@@ -26,7 +27,8 @@
 
     <!-- Modal Body - Reviews Grid -->
     <div class="modal-body">
-      <div class="reviews-grid">
+      <div *ngIf="isLoading" class="reviews-grid"><div>Loading...</div></div>
+      <div class="reviews-grid" *ngIf="!isLoading">
         <ng-container *ngIf="feedbackDetails?.feedbacks?.length > 0; else noFeedbacks">
           <div class="review-card" *ngFor="let fb of feedbackDetails.feedbacks">
             <div class="review-header">
@@ -62,7 +64,7 @@
   <div class="modal-header">
     <div class="modal-two">
       <div class="search-container">
-        <input type="text" placeholder="Search member" class="search-input">
+        <input type="text" placeholder="Search member" class="search-input" [(ngModel)]="searchTerm" (ngModelChange)="onSearchChange($event)">
         <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
           <circle cx="9.16675" cy="9.1665" r="5" stroke="#7795FF"/>
           <path d="M9.16675 6.6665C8.83844 6.6665 8.51335 6.73117 8.21004 6.85681C7.90673 6.98244 7.63113 7.16659 7.39898 7.39874C7.16683 7.63088 6.98269 7.90648 6.85705 8.2098C6.73141 8.51311 6.66675 8.8382 6.66675 9.1665" stroke="#7795FF" stroke-linecap="round"/>
@@ -70,8 +72,9 @@
         </svg>
       </div>
       <div class="sort-container">
-        <select class="sort-select">
-          <option>Sort</option>
+        <select class="sort-select" [(ngModel)]="sortOrder" (ngModelChange)="onSortChange($event)">
+          <option value="desc">Newest First</option>
+          <option value="asc">Oldest First</option>
         </select>
       </div>
     </div>
@@ -84,7 +87,8 @@
 
   <!-- Modal Body - Reviews Grid -->
   <div class="modal-body">
-    <div class="reviews-grid">
+    <div *ngIf="isLoading" class="reviews-grid"><div>Loading...</div></div>
+    <div class="reviews-grid" *ngIf="!isLoading">
       <ng-container *ngIf="feedbackDetails?.feedbacks?.length > 0; else noFeedbacks">
         <div class="review-card" *ngFor="let fb of feedbackDetails.feedbacks">
           <div class="review-header">

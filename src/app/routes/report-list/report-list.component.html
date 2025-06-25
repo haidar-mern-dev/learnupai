@@ -9,83 +9,7 @@
             <div class="export-options-dropdown">
                 <button class="refresh-btn" style="background-color: #083DF5;"(click)="toggleScheduleCard($event)">
                     Schedule Report
-                  
                 </button>
-                <div class="overlay" [class.show]="isScheduleCardVisible"></div>
-                <div class="main-card" id="scheduleCard" [class.show]="isScheduleCardVisible">
-                    <div class="form-section">
-                        <h1 class="section-title">Schedule</h1>
-
-                        <div class="field-group">
-                            <div class="dropdown schedule-dropdown">
-                                Weekly
-                                <span class="dropdown-arrow">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="9" height="6" viewBox="0 0 9 6" fill="none">
-                                        <path d="M0.5 1L4.5 5L8.5 1" stroke="#414141" stroke-linecap="round"/>
-                                    </svg>
-                                </span>
-                            </div>
-                        </div>
-
-                        <div class="field-group">
-                            <label class="field-label">
-                                Day of week <span class="required">*</span>
-                            </label>
-                            <div class="tags-container">
-                                <div class="tag">
-                                    Wednesday
-                                    <span class="tag-close">×</span>
-                                </div>
-                                <div class="tag">
-                                    Saturday
-                                    <span class="tag-close">×</span>
-                                </div>
-                                <div class="tag">
-                                    Monday
-                                    <span class="tag-close">×</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="field-group">
-                            <label class="field-label">
-                                Time of day <span class="required">*</span>
-                            </label>
-                            <div class="time-row">
-                                <div class="dropdown schedule-dropdown time-input">
-                                    11:00 AM
-                                    <span class="dropdown-arrow">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="9" height="6" viewBox="0 0 9 6" fill="none">
-                                            <path d="M0.5 1L4.5 5L8.5 1" stroke="#414141" stroke-linecap="round"/>
-                                        </svg>
-                                    </span>
-                                </div>
-                                <div class="dropdown schedule-dropdown timezone-input">
-                                    CST
-                                    <span class="dropdown-arrow">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="9" height="6" viewBox="0 0 9 6" fill="none">
-                                            <path d="M0.5 1L4.5 5L8.5 1" stroke="#414141" stroke-linecap="round"/>
-                                        </svg>
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <p class="summary-text">
-                            Reports are scheduled to send every week on Wednesday, Saturday and Monday at 11:00 AM
-                            CST.
-                        </p>
-
-                        <button class="save-button" id="saveButton">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"
-                                fill="none">
-                                <circle cx="8" cy="8" r="6" stroke="#F7F8FA" />
-                                <path d="M5.33342 8L7.33341 10L10.6667 6" stroke="#F7F8FA" />
-                            </svg>
-                            Save settings
-                        </button>
-                    </div>
-                </div>
             </div>
             <button class="export-btn" style="border-color: #1F1F1F;">
                 Export options
@@ -115,6 +39,78 @@
                     06.06.2025
                 </div>
             </div>
+        </div>
+    </div>
+
+    <!-- Move the popup and overlay here, outside of export-options-dropdown -->
+    <div class="overlay" [class.show]="isScheduleCardVisible"></div>
+    <div class="main-card schedule-popup" id="scheduleCard" [class.show]="isScheduleCardVisible">
+        <div class="form-section">
+            <h1 class="section-title">Schedule</h1>
+            <div class="field-group">
+                <div class="dropdown schedule-dropdown">
+                    Weekly
+                    <span class="dropdown-arrow">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="9" height="6" viewBox="0 0 9 6" fill="none">
+                            <path d="M0.5 1L4.5 5L8.5 1" stroke="#414141" stroke-linecap="round"/>
+                        </svg>
+                    </span>
+                </div>
+            </div>
+            <div class="field-group">
+                <label class="field-label">
+                    Day of week <span class="required">*</span>
+                </label>
+                <div class="tags-container">
+                    <div class="tag">
+                        Wednesday
+                        <span class="tag-close">×</span>
+                    </div>
+                    <div class="tag">
+                        Saturday
+                        <span class="tag-close">×</span>
+                    </div>
+                    <div class="tag">
+                        Monday
+                        <span class="tag-close">×</span>
+                    </div>
+                </div>
+            </div>
+            <div class="field-group">
+                <label class="field-label">
+                    Time of day <span class="required">*</span>
+                </label>
+                <div class="time-row">
+                    <div class="dropdown schedule-dropdown time-input">
+                        11:00 AM
+                        <span class="dropdown-arrow">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="9" height="6" viewBox="0 0 9 6" fill="none">
+                                <path d="M0.5 1L4.5 5L8.5 1" stroke="#414141" stroke-linecap="round"/>
+                            </svg>
+                        </span>
+                    </div>
+                    <div class="dropdown schedule-dropdown timezone-input">
+                        CST
+                        <span class="dropdown-arrow">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="9" height="6" viewBox="0 0 9 6" fill="none">
+                                <path d="M0.5 1L4.5 5L8.5 1" stroke="#414141" stroke-linecap="round"/>
+                            </svg>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <p class="summary-text">
+                Reports are scheduled to send every week on Wednesday, Saturday and Monday at 11:00 AM
+                CST.
+            </p>
+            <button class="save-button" id="saveButton">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"
+                    fill="none">
+                    <circle cx="8" cy="8" r="6" stroke="#F7F8FA" />
+                    <path d="M5.33342 8L7.33341 10L10.6667 6" stroke="#F7F8FA" />
+                </svg>
+                Save settings
+            </button>
         </div>
     </div>
 
@@ -224,15 +220,7 @@
                     </div>
                 </div>
             </div>
-            <div class="sort-container">
-                <span>Sort</span>
-                <span class="dropdown-arrow">
-                    <svg width="10" height="5" viewBox="0 0 10 5" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M1 0.500001L5 4.5L9 0.5" stroke="#414141" stroke-width="0.666667"
-                            stroke-linecap="round" />
-                    </svg>
-                </span>
-            </div>
+          
         </div>
 
         <!-- Data Table -->

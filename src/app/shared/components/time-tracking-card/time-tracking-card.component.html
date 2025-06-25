@@ -9,13 +9,12 @@
           </svg>
         </div>
       </div>
-      <div class="card__period" (click)="togglePeriod()">
-        <span [class.active]="period === 'daily'">Daily</span>/<span [class.active]="period === 'weekly'">week</span>
-        <mat-icon>chevron_right</mat-icon>
-      </div>
-      <div class="card__average" (click)="toggleAverage()">
-        Average Time
-        <mat-icon>chevron_right</mat-icon>
+      <div class="card__legend-top">
+        <span [class.active]="selectedType.period === 'daily'" (click)="onSelectPeriod('daily')">Daily</span>
+        /
+        <span [class.active]="selectedType.period === 'weekly'" (click)="onSelectPeriod('weekly')">Weekly</span>
+        /
+        <span [class.active]="selectedType.period === 'average'" (click)="onSelectPeriod('average')">Average</span>
       </div>
     </div>
     <div class="card__content">
@@ -30,24 +29,24 @@
         <div class="line-chart__side-legend">
           <div
             class="line-chart__side-legend-item"
-            [ngClass]="{'line-chart__side-legend-item--active': activeLegend === 'learner'}"
-            (click)="setActiveLegend('learner')"
+            [ngClass]="{'line-chart__side-legend-item--active': selectedType.view === 'learner'}"
+            (click)="onSelectView('learner')"
           >
             <span class="line-chart__side-legend-dot"></span>
             <span>Show per learner</span>
           </div>
           <div
             class="line-chart__side-legend-item"
-            [ngClass]="{'line-chart__side-legend-item--active': activeLegend === 'team'}"
-            (click)="setActiveLegend('team')"
+            [ngClass]="{'line-chart__side-legend-item--active': selectedType.view === 'team'}"
+            (click)="onSelectView('team')"
           >
             <span class="line-chart__side-legend-dot"></span>
             <span>Show per total team</span>
           </div>
           <div
             class="line-chart__side-legend-item"
-            [ngClass]="{'line-chart__side-legend-item--active': activeLegend === 'both'}"
-            (click)="setActiveLegend('both')"
+            [ngClass]="{'line-chart__side-legend-item--active': selectedType.view === 'both'}"
+            (click)="onSelectView('both')"
           >
             <span class="line-chart__side-legend-dot"></span>
             <span>Show both</span>

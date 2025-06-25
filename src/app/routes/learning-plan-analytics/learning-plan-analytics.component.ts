@@ -22,6 +22,7 @@ import { TimeTrackingCardComponent } from '../../shared/components/time-tracking
 import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
 import { LearningPlanTrainingComponent } from '../../shared/components/learning-plan-training/learning-plan-training.component';
 import { LearningTeamMembersStaticsComponent } from '../../shared/components/learning-team-members-statics/learning-team-members-statics.component';
+import { TeamCompletedAnalyticsComponent } from '../../shared/components/team-completed-analytics/team-completed-analytics.component';
 Chart.register(ChartDataLabels);
 
 @Component({
@@ -39,7 +40,8 @@ Chart.register(ChartDataLabels);
          TimeTrackingCardComponent, 
          NgxSkeletonLoaderModule,
          LearningPlanTrainingComponent,
-         LearningTeamMembersStaticsComponent
+         LearningTeamMembersStaticsComponent,
+         TeamCompletedAnalyticsComponent
         ],
   templateUrl: './learning-plan-analytics.component.html',
   styleUrl: './learning-plan-analytics.component.scss'
@@ -269,6 +271,18 @@ export class LearningPlanAnalyticsComponent implements AfterViewInit, OnInit {
 
   public members: any[] = [];
 
+  quizPerformance: any = {
+    passRate: 0,
+    failRate: 0,
+    totalQuizzes: 0,
+    totalPassed: 0,
+    totalFailed: 0,
+    averageScore: 0,
+    ratingDistribution: { '1': 0, '2': 0, '3': 0, '4': 0, '5': 0 }
+  };
+
+  teamMembersCompleted = { completedByTeam: 0, incompletedByTeam: 0, completionRateByTeam: 0 };
+
   constructor(private sanitizer: DomSanitizer) {
     this.infoIconSvg = INFO_ICON_SVG;
   }
@@ -323,14 +337,15 @@ export class LearningPlanAnalyticsComponent implements AfterViewInit, OnInit {
   }
 
   private updateChartData(data: any) {
+    console.log('data',data);
     if (!data) return;
     this.lastApiResponse = data;
-    const overview = data.overview || {};
+    const overview = data?.payload?.overview || {};
     // Set members for training card
     this.members = (data.payload?.details?.members || data.payload?.members || []);
     // Team Members
     this.startedPercent = overview.completionStats?.inProgress ?? 0;
-    this.completedPercent = overview.completionStats?.completed ?? 0;
+    this.completedPercent = overview.completionStats?.completionRate ?? 0;
     // Adoption Rate (use completionRate as adoption rate)
     this.adoptionRate = overview.completionStats?.completionRate ?? 0;
     // Quiz Pass/Fail
@@ -338,6 +353,8 @@ export class LearningPlanAnalyticsComponent implements AfterViewInit, OnInit {
       overview.quizPerformance?.passRate ?? 0,
       overview.quizPerformance?.failRate ?? 0
     ];
+    // Set quizPerformance for quiz-pass-fail-card
+    this.quizPerformance = overview.quizPerformance ?? this.quizPerformance;
     // Completed Courses (daily/weekly)
     const dailyData = overview.learningPlanInfo?.members?.map((m: any) => ({
       date: m.lastUpdated?.slice(5, 10) ?? '',
@@ -367,6 +384,8 @@ export class LearningPlanAnalyticsComponent implements AfterViewInit, OnInit {
       this.trackingLineData.datasets[0].data = [avgHours];
       this.trackingLineData.datasets[1].data = [avgHours];
     }
+    // Team Completed Analytics
+    this.teamMembersCompleted = overview.teamMembersCompleted ?? { completedByTeam: 0, incompletedByTeam: 0, completionRateByTeam: 0 };
   }
 
   ngAfterViewInit(): void {
