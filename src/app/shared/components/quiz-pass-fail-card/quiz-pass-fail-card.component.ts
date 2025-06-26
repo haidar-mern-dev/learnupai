@@ -1,11 +1,12 @@
 import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { Chart, ChartData, ChartOptions } from 'chart.js';
 import { NgChartsModule } from 'ng2-charts';
+import { MatTooltipModule } from '@angular/material/tooltip';
 
 @Component({
   selector: 'app-quiz-pass-fail-card',
   standalone: true,
-  imports: [NgChartsModule],
+  imports: [NgChartsModule, MatTooltipModule],
   templateUrl: './quiz-pass-fail-card.component.html',
   styleUrls: ['./quiz-pass-fail-card.component.scss']
 })

@@ -175,43 +175,48 @@ export class DashboardComponent implements AfterViewInit, OnInit {
         ]
       };
     }
-
+    console.log('completedBarData', this.selectedTrackingType.period);
     // Tracking Time, Frequency & Focus
     const timeTracking = data?.payload?.timeTrackingMetrics ?? {};
     const dailyTime = timeTracking.dailyData ?? [];
     const weeklyTime = timeTracking.weeklyData ?? [];
-    const averageTime = timeTracking.averageData ?? [];
+    const perLearnerData = timeTracking.perLearnerData ?? [];
+    const totalTeamData = timeTracking.totalTeamData ?? null;
+    const averageMetrics = timeTracking.averageMetrics ?? [];
     let chartLabels: string[] = [];
     let chartDatasets: any[] = [];
+
     if (this.selectedTrackingType.period === 'daily') {
       chartLabels = dailyTime.map((d: any) => d.day ?? '');
       chartDatasets = [
-        { ...this.trackingLineData.datasets[0], data: dailyTime.map((d: any) => d.hours ?? 0) },
-        { ...this.trackingLineData.datasets[1], data: dailyTime.map((d: any) => d.learners ?? 0) }
+        { ...this.trackingLineData.datasets[0], label: 'Hours', data: dailyTime.map((d: any) => d.hours ?? 0) },
+        { ...this.trackingLineData.datasets[1], label: 'Learners', data: dailyTime.map((d: any) => d.learners ?? 0) }
       ];
     } else if (this.selectedTrackingType.period === 'weekly') {
       chartLabels = weeklyTime.map((w: any) => w.week ?? '');
       chartDatasets = [
-        { ...this.trackingLineData.datasets[0], data: weeklyTime.map((w: any) => w.hours ?? 0) },
-        { ...this.trackingLineData.datasets[1], data: weeklyTime.map((w: any) => w.learners ?? 0) }
+        { ...this.trackingLineData.datasets[0], label: 'Hours', data: weeklyTime.map((w: any) => w.hours ?? 0) },
+        { ...this.trackingLineData.datasets[1], label: 'Learners', data: weeklyTime.map((w: any) => w.learners ?? 0) }
       ];
     } else if (this.selectedTrackingType.period === 'average') {
-      chartLabels = averageTime.map((a: any) => a.label ?? '');
+      chartLabels = averageMetrics.map((m: any) => m.metric ?? '');
       chartDatasets = [
-        { ...this.trackingLineData.datasets[0], data: averageTime.map((a: any) => a.hours ?? 0) },
-        { ...this.trackingLineData.datasets[1], data: averageTime.map((a: any) => a.learners ?? 0) }
+        { ...this.trackingLineData.datasets[0], label: 'Value', data: averageMetrics.map((m: any) => m.value ?? 0) }
       ];
     }
-    // Filter datasets based on view
+    // Now filter by view
     if (this.selectedTrackingType.view === 'learner') {
-      chartDatasets[0].hidden = false;
-      chartDatasets[1].hidden = true;
+      // Show only the first dataset (hours or value)
+      if (chartDatasets[0]) chartDatasets[0].hidden = false;
+      if (chartDatasets[1]) chartDatasets[1].hidden = true;
     } else if (this.selectedTrackingType.view === 'team') {
-      chartDatasets[0].hidden = true;
-      chartDatasets[1].hidden = false;
+      // Show only the second dataset (learners)
+      if (chartDatasets[0]) chartDatasets[0].hidden = true;
+      if (chartDatasets[1]) chartDatasets[1].hidden = false;
     } else {
-      chartDatasets[0].hidden = false;
-      chartDatasets[1].hidden = false;
+      // Show both
+      if (chartDatasets[0]) chartDatasets[0].hidden = false;
+      if (chartDatasets[1]) chartDatasets[1].hidden = false;
     }
     this.trackingLineData = {
       ...this.trackingLineData,
@@ -564,5 +569,6 @@ export class DashboardComponent implements AfterViewInit, OnInit {
   onTrackingTypeChange(type: TimeTrackingType) {
     this.selectedTrackingType = type;
     this.updateChartData(this.lastApiResponse);
+    console.log('TrackingType changed:', type.period, type.view);
   }
 }

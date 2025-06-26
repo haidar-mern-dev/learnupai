@@ -5,16 +5,17 @@ import { FormsModule } from '@angular/forms';
 import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
 import { ExportDropdownComponent, ExportFormat } from '../../shared/components/export-dropdown/export-dropdown.component';
 import { ExportService } from '../../shared/services/export.service';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import { MatSelectModule } from '@angular/material/select';
 
 @Component({
   selector: 'app-report-list',
   standalone: true,
-  imports: [CommonModule, FormsModule, NgxSkeletonLoaderModule, ExportDropdownComponent],
+  imports: [CommonModule, FormsModule, NgxSkeletonLoaderModule, ExportDropdownComponent, MatTooltipModule, MatSelectModule],
   templateUrl: './report-list.component.html',
   styleUrls: ['./report-list.component.scss']
 })
 export class ReportListComponent implements OnInit {
-  isScheduleCardVisible = false;
   isFilterCardVisible = false;
   isLoading: boolean = false;
   searchTerm: string = '';
@@ -30,6 +31,19 @@ export class ReportListComponent implements OnInit {
   reports: any[] = [];
   noReports = false;
   organizationId = '6848444ffc59ea162fc5c585';
+
+  // Schedule modal form state
+  scheduleForm = {
+    frequency: 'weekly', // or 'daily', 'monthly'
+    time: '11:00',
+    timezone: 'CST',
+    dayOfWeek: [1, 3, 5], // Example: Monday, Wednesday, Friday
+    dayOfMonth: 15,
+    recipients: ['user@example.com'],
+    selectedReports: ['individual-progress', 'team-performance']
+  };
+
+  isScheduleCardVisible = false;
 
   constructor(private analyticsService: AnalyticsService, private exportService: ExportService) {}
 
@@ -84,9 +98,20 @@ export class ReportListComponent implements OnInit {
     
   }
 
+  toggleScheduleCard(event: MouseEvent) {
+    event.stopPropagation();
+    this.isScheduleCardVisible = !this.isScheduleCardVisible;
+  }
+
   @HostListener('document:click', ['$event'])
   onDocumentClick(event: MouseEvent) {
     const target = event.target as HTMLElement;
+
+    // If click is inside a Material overlay (e.g., mat-select dropdown), do nothing
+    if (target.closest('.cdk-overlay-container')) {
+      return;
+    }
+
     const filterCard = document.getElementById('filterCard');
     const addFiltersBtn = target.closest('.add-filters-btn');
     if (filterCard && !filterCard.contains(target) && !addFiltersBtn) {
@@ -99,8 +124,31 @@ export class ReportListComponent implements OnInit {
     }
   }
 
-  toggleScheduleCard(event: MouseEvent) {
-    event.stopPropagation();
-    this.isScheduleCardVisible = !this.isScheduleCardVisible;
+  saveScheduleSettings() {
+    const payload = {
+      schedule: {
+        frequency: this.scheduleForm.frequency,
+        time: this.scheduleForm.time,
+        timezone: this.scheduleForm.timezone,
+        dayOfWeek: this.scheduleForm.dayOfWeek,
+        dayOfMonth: this.scheduleForm.dayOfMonth,
+        recipients: this.scheduleForm.recipients
+      },
+      selectedReports: this.scheduleForm.selectedReports
+    };
+    this.analyticsService.patchScheduleSettings(this.organizationId, payload).subscribe({
+      next: () => {
+        this.isScheduleCardVisible = false;
+      },
+      error: (err) => {
+        console.error('Failed to save schedule settings', err);
+      }
+    });
+  }
+
+  get scheduleDayNames(): string {
+    if (!this.scheduleForm.dayOfWeek || !this.scheduleForm.dayOfWeek.length) return '';
+    const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    return this.scheduleForm.dayOfWeek.map((d: number) => days[d]).join(', ');
   }
 }

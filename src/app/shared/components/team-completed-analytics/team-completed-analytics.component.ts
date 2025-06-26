@@ -3,11 +3,14 @@ import { CommonModule } from '@angular/common';
 import { ChartData, ChartOptions } from 'chart.js';
 import { NgChartsModule } from 'ng2-charts';
 import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import { ExportDropdownComponent, ExportFormat } from '../export-dropdown/export-dropdown.component';
+import { ExportService } from '../../services/export.service';
 
 @Component({
   selector: 'app-team-completed-analytics',
   standalone: true,
-  imports: [CommonModule, NgChartsModule, NgxSkeletonLoaderModule],
+  imports: [CommonModule, NgChartsModule, NgxSkeletonLoaderModule, MatTooltipModule, ExportDropdownComponent],
   templateUrl: './team-completed-analytics.component.html',
   styleUrls: ['./team-completed-analytics.component.scss']
 })
@@ -28,6 +31,8 @@ export class TeamCompletedAnalyticsComponent {
   @Input() incompletionRate: number = 0; // percent
 
   activeLegend: 'completed' | 'incompleted' = 'completed';
+
+  constructor(private exportService: ExportService) {}
 
   onRefresh() {
     this.refresh.emit();
@@ -51,5 +56,16 @@ export class TeamCompletedAnalyticsComponent {
 
   setActiveLegend(legend: 'completed' | 'incompleted') {
     this.activeLegend = legend;
+  }
+
+  handleExport(format: ExportFormat) {
+    this.exportService.exportLearningPlanAnalytics(format.toLowerCase()).subscribe({
+      next: (response: any) => {
+        this.exportService.downloadExportedFile(response, format, 'team-members-completed-export');
+      },
+      error: (err) => {
+        console.error('Error exporting data:', err);
+      }
+    });
   }
 } 

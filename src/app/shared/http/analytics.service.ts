@@ -102,4 +102,8 @@ export class AnalyticsService {
     });
     return this.httpClient.get(`api/analytics/learning-plan-analytics/${organizationId}`, { params });
   }
+
+  patchScheduleSettings(organizationId: string, payload: any) {
+    return this.httpClient.patch(`api/analytics/schedule-settings/${organizationId}`, payload);
+  }
 } 

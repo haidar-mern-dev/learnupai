@@ -6,11 +6,14 @@ import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
 import { FormsModule } from '@angular/forms';
 import { ExportDropdownComponent, ExportFormat } from '../../shared/components/export-dropdown/export-dropdown.component';
 import { ExportService } from '../../shared/services/export.service';
+import { MatDialog } from '@angular/material/dialog';
+import { SortDialogComponent } from '../../shared/components/matdialogs/sortdialog.component';
+import { MatTooltipModule } from '@angular/material/tooltip';
 
 @Component({
   selector: 'app-feedback-analytics',
   standalone: true,
-  imports: [CommonModule, FeedbackModalComponent, NgxSkeletonLoaderModule, FormsModule, ExportDropdownComponent],
+  imports: [CommonModule, FeedbackModalComponent, NgxSkeletonLoaderModule, FormsModule, ExportDropdownComponent, MatTooltipModule],
   templateUrl: './feedback-analytics.component.html',
   styleUrl: './feedback-analytics.component.scss'
 })
@@ -19,9 +22,9 @@ export class FeedbackAnalyticsComponent implements OnInit {
   isLoading = false;
   lastUpdate: Date | null = null;
   feedbackSummary: any = null;
-  feedbackDetails: any = null;
   isDetailsLoading: boolean = false;
   isFilterCardVisible = false;
+  isSortPopupVisible = false;
   filters: any = {
     minParticipants: null,
     maxParticipants: null,
@@ -36,7 +39,7 @@ export class FeedbackAnalyticsComponent implements OnInit {
   };
   searchTerm: string = '';
 
-  constructor(private analyticsService: AnalyticsService, private exportService: ExportService) {}
+  constructor(private analyticsService: AnalyticsService, private exportService: ExportService, private dialog: MatDialog) {}
 
   ngOnInit() {
     this.loadFeedbackSummary();
@@ -70,18 +73,12 @@ export class FeedbackAnalyticsComponent implements OnInit {
   }
 
   openModalWithDetails(learningPlanId: string) {
-    this.isDetailsLoading = true;
-    this.analyticsService.getFeedbackDetails(learningPlanId).subscribe({
-      next: (details: any) => {
-        this.feedbackDetails = details?.payload || null;
-        this.isModalOpen = true;
-        this.isDetailsLoading = false;
-      },
-      error: (err) => {
-        console.error('Error fetching feedback details:', err);
-        this.isModalOpen = true; // Still open modal, but with no details
-        this.isDetailsLoading = false;
-      }
+    const orgDetails = JSON.parse(localStorage.getItem('organisationDetails'));
+    const orgId = orgDetails?.id || '6848444ffc59ea162fc5c585'; // fallback if needed
+    this.dialog.open(FeedbackModalComponent, {
+      data: { learningPlanId, organizationId: orgId },
+      width: '900px',
+      panelClass: 'feedback-modal-panel'
     });
   }
 
@@ -92,14 +89,37 @@ export class FeedbackAnalyticsComponent implements OnInit {
     // Handle filter card closing
     const filterCard = document.getElementById('filterCard');
     const addFiltersBtn = target.closest('.add-filters-btn');
+    const sortContainer = target.closest('.sort-container');
     if (filterCard && !filterCard.contains(target) && !addFiltersBtn) {
       this.isFilterCardVisible = false;
+    }
+    if (!sortContainer) {
+      this.isSortPopupVisible = false;
     }
   }
 
   toggleFilterCard(event: MouseEvent) {
     event.stopPropagation();
     this.isFilterCardVisible = !this.isFilterCardVisible;
+  }
+
+  openSortDialog(event: MouseEvent) {
+    const buttonRect = (event.target as HTMLElement).getBoundingClientRect();
+    const dialogRef = this.dialog.open(SortDialogComponent, {
+      width: '220px',
+      panelClass: 'sort-dialog-panel',
+      position: {
+        top: `${buttonRect.bottom + window.scrollY+10}px`,
+        left: `${buttonRect.left + window.scrollX-200}px`
+      }
+    });
+
+    dialogRef.afterClosed().subscribe((result: 'asc' | 'desc' | undefined) => {
+      if (result) {
+        this.filters.sortOrder = result;
+        this.loadFeedbackSummary(this.filters, this.searchTerm);
+      }
+    });
   }
 
   handleExport(format: ExportFormat) {

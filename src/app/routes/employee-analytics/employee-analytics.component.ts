@@ -5,11 +5,14 @@ import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
 import { FormsModule } from '@angular/forms';
 import { ExportDropdownComponent, ExportFormat } from '../../shared/components/export-dropdown/export-dropdown.component';
 import { ExportService } from '../../shared/services/export.service';
+import { MatDialog } from '@angular/material/dialog';
+import { SortDialogComponent } from '../../shared/components/matdialogs/sortdialog.component';
+import { MatTooltipModule } from '@angular/material/tooltip';
 
 @Component({
   selector: 'app-employee-analytics',
   standalone: true,
-  imports: [CommonModule, NgxSkeletonLoaderModule, FormsModule, ExportDropdownComponent],
+  imports: [CommonModule, NgxSkeletonLoaderModule, FormsModule, ExportDropdownComponent, MatTooltipModule],
   templateUrl: './employee-analytics.component.html',
   styleUrl: './employee-analytics.component.scss'
 })
@@ -39,7 +42,8 @@ export class EmployeeAnalyticsComponent implements OnInit {
 
   constructor(
     private analyticsService: AnalyticsService,
-    private exportService: ExportService
+    private exportService: ExportService,
+    private dialog: MatDialog
   ) {}
 
   ngOnInit(): void {
@@ -155,6 +159,25 @@ export class EmployeeAnalyticsComponent implements OnInit {
     this.searchTerm = '';
     this.isFilterCardVisible = false;
     this.loadMainTable(this.filters, this.searchTerm);
+  }
+
+  openSortDialog(event: MouseEvent) {
+    const buttonRect = (event.target as HTMLElement).getBoundingClientRect();
+    const dialogRef = this.dialog.open(SortDialogComponent, {
+      width: '220px',
+      panelClass: 'sort-dialog-panel',
+      position: {
+        top: `${buttonRect.bottom + window.scrollY + 10}px`,
+        left: `${buttonRect.left + window.scrollX - 200}px`
+      }
+    });
+
+    dialogRef.afterClosed().subscribe((result: 'asc' | 'desc' | undefined) => {
+      if (result) {
+        this.filters.sortOrder = result;
+        this.loadMainTable(this.filters, this.searchTerm);
+      }
+    });
   }
 }
 

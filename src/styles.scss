@@ -1388,4 +1388,30 @@ nav.right {
   overflow: hidden !important;
 }
 
+::ng-deep .sort-dialog-panel .mat-dialog-container {
+  margin: 0 !important;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(8, 61, 245, 0.08);
+  padding: 0;
+}
+
+.mat-select-schedule-panel {
+  z-index: 9999 !important;
+}
+
+.main-card.schedule-popup,
+.form-section {
+  overflow: visible !important;
+}
+
+/* Fix: Ensure Angular Material overlays (e.g., mat-select dropdowns) appear above modals */
+.cdk-overlay-container {
+  z-index: 3000 !important;
+}
+
+/* Optional: specifically target the schedule select panel if needed */
+.mat-select-schedule-panel {
+  z-index: 3001 !important;
+}
+
 

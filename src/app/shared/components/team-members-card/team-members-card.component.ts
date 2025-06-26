@@ -1,10 +1,11 @@
 import { Component, Input } from '@angular/core';
 import { NgClass } from '@angular/common';
+import { MatTooltipModule } from '@angular/material/tooltip';
 
 @Component({
   selector: 'app-team-members-card',
   standalone: true,
-  imports: [NgClass],
+  imports: [NgClass, MatTooltipModule],
   templateUrl: './team-members-card.component.html',
   styleUrls: ['./team-members-card.component.scss']
 })

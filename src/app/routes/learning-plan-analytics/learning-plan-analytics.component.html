@@ -41,6 +41,10 @@
           [infoIconSvg]="infoIconSvg"
           [selectedType]="selectedTrackingType"
           (selectedTypeChange)="onTrackingTypeChange($event)"
+          [cardTitle]="'Time tracking'"
+          [tooltipText]="'Time spent on learning.'"
+          [topLegendLabels]="{ daily: 'Daily', weekly: 'Weekly', average: 'Average' }"
+          [sideLegendLabels]="{ learner: 'Time in hours', team: 'Total hours spent', both: 'Show both' }"
         ></app-time-tracking-card>
         <app-learning-team-members-statics
           [startedPercent]="startedPercent"

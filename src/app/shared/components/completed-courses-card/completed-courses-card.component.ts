@@ -3,11 +3,12 @@ import { ChartData, ChartOptions } from 'chart.js';
 import { NgChartsModule, BaseChartDirective } from 'ng2-charts';
 import { MatIconModule } from '@angular/material/icon';
 import { CommonModule } from '@angular/common';
+import { MatTooltipModule } from '@angular/material/tooltip';
 
 @Component({
   selector: 'app-completed-courses-card',
   standalone: true,
-  imports: [CommonModule, NgChartsModule, MatIconModule],
+  imports: [CommonModule, NgChartsModule, MatIconModule, MatTooltipModule],
   templateUrl: './completed-courses-card.component.html',
   styleUrls: ['./completed-courses-card.component.scss']
 })

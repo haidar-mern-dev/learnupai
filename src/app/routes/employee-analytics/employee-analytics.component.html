@@ -3,7 +3,7 @@
     <div class="header">
         <div class="header-left">
             <h1 class="title">Individual Progress Tracking</h1>
-            <span class="info-icon">?</span>
+            <span class="info-icon" matTooltip="Shows information about individual progress tracking.">?</span>
         </div>
         <div class="header-right">
             <app-export-dropdown (export)="handleExport($event)"></app-export-dropdown>
@@ -85,6 +85,7 @@
                     </button>
                     <div class="filter-options-overlay" [class.show]="isFilterCardVisible"></div>
                     <div class="main-card" id="filterCard" [class.show]="isFilterCardVisible">
+                        <button class="close-filter-btn" aria-label="Close filter" (click)="isFilterCardVisible = false" style="position:absolute;top:12px;right:16px;background:none;border:none;font-size:22px;cursor:pointer;z-index:2;">&times;</button>
                         <div class="form-section filter-form-grid">
                             <h1 class="section-title">Filters</h1>
                             <div class="field-row">
@@ -174,15 +175,14 @@
                         </div>
                     </div>
                 </div>
-                <div id="sort-container" class="sort-container" style="border-radius: 100px; border: 1px solid var(--Light-Grey, #EDEDED);">
-                    <span>Sort</span>
-                    <span class="dropdown-arrow">
-                        <svg width="10" height="5" viewBox="0 0 10 5" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M1 0.500001L5 4.5L9 0.5" stroke="#414141" stroke-width="0.666667"
-                                stroke-linecap="round" />
-                        </svg>
-                    </span>
-                </div>
+                <button class="sort-btn" (click)="openSortDialog($event)">
+                  Sort: {{ filters.sortOrder === 'asc' ? 'Ascending' : 'Descending' }}
+                  <span class="dropdown-arrow">
+                    <svg width="10" height="5" viewBox="0 0 10 5" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M1 0.500001L5 4.5L9 0.5" stroke="#414141" stroke-width="0.666667" stroke-linecap="round" />
+                    </svg>
+                  </span>
+                </button>
                 <div id="legend-container" class="legend-container" style="display: none; position: absolute; right: 43px;">
                     <span>Legend</span>
                     <span class="info-icon">?</span>
@@ -263,7 +263,7 @@
 
                 <!-- Member Details Table -->
                 <table class="data-table" id="member-details-table" [style.display]="activeTab !== 'members' && activeTab !== 'projects' && activeTab !== 'about' ? 'table' : 'none'">
-                    <thead>
+                    <thead *ngIf="!isLoading">
                         <tr>
                             <th>Course name</th>
                             <th>Course Due Date</th>
