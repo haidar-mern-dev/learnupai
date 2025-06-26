@@ -110,6 +110,10 @@
   .legend-item.active {
     color: #2563EB;
   }
+  .legend-item.crossed span {
+    text-decoration: line-through;
+    opacity: 0.5;
+  }
   .legend-dot {
     width: 12px;
     height: 12px;

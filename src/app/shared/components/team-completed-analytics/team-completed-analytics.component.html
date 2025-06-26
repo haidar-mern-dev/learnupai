@@ -41,8 +41,11 @@
               [style.width.%]="activeLegend === 'completed' ? completionRate : incompletionRate"
               [ngClass]="{ 'completed': activeLegend === 'completed', 'incompleted': activeLegend === 'incompleted' }"
             ></div>
-            <span class="custom-progress-bar__text">
-              {{ activeLegend === 'completed' ? completedByTeam : incompletedByTeam }}
+            <span class="custom-progress-bar__text" *ngIf="activeLegend === 'completed'">
+              {{ completedByTeam }}
+            </span>
+            <span class="custom-progress-bar__text" *ngIf="activeLegend === 'incompleted'">
+              {{ incompletedByTeam }}
             </span>
           </div>
        
@@ -52,16 +55,20 @@
           <div
             class="legend-item"
             [class.active]="activeLegend === 'completed'"
+            [class.crossed]="activeLegend !== 'completed'"
             (click)="setActiveLegend('completed')"
           >
-            <span class="legend-dot completed"></span> Completed by team
+            <span class="legend-dot completed"></span>
+            <span>Completed by team</span>
           </div>
           <div
             class="legend-item"
             [class.active]="activeLegend === 'incompleted'"
+            [class.crossed]="activeLegend !== 'incompleted'"
             (click)="setActiveLegend('incompleted')"
           >
-            <span class="legend-dot incompleted"></span> Incompleted by team
+            <span class="legend-dot incompleted"></span>
+            <span>Incompleted by team</span>
           </div>
         </div>
       </div>

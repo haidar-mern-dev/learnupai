@@ -6,11 +6,12 @@ import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
 import { ExportDropdownComponent, ExportFormat } from '../export-dropdown/export-dropdown.component';
 import { ExportService } from '../../services/export.service';
 import ChartDataLabels from 'chartjs-plugin-datalabels';
+import { MatTooltipModule } from '@angular/material/tooltip';
 
 @Component({
   selector: 'app-adoption-rate-card',
   standalone: true,
-  imports: [CommonModule, NgChartsModule, NgxSkeletonLoaderModule, ExportDropdownComponent],
+  imports: [CommonModule, NgChartsModule, NgxSkeletonLoaderModule, ExportDropdownComponent, MatTooltipModule],
   templateUrl: './adoption-rate-card.component.html',
   styleUrls: ['./adoption-rate-card.component.scss']
 })

@@ -30,7 +30,7 @@ export class TeamCompletedAnalyticsComponent {
   @Input() completionRate: number = 0; // percent
   @Input() incompletionRate: number = 0; // percent
 
-  activeLegend: 'completed' | 'incompleted' = 'completed';
+  activeLegend: 'completed' | 'incompleted' | null = 'completed';
 
   constructor(private exportService: ExportService) {}
 
@@ -55,7 +55,11 @@ export class TeamCompletedAnalyticsComponent {
   }
 
   setActiveLegend(legend: 'completed' | 'incompleted') {
-    this.activeLegend = legend;
+    if (this.activeLegend === legend) {
+      this.activeLegend = null; // Deselect if already active
+    } else {
+      this.activeLegend = legend;
+    }
   }
 
   handleExport(format: ExportFormat) {

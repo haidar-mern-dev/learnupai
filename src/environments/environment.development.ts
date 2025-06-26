@@ -1,6 +1,6 @@
 export const environment = {
   production: false,
-  baseAPIUrl: 'https://whpxdtrd-3000.inc1.devtunnels.ms/',
+  baseAPIUrl: 'https://1wcwqpv7-3000.inc1.devtunnels.ms/',
   // baseAPIUrl: 'http://localhost:3000/',
   // firebaseConfig: {
   firebaseConfig: {
