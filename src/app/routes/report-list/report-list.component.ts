@@ -151,4 +151,19 @@ export class ReportListComponent implements OnInit {
     const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
     return this.scheduleForm.dayOfWeek.map((d: number) => days[d]).join(', ');
   }
+
+  resetFilters() {
+    this.filters = {
+      type: '',
+      status: '',
+      frequency: '',
+      sortBy: '',
+      sortOrder: '',
+      page: null,
+      limit: null,
+    };
+    this.searchTerm = '';
+    this.isFilterCardVisible = false;
+    this.loadReports(this.filters, this.searchTerm);
+  }
 }

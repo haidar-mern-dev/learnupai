@@ -291,26 +291,27 @@ export class LearningPlanAnalyticsComponent implements AfterViewInit, OnInit {
   }
 
   ngOnInit() {
-    if (isPlatformBrowser(this.platformId)) {
-      this.isLoading = true;
-      this.userTokenSVC.currentUser.subscribe(user => {
-        if (!user) {
-          return;
-        }
-        this.currentUser = user;
-        this.organisationDetails = JSON.parse(localStorage.getItem('organisationDetails'));
-        if (this.organisationDetails) {
-          this.fetchLearningPlanAnalytics();
-        } else {
-          this.isLoading = false;
-        }
-      });
-    }
+    this.fetchLearningPlanAnalytics();
+
+    // if (isPlatformBrowser(this.platformId)) {
+    //   this.isLoading = true;
+    //   this.userTokenSVC.currentUser.subscribe(user => {
+    //     if (!user) {
+    //       return;
+    //     }
+    //     this.currentUser = user;
+    //     this.organisationDetails = JSON.parse(localStorage.getItem('organisationDetails'));
+    //     if (this.organisationDetails) {
+    //     } else {
+    //       this.isLoading = false;
+    //     }
+    //   });
+    // }
   }
 
   fetchLearningPlanAnalytics() {
     this.isLoading = true;
-    const orgId = this.organisationDetails?.id;
+    const orgId = "6848444ffc59ea162fc5c585";
     this.analyticsService.getLearningPlanAnalytics(orgId, this.learningPlanId).subscribe({
       next: (data: any) => {
         this.updateChartData(data);

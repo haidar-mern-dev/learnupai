@@ -83,30 +83,31 @@ export class DashboardComponent implements AfterViewInit, OnInit {
       this.isLoading = true;
       this.userTokenSVC.currentUser.subscribe(user => {
         if (!user) {
-          // this.router.navigate(['/signin']);
+          this.router.navigate(['/signin']);
           return;
         }
-        this.currentUser = user;
-        this.organisationDetails = JSON.parse(localStorage.getItem('organisationDetails'));
-        if (this.organisationDetails) {
-          this.teamListPayload.organizationId = this.organisationDetails.id;
-          this.organisationSVC.onGetTeamList(this.teamListPayload).subscribe({
-            next: (data: any) => {
-              if (data.payload && data.payload.length > 0) {
-                const teamId = data.payload[0].id;
-                this.fetchDashboardData();
-              } else {
-                this.isLoading = false;
-              }
-            },
-            error: (error) => {
-              this.isLoading = false;
-              console.error('Error fetching team list:', error);
-            }
-          });
-        } else {
-          this.isLoading = false;
-        }
+        this.fetchDashboardData();
+
+        // this.currentUser = user;
+        // this.organisationDetails = JSON.parse(localStorage.getItem('organisationDetails'));
+        // if (this.organisationDetails) {
+        //   this.teamListPayload.organizationId = this.organisationDetails.id;
+        //   this.organisationSVC.onGetTeamList(this.teamListPayload).subscribe({
+        //     next: (data: any) => {
+        //       if (data.payload && data.payload.length > 0) {
+        //         const teamId = data.payload[0].id;
+        //       } else {
+        //         this.isLoading = false;
+        //       }
+        //     },
+        //     error: (error) => {
+        //       this.isLoading = false;
+        //       console.error('Error fetching team list:', error);
+        //     }
+        //   });
+        // } else {
+        //   this.isLoading = false;
+        // }
       });
     }
   }

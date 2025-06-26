@@ -51,9 +51,9 @@
        
         </div>
         
-        <div class="legend-row">
+        <div class="legend-row-team">
           <div
-            class="legend-item"
+            class="legend-item-team"
             [class.active]="activeLegend === 'completed'"
             [class.crossed]="activeLegend !== 'completed'"
             (click)="setActiveLegend('completed')"
@@ -62,7 +62,7 @@
             <span>Completed by team</span>
           </div>
           <div
-            class="legend-item"
+            class="legend-item-team"
             [class.active]="activeLegend === 'incompleted'"
             [class.crossed]="activeLegend !== 'incompleted'"
             (click)="setActiveLegend('incompleted')"

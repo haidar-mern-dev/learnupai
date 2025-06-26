@@ -93,12 +93,12 @@
     display: block;
   }
   
-  .legend-row {
+  .legend-row-team {
     display: flex;
     justify-content: space-around;
-    margin-top: 5px;
+    margin-top: 0px;
   }
-  .legend-item {
+  .legend-item-team {
     cursor: pointer;
     display: flex;
     align-items: center;
@@ -107,10 +107,10 @@
     font-weight: 400;
     transition: color 0.2s;
   }
-  .legend-item.active {
+  .legend-item-team.active {
     color: #2563EB;
   }
-  .legend-item.crossed span {
+  .legend-item-team.crossed span {
     text-decoration: line-through;
     opacity: 0.5;
   }
