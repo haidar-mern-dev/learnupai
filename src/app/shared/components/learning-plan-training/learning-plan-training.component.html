@@ -24,22 +24,22 @@
     <div class="card">
         <div class="member-list">
           <div class="member-item" *ngFor="let member of members">
-            <div class="member-avatar">{{ member.trainingMemberName ? member.trainingMemberName.charAt(0).toUpperCase() : 'N' }}</div>
-            <span class="member-name">{{ member.trainingMemberName }}</span>
+            <div class="member-avatar">{{ member.userName ? member.userName.charAt(0).toUpperCase() : 'N' }}</div>
+            <span class="member-name">{{ member.userName }}</span>
             <span class="status-badge"
                   [ngClass]="{
-                    'status-completed': member.courseStatus === 'COMPLETED',
-                    'status-progress': member.courseStatus === 'IN_PROGRESS',
-                    'status-overdue': member.courseStatus === 'PAST_DUE',
-                    'status-notstarted': member.courseStatus === 'NOT_STARTED'
+                    'status-completed': member.status === 'COMPLETED',
+                    'status-progress': member.status === 'IN_PROGRESS',
+                    'status-overdue': member.status === 'PAST_DUE',
+                    'status-notstarted': member.status === 'NOT_STARTED'
                   }">
               <span class="dot">●</span>
-              {{ member.courseStatus === 'COMPLETED' ? 'Completed' :
-                 member.courseStatus === 'IN_PROGRESS' ? 'In progress' :
-                 member.courseStatus === 'PAST_DUE' ? 'Past due date' :
-                 member.courseStatus === 'NOT_STARTED' ? 'Not started' : member.courseStatus }}
+              {{ member.status === 'COMPLETED' ? 'Completed' :
+                 member.status === 'IN_PROGRESS' ? 'In progress' :
+                 member.status === 'PAST_DUE' ? 'Past due date' :
+                 member.status === 'NOT_STARTED' ? 'Not started' : member.status }}
             </span>
-            <span class="score">{{ member.courseScore }}</span>
+            <span class="score">{{ member.courseScore ? member.courseScore + '%' : '-' }}</span>
           </div>
         </div>
       </div>

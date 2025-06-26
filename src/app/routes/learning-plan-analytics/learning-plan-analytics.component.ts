@@ -18,7 +18,7 @@ import { TeamMembersCardComponent } from '../../shared/components/team-members-c
 import { QuizPassFailCardComponent } from '../../shared/components/quiz-pass-fail-card';
 import { AdoptionRateCardComponent } from '../../shared/components/adoption-rate-card';
 import { CompletedCoursesCardComponent } from '../../shared/components/completed-courses-card';
-import { TimeTrackingCardComponent } from '../../shared/components/time-tracking-card/time-tracking-card.component';
+import { TimeTrackingCardComponent, TimeTrackingType } from '../../shared/components/time-tracking-card/time-tracking-card.component';
 import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
 import { LearningPlanTrainingComponent } from '../../shared/components/learning-plan-training/learning-plan-training.component';
 import { LearningTeamMembersStaticsComponent } from '../../shared/components/learning-team-members-statics/learning-team-members-statics.component';
@@ -270,6 +270,7 @@ export class LearningPlanAnalyticsComponent implements AfterViewInit, OnInit {
   };
 
   public members: any[] = [];
+  public learningPlanId: string = '68484ff7fc59ea162fc5c799'; // Set to the correct value or make dynamic
 
   quizPerformance: any = {
     passRate: 0,
@@ -282,6 +283,8 @@ export class LearningPlanAnalyticsComponent implements AfterViewInit, OnInit {
   };
 
   teamMembersCompleted = { completedByTeam: 0, incompletedByTeam: 0, completionRateByTeam: 0 };
+
+  selectedTrackingType: TimeTrackingType = { period: 'daily', view: 'learner' };
 
   constructor(private sanitizer: DomSanitizer) {
     this.infoIconSvg = INFO_ICON_SVG;
@@ -308,7 +311,7 @@ export class LearningPlanAnalyticsComponent implements AfterViewInit, OnInit {
   fetchLearningPlanAnalytics() {
     this.isLoading = true;
     const orgId = this.organisationDetails?.id;
-    this.analyticsService.getLearningPlanAnalytics(orgId).subscribe({
+    this.analyticsService.getLearningPlanAnalytics(orgId, this.learningPlanId).subscribe({
       next: (data: any) => {
         this.updateChartData(data);
         this.isLoading = false;
@@ -336,13 +339,18 @@ export class LearningPlanAnalyticsComponent implements AfterViewInit, OnInit {
     // Optionally update chart visibility here if needed
   }
 
+  onTrackingTypeChange(type: TimeTrackingType) {
+    this.selectedTrackingType = type;
+    this.updateChartData(this.lastApiResponse);
+  }
+
   private updateChartData(data: any) {
     console.log('data',data);
     if (!data) return;
     this.lastApiResponse = data;
     const overview = data?.payload?.overview || {};
     // Set members for training card
-    this.members = (data.payload?.details?.members || data.payload?.members || []);
+    this.members = (data.payload?.overview?.learningPlanInfo?.members || data.payload?.members || []);
     // Team Members
     this.startedPercent = overview.completionStats?.inProgress ?? 0;
     this.completedPercent = overview.completionStats?.completionRate ?? 0;
@@ -372,18 +380,48 @@ export class LearningPlanAnalyticsComponent implements AfterViewInit, OnInit {
       this.completedBarData.datasets[0].data = Array(dailyData.length).fill(weeklyPercentage);
       this.completedBarData.datasets[1].data = Array(dailyData.length).fill(weeklyCompletions);
     }
-    // Time Tracking (daily/weekly)
-    const weeklyTime = overview.timeTracking?.weeklyTimeDistribution ?? [];
-    if (this.selectedTrackingPeriod === 'daily') {
-      this.trackingLineData.labels = weeklyTime.map((d: any) => d.day ?? '');
-      this.trackingLineData.datasets[0].data = weeklyTime.map((d: any) => d.hours ?? 0);
-      this.trackingLineData.datasets[1].data = weeklyTime.map((d: any) => d.hours ?? 0); // If you have team data, map accordingly
-    } else {
-      const avgHours = weeklyTime.reduce((acc: number, curr: any) => acc + (curr.hours ?? 0), 0) / (weeklyTime.length || 1);
-      this.trackingLineData.labels = ['Week Average'];
-      this.trackingLineData.datasets[0].data = [avgHours];
-      this.trackingLineData.datasets[1].data = [avgHours];
+    // Time Tracking
+    const timeTracking = data?.payload?.overview?.timeTracking ?? {};
+    const dailyTimeTrackingData = timeTracking.dailyData ?? [];
+    const weeklyTimeTrackingData = timeTracking.weeklyData ?? [];
+    const averageMetrics = timeTracking.averageMetrics ?? {};
+    let chartLabels: string[] = [];
+    let chartDatasets: any[] = [];
+    if (this.selectedTrackingType.period === 'daily') {
+      chartLabels = dailyTimeTrackingData.map((d: any) => d.day ?? '');
+      chartDatasets = [
+        { ...this.trackingLineData.datasets[0], data: dailyTimeTrackingData.map((d: any) => d.hours ?? 0) },
+        { ...this.trackingLineData.datasets[1], data: dailyTimeTrackingData.map((d: any) => d.learners ?? 0) }
+      ];
+    } else if (this.selectedTrackingType.period === 'weekly') {
+      chartLabels = weeklyTimeTrackingData.map((w: any) => w.week ?? '');
+      chartDatasets = [
+        { ...this.trackingLineData.datasets[0], data: weeklyTimeTrackingData.map((w: any) => w.hours ?? 0) },
+        { ...this.trackingLineData.datasets[1], data: weeklyTimeTrackingData.map((w: any) => w.learners ?? 0) }
+      ];
+    } else if (this.selectedTrackingType.period === 'average') {
+      chartLabels = ['Average'];
+      chartDatasets = [
+        { ...this.trackingLineData.datasets[0], data: [averageMetrics.dailyAverageMinutes ? averageMetrics.dailyAverageMinutes / 60 : 0] },
+        { ...this.trackingLineData.datasets[1], data: [averageMetrics.averageLearnersPerDay ?? 0] }
+      ];
     }
+    // Filter datasets based on view
+    if (this.selectedTrackingType.view === 'learner') {
+      chartDatasets[0].hidden = false;
+      chartDatasets[1].hidden = true;
+    } else if (this.selectedTrackingType.view === 'team') {
+      chartDatasets[0].hidden = true;
+      chartDatasets[1].hidden = false;
+    } else {
+      chartDatasets[0].hidden = false;
+      chartDatasets[1].hidden = false;
+    }
+    this.trackingLineData = {
+      ...this.trackingLineData,
+      labels: chartLabels,
+      datasets: chartDatasets
+    };
     // Team Completed Analytics
     this.teamMembersCompleted = overview.teamMembersCompleted ?? { completedByTeam: 0, incompletedByTeam: 0, completionRateByTeam: 0 };
   }

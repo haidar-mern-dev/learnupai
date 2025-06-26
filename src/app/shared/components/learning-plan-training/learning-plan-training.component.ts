@@ -11,6 +11,7 @@ import { LearningPlanTrainingDetailpageComponent } from '../learning-plan-traini
 })
 export class LearningPlanTrainingComponent implements OnInit {
   @Input() members: any[] = [];
+  @Input() learningPlanId: string = '';
   constructor(private dialog: MatDialog) {}
   ngOnInit(): void {
     console.log('members',this.members);
@@ -21,7 +22,8 @@ export class LearningPlanTrainingComponent implements OnInit {
       maxWidth: '70vw',
       height: '70vh',
       panelClass: 'lp-detail-modal',
-      autoFocus: false
+      autoFocus: false,
+      data: { learningPlanId: this.learningPlanId }
     });
   }
 }

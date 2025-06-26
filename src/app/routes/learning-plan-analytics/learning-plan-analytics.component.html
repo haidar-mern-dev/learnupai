@@ -5,7 +5,7 @@
     <ng-container *ngIf="!isLoading">
       <div class="learning-grid">
         <!-- Team members statistics -->
-       <app-learning-plan-training [members]="members"></app-learning-plan-training>
+       <app-learning-plan-training [members]="members" [learningPlanId]="learningPlanId"></app-learning-plan-training>
        
         <!-- Average quiz Pass/Fail Rate -->
         <app-quiz-pass-fail-card
@@ -39,6 +39,8 @@
           [trackingLineData]="trackingLineData"
           [trackingLineOptions]="trackingLineOptions"
           [infoIconSvg]="infoIconSvg"
+          [selectedType]="selectedTrackingType"
+          (selectedTypeChange)="onTrackingTypeChange($event)"
         ></app-time-tracking-card>
         <app-learning-team-members-statics
           [startedPercent]="startedPercent"

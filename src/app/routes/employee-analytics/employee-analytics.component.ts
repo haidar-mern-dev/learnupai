@@ -137,5 +137,24 @@ export class EmployeeAnalyticsComponent implements OnInit {
   get activeUserTab() {
     return this.openUserTabs.find(tab => tab.userId === this.activeTab);
   }
+
+  resetFilters() {
+    this.filters = {
+      status: '',
+      sortBy: '',
+      sortOrder: 'asc',
+      page: 1,
+      limit: 20,
+      lastActiveFrom: '',
+      lastActiveTo: '',
+      minQuizScore: null,
+      maxQuizScore: null,
+      minHours: null,
+      maxHours: null,
+    };
+    this.searchTerm = '';
+    this.isFilterCardVisible = false;
+    this.loadMainTable(this.filters, this.searchTerm);
+  }
 }
 

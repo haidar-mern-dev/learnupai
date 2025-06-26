@@ -32,8 +32,8 @@ export class AnalyticsService {
     return this.httpClient.get(`api/analytics/feedback-details/${organizationId}/${learningPlanId}`);
   }
 
-  getLearningPlanAnalytics(organizationId: string) {
-    return this.httpClient.get(`api/analytics/learning-plan-analytics/${organizationId}?learningPlanId=68484ff7fc59ea162fc5c799`);
+  getLearningPlanAnalytics(organizationId: string, learningPlanId: string) {
+    return this.httpClient.get(`api/analytics/learning-plan-analytics/${organizationId}?learningPlanId=${learningPlanId}`);
   }
 
   getFeedbackSummaryWithFilters(filters: any = {}, search: string = '') {
@@ -89,5 +89,17 @@ export class AnalyticsService {
       }
     });
     return this.httpClient.get(`api/analytics/feedback-details/${organizationId}/${learningPlanId}`, { params });
+  }
+
+  getLearningPlanAnalyticsWithFilters(organizationId: string, learningPlanId: string, filters: any = {}, search: string = '') {
+    const params: any = { ...filters, learningPlanId };
+    if (search) params.search = search;
+    // Remove empty/null params
+    Object.keys(params).forEach(key => {
+      if (params[key] === null || params[key] === '' || params[key] === undefined) {
+        delete params[key];
+      }
+    });
+    return this.httpClient.get(`api/analytics/learning-plan-analytics/${organizationId}`, { params });
   }
 } 

@@ -38,10 +38,31 @@
             <ngx-skeleton-loader count="1" [theme]="{ height: '60px', 'background-color': '#c4dbfe' }"></ngx-skeleton-loader>
           </ng-container>
           <ng-template #chartContent>
-            <canvas baseChart [data]="adoptionBarData" [options]="adoptionBarOptions" [type]="'bar'"></canvas>
+            <div class="learner-progress-container">
+           
+              <div class="learner-progress-bar">
+                <div class="learner-progress-fill" [style.width.%]="activeWidth"></div>
+                <div class="learner-progress-invited" [style.width.%]="invitedWidth"></div>
+                <div class="learner-progress-labels">
+                  <span class="active-learner-count" [class.invisible]="!showActive">{{ activeLearners }}</span>
+                  <span class="total-learner-count" [class.invisible]="!showInvited">{{ invitedLearners }}</span>
+                </div>
+              </div>
+           
+            </div>
+            <div class="learner-stats-legend">
+              <div class="stats-legend-item" (click)="toggleLegend('active')" [class.selected]="showActive" [class.crossed]="!showActive">
+                <div class="stats-legend-dot active-learner-dot"></div>
+                <span>Active learners</span>
+              </div>
+              <div class="stats-legend-item" (click)="toggleLegend('invited')" [class.selected]="showInvited" [class.crossed]="!showInvited">
+                <div class="stats-legend-dot invited-learner-dot"></div>
+                <span>Invited learners</span>
+              </div>
+            </div>
           </ng-template>
         </div>
       </div>
     </div>
   </div>
-</div>
+</div>                    

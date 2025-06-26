@@ -121,4 +121,22 @@ export class FeedbackAnalyticsComponent implements OnInit {
   onSearchChange() {
     this.loadFeedbackSummary(this.filters, this.searchTerm);
   }
+
+  resetFilters() {
+    this.filters = {
+      minParticipants: null,
+      maxParticipants: null,
+      minFeedbacks: null,
+      maxFeedbacks: null,
+      minRating: null,
+      maxRating: null,
+      dateFrom: '',
+      dateTo: '',
+      sortBy: '',
+      sortOrder: 'asc',
+    };
+    this.searchTerm = '';
+    this.isFilterCardVisible = false;
+    this.loadFeedbackSummary(this.filters, this.searchTerm);
+  }
 }

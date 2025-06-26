@@ -54,10 +54,25 @@ export class SigninComponent {
       next: (data: any) => {
         localStorage.setItem('userInfo', JSON.stringify(data));
         this.userTokenSVC.currentUserSubject.next(data);
-        if (data['payload']['user']['role'] === 'SUPER_ADMIN') {
-          this.router.navigate(['manage-organisation/list']);
-        } else {
-          this.onGetMyInfo();
+        const role = data['payload']['user']['role'];
+        const organization = data['payload']['user']['organization'];
+        localStorage.setItem('organisationDetails', JSON.stringify(organization));
+        switch (role) {
+          case 'SUPER_ADMIN':
+            this.router.navigate(['manage-organisation/list']);
+            break;
+          case 'ACCOUNT_OWNER':
+            this.router.navigate(['manage-organisation/teams']);
+            break;
+          case 'EMPLOYEE':
+            this.router.navigate(['inbox']);
+            break;
+          case 'MANAGER':
+            this.router.navigate(['learning-plans/list']);
+            break;
+          default:
+            // Optionally handle unknown roles
+            break;
         }
         this.isLoginProgress = false;
       },
