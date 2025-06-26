@@ -312,7 +312,7 @@ export class LearningPlanAnalyticsComponent implements AfterViewInit, OnInit {
   fetchLearningPlanAnalytics() {
     this.isLoading = true;
     const orgId = "6848444ffc59ea162fc5c585";
-    this.analyticsService.getLearningPlanAnalytics(orgId, this.learningPlanId).subscribe({
+    this.analyticsService.getLearningPlanAnalytics( this.learningPlanId).subscribe({
       next: (data: any) => {
         this.updateChartData(data);
         this.isLoading = false;

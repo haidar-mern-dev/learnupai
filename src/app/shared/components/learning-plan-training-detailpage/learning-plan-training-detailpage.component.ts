@@ -34,6 +34,7 @@ export class LearningPlanTrainingDetailpageComponent implements OnInit {
     private analyticsService: AnalyticsService,
     private dialogRef: MatDialogRef<LearningPlanTrainingDetailpageComponent>,
     @Inject(MAT_DIALOG_DATA) public data: { learningPlanId: string }
+    
   ) {}
 
   ngOnInit(): void {
@@ -43,9 +44,9 @@ export class LearningPlanTrainingDetailpageComponent implements OnInit {
   loadLearningPlanAnalytics(filters: any = this.filters, search: string = this.searchTerm) {
     const orgDetails = JSON.parse(localStorage.getItem('organisationDetails'));
     const orgId = orgDetails?.id;
-    if (orgId && this.data.learningPlanId) {
+    if (this.data.learningPlanId) {
       this.isLoading = true;
-      this.analyticsService.getLearningPlanAnalyticsWithFilters(orgId, this.data.learningPlanId, filters, search).subscribe({
+      this.analyticsService.getLearningPlanAnalyticsWithFilters( this.data.learningPlanId, filters, search).subscribe({
         next: (res: any) => {
           const info = res?.payload?.overview?.learningPlanInfo;
           this.title = info?.title || '';
