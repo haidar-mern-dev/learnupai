@@ -87,65 +87,10 @@ export class GeneratelearningplanComponent implements OnInit, AfterViewInit {
       dataType: 'title',
     },
     {
-      text: 'Do you want this content generated immediately or on an ongoing basis?',
-      inputType: 'radio',
-      options: [
-        { value: 'IMMEDIATE', isSelected: false },
-        { value: 'ONGOING', isSelected: false },
-      ],
-      dataType: 'kind',
-    },
-    {
-      text: 'How frequently you would like us to add content to your learning plan?',
-      inputType: 'radio',
-      options: [
-        { value: 'DAILY', isSelected: false },
-        { value: 'WEEKLY', isSelected: false },
-        { value: 'MONTHLY', isSelected: false },
-        { value: 'QUARTERLY', isSelected: false },
-      ],
-      dataType: 'frequency',
-    },
-    {
-      text: 'How much time per week do you want your team to spend upskilling with this Learning Plan?',
-      inputType: 'text',
-      options: [],
-      dataType: 'duration',
-    },
-    {
       text: 'How much time would you like to spend with this learning plan?',
       inputType: 'text',
       options: [],
       dataType: 'duration',
-    },
-    {
-      text: 'Do you want AI Quizzes automatically generated for this learning plan?',
-      inputType: 'radio',
-      options: [
-        { value: 'Yes', isSelected: false },
-        { value: 'No', isSelected: false },
-      ],
-      dataType: 'isQuizRequired',
-    },
-    {
-      text: 'How would you like to review and approve the Learning Plan?',
-      inputType: 'radio',
-      options: [
-        { value: 'Auto approve content', isSelected: false },
-        { value: 'Manually approve content', isSelected: false },
-      ],
-      dataType: 'approvalType',
-    },
-    {
-      text: 'What content types do you want the Learning Plan to consist of?',
-      inputType: 'checkbox',
-      options: [
-        { value: 'ARTICLE', isSelected: true },
-        { value: 'VIDEO', isSelected: true },
-        { value: 'BLOG', isSelected: true },
-        { value: 'LEARNUP_AI_GENERATED_CONTENT', isSelected: true },
-      ],
-      dataType: 'contentKind',
     },
     {
       text: 'How would you like to review and approve the Learning Plan?',
@@ -172,12 +117,12 @@ export class GeneratelearningplanComponent implements OnInit, AfterViewInit {
     prompt: '',
     title: '',
     description: 'NA',
-    kind: '',
+    kind: 'IMMEDIATE', // Set default to 'IMMEDIATE'
     frequency: null,
     duration: null,
-    isQuizRequired: false,
+    isQuizRequired: false, // Set default to false since we're not asking
     approvalType: '',
-    contentKind: [],
+    contentKind: ['LEARNUP_AI_GENERATED_CONTENT'],
     planType: '',
     llmModelName: 'Gemini 2.5 Flash',
   };
@@ -186,10 +131,10 @@ export class GeneratelearningplanComponent implements OnInit, AfterViewInit {
     prompt: '',
     title: '',
     description: 'NA',
-    kind: '',
+    kind: 'IMMEDIATE', // Set default to 'IMMEDIATE'
     frequency: null,
     duration: null,
-    isQuizRequired: false,
+    isQuizRequired: false, // Set default to false since we're not asking
     approvalType: '',
     contentKind: [],
     planType: '',
@@ -470,34 +415,6 @@ export class GeneratelearningplanComponent implements OnInit, AfterViewInit {
   }
 
   onSendBotMessage() {
-    // Skip content kind and type selection if files are uploaded
-    if (
-      this.fileUploaded &&
-      (this.predefinedQuestions[this.botMessageIndex].dataType === 'kind' ||
-        this.predefinedQuestions[this.botMessageIndex].dataType ===
-          'contentKind')
-    ) {
-      // If we're skipping the content kind question, add default content kinds
-      if (
-        this.predefinedQuestions[this.botMessageIndex - 1].dataType ===
-        'contentKind'
-      ) {
-        // Set default content kinds for file uploads (use all available)
-        this.createLearningPlanPayload.contentKind = [
-          // 'ARTICLE',
-          // 'VIDEO',
-          // 'BLOG',
-          'LEARNUP_AI_GENERATED_CONTENT',
-        ];
-        this.createLearningPlanPayloadForFileUpload.contentKind = [
-          // 'ARTICLE',
-          // 'VIDEO',
-          // 'BLOG',
-          'LEARNUP_AI_GENERATED_CONTENT',
-        ];
-      }
-    }
-
     // Add the regular bot message
     let botMsgObj = {
       type: 'bot',
@@ -506,17 +423,7 @@ export class GeneratelearningplanComponent implements OnInit, AfterViewInit {
       dataType: this.predefinedQuestions[this.botMessageIndex].dataType,
       inputType: this.predefinedQuestions[this.botMessageIndex].inputType,
     };
-    if (this.fileUploaded) {
-      if (this.botMessageIndex === 1) {
-        botMsgObj.option = [{ value: 'IMMEDIATE', isSelected: false }];
-      }
-      if (this.botMessageIndex === 7) {
-        botMsgObj.option = [
-          { value: 'LEARNUP_AI_GENERATED_CONTENT', isSelected: true },
-        ];
-        botMsgObj.dataType = 'contentKind';
-      }
-    }
+
     this.chatHistory.push(botMsgObj);
     this.isBotOptionsAvailable =
       this.predefinedQuestions[this.botMessageIndex].options.length > 1;
@@ -533,16 +440,15 @@ export class GeneratelearningplanComponent implements OnInit, AfterViewInit {
         inputType: this.predefinedQuestions[this.botMessageIndex].inputType,
       });
 
-      // Update both payloads
+      // Update both payloads based on current question
       switch (this.botMessageIndex) {
-        case 1:
+        case 1: // Title question (index 0 in predefinedQuestions)
           this.createLearningPlanPayload.title =
             this.chatForm.get('message')?.value;
           this.createLearningPlanPayloadForFileUpload.title =
             this.chatForm.get('message')?.value;
           break;
-        case 4:
-        case 5:
+        case 2: // Duration question (index 1 in predefinedQuestions)
           this.createLearningPlanPayload.duration =
             this.chatForm.get('message')?.value;
           this.createLearningPlanPayloadForFileUpload.duration =
@@ -581,78 +487,6 @@ export class GeneratelearningplanComponent implements OnInit, AfterViewInit {
       option.isSelected = !option.isSelected;
     } else {
       switch (option.value) {
-        case 'IMMEDIATE':
-          this.createLearningPlanPayload.kind = option.value;
-          this.createLearningPlanPayloadForFileUpload.kind = option.value;
-          if (!option.isSelected) {
-            this.botMessageIndex = 4;
-            option.isSelected = true;
-            this.chatHistory.push({
-              type: 'user',
-              message: 'Immediate',
-              inputType:
-                this.predefinedQuestions[this.botMessageIndex].inputType,
-              option: this.predefinedQuestions[this.botMessageIndex].options,
-            });
-            this.onSendBotMessage();
-          }
-          break;
-        case 'ONGOING':
-          this.createLearningPlanPayload.kind = option.value;
-          this.createLearningPlanPayloadForFileUpload.kind = option.value;
-          if (!option.isSelected) {
-            this.botMessageIndex = 2;
-            option.isSelected = true;
-            this.chatHistory.push({
-              type: 'user',
-              message: 'Ongoing',
-              inputType:
-                this.predefinedQuestions[this.botMessageIndex].inputType,
-              option: this.predefinedQuestions[this.botMessageIndex].options,
-            });
-            this.onSendBotMessage();
-          }
-          break;
-        case 'DAILY':
-        case 'WEEKLY':
-        case 'MONTHLY':
-        case 'QUARTERLY':
-          this.createLearningPlanPayload.frequency = option.value;
-          this.createLearningPlanPayloadForFileUpload.frequency = option.value;
-          this.selectedFreqForChat = this.utilitySVC.onGetFormattedLPFrequency(
-            option.value
-          );
-          if (!option.isSelected) {
-            this.botMessageIndex = 3;
-            option.isSelected = true;
-            this.chatHistory.push({
-              type: 'user',
-              message: option.value,
-              inputType:
-                this.predefinedQuestions[this.botMessageIndex].inputType,
-              option: this.predefinedQuestions[this.botMessageIndex].options,
-            });
-            this.onSendBotMessage();
-          }
-          break;
-        case 'Yes':
-        case 'No':
-          const isQuizRequired = option.value === 'Yes';
-          this.createLearningPlanPayload.isQuizRequired = isQuizRequired;
-          this.createLearningPlanPayloadForFileUpload.isQuizRequired =
-            isQuizRequired;
-          if (!option.isSelected) {
-            this.botMessageIndex++;
-            option.isSelected = true;
-            this.chatHistory.push({
-              type: 'user',
-              message: option.value,
-              inputType:
-                this.predefinedQuestions[this.botMessageIndex].inputType,
-            });
-            this.onSendBotMessage();
-          }
-          break;
         case 'Auto approve content':
         case 'Manually approve content':
           option.isSelected = true;
@@ -665,6 +499,15 @@ export class GeneratelearningplanComponent implements OnInit, AfterViewInit {
           this.createLearningPlanPayload.approvalType = approvalType;
           this.createLearningPlanPayloadForFileUpload.approvalType =
             approvalType;
+
+          // Set default content kinds since we're not asking about content types anymore
+          this.createLearningPlanPayload.contentKind = [
+            'LEARNUP_AI_GENERATED_CONTENT',
+          ];
+          this.createLearningPlanPayloadForFileUpload.contentKind = [
+            'LEARNUP_AI_GENERATED_CONTENT',
+          ];
+
           this.canStartLearningPlanCreation = true;
           this.scrollToLatestMessage();
           break;
@@ -682,7 +525,6 @@ export class GeneratelearningplanComponent implements OnInit, AfterViewInit {
     this.createLearningPlanPayload.contentKind = contentTypes;
     this.createLearningPlanPayloadForFileUpload.contentKind = contentTypes;
 
-    this.botMessageIndex = 8;
     this.chatHistory.push({
       type: 'user',
       message: 'Proceed',
