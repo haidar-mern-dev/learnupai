@@ -11,18 +11,11 @@ import { CommandsComponent } from './shared/components/commands/commands.compone
 import { AibotComponent } from './shared/components/aibot/aibot.component';
 import { UsertokenService } from './shared/http/usertoken.service';
 import { UserInfo } from './shared/models/userinfo';
-import { ROLES } from './shared/constants/roles';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [
-    LlheaderComponent,
-    RouterOutlet,
-    CommonModule,
-    CommandsComponent,
-    AibotComponent,
-  ],
+  imports: [LlheaderComponent, RouterOutlet, CommonModule, AibotComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
 })
