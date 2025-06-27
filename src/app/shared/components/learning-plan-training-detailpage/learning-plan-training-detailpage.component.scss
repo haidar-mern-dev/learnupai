@@ -5,7 +5,7 @@
 .legend-container {
   position: relative;
   display: inline-block;
-  z-index: 1001;
+  z-index: 99999999999;
 }
 
 .legend-trigger {
@@ -20,7 +20,7 @@
   top: 120%;
   right: 0;
   left: auto;
-  z-index: 1001;
+  z-index: 999999;
   display: block;
   opacity: 1;
   min-width: 390px;
@@ -202,4 +202,29 @@
     color: #062bb5;
     border-color: #062bb5;
   }
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 16px;
+  right: 24px;
+  background: #fff;
+  border: none;
+  font-size: 18px;
+  font-weight: bold;
+  color: #414141;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  cursor: pointer;
+  z-index: 10000;
+  transition: background 0.2s, color 0.2s;
+}
+.modal-close-btn:hover, .modal-close-btn:focus {
+  background: #f5f5f5;
+  color: #083DF5;
 }

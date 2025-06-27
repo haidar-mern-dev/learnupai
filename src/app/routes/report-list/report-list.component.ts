@@ -23,10 +23,10 @@ export class ReportListComponent implements OnInit {
     type: '',
     status: '',
     frequency: '',
-    sortBy: 'createdAt',
-    sortOrder: 'desc',
-    page: 1,
-    limit: 20,
+    sortBy: '',
+    sortOrder: '',
+    page: null,
+    limit: null,
   };
   reports: any[] = [];
   noReports = false;
@@ -45,10 +45,13 @@ export class ReportListComponent implements OnInit {
 
   isScheduleCardVisible = false;
 
+  selectedReports: any[] = [];
+  allSelected: boolean = false;
+
   constructor(private analyticsService: AnalyticsService, private exportService: ExportService) {}
 
   ngOnInit() {
-    this.loadReports();
+    this.loadReports({});
   }
 
   loadReports(filters: any = this.filters, search: string = this.searchTerm) {
@@ -125,17 +128,25 @@ export class ReportListComponent implements OnInit {
   }
 
   saveScheduleSettings() {
+    // Build the schedule object based on frequency
+    const schedule: any = {
+      frequency: this.scheduleForm.frequency,
+      time: this.scheduleForm.time,
+      timezone: this.scheduleForm.timezone,
+      recipients: this.scheduleForm.recipients
+    };
+
+    if (this.scheduleForm.frequency === 'weekly') {
+      schedule.dayOfWeek = this.scheduleForm.dayOfWeek;
+    } else if (this.scheduleForm.frequency === 'monthly') {
+      schedule.dayOfMonth = this.scheduleForm.dayOfMonth;
+    }
+
     const payload = {
-      schedule: {
-        frequency: this.scheduleForm.frequency,
-        time: this.scheduleForm.time,
-        timezone: this.scheduleForm.timezone,
-        dayOfWeek: this.scheduleForm.dayOfWeek,
-        dayOfMonth: this.scheduleForm.dayOfMonth,
-        recipients: this.scheduleForm.recipients
-      },
+      schedule,
       selectedReports: this.scheduleForm.selectedReports
     };
+
     this.analyticsService.patchScheduleSettings(this.organizationId, payload).subscribe({
       next: () => {
         this.isScheduleCardVisible = false;
@@ -144,6 +155,17 @@ export class ReportListComponent implements OnInit {
         console.error('Failed to save schedule settings', err);
       }
     });
+  }
+
+  onFrequencyChange() {
+    if (this.scheduleForm.frequency === 'weekly') {
+      this.scheduleForm.dayOfMonth = null;
+    } else if (this.scheduleForm.frequency === 'monthly') {
+      this.scheduleForm.dayOfWeek = [];
+    } else {
+      this.scheduleForm.dayOfWeek = [];
+      this.scheduleForm.dayOfMonth = null;
+    }
   }
 
   get scheduleDayNames(): string {
@@ -157,13 +179,37 @@ export class ReportListComponent implements OnInit {
       type: '',
       status: '',
       frequency: '',
-      sortBy: '',
-      sortOrder: '',
-      page: null,
-      limit: null,
+      sortBy: 'createdAt',
+      sortOrder: 'desc',
+      page: 1,
+      limit: 20,
     };
     this.searchTerm = '';
     this.isFilterCardVisible = false;
     this.loadReports(this.filters, this.searchTerm);
+  }
+
+  toggleSelectAll() {
+    if (this.allSelected) {
+      this.selectedReports = [];
+      this.allSelected = false;
+    } else {
+      this.selectedReports = this.reports.map(r => r);
+      this.allSelected = true;
+    }
+  }
+
+  toggleRowSelection(report: any, event: Event) {
+    const checked = (event.target as HTMLInputElement).checked;
+    if (checked) {
+      this.selectedReports.push(report);
+    } else {
+      this.selectedReports = this.selectedReports.filter(r => r !== report);
+    }
+    this.allSelected = this.selectedReports.length === this.reports.length;
+  }
+
+  isRowSelected(report: any): boolean {
+    return this.selectedReports.includes(report);
   }
 }

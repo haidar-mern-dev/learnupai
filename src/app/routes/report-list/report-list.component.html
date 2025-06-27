@@ -43,7 +43,7 @@
             <div class="field-row">
                 <div class="field-group">
                     <label class="field-label">Frequency</label>
-                    <select class="filter-input" [(ngModel)]="scheduleForm.frequency">
+                    <select class="filter-input" [(ngModel)]="scheduleForm.frequency" (ngModelChange)="onFrequencyChange()">
                         <option value="daily">Daily</option>
                         <option value="weekly">Weekly</option>
                         <option value="monthly">Monthly</option>
@@ -55,7 +55,7 @@
                 </div>
             </div>
             <div class="field-row">
-                <div class="field-group">
+                <div class="field-group" *ngIf="scheduleForm.frequency === 'weekly'">
                     <label class="field-label">Day of week <span class="required">*</span></label>
                     <mat-select class="filter-input" [(ngModel)]="scheduleForm.dayOfWeek" multiple panelClass="mat-select-schedule-panel">
                         <mat-option [value]="1">Monday</mat-option>
@@ -66,6 +66,10 @@
                         <mat-option [value]="6">Saturday</mat-option>
                         <mat-option [value]="0">Sunday</mat-option>
                     </mat-select>
+                </div>
+                <div class="field-group" *ngIf="scheduleForm.frequency === 'monthly'">
+                    <label class="field-label">Day of month <span class="required">*</span></label>
+                    <input type="number" class="filter-input" [(ngModel)]="scheduleForm.dayOfMonth" min="1" max="31">
                 </div>
                 <div class="field-group">
                     <label class="field-label">Time of day <span class="required">*</span></label>
@@ -216,16 +220,16 @@
                     <tr>
                         <th style="width:80px;">
                             <div style="display: flex; align-items: center; gap: 4px;">
-                                <button class="all-checkbox-btn" id="all-btn">
+                                <button class="all-checkbox-btn" id="all-btn" (click)="toggleSelectAll()">
                                     <span class="all-btn-label">All</span>
-                                    <span class="all-btn-dropdown">
+                                    <span class="all-btn-dropdown" *ngIf="!allSelected">
                                         <!-- Dropdown SVG -->
                                         <svg width="10" height="6" viewBox="0 0 10 6" fill="none"
                                             xmlns="http://www.w3.org/2000/svg">
                                             <path d="M1 1L5 5L9 1" stroke="#414141" stroke-linecap="round" />
                                         </svg>
                                     </span>
-                                    <span class="all-btn-x" style="display:none;">
+                                    <span class="all-btn-x" *ngIf="allSelected">
                                         <!-- X SVG -->
                                         <svg width="18" height="18" viewBox="0 0 18 18" fill="none"
                                             xmlns="http://www.w3.org/2000/svg">
@@ -251,8 +255,13 @@
                     </tr>
                     <tr *ngFor="let report of reports">
                         <td>
-                            <input type="checkbox" class="row-checkbox"
-                                style="width:24px; height:24px; border-radius:8px; accent-color: #083DF5; cursor: pointer;">
+                            <input
+                                type="checkbox"
+                                class="row-checkbox"
+                                style="width:24px; height:24px; border-radius:8px; accent-color: #083DF5; cursor: pointer;"
+                                [checked]="isRowSelected(report)"
+                                (change)="toggleRowSelection(report, $event)"
+                            >
                         </td>
                         <td>{{ report.reportName }}</td>
                         <td>{{ report.dateGenerated | date:'MM.dd.yyyy' }}</td>

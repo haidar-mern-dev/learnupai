@@ -18,6 +18,7 @@
     gap: 8px;
     padding: 20px 0px 0 20px;
     min-height: 48px;
+    justify-content: space-between;
   }
 
   &__title_wrapper {
@@ -190,6 +191,20 @@
   height: 10px;
   border-radius: 50%;
   background-color: var(--primary-color);
+}
+
+.card__legend-top {
+  margin-right: 20px;
+  span {
+    color: #414141;
+    font-weight: 300;
+    cursor: pointer;
+    transition: color 0.2s, font-weight 0.2s;
+    &.active {
+      color: #414141;
+      font-weight: 600;
+    }
+  }
 }
   
     
