@@ -13,7 +13,7 @@ html {
         tertiary: mat.$blue-palette,
       ),
       // typography: Roboto,
-      // density: 0,,,,,,,,,,,,,
+      // density: 0,,,,,,,,,,,,,,,,,,
     )
   );
 }
@@ -126,12 +126,12 @@ grammarly-extension {
 }
 
 .learn-theme-btn {
-  height: 40px;
-  padding: 0 12px;
-  font-weight: 600;
-  font-size: 1.4rem;
+  height: 34px;
+  padding: 0 20px;
+  font-weight: 400;
+  font-size: 1.2rem;
   cursor: pointer;
-  border-radius: 8px;
+  border-radius: 4px;
   display: flex;
   align-items: center;
   box-shadow: none;
@@ -158,11 +158,11 @@ grammarly-extension {
     border-radius: 30px;
   }
   &.wide {
-    padding: 0 25px;
+    padding: 0 20px;
   }
   &.outline {
     background: none;
-    color: var(--primaryColor);
+    color: rgba(65, 65, 65, 1);
     border: 1px solid;
   }
 }

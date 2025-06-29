@@ -8,7 +8,7 @@ import {
 import { LearningPlanContentListCardComponent } from '../../../shared/components/learning-plan-content-list-card/learning-plan-content-list-card.component';
 import { LearningplanService } from '../../../shared/http/learningplan.service';
 import { DatePipe, isPlatformBrowser } from '@angular/common';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { FirebaseService } from '../../../shared/http/firebase.service';
 import { UserInfo } from '../../../shared/models/userinfo';
 import { UsertokenService } from '../../../shared/http/usertoken.service';
@@ -30,6 +30,7 @@ import { AddcontenttolpdialogComponent } from '../../../shared/components/matdia
     MatTooltipModule,
     DatePipe,
     MatMenuModule,
+    RouterLink,
   ],
   templateUrl: './learning-plan-content.component.html',
   styleUrl: './learning-plan-content.component.scss',

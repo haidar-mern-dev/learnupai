@@ -1,7 +1,7 @@
 @use "../../../../assets/scss/helpers/mixins" as mixins;
 .learning-content-wrapper {
   height: 100%;
-  padding: 50px 20px;
+  padding: 25px 0;
   display: flex;
   flex-direction: column;
   position: relative;
@@ -12,92 +12,102 @@
     position: sticky;
     top: 0;
     z-index: 9;
-    background: #fff;
-    h2 {
-      font-weight: 600;
-    }
-
-    .card-details {
-      display: flex;
-      gap: 16px;
-      margin: 12px 0;
-
-      .detail {
-        height: 23px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background: rgba(247, 248, 250, 1);
-        padding: 0 5px;
-        border-radius: 4px;
-
-        span {
-          font-size: 14px;
-          font-weight: 400;
-          margin-left: 8px;
+    .holder {
+      width: 100%;
+      .back {
+        width: 250px;
+        button {
+          background: none;
+          padding: 0;
+          border: 0;
+          color: rgba(65, 65, 65, 1);
+          font-size: 16px;
+          font-weight: 600;
+          font-family: var(--secondaryFont);
         }
       }
-      .active-detail {
-        height: 23px;
-        display: flex;
-        align-items: center;
-        border: 1px solid rgba(184, 239, 129, 1);
-        color: rgba(57, 110, 31, 1);
-        background: rgba(217, 249, 186, 1);
-        font-size: 12px;
-        line-height: 14px;
-        padding: 0 5px;
-        border-radius: 4px;
-      }
-    }
-    .learning-card-footer {
-      height: 23px;
-      display: flex;
-      align-items: center;
-      background: rgba(247, 248, 250, 1);
-      padding: 0 5px;
-      border-radius: 4px;
+      .info {
+        width: calc(100% - 250px);
+        .title-meta-holder {
+          width: 50%;
+          h2 {
+            font-weight: 700;
+            font-family: var(--secondaryFont);
+            font-size: 18px;
+          }
+          .card-details {
+            display: flex;
+            gap: 16px;
+            margin: 12px 0;
 
-      span {
-        font-size: 14px;
-        margin-left: 8px;
-        color: #555;
-      }
-    }
-    .button-wrapper {
-      button {
-        margin-left: 10px;
-      }
-      .users-button {
-        height: 40px;
-        align-items: center;
-        padding: 0 12px;
-        background: #fff;
-        border: 1px solid #e6e6e6;
-        font-weight: 600;
-        font-size: 1.4rem;
-        @include mixins.border-radius(8px);
-        svg {
-          margin-right: 8px;
+            .detail {
+              height: 25px;
+              display: flex;
+              align-items: center;
+              background: rgba(237, 237, 237, 1);
+              color: rgba(65, 65, 65, 1);
+              font-size: 12px;
+              padding: 0 8px;
+              border-radius: 4px;
+              &.active-detail {
+                background: rgba(217, 249, 186, 0.79);
+                color: rgba(57, 110, 31, 1);
+              }
+              svg {
+                margin-right: 5px;
+              }
+            }
+          }
         }
-      }
-      .add-content-button {
-        height: 40px;
-        align-items: center;
-        padding: 0 12px;
-        background: #fff;
-        border: 1px solid #e6e6e6;
-        color: var(--primaryColor);
-        font-weight: 600;
-        font-size: 1.4rem;
-        @include mixins.border-radius(8px);
-        svg {
-          margin-right: 8px;
+        .learning-card-footer {
+          height: 23px;
+          display: flex;
+          align-items: center;
+          background: rgba(247, 248, 250, 1);
+          padding: 0 5px;
+          border-radius: 4px;
+          span {
+            font-size: 14px;
+            margin-left: 8px;
+            color: #555;
+          }
         }
-      }
-      .more-options-button {
-        border: none !important;
-        background-color: transparent !important;
+        .button-wrapper {
+          button {
+            margin-left: 10px;
+          }
+          .users-button {
+            height: 40px;
+            align-items: center;
+            padding: 0 12px;
+            background: #fff;
+            border: 1px solid #e6e6e6;
+            font-weight: 600;
+            font-size: 1.4rem;
+            @include mixins.border-radius(8px);
+            svg {
+              margin-right: 8px;
+            }
+          }
+          .add-content-button {
+            height: 40px;
+            align-items: center;
+            padding: 0 12px;
+            background: #fff;
+            border: 1px solid #e6e6e6;
+            color: var(--primaryColor);
+            font-weight: 600;
+            font-size: 1.4rem;
+            @include mixins.border-radius(8px);
+            svg {
+              margin-right: 8px;
+            }
+          }
+          .more-options-button {
+            border: none !important;
+            background-color: transparent !important;
+          }
+        }
       }
     }
   }

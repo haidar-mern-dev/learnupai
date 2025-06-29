@@ -1,11 +1,8 @@
 .router-scroll-wrapper {
-  width: calc(100% - 40px);
-  height: calc(100vh - 80px);
-  background: #fff;
-  box-shadow: 0 4px 16px #0000000d;
-  margin: auto;
-  border: 1px solid rgb(230, 230, 230);
-  border-radius: 8px;
+  width: calc(100% - 48px);
+  height: calc(100vh - 95px);
+  margin: 15px auto 0;
+  border-top: 1px solid rgba(237, 237, 237, 1);
   position: relative;
-  padding: 0 5.25vw;
+  // padding: 0 5.25vw;
 }
