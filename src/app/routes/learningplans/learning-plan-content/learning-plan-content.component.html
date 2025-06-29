@@ -73,7 +73,7 @@
                 </div>
                 @if (!isLearningPlanGenerationFailed && !isLearningPlanContentLoading && contents.length > 0) {
                 @if (currentUser.payload.user.role !== 'EMPLOYEE' && !learningPlan?.isPersonalPlan) {
-                <div class="button-wrapper d-flex">
+                <div class="button-wrapper d-flex align-items-start">
                     <button class="learn-theme-btn outline d-flex align-items-center m-r-15">
                         Add Quiz
                         <svg class="m-l-10" width="19" height="18" viewBox="0 0 19 18" fill="none"
@@ -84,7 +84,8 @@
                         </svg>
                     </button>
                     @if (learningPlan.status === 'PENDING_APPROVAL') {
-                    <button class="learn-theme-btn outline m-r-15" type="button" (click)="onOpenAddContentToLPDialog()">
+                    <button class="learn-theme-btn outline d-flex align-items-center m-r-15" type="button"
+                        (click)="onOpenAddContentToLPDialog()">
                         Add Content
                         <svg class="m-l-10" width="18" height="18" viewBox="0 0 18 18" fill="none"
                             xmlns="http://www.w3.org/2000/svg">
@@ -118,6 +119,20 @@
                     </button>
                     }
                     }
+                    <button class="more-option" type="button" [matMenuTriggerFor]="lpMoreOptionMenus">
+                        <svg width="31" height="34" viewBox="0 0 31 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="30.5" y="0.5" width="33" height="30" rx="7.5" transform="rotate(90 30.5 0.5)"
+                                stroke="#EDEDED" />
+                            <circle cx="15.5" cy="9" r="2" transform="rotate(90 15.5 9)" fill="#414141" />
+                            <circle cx="15.5" cy="17" r="2" transform="rotate(90 15.5 17)" fill="#414141" />
+                            <circle cx="15.5" cy="25" r="2" transform="rotate(90 15.5 25)" fill="#414141" />
+                        </svg>
+                    </button>
+                    <mat-menu #lpMoreOptionMenus class="learning-card-menus">
+                        <div mat-menu-item class="menu-item" (click)="exportScorm(learningPlanId)">Export SCORM</div>
+                        <div mat-menu-item class="menu-item" (click)="onExportPDF(learningPlanId)">Export PDF</div>
+                        <div mat-menu-item class="menu-item" (click)="onExportXAPI(learningPlanId)">Export xAPI</div>
+                    </mat-menu>
                     <!-- <button [matMenuTriggerFor]="learningCarmenu" class="users-button">
                         Export
                     </button>
