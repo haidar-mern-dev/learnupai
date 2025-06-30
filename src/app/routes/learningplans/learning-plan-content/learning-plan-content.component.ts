@@ -29,7 +29,7 @@ import { AddcontenttolpdialogComponent } from '../../../shared/components/matdia
 import Swal from 'sweetalert2';
 import { firstValueFrom } from 'rxjs';
 import { DuplicatelpdialogComponent } from '../../../shared/components/matdialogs/duplicatelpdialog/duplicatelpdialog.component';
-
+import posthog from 'posthog-js'
 @Component({
   selector: 'app-learning-plan-content',
   imports: [
@@ -67,7 +67,7 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
   public isLearningPlanGenerationFailed = false;
   public totalEstimatedDuration: number = 0;
   public formattedDuration: string = '';
-
+  public teamId = null;
   ngOnInit(): void {
     if (isPlatformBrowser(this.platformId)) {
       this.userTokenSVC.currentUser.subscribe((x) => {
@@ -75,6 +75,7 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
       });
       this.activatedRoute.params.subscribe((params) => {
         this.learningPlanId = params['id'];
+        this.teamId = params['teamId'];
         this.onGetLearningPlanDetails(true);
       });
       this.canListenFirebase = JSON.parse(
@@ -108,6 +109,23 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
         next: (res) => {
           this.learningPlan = res['payload']['learningPlan'];
           this.contents = res['payload']['contents'];
+          if (isPlatformBrowser(this.platformId) && this.currentUser) {
+            const orgDetails = JSON.parse(
+            localStorage.getItem('organisationDetails') || '{}'
+            );
+            posthog.capture('learning_plan_content_viewed', {
+            user_id: this.currentUser?.payload?.user?.id,
+            team_id: this.teamId,
+            org_id: orgDetails?.id,
+            org_name: orgDetails?.name,
+            learning_plan_id: this.learningPlanId,
+            learning_plan_title: this.learningPlan?.title,
+            learning_plan_status: this.learningPlan?.status,
+            content_count: this.contents?.length || 0,
+            estimated_duration_minutes: this.totalEstimatedDuration,
+            kind: this.learningPlan?.kind,
+            });
+            }
 
           this.totalEstimatedDuration = this.contents.reduce(
             (total, content) => {

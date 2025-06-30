@@ -63,19 +63,24 @@ export class LearningPlanCardComponent implements OnInit {
         );
         posthog.capture('course_started', {
           user_id: x?.payload?.user?.id,
-          team_id: orgDetails?.id,
+          team_id: this.planDetails?.team_id,
           course_id: this.planDetails.learningPlanId,
+          learning_plan_id: this.planDetails.learningPlanId,
           course_title: this.planDetails.title,
           status: this.planDetails.status,
+          
         });
         // If course is completed, track course_completed event
         if (this.planDetails.status === 'COMPLETED') {
           posthog.capture('course_completed', {
             user_id: x?.payload?.user?.id,
-            team_id: orgDetails?.id,
+            team_id: this.planDetails?.team_id,
             course_id: this.planDetails.learningPlanId,
             course_title: this.planDetails.title,
             completed: true,
+            learning_plan_id: this.planDetails.learningPlanId,
+            org_name: orgDetails?.name,
+            org_id: orgDetails?.id
           });
         }
       });
