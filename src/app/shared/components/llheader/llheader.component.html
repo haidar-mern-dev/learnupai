@@ -264,7 +264,7 @@ location.path()==''||location.path().includes('know-all')||location.path().inclu
             }
             }
         </a>
-        @if ((currentUser.payload.user.role === 'SUPER_ADMIN')) {
+        <!-- @if ((currentUser.payload.user.role === 'SUPER_ADMIN')) {
         @if (location.path().includes('/learning-plans/list') || location.path().includes('learning-plans/details/') ||
         location.path().includes('/content/') || location.path() === '/learning-plans/generate') {
         <button class="back d-flex align-items-center" type="button" (click)="location.back()">
@@ -300,7 +300,7 @@ location.path()==''||location.path().includes('know-all')||location.path().inclu
             Back
         </button>
         }
-        }
+        } -->
     </div>
     @if
     (location.path().includes('/manage-organisation/teams') || location.path().includes('/manage-organisation/users') ||

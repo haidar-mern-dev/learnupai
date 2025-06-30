@@ -45,7 +45,7 @@ export class LearningplanslistComponent implements OnInit, OnDestroy {
   public activeTab: string = 'active';
   public filteredLearningPlans = [];
   public learningPlanListPayload = {
-    status: ['APPROVED'],
+    status: ['APPROVED', 'OVERDUE'],
     searchKey: null,
     organizationId: null,
   };
@@ -76,7 +76,7 @@ export class LearningplanslistComponent implements OnInit, OnDestroy {
     switch (tab) {
       case 'active':
         this.learningPlanListPayload.status = [];
-        this.learningPlanListPayload.status.push('APPROVED');
+        this.learningPlanListPayload.status.push('APPROVED', 'OVERDUE');
         break;
       case 'paused':
         this.learningPlanListPayload.status = [];

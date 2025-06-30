@@ -1,0 +1,32 @@
+<div class="due-date-dialog-wrapper">
+    <div class="title d-flex align-items-center justify-content-between">
+        <h2>Add Due Date</h2>
+        <svg class="close cp" (click)="onCancel()" width="14" height="14" viewBox="0 0 14 14" fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <path d="M13 1L1 13M1 1L13 13" stroke="#4F5B64" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" />
+        </svg>
+    </div>
+
+    <div class="content">
+        <p class="description m-b-10">Select a due date for this content:</p>
+        <div class="lu-form-group">
+            <mat-form-field appearance="outline" class="date-field">
+                <mat-label>Select Date</mat-label>
+                <input matInput [matDatepicker]="picker" [(ngModel)]="selectedDate" [min]="data.minDate"
+                    [max]="data.maxDate" placeholder="Choose a date" (click)="openDatePicker(picker)">
+                <mat-datepicker-toggle matIconSuffix [for]="picker"
+                    (click)="openDatePicker(picker)"></mat-datepicker-toggle>
+                <mat-datepicker #picker></mat-datepicker>
+            </mat-form-field>
+        </div>
+    </div>
+    <div class="footer d-flex justify-content-end">
+        <button type="button" class="learn-theme-btn outline m-r-10" (click)="onCancel()">
+            Cancel
+        </button>
+        <button type="button" class="learn-theme-btn primary" (click)="onConfirm()" [disabled]="!selectedDate">
+            Set Due Date
+        </button>
+    </div>
+</div>

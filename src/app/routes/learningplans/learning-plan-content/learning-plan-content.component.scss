@@ -1,7 +1,7 @@
 @use "../../../../assets/scss/helpers/mixins" as mixins;
 .learning-content-wrapper {
   height: 100%;
-  padding: 50px 20px;
+  padding: 25px 0;
   display: flex;
   flex-direction: column;
   position: relative;
@@ -12,136 +12,228 @@
     position: sticky;
     top: 0;
     z-index: 9;
-    background: #fff;
-    h2 {
-      font-weight: 600;
-    }
-
-    .card-details {
-      display: flex;
-      gap: 16px;
-      margin: 12px 0;
-
-      .detail {
-        height: 23px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background: rgba(247, 248, 250, 1);
-        padding: 0 5px;
-        border-radius: 4px;
-
-        span {
-          font-size: 14px;
-          font-weight: 400;
-          margin-left: 8px;
+    .holder {
+      width: 100%;
+      .back {
+        width: 250px;
+        button {
+          background: none;
+          padding: 0;
+          border: 0;
+          color: rgba(65, 65, 65, 1);
+          font-size: 16px;
+          font-weight: 600;
+          font-family: var(--secondaryFont);
         }
       }
-      .active-detail {
-        height: 23px;
-        display: flex;
-        align-items: center;
-        border: 1px solid rgba(184, 239, 129, 1);
-        color: rgba(57, 110, 31, 1);
-        background: rgba(217, 249, 186, 1);
-        font-size: 12px;
-        line-height: 14px;
-        padding: 0 5px;
-        border-radius: 4px;
-      }
-    }
-    .learning-card-footer {
-      height: 23px;
-      display: flex;
-      align-items: center;
-      background: rgba(247, 248, 250, 1);
-      padding: 0 5px;
-      border-radius: 4px;
+      .info {
+        width: calc(100% - 250px);
+        .title-meta-holder {
+          width: 50%;
+          h2 {
+            font-weight: 700;
+            font-family: var(--secondaryFont);
+            font-size: 18px;
+          }
+          .card-details {
+            display: flex;
+            gap: 16px;
+            margin: 12px 0;
 
-      span {
-        font-size: 14px;
-        margin-left: 8px;
-        color: #555;
-      }
-    }
-    .button-wrapper {
-      button {
-        margin-left: 10px;
-      }
-      .users-button {
-        height: 40px;
-        align-items: center;
-        padding: 0 12px;
-        background: #fff;
-        border: 1px solid #e6e6e6;
-        font-weight: 600;
-        font-size: 1.4rem;
-        @include mixins.border-radius(8px);
-        svg {
-          margin-right: 8px;
+            .detail {
+              height: 25px;
+              display: flex;
+              align-items: center;
+              background: rgba(237, 237, 237, 1);
+              color: rgba(65, 65, 65, 1);
+              font-size: 12px;
+              padding: 0 8px;
+              border-radius: 4px;
+              &.active-detail {
+                background: rgba(217, 249, 186, 0.79);
+                color: rgba(57, 110, 31, 1);
+              }
+              svg {
+                margin-right: 5px;
+              }
+            }
+          }
         }
-      }
-      .add-content-button {
-        height: 40px;
-        align-items: center;
-        padding: 0 12px;
-        background: #fff;
-        border: 1px solid #e6e6e6;
-        color: var(--primaryColor);
-        font-weight: 600;
-        font-size: 1.4rem;
-        @include mixins.border-radius(8px);
-        svg {
-          margin-right: 8px;
+        .learning-card-footer {
+          height: 23px;
+          display: flex;
+          align-items: center;
+          background: rgba(247, 248, 250, 1);
+          padding: 0 5px;
+          border-radius: 4px;
+          span {
+            font-size: 14px;
+            margin-left: 8px;
+            color: #555;
+          }
         }
-      }
-      .more-options-button {
-        border: none !important;
-        background-color: transparent !important;
+        .button-wrapper {
+          button {
+            margin-left: 10px;
+          }
+          .users-button {
+            height: 35px;
+            align-items: center;
+            padding: 0 12px;
+            background: #fff;
+            border: 1px solid #e6e6e6;
+            font-weight: 600;
+            font-size: 1.4rem;
+            @include mixins.border-radius(8px);
+            svg {
+              margin-right: 8px;
+            }
+          }
+          .add-content-button {
+            height: 40px;
+            align-items: center;
+            padding: 0 12px;
+            background: #fff;
+            border: 1px solid #e6e6e6;
+            color: var(--primaryColor);
+            font-weight: 600;
+            font-size: 1.4rem;
+            @include mixins.border-radius(8px);
+            svg {
+              margin-right: 8px;
+            }
+          }
+          .more-options-button {
+            border: none !important;
+            background-color: transparent !important;
+          }
+          .more-option {
+            background: none;
+            border: 0;
+            box-shadow: none;
+            margin: 0;
+          }
+        }
       }
     }
   }
   .list-container {
     flex: 1;
     overflow-y: auto;
-    .generation-in-progress {
-      width: 100%;
-      height: 100%;
-      @include mixins.positioning(absolute, $top: 50%);
-      transform: translateY(-50%);
-      .loader-box {
-        width: 100px;
-        height: 100px;
-        border-radius: 8px;
-        background: #f2f5fe;
-        margin-bottom: 30px;
-        .loader {
-          width: 60px;
-          height: 60px;
-          border: 5px solid var(--primaryColor);
-          border-top: 5px solid transparent;
-          border-radius: 50%;
-          animation: spin 1s linear infinite;
+    .contents {
+      width: calc(100% - 250px);
+      .generation-in-progress {
+        width: 100%;
+        height: 100%;
+        @include mixins.positioning(absolute, $top: 50%);
+        transform: translateY(-50%);
+        .loader-box {
+          width: 100px;
+          height: 100px;
+          border-radius: 8px;
+          background: #f2f5fe;
+          margin-bottom: 30px;
+          .loader {
+            width: 60px;
+            height: 60px;
+            border: 5px solid var(--primaryColor);
+            border-top: 5px solid transparent;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+          }
+          @keyframes spin {
+            0% {
+              transform: rotate(0deg);
+            }
+            100% {
+              transform: rotate(360deg);
+            }
+          }
         }
-        @keyframes spin {
-          0% {
-            transform: rotate(0deg);
-          }
-          100% {
-            transform: rotate(360deg);
-          }
+        h2 {
+          font-size: 2.4rem;
+          font-weight: 600;
+          margin-bottom: 30px;
+          color: #242d34;
+        }
+        p {
+          margin: 0;
+          color: #4f5b64;
+          font-size: 1.6rem;
         }
       }
-      h2 {
-        font-size: 2.4rem;
-        font-weight: 600;
-        margin-bottom: 30px;
-        color: #242d34;
-      }
-      p {
-        margin: 0;
-        color: #4f5b64;
-        font-size: 1.6rem;
+    }
+  }
+}
+
+::ng-deep {
+  .mat-mdc-menu-panel {
+    max-width: initial !important;
+  }
+  .lp-more-option-menus {
+    width: 200px !important;
+    box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.08);
+    background: #ffffff !important;
+    border-radius: 12px !important;
+    display: flex;
+    flex-direction: column;
+    margin-top: 10px;
+    border: 1px solid rgba(237, 237, 237, 1);
+    padding: 15px;
+    text-align: center;
+    .mat-mdc-menu-content {
+      padding: 0 !important;
+      .menu-item {
+        width: 100%;
+        background: rgba(238, 241, 250, 0);
+        border: 0;
+        color: rgba(65, 65, 65, 1);
+        font-size: 12px;
+        padding: 10px 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        transition: all 0.3s ease-in;
+        border-radius: 4px;
+        &.no-hover {
+          &:hover {
+            background: rgba(238, 241, 250, 0);
+            border: 0;
+            color: rgba(65, 65, 65, 1);
+          }
+        }
+        &:hover {
+          background: rgba(238, 241, 250, 1);
+          color: rgba(8, 61, 245, 1);
+          svg {
+            path {
+              fill: rgba(8, 61, 245, 1);
+            }
+          }
+        }
+        .toggle {
+          width: 70%;
+          height: 30px;
+          background: rgba(238, 241, 250, 1);
+          padding: 4px;
+          border-radius: 100px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          margin-top: 5px;
+          &.off {
+            .toggle-btn {
+              background: #747474;
+            }
+          }
+          .toggle-btn {
+            width: 40px;
+            height: 100%;
+            background: rgba(8, 61, 245, 1);
+            border-radius: 100px;
+          }
+        }
       }
     }
   }

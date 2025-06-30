@@ -2,7 +2,7 @@
 !location.path().includes('/reset-password') && !location.path().includes('/forgot-password') &&
 !location.path().includes('/talk-to-us') && !location.path().includes('/dashboard')) {
 <app-llheader></app-llheader>
-<app-commands></app-commands>
+<!-- <app-commands></app-commands> -->
 <section
     [ngClass]="{'router-scroll-wrapper': (location.path() !== ''&&!location.path().includes('know-all')&&!location.path().includes('/use-case/')), 'p-l-0 p-r-0': location.path() === '/learning-plans/generate' || location.path() === '/inbox'}">
     <router-outlet></router-outlet>

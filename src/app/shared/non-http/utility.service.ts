@@ -83,6 +83,8 @@ export class UtilityService {
         return 'Paused';
       case 'COMPLETED':
         return 'Completed';
+      case 'OVERDUE':
+        return 'Overdue';
       default:
         return 'Draft';
     }

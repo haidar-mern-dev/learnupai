@@ -8,16 +8,26 @@
         </div>
         <div class="prompt-field-holder">
             <form [formGroup]="initialPromptForm" (ngSubmit)="onSubmitInitialPrompt()">
-                <div class="input-container" [ngClass]="{'drag-active': isDragging}" (dragover)="onDragOver($event)"
-                    (dragleave)="onDragLeave($event)" (drop)="onFileDrop($event)">
+                <div class="input-container"
+                    [ngClass]="{'drag-active': isDragging, 'processing': isProcessingPastedContent}"
+                    (dragover)="onDragOver($event)" (dragleave)="onDragLeave($event)" (drop)="onFileDrop($event)">
                     <textarea #promptTextarea formControlName="prompt" class="prompt-field"
-                        placeholder="Type your Learning Plan prompt here or drag & drop files..."
+                        placeholder="Type your Learning Plan prompt here or drag & drop files... (Content over 300 words will be automatically converted to files)"
                         (keydown.enter)="onSubmitInitialPrompt()"
                         (input)="adjustTextareaHeight(promptTextarea)"></textarea>
 
+                    <!-- Processing indicator -->
+                    @if (isProcessingPastedContent) {
+                    <div class="processing-indicator">
+                        <div class="spinner"></div>
+                        <span>Processing pasted content...</span>
+                    </div>
+                    }
+
                     <!-- Model selector dropdown positioned at bottom left -->
                     <div class="model-selector" #modelDropdown>
-                        <div class="model-dropdown-toggle" (click)="toggleModelDropdown($event)">
+                        <div class="model-dropdown-toggle" (click)="toggleModelDropdown($event)"
+                            [class.disabled]="isProcessingPastedContent">
                             <span>{{ selectedModel.name }}</span>
                             <svg width="10" height="6" viewBox="0 0 10 6" fill="none"
                                 xmlns="http://www.w3.org/2000/svg">
@@ -25,7 +35,7 @@
                                     stroke-linejoin="round" />
                             </svg>
                         </div>
-                        @if (isModelDropdownOpen) {
+                        @if (isModelDropdownOpen && !isProcessingPastedContent) {
                         <div class="model-dropdown-menu">
                             @for (model of availableModels; track model.id) {
                             <div class="model-dropdown-item" (click)="selectModel(model, $event)">
@@ -36,7 +46,8 @@
                         }
                     </div>
 
-                    <button type="button" class="upload-btn" (click)="$event.stopPropagation(); fileInput.click()">
+                    <button type="button" class="upload-btn" (click)="$event.stopPropagation(); fileInput.click()"
+                        [class.disabled]="isProcessingPastedContent">
                         <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M12 15V3M12 3L7 8M12 3L17 8" stroke="#FFF" stroke-width="3" stroke-linecap="round"
                                 stroke-linejoin="round" />
@@ -49,7 +60,8 @@
                     <input #fileInput type="file" style="display: none" (change)="onFileSelected($event)"
                         accept=".pdf,.doc,.docx,.xlsx,.xls">
 
-                    <button type="submit" class="d-flex align-items-center justify-content-center">
+                    <button type="submit" class="d-flex align-items-center justify-content-center"
+                        [class.disabled]="isProcessingPastedContent">
                         <svg width="12" height="10" viewBox="0 0 12 10" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M0.5 5H11.5M11.5 5L7 0.5M11.5 5L7 9.5" stroke="#242D34" stroke-linecap="round"
                                 stroke-linejoin="round" />
@@ -61,8 +73,13 @@
         @if(uploadedFiles.length > 0) {
         <div class="file-preview">
             @for(file of uploadedFiles; track $index) {
-            <div class="file-item">
-                <span class="file-name">{{ file.name }}</span>
+            <div class="file-item" [ngClass]="{'generated-file': file.name.startsWith('pasted-content-')}">
+                <div class="file-info">
+                    <span class="file-name">{{ file.name }}</span>
+                    @if (file.name.startsWith('pasted-content-')) {
+                    <span class="file-badge">Generated from pasted content</span>
+                    }
+                </div>
                 <div type="button" class="remove-btn" (click)="removeFile($index)">
                     <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M9 3L3 9M3 3L9 9" stroke="#4F5B64" stroke-width="2" stroke-linecap="round"

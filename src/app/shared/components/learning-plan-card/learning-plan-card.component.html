@@ -21,7 +21,8 @@
       <div mat-menu-item class="menu-item" (click)="onExportPDF(planDetails.learningPlanId)">Export PDF</div>
       <div mat-menu-item class="menu-item" (click)="onExportXAPI(planDetails.learningPlanId)">Export xAPI</div>
       <div mat-menu-item class="menu-item" (click)="onDeleteLearningPlan(planDetails.learningPlanId)">Delete</div>
-      @if ((learningPlanStatus === 'paused' || learningPlanStatus === 'active') && kind === 'ONGOING') {
+      <!-- && kind === 'ONGOING' -->
+      @if ((learningPlanStatus === 'paused' || learningPlanStatus === 'active')) {
       <div mat-menu-item class="menu-item" (click)="onPauseLearningPlan(planDetails.learningPlanId)">{{
         learningPlanStatus === 'paused' ? 'Unpause' : 'Pause' }}</div>
       }
@@ -52,7 +53,8 @@
       <div mat-menu-item class="menu-item" (click)="onExportPDF(planDetails.learningPlanId)">Export PDF</div>
       <div mat-menu-item class="menu-item" (click)="onExportXAPI(planDetails.learningPlanId)">Export xAPI</div>
       <div mat-menu-item class="menu-item" (click)="onDeleteLearningPlan(planDetails.learningPlanId)">Delete</div>
-      @if ((learningPlanStatus === 'paused' || learningPlanStatus === 'active') && kind === 'ONGOING') {
+      <!-- && kind === 'ONGOING' -->
+      @if ((learningPlanStatus === 'paused' || learningPlanStatus === 'active')) {
       <div mat-menu-item class="menu-item" (click)="onPauseLearningPlan(planDetails.learningPlanId)">{{
         learningPlanStatus === 'paused' ? 'Unpause' : 'Pause' }}</div>
       }
@@ -61,7 +63,7 @@
     }
   </div>
   <div class="card-details">
-    <div class="active-detail">
+    <div [attr.class]="'active-detail ' + status">
       {{ utilitySVC.onGetFormattedLPStatus(status) }}
     </div>
     @if (timePerWeek) {
