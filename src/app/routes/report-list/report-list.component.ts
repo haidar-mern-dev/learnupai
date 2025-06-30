@@ -3,17 +3,29 @@ import { CommonModule } from '@angular/common';
 import { AnalyticsService } from '../../shared/http/analytics.service';
 import { FormsModule } from '@angular/forms';
 import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
-import { ExportDropdownComponent, ExportFormat } from '../../shared/components/export-dropdown/export-dropdown.component';
+import {
+  ExportDropdownComponent,
+  ExportFormat,
+} from '../../shared/components/export-dropdown/export-dropdown.component';
 import { ExportService } from '../../shared/services/export.service';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatSelectModule } from '@angular/material/select';
+import { OrganisationsService } from '../../shared/http/organisations.service';
+import { OrganizationService } from '../../shared/services/organization.service';
 
 @Component({
   selector: 'app-report-list',
   standalone: true,
-  imports: [CommonModule, FormsModule, NgxSkeletonLoaderModule, ExportDropdownComponent, MatTooltipModule, MatSelectModule],
+  imports: [
+    CommonModule,
+    FormsModule,
+    NgxSkeletonLoaderModule,
+    ExportDropdownComponent,
+    MatTooltipModule,
+    MatSelectModule,
+  ],
   templateUrl: './report-list.component.html',
-  styleUrls: ['./report-list.component.scss']
+  styleUrls: ['./report-list.component.scss'],
 })
 export class ReportListComponent implements OnInit {
   isFilterCardVisible = false;
@@ -30,7 +42,7 @@ export class ReportListComponent implements OnInit {
   };
   reports: any[] = [];
   noReports = false;
-  organizationId = '6848444ffc59ea162fc5c585';
+  organizationId = null;
 
   // Schedule modal form state
   scheduleForm = {
@@ -40,7 +52,7 @@ export class ReportListComponent implements OnInit {
     dayOfWeek: [1, 3, 5], // Example: Monday, Wednesday, Friday
     dayOfMonth: 15,
     recipients: ['user@example.com'],
-    selectedReports: ['individual-progress', 'team-performance']
+    selectedReports: ['individual-progress', 'team-performance'],
   };
 
   isScheduleCardVisible = false;
@@ -48,7 +60,13 @@ export class ReportListComponent implements OnInit {
   selectedReports: any[] = [];
   allSelected: boolean = false;
 
-  constructor(private analyticsService: AnalyticsService, private exportService: ExportService) {}
+  constructor(
+    private analyticsService: AnalyticsService,
+    private exportService: ExportService,
+    private organizationService: OrganizationService
+  ) {
+    this.organizationId = this.organizationService.getOrganizationId();
+  }
 
   ngOnInit() {
     this.loadReports({});
@@ -56,19 +74,21 @@ export class ReportListComponent implements OnInit {
 
   loadReports(filters: any = this.filters, search: string = this.searchTerm) {
     this.isLoading = true;
-    this.analyticsService.getReportsWithFilters(this.organizationId, filters, search).subscribe({
-      next: (res: any) => {
-        const payload = res.payload || res;
-        this.reports = payload.reports || [];
-        this.noReports = this.reports.length === 0;
-        this.isLoading = false;
-      },
-      error: (err) => {
-        this.noReports = true;
-        this.isLoading = false;
-        console.error('Error fetching reports:', err);
-      }
-    });
+    this.analyticsService
+      .getReportsWithFilters(this.organizationId, filters, search)
+      .subscribe({
+        next: (res: any) => {
+          const payload = res.payload || res;
+          this.reports = payload.reports || [];
+          this.noReports = this.reports.length === 0;
+          this.isLoading = false;
+        },
+        error: (err) => {
+          this.noReports = true;
+          this.isLoading = false;
+          console.error('Error fetching reports:', err);
+        },
+      });
   }
 
   refreshPage() {
@@ -90,15 +110,24 @@ export class ReportListComponent implements OnInit {
   }
 
   handleExport(format: ExportFormat) {
-    this.exportService.exportFeedbackSummary(format.toLowerCase(), this.filters, this.searchTerm).subscribe({
-      next: (response: any) => {
-        this.exportService.downloadExportedFile(response, format, 'feedback-summary-export');
-      },
-      error: (err) => {
-        console.error('Error exporting data:', err);
-      }
-    });
-    
+    this.exportService
+      .exportFeedbackSummary(
+        format.toLowerCase(),
+        this.filters,
+        this.searchTerm
+      )
+      .subscribe({
+        next: (response: any) => {
+          this.exportService.downloadExportedFile(
+            response,
+            format,
+            'feedback-summary-export'
+          );
+        },
+        error: (err) => {
+          console.error('Error exporting data:', err);
+        },
+      });
   }
 
   toggleScheduleCard(event: MouseEvent) {
@@ -133,7 +162,7 @@ export class ReportListComponent implements OnInit {
       frequency: this.scheduleForm.frequency,
       time: this.scheduleForm.time,
       timezone: this.scheduleForm.timezone,
-      recipients: this.scheduleForm.recipients
+      recipients: this.scheduleForm.recipients,
     };
 
     if (this.scheduleForm.frequency === 'weekly') {
@@ -144,17 +173,19 @@ export class ReportListComponent implements OnInit {
 
     const payload = {
       schedule,
-      selectedReports: this.scheduleForm.selectedReports
+      selectedReports: this.scheduleForm.selectedReports,
     };
 
-    this.analyticsService.patchScheduleSettings(this.organizationId, payload).subscribe({
-      next: () => {
-        this.isScheduleCardVisible = false;
-      },
-      error: (err) => {
-        console.error('Failed to save schedule settings', err);
-      }
-    });
+    this.analyticsService
+      .patchScheduleSettings(this.organizationId, payload)
+      .subscribe({
+        next: () => {
+          this.isScheduleCardVisible = false;
+        },
+        error: (err) => {
+          console.error('Failed to save schedule settings', err);
+        },
+      });
   }
 
   onFrequencyChange() {
@@ -169,8 +200,17 @@ export class ReportListComponent implements OnInit {
   }
 
   get scheduleDayNames(): string {
-    if (!this.scheduleForm.dayOfWeek || !this.scheduleForm.dayOfWeek.length) return '';
-    const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    if (!this.scheduleForm.dayOfWeek || !this.scheduleForm.dayOfWeek.length)
+      return '';
+    const days = [
+      'Sunday',
+      'Monday',
+      'Tuesday',
+      'Wednesday',
+      'Thursday',
+      'Friday',
+      'Saturday',
+    ];
     return this.scheduleForm.dayOfWeek.map((d: number) => days[d]).join(', ');
   }
 
@@ -194,7 +234,7 @@ export class ReportListComponent implements OnInit {
       this.selectedReports = [];
       this.allSelected = false;
     } else {
-      this.selectedReports = this.reports.map(r => r);
+      this.selectedReports = this.reports.map((r) => r);
       this.allSelected = true;
     }
   }
@@ -204,7 +244,7 @@ export class ReportListComponent implements OnInit {
     if (checked) {
       this.selectedReports.push(report);
     } else {
-      this.selectedReports = this.selectedReports.filter(r => r !== report);
+      this.selectedReports = this.selectedReports.filter((r) => r !== report);
     }
     this.allSelected = this.selectedReports.length === this.reports.length;
   }

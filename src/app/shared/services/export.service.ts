@@ -8,7 +8,9 @@ import { ExportFormat } from '../components/export-dropdown/export-dropdown.comp
 })
 export class ExportService {
   private httpClient = inject(HttpClient);
-  private organizationId = '6848444ffc59ea162fc5c585'; // Using the same organizationId as in analytics service
+  private organizationId = JSON.parse(
+    localStorage.getItem('organisationDetails')
+  ).id;
 
   /**
    * Generic method to export data from any endpoint
@@ -18,28 +20,41 @@ export class ExportService {
    * @param search Optional search term
    * @returns Observable with the file blob and headers
    */
-  exportData(endpoint: string, format: string, filters: any = {}, search: string = ''): Observable<any> {
+  exportData(
+    endpoint: string,
+    format: string,
+    filters: any = {},
+    search: string = ''
+  ): Observable<any> {
     const params: any = { ...filters, format: format.toLowerCase() };
     if (search) params.search = search;
-    
+
     // Remove empty/null params
-    Object.keys(params).forEach(key => {
-      if (params[key] === null || params[key] === '' || params[key] === undefined) {
+    Object.keys(params).forEach((key) => {
+      if (
+        params[key] === null ||
+        params[key] === '' ||
+        params[key] === undefined
+      ) {
         delete params[key];
       }
     });
-    
-    return this.httpClient.get(endpoint, { 
-      params, 
+
+    return this.httpClient.get(endpoint, {
+      params,
       responseType: 'blob',
-      observe: 'response'
+      observe: 'response',
     });
   }
 
   /**
    * Export individual progress data
    */
-  exportIndividualProgress(format: string, filters: any = {}, search: string = ''): Observable<any> {
+  exportIndividualProgress(
+    format: string,
+    filters: any = {},
+    search: string = ''
+  ): Observable<any> {
     const endpoint = `api/analytics/individual-progress/${this.organizationId}/export`;
     return this.exportData(endpoint, format, filters, search);
   }
@@ -47,7 +62,11 @@ export class ExportService {
   /**
    * Export feedback summary data
    */
-  exportFeedbackSummary(format: string, filters: any = {}, search: string = ''): Observable<any> {
+  exportFeedbackSummary(
+    format: string,
+    filters: any = {},
+    search: string = ''
+  ): Observable<any> {
     const endpoint = `api/analytics/feedback-summary/${this.organizationId}/export`;
     return this.exportData(endpoint, format, filters, search);
   }
@@ -55,7 +74,11 @@ export class ExportService {
   /**
    * Export learning plan analytics data
    */
-  exportLearningPlanAnalytics(format: string, filters: any = {}, search: string = ''): Observable<any> {
+  exportLearningPlanAnalytics(
+    format: string,
+    filters: any = {},
+    search: string = ''
+  ): Observable<any> {
     const endpoint = `api/analytics/learning-plan-analytics/${this.organizationId}/export`;
     return this.exportData(endpoint, format, filters, search);
   }
@@ -63,7 +86,11 @@ export class ExportService {
   /**
    * Export reports data
    */
-  exportReports(format: string, filters: any = {}, search: string = ''): Observable<any> {
+  exportReports(
+    format: string,
+    filters: any = {},
+    search: string = ''
+  ): Observable<any> {
     const endpoint = `api/analytics/available-reports/${this.organizationId}/export`;
     return this.exportData(endpoint, format, filters, search);
   }
@@ -74,17 +101,22 @@ export class ExportService {
    * @param format Export format
    * @param defaultFilename Default filename if not provided in response headers
    */
-  downloadExportedFile(response: any, format: ExportFormat, defaultFilename: string = 'exported-data'): void {
-    const contentDisposition = response.headers.get('content-disposition') || '';
+  downloadExportedFile(
+    response: any,
+    format: ExportFormat,
+    defaultFilename: string = 'exported-data'
+  ): void {
+    const contentDisposition =
+      response.headers.get('content-disposition') || '';
     let filename = defaultFilename;
-    
+
     // Try to extract filename from content-disposition header
     const filenameRegex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
     const matches = filenameRegex.exec(contentDisposition);
     if (matches != null && matches[1]) {
       filename = matches[1].replace(/['"]/g, '');
     }
-    
+
     // Add appropriate extension if not included
     if (!filename.includes('.')) {
       switch (format) {
@@ -96,12 +128,12 @@ export class ExportService {
           break;
       }
     }
-    
+
     // Create blob with appropriate MIME type
-    const blob = new Blob([response.body], { 
-      type: format === 'CSV' ? 'text/csv' : 'application/pdf'
+    const blob = new Blob([response.body], {
+      type: format === 'CSV' ? 'text/csv' : 'application/pdf',
     });
-    
+
     // Create download link and trigger click
     const url = window.URL.createObjectURL(blob);
     const link = document.createElement('a');
@@ -110,4 +142,4 @@ export class ExportService {
     link.click();
     window.URL.revokeObjectURL(url);
   }
-} 
+}

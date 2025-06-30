@@ -1,5 +1,13 @@
 import { CommonModule, isPlatformBrowser } from '@angular/common';
-import { AfterViewInit, Component, ViewChild, ElementRef, OnInit, PLATFORM_ID, Inject } from '@angular/core';
+import {
+  AfterViewInit,
+  Component,
+  ViewChild,
+  ElementRef,
+  OnInit,
+  PLATFORM_ID,
+  Inject,
+} from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
@@ -18,19 +26,35 @@ import { TeamMembersCardComponent } from '../../shared/components/team-members-c
 import { QuizPassFailCardComponent } from '../../shared/components/quiz-pass-fail-card';
 import { AdoptionRateCardComponent } from '../../shared/components/adoption-rate-card';
 import { CompletedCoursesCardComponent } from '../../shared/components/completed-courses-card';
-import { TimeTrackingCardComponent, TimeTrackingType } from '../../shared/components/time-tracking-card/time-tracking-card.component';
+import {
+  TimeTrackingCardComponent,
+  TimeTrackingType,
+} from '../../shared/components/time-tracking-card/time-tracking-card.component';
 import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
 Chart.register(ChartDataLabels);
 
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [CommonModule, NgChartsModule, MatIconModule, MatTooltipModule, MatProgressBarModule, TeamMembersCardComponent, QuizPassFailCardComponent, AdoptionRateCardComponent, CompletedCoursesCardComponent, TimeTrackingCardComponent, NgxSkeletonLoaderModule],
+  imports: [
+    CommonModule,
+    NgChartsModule,
+    MatIconModule,
+    MatTooltipModule,
+    MatProgressBarModule,
+    TeamMembersCardComponent,
+    QuizPassFailCardComponent,
+    AdoptionRateCardComponent,
+    CompletedCoursesCardComponent,
+    TimeTrackingCardComponent,
+    NgxSkeletonLoaderModule,
+  ],
   templateUrl: './dashboard.component.html',
-  styleUrl: './dashboard.component.scss'
+  styleUrl: './dashboard.component.scss',
 })
 export class DashboardComponent implements AfterViewInit, OnInit {
-  @ViewChild('completedBarCanvas') completedBarCanvas!: ElementRef<HTMLCanvasElement>;
+  @ViewChild('completedBarCanvas')
+  completedBarCanvas!: ElementRef<HTMLCanvasElement>;
   infoIconSvg: string;
   private analyticsService = inject(AnalyticsService);
   private userTokenSVC = inject(UsertokenService);
@@ -41,7 +65,7 @@ export class DashboardComponent implements AfterViewInit, OnInit {
   showExportPopup: boolean = false;
   selectedExportFormat: string = 'CSV'; // Default to CSV
   currentUser: any;
-  organisationDetails: any;
+  public organisationDetails = null;
   teamListPayload = {
     organizationId: null,
     searchKey: null,
@@ -71,7 +95,7 @@ export class DashboardComponent implements AfterViewInit, OnInit {
     totalPassed: 0,
     totalFailed: 0,
     averageScore: 0,
-    ratingDistribution: { '1': 0, '2': 0, '3': 0, '4': 0, '5': 0 }
+    ratingDistribution: { '1': 0, '2': 0, '3': 0, '4': 0, '5': 0 },
   };
 
   constructor(private sanitizer: DomSanitizer) {
@@ -81,50 +105,36 @@ export class DashboardComponent implements AfterViewInit, OnInit {
   ngOnInit() {
     if (isPlatformBrowser(this.platformId)) {
       this.isLoading = true;
-      this.userTokenSVC.currentUser.subscribe(user => {
+      this.userTokenSVC.currentUser.subscribe((user) => {
         if (!user) {
           this.router.navigate(['/signin']);
           return;
         }
-        this.fetchDashboardData();
-
-        // this.currentUser = user;
-        // this.organisationDetails = JSON.parse(localStorage.getItem('organisationDetails'));
-        // if (this.organisationDetails) {
-        //   this.teamListPayload.organizationId = this.organisationDetails.id;
-        //   this.organisationSVC.onGetTeamList(this.teamListPayload).subscribe({
-        //     next: (data: any) => {
-        //       if (data.payload && data.payload.length > 0) {
-        //         const teamId = data.payload[0].id;
-        //       } else {
-        //         this.isLoading = false;
-        //       }
-        //     },
-        //     error: (error) => {
-        //       this.isLoading = false;
-        //       console.error('Error fetching team list:', error);
-        //     }
-        //   });
-        // } else {
-        //   this.isLoading = false;
-        // }
+        this.organisationDetails = JSON.parse(
+          localStorage.getItem('organisationDetails')
+        );
+        if (this.organisationDetails !== null) {
+          this.fetchDashboardData();
+        }
       });
     }
   }
 
   fetchDashboardData() {
     this.isLoading = true;
-    this.analyticsService.getTeamOverview('6848444ffc59ea162fc5c585').subscribe({
-      next: (data: any) => {
-        this.updateChartData(data);
-        this.isLoading = false;
-        this.lastUpdate = new Date();
-      },
-      error: (error) => {
-        this.isLoading = false;
-        console.error('Error fetching team overview:', error);
-      }
-    });
+    this.analyticsService
+      .getTeamOverview(this.organisationDetails.id)
+      .subscribe({
+        next: (data: any) => {
+          this.updateChartData(data);
+          this.isLoading = false;
+          this.lastUpdate = new Date();
+        },
+        error: (error) => {
+          this.isLoading = false;
+          console.error('Error fetching team overview:', error);
+        },
+      });
   }
 
   refreshDashboard() {
@@ -134,46 +144,67 @@ export class DashboardComponent implements AfterViewInit, OnInit {
   private updateChartData(data: any) {
     console.log('updateChartData called', data);
     if (!data) return;
-    
+
     this.lastApiResponse = data;
 
     // Team Members
-    this.startedPercent = data?.payload?.teamMemberStats?.percentageStarted ?? 0;
-    this.completedPercent = data?.payload?.teamMemberStats?.percentageCompleted ?? 0;
+    this.startedPercent =
+      data?.payload?.teamMemberStats?.percentageStarted ?? 0;
+    this.completedPercent =
+      data?.payload?.teamMemberStats?.percentageCompleted ?? 0;
 
     // Quiz Pass/Fail
     this.quizDoughnutData.datasets[0].data = [
       data?.payload?.quizPerformance?.passRate ?? 0,
-      data?.payload?.quizPerformance?.failRate ?? 0
+      data?.payload?.quizPerformance?.failRate ?? 0,
     ];
 
     // Adoption Rate
-    this.adoptionBarData.datasets[0].data = [data?.payload?.adoptionRate?.activeLearners ?? 0];
-    this.adoptionBarData.datasets[1].data = [data?.payload?.adoptionRate?.invitedLearners ?? 0];
+    this.adoptionBarData.datasets[0].data = [
+      data?.payload?.adoptionRate?.activeLearners ?? 0,
+    ];
+    this.adoptionBarData.datasets[1].data = [
+      data?.payload?.adoptionRate?.invitedLearners ?? 0,
+    ];
     // Set adoptionRate from API (try both possible locations)
-    this.adoptionRate = data?.payload?.adoptionRate?.adoptionPercentage ?? data?.payload?.adoptionPercentage ?? 0;
+    this.adoptionRate =
+      data?.payload?.adoptionRate?.adoptionPercentage ??
+      data?.payload?.adoptionPercentage ??
+      0;
 
     // Completed Courses
     const dailyData = data?.payload?.averageCompletedCourses?.dailyData ?? [];
     const weeklyData = data?.payload?.averageCompletedCourses?.weeklyData ?? [];
-    
+
     if (this.selectedPeriod === 'daily') {
       this.completedBarData = {
         ...this.completedBarData,
         labels: dailyData.map((d: any) => d.date?.slice(5) ?? ''),
         datasets: [
-          { ...this.completedBarData.datasets[0], data: dailyData.map((d: any) => d.percentage ?? 0) },
-          { ...this.completedBarData.datasets[1], data: dailyData.map((d: any) => d.completions ?? 0) }
-        ]
+          {
+            ...this.completedBarData.datasets[0],
+            data: dailyData.map((d: any) => d.percentage ?? 0),
+          },
+          {
+            ...this.completedBarData.datasets[1],
+            data: dailyData.map((d: any) => d.completions ?? 0),
+          },
+        ],
       };
     } else {
       this.completedBarData = {
         ...this.completedBarData,
         labels: weeklyData.map((w: any) => w.week ?? ''),
         datasets: [
-          { ...this.completedBarData.datasets[0], data: weeklyData.map((w: any) => w.percentage ?? 0) },
-          { ...this.completedBarData.datasets[1], data: weeklyData.map((w: any) => w.completions ?? 0) }
-        ]
+          {
+            ...this.completedBarData.datasets[0],
+            data: weeklyData.map((w: any) => w.percentage ?? 0),
+          },
+          {
+            ...this.completedBarData.datasets[1],
+            data: weeklyData.map((w: any) => w.completions ?? 0),
+          },
+        ],
       };
     }
     console.log('completedBarData', this.selectedTrackingType.period);
@@ -190,19 +221,39 @@ export class DashboardComponent implements AfterViewInit, OnInit {
     if (this.selectedTrackingType.period === 'daily') {
       chartLabels = dailyTime.map((d: any) => d.day ?? '');
       chartDatasets = [
-        { ...this.trackingLineData.datasets[0], label: 'Hours', data: dailyTime.map((d: any) => d.hours ?? 0) },
-        { ...this.trackingLineData.datasets[1], label: 'Learners', data: dailyTime.map((d: any) => d.learners ?? 0) }
+        {
+          ...this.trackingLineData.datasets[0],
+          label: 'Hours',
+          data: dailyTime.map((d: any) => d.hours ?? 0),
+        },
+        {
+          ...this.trackingLineData.datasets[1],
+          label: 'Learners',
+          data: dailyTime.map((d: any) => d.learners ?? 0),
+        },
       ];
     } else if (this.selectedTrackingType.period === 'weekly') {
       chartLabels = weeklyTime.map((w: any) => w.week ?? '');
       chartDatasets = [
-        { ...this.trackingLineData.datasets[0], label: 'Hours', data: weeklyTime.map((w: any) => w.hours ?? 0) },
-        { ...this.trackingLineData.datasets[1], label: 'Learners', data: weeklyTime.map((w: any) => w.learners ?? 0) }
+        {
+          ...this.trackingLineData.datasets[0],
+          label: 'Hours',
+          data: weeklyTime.map((w: any) => w.hours ?? 0),
+        },
+        {
+          ...this.trackingLineData.datasets[1],
+          label: 'Learners',
+          data: weeklyTime.map((w: any) => w.learners ?? 0),
+        },
       ];
     } else if (this.selectedTrackingType.period === 'average') {
       chartLabels = averageMetrics.map((m: any) => m.metric ?? '');
       chartDatasets = [
-        { ...this.trackingLineData.datasets[0], label: 'Value', data: averageMetrics.map((m: any) => m.value ?? 0) }
+        {
+          ...this.trackingLineData.datasets[0],
+          label: 'Value',
+          data: averageMetrics.map((m: any) => m.value ?? 0),
+        },
       ];
     }
     // Now filter by view
@@ -222,11 +273,12 @@ export class DashboardComponent implements AfterViewInit, OnInit {
     this.trackingLineData = {
       ...this.trackingLineData,
       labels: chartLabels,
-      datasets: chartDatasets
+      datasets: chartDatasets,
     };
 
     // Set quizPerformance from API:
-    this.quizPerformance = data?.payload?.quizPerformance ?? this.quizPerformance;
+    this.quizPerformance =
+      data?.payload?.quizPerformance ?? this.quizPerformance;
   }
 
   openExportPopup() {
@@ -245,14 +297,16 @@ export class DashboardComponent implements AfterViewInit, OnInit {
   // Average quiz Pass/Fail Rate (Doughnut)
   quizDoughnutData: ChartData<'doughnut'> = {
     labels: ['Pass Rate', 'Fail Rate'],
-    datasets: [{
-      data: [70, 30],
-      backgroundColor: ['#2563EB', '#7894fc'],
-      borderColor: ['#fff', '#fff'],
-      borderWidth: 4,
-      borderJoinStyle: 'round',
-      borderAlign: 'center',
-    }]
+    datasets: [
+      {
+        data: [70, 30],
+        backgroundColor: ['#2563EB', '#7894fc'],
+        borderColor: ['#fff', '#fff'],
+        borderWidth: 4,
+        borderJoinStyle: 'round',
+        borderAlign: 'center',
+      },
+    ],
   };
 
   quizDoughnutOptions: ChartOptions<'doughnut'> = {
@@ -272,19 +326,19 @@ export class DashboardComponent implements AfterViewInit, OnInit {
           boxHeight: 10,
           padding: 5,
           color: '#1F2937',
-          font: { size: 12, weight: 'bold' }
-        }
+          font: { size: 12, weight: 'bold' },
+        },
       },
       tooltip: { enabled: true },
-      datalabels: { display: false }
+      datalabels: { display: false },
     },
     layout: {
       padding: {
-        bottom: 0
-      }
+        bottom: 0,
+      },
     },
     maintainAspectRatio: false,
-    responsive: true
+    responsive: true,
   };
 
   // Adoption Rate (Horizontal Bar)
@@ -297,7 +351,7 @@ export class DashboardComponent implements AfterViewInit, OnInit {
         backgroundColor: '#7795FF', // Figma blue
         stack: 'a',
         borderRadius: [16, 0, 0, 16],
-        borderSkipped: false
+        borderSkipped: false,
       },
       {
         label: 'Invited learners',
@@ -305,9 +359,9 @@ export class DashboardComponent implements AfterViewInit, OnInit {
         backgroundColor: '#EDEDED', // Figma light gray
         stack: 'a',
         borderRadius: [0, 16, 16, 0],
-        borderSkipped: false
-      }
-    ]
+        borderSkipped: false,
+      },
+    ],
   };
 
   adoptionBarOptions: ChartOptions<'bar'> = {
@@ -323,18 +377,18 @@ export class DashboardComponent implements AfterViewInit, OnInit {
           boxHeight: 12,
           padding: 15,
           color: '#1F2937',
-          font: { size: 14, weight: 'bold' }
-        }
+          font: { size: 14, weight: 'bold' },
+        },
       },
       tooltip: { enabled: true },
       datalabels: {
         display: true,
         font: { weight: 'bold', size: 16 },
-        anchor: (ctx: any) => ctx.datasetIndex === 0 ? 'start' : 'end',
-        align: (ctx: any) => ctx.datasetIndex === 0 ? 'left' : 'right',
-        color: (ctx: any) => ctx.datasetIndex === 0 ? '#fff' : '#1F1F1F',
-        formatter: (value: number) => value
-      }
+        anchor: (ctx: any) => (ctx.datasetIndex === 0 ? 'start' : 'end'),
+        align: (ctx: any) => (ctx.datasetIndex === 0 ? 'left' : 'right'),
+        color: (ctx: any) => (ctx.datasetIndex === 0 ? '#fff' : '#1F1F1F'),
+        formatter: (value: number) => value,
+      },
     },
     responsive: true,
     maintainAspectRatio: false,
@@ -348,14 +402,14 @@ export class DashboardComponent implements AfterViewInit, OnInit {
       y: {
         stacked: true,
         display: false,
-        ticks: { display: false }
-      }
+        ticks: { display: false },
+      },
     },
     elements: {
       bar: {
-        borderRadius: 16
-      }
-    }
+        borderRadius: 16,
+      },
+    },
   } as any;
 
   // Average completed courses (Bar)
@@ -366,15 +420,15 @@ export class DashboardComponent implements AfterViewInit, OnInit {
         label: '% of course content completed',
         data: [5, 5, 10, 15, 0, 60, 0],
         backgroundColor: '#083DF5', // Will be replaced with gradient in ngAfterViewInit
-        borderRadius: 4
+        borderRadius: 4,
       },
       {
         label: 'Progress tracking over time',
         data: [10, 10, 20, 45, 50, 100, 100],
         backgroundColor: '#7795FF', // Will be replaced with gradient
-        borderRadius: 4
-      }
-    ]
+        borderRadius: 4,
+      },
+    ],
   };
 
   completedBarOptions: ChartOptions<'bar'> = {
@@ -390,11 +444,11 @@ export class DashboardComponent implements AfterViewInit, OnInit {
           boxWidth: 10,
           boxHeight: 10,
           color: '#1F2937',
-          font: { size: 12 }
-        }
+          font: { size: 12 },
+        },
       },
       tooltip: { enabled: true },
-      datalabels: { display: false }
+      datalabels: { display: false },
     },
     responsive: true,
     maintainAspectRatio: false,
@@ -402,30 +456,30 @@ export class DashboardComponent implements AfterViewInit, OnInit {
       x: {
         grid: { display: false },
         ticks: { display: true },
-        border: { display: false }
+        border: { display: false },
       },
       y: {
         grid: { display: true },
         min: 0,
         max: 100,
         ticks: {
-          callback: (value) => value + '%'
+          callback: (value) => value + '%',
         },
-        border: { display: false }
-      }
+        border: { display: false },
+      },
     },
     elements: {
       bar: {
         borderWidth: 0,
-        borderRadius: 4
-      }
+        borderRadius: 4,
+      },
     },
     datasets: {
       bar: {
         barPercentage: 0.4,
-        categoryPercentage: 0.8
-      }
-    }
+        categoryPercentage: 0.8,
+      },
+    },
   } as any;
 
   // Line Chart
@@ -457,12 +511,10 @@ export class DashboardComponent implements AfterViewInit, OnInit {
         fill: false,
         tension: 0.4,
         borderWidth: 2,
-      }
-    ]
+      },
+    ],
   };
-  
-  
-  
+
   trackingLineOptions: ChartOptions<'line'> = {
     plugins: {
       legend: {
@@ -476,18 +528,18 @@ export class DashboardComponent implements AfterViewInit, OnInit {
           boxWidth: 10,
           boxHeight: 10,
           color: '#1F2937',
-          font: { size: 12 }
-        }
+          font: { size: 12 },
+        },
       },
       tooltip: { enabled: true },
-      datalabels: { display: false }
+      datalabels: { display: false },
     },
     responsive: true,
     scales: {
       x: {
         grid: { display: false },
         ticks: { display: true },
-        border: { display: false }
+        border: { display: false },
       },
       y: {
         min: 0,
@@ -495,26 +547,25 @@ export class DashboardComponent implements AfterViewInit, OnInit {
         ticks: {
           stepSize: 5,
           color: '#6B7280',
-          font: { size: 11 }
+          font: { size: 11 },
         },
         grid: {
           drawTicks: false,
-          color: '#E5E7EB'
+          color: '#E5E7EB',
         },
-        border: { display: false }
-      }
+        border: { display: false },
+      },
     },
     elements: {
       point: {
         radius: 4,
-        hoverRadius: 5
+        hoverRadius: 5,
       },
       line: {
-        tension: 0.4
-      }
-    }
+        tension: 0.4,
+      },
+    },
   };
-  
 
   ngAfterViewInit(): void {
     const canvas = this.completedBarCanvas?.nativeElement;
@@ -536,10 +587,10 @@ export class DashboardComponent implements AfterViewInit, OnInit {
     (this.adoptionBarOptions.plugins as any).datalabels = {
       display: true,
       font: { weight: 'bold', size: 16 },
-      anchor: (ctx: any) => ctx.datasetIndex === 0 ? 'start' : 'end',
-      align: (ctx: any) => ctx.datasetIndex === 0 ? 'left' : 'right',
-      color: (ctx: any) => ctx.datasetIndex === 0 ? '#1F1F1F' : '#fff',
-      formatter: (value: number) => value
+      anchor: (ctx: any) => (ctx.datasetIndex === 0 ? 'start' : 'end'),
+      align: (ctx: any) => (ctx.datasetIndex === 0 ? 'left' : 'right'),
+      color: (ctx: any) => (ctx.datasetIndex === 0 ? '#1F1F1F' : '#fff'),
+      formatter: (value: number) => value,
     };
   }
 
