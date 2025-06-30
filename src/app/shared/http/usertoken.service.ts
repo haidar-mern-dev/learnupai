@@ -7,17 +7,13 @@ import { isPlatformBrowser } from '@angular/common';
   providedIn: 'root',
 })
 export class UsertokenService {
-  public currentUserSubject: BehaviorSubject<UserInfo>;
-  public currentUser: Observable<UserInfo>;
+  public currentUserSubject: BehaviorSubject<UserInfo> = new BehaviorSubject<UserInfo>(null);
+  public currentUser: Observable<UserInfo> = this.currentUserSubject.asObservable();
 
   constructor(@Inject(PLATFORM_ID) private platformId: Object) {
     if (isPlatformBrowser(this.platformId)) {
-      this.currentUserSubject = new BehaviorSubject<UserInfo>(
-        JSON.parse(localStorage.getItem('userInfo'))
-      );
-    }
-    if (isPlatformBrowser(this.platformId)) {
-      this.currentUser = this.currentUserSubject.asObservable();
+      const userInfo = JSON.parse(localStorage.getItem('userInfo'));
+      this.currentUserSubject.next(userInfo);
     }
   }
 }

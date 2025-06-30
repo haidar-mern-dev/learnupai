@@ -1,0 +1,35 @@
+<header class="header">
+  <div class="header__left">
+    <div class="logo">
+      <div class="logo__icon">
+        <img src="assets/images/learnup-logo.svg" alt="LearnUp AI Logo" width="164" height="25">
+      </div>
+    </div>
+    <nav class="main-nav">
+      <a href="javascript:void(0)" class="main-nav__link">
+        <span [innerHTML]="teamsIcon"></span>
+        Teams
+      </a>
+      <a href="javascript:void(0)" class="main-nav__link">
+        <span [innerHTML]="usersIcon"></span>
+        Users
+      </a>
+    </nav>
+    <div class="organization">
+      <div class="organization__info">
+        <h2 class="organization__name">{{ organization?.name || 'Organization Name' }}</h2>
+        <div class="organization__members">Members: <span class="organization__count">{{ memberCount }}</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="header__right">
+    <div class="user">
+      <div class="user__avatar">{{ (user?.firstName?.[0] || '') }}</div>
+      <div class="user__info">
+        <div class="user__name">{{ user?.firstName }}</div>
+        <div class="user__role">{{ user?.role | titlecase }}</div>
+      </div>
+    </div>
+  </div>
+</header>

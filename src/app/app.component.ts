@@ -1,4 +1,11 @@
-import { Component, OnInit, inject, PLATFORM_ID, Inject } from '@angular/core';
+import {
+  Component,
+  OnInit,
+  inject,
+  PLATFORM_ID,
+  Inject,
+  OnDestroy,
+} from '@angular/core';
 import { RouterOutlet, Router } from '@angular/router';
 import {
   CommonModule,
@@ -11,6 +18,8 @@ import { CommandsComponent } from './shared/components/commands/commands.compone
 import { AibotComponent } from './shared/components/aibot/aibot.component';
 import { UsertokenService } from './shared/http/usertoken.service';
 import { UserInfo } from './shared/models/userinfo';
+import { ROLES } from './shared/constants/roles';
+import posthog from 'posthog-js';
 
 @Component({
   selector: 'app-root',
@@ -19,7 +28,7 @@ import { UserInfo } from './shared/models/userinfo';
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
 })
-export class AppComponent implements OnInit {
+export class AppComponent implements OnInit, OnDestroy {
   public location = inject(Location);
   private userTokenSVC = inject(UsertokenService);
   private platformId = inject(PLATFORM_ID);
@@ -27,13 +36,80 @@ export class AppComponent implements OnInit {
   private document = inject(DOCUMENT);
 
   public currentUser: UserInfo | null = null;
+  private sessionStart: number | null = null;
 
   ngOnInit(): void {
     if (isPlatformBrowser(this.platformId)) {
+      this.sessionStart = Date.now();
+      window.addEventListener('beforeunload', this.trackSessionEnd.bind(this));
       this.userTokenSVC.currentUser.subscribe((userInfo) => {
         this.currentUser = userInfo;
         this.updatePrimaryColor();
+        // PostHog: Identify user and track login event
+        if (userInfo && userInfo.payload && userInfo.payload.user) {
+          const user = userInfo.payload.user;
+          // Get org id and name from localStorage (organisationDetails)
+          let orgId = undefined;
+          let orgName = undefined;
+          const orgDetails = JSON.parse(
+            localStorage.getItem('organisationDetails')
+          );
+          if (orgDetails && orgDetails.id) {
+            orgId = orgDetails.id;
+            orgName = orgDetails.name;
+          }
+          posthog.identify(user.id, {
+            email: user.email,
+            firstName: user.firstName,
+            lastName: user.lastName,
+            role: user.role,
+            team_id: orgId,
+            team_name:
+              orgName ||
+              (user.organization?.branding?.logo ? 'custom' : 'default'),
+          });
+          if (orgId) {
+            posthog.group('team', orgId, {
+              name:
+                orgName ||
+                (user.organization?.branding?.logo ? 'custom' : 'default'),
+            });
+          }
+          posthog.capture('user_logged_in', {
+            user_id: user.id,
+            email: user.email,
+            role: user.role,
+            team_id: orgId,
+          });
+        }
       });
+    }
+  }
+
+  ngOnDestroy(): void {
+    this.trackSessionEnd();
+    if (isPlatformBrowser(this.platformId)) {
+      window.removeEventListener(
+        'beforeunload',
+        this.trackSessionEnd.bind(this)
+      );
+    }
+  }
+
+  private trackSessionEnd() {
+    if (this.currentUser && this.sessionStart) {
+      const user = this.currentUser.payload.user;
+      const orgDetails = JSON.parse(
+        localStorage.getItem('organisationDetails')
+      );
+      const orgId = orgDetails && orgDetails.id ? orgDetails.id : undefined;
+      const duration = (Date.now() - this.sessionStart) / 1000;
+      posthog.capture('session_ended', {
+        user_id: user.id,
+        team_id: orgId,
+        duration_seconds: duration,
+      });
+      this.sessionStart = null;
     }
   }
 

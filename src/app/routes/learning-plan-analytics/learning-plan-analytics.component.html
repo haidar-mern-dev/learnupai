@@ -1,0 +1,57 @@
+<div class="dashboard">
+    <ng-container *ngIf="isLoading">
+      <ngx-skeleton-loader count="1" [theme]="{ height: '300px', 'background-color': '#c4dbfe' }"></ngx-skeleton-loader>
+    </ng-container>
+    <ng-container *ngIf="!isLoading">
+      <div class="learning-grid">
+        <!-- Team members statistics -->
+       <app-learning-plan-training [members]="members" [learningPlanId]="learningPlanId"></app-learning-plan-training>
+       
+        <!-- Average quiz Pass/Fail Rate -->
+        <app-quiz-pass-fail-card
+          [quizPerformance]="quizPerformance"
+          [infoIconSvg]="infoIconSvg"
+        ></app-quiz-pass-fail-card>
+  
+         
+          <app-team-completed-analytics
+          [adoptionRate]="adoptionRate"
+          [cardTitle]="'Team members completed'"
+          [infoIconSvg]="infoIconSvg"
+          [isLoading]="isLoading"
+          [lastUpdate]="lastUpdate"
+          (refresh)="fetchLearningPlanAnalytics()"
+          [completedByTeam]="teamMembersCompleted.completedByTeam"
+          [incompletedByTeam]="teamMembersCompleted.incompletedByTeam"
+          [completionRate]="teamMembersCompleted.completionRateByTeam"
+          [incompletionRate]="100 - teamMembersCompleted.completionRateByTeam"
+        ></app-team-completed-analytics>
+
+        <!-- Adoption Rate -->
+      
+      </div>
+      <div class="learning-graph-grid">
+        <!-- Average completed courses -->
+    
+  
+        <!-- Tracking Time, Frequency & Focus -->
+        <app-time-tracking-card
+          [trackingLineData]="trackingLineData"
+          [trackingLineOptions]="trackingLineOptions"
+          [infoIconSvg]="infoIconSvg"
+          [selectedType]="selectedTrackingType"
+          (selectedTypeChange)="onTrackingTypeChange($event)"
+          [cardTitle]="'Time tracking'"
+          [tooltipText]="'Time spent on learning.'"
+          [topLegendLabels]="{ daily: 'Daily', weekly: 'Weekly', average: 'Average' }"
+          [sideLegendLabels]="{ learner: 'Time in hours', team: 'Total hours spent', both: 'Show both' }"
+        ></app-time-tracking-card>
+        <app-learning-team-members-statics
+          [startedPercent]="startedPercent"
+          [completedPercent]="completedPercent"
+          [averageScore]="quizPerformance.averageScore"
+        ></app-learning-team-members-statics>
+      
+      </div>
+    </ng-container>
+  </div> 

@@ -1,0 +1,60 @@
+<div class="dashboard">
+  <ng-container *ngIf="isLoading">
+    <ngx-skeleton-loader count="1" [theme]="{ height: '300px', 'background-color': '#c4dbfe' }"></ngx-skeleton-loader>
+  </ng-container>
+  <ng-container *ngIf="!isLoading">
+    <div class="dashboard-grid">
+      <!-- Team members statistics -->
+      <app-team-members-card
+        [startedPercent]="startedPercent"
+        [completedPercent]="completedPercent"
+        [infoIconSvg]="infoIconSvg"
+      ></app-team-members-card>
+
+      <!-- Average quiz Pass/Fail Rate -->
+      <app-quiz-pass-fail-card
+        [quizPerformance]="quizPerformance"
+        [infoIconSvg]="infoIconSvg"
+      ></app-quiz-pass-fail-card>
+
+      <div>
+       
+        <app-adoption-rate-card
+        [activeLearners]="activeLearnersValue"
+        [invitedLearners]="invitedLearnersValue"
+        [adoptionRate]="adoptionRate"
+        [cardTitle]="'Adoption Rate:<br>Active vs Invited learners'"
+        [infoIconSvg]="infoIconSvg"
+        [isLoading]="isLoading"
+        [lastUpdate]="lastUpdate"
+        (refresh)="refreshDashboard()"
+      ></app-adoption-rate-card>
+      </div>
+      <!-- Adoption Rate -->
+    
+    </div>
+    <div class="graph-grid">
+      <!-- Average completed courses -->
+      <app-completed-courses-card
+        [completedBarData]="completedBarData"
+        [completedBarOptions]="completedBarOptions"
+        [infoIconSvg]="infoIconSvg"
+        [period]="selectedPeriod"
+        (periodChange)="togglePeriod($event)"
+      ></app-completed-courses-card>
+
+      <!-- Tracking Time, Frequency & Focus -->
+      <app-time-tracking-card
+        [trackingLineData]="trackingLineData"
+        [trackingLineOptions]="trackingLineOptions"
+        [infoIconSvg]="infoIconSvg"
+        [selectedType]="selectedTrackingType"
+        (selectedTypeChange)="onTrackingTypeChange($event)"
+        [cardTitle]="'Tracking Time, Frequency & Focus'"
+        [tooltipText]="'Shows time spent, frequency, and focus for learning activities.'"
+        [topLegendLabels]="{ daily: 'Daily', weekly: 'Weekly', average: 'Average Time' }"
+        [sideLegendLabels]="{ learner: 'Show per learner', team: 'Show per total team', both: 'Show both' }"
+      ></app-time-tracking-card>
+    </div>
+  </ng-container>
+</div> 

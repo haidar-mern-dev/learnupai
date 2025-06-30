@@ -1,0 +1,18 @@
+.learning-grid {
+  display: grid;
+  grid-template-columns: 41fr 25fr 34fr;
+
+  gap: 20px;
+  height: 270px;
+  padding:10px 0px;
+}
+
+.learning-graph-grid {
+    margin-top: 20px;
+    height: 400px;
+  display: grid;
+  grid-template-columns:29fr 21fr;
+  gap: 20px;
+  padding: 20px 0px;
+}
+

@@ -151,6 +151,10 @@ export class AuthorisationInterceptor implements HttpInterceptor {
         ),
         catchError((error: HttpErrorResponse) => {
           if (error.status === 401) {
+            // Clear user info and session
+            localStorage.removeItem('userInfo');
+            sessionStorage.clear();
+            this.userTokenSVC.currentUserSubject.next(null);
             this.snackBar.openFromComponent(CommonsnackbarComponent, {
               duration: 3000,
               horizontalPosition: 'center',

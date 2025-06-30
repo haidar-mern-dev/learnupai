@@ -1,0 +1,25 @@
+<aside class="sidebar">
+  <nav class="sidebar-nav">
+    <a routerLink="/dashboard" class="sidebar-nav__link sidebar-nav__link--active" routerLinkActive="sidebar-nav__link--active" [routerLinkActiveOptions]="{exact: true}">
+      <div class="sidebar-nav__icon" [innerHTML]="organizationAnalyticsSvg"></div>
+      <span>Organization<br>Analytics</span>
+    </a>
+  
+    <a routerLink="/dashboard/employee" class="sidebar-nav__link" routerLinkActive="sidebar-nav__link--active" [routerLinkActiveOptions]="{exact: true}">
+      <div class="sidebar-nav__icon" [innerHTML]="employeeAnalyticsSvg"></div>
+      <span>Employee<br>Analytics</span>
+    </a>
+    <a routerLink="/dashboard/learning" class="sidebar-nav__link" routerLinkActive="sidebar-nav__link--active" [routerLinkActiveOptions]="{exact: true}">
+      <div class="sidebar-nav__icon" [innerHTML]="learningPlanAnalyticsSvg"></div>
+      <span>Learning Plan<br>Analytics</span>
+    </a>
+    <a routerLink="/dashboard/feedback" class="sidebar-nav__link" routerLinkActive="sidebar-nav__link--active" [routerLinkActiveOptions]="{exact: true}">
+      <div class="sidebar-nav__icon" [innerHTML]="feedbackAnalyticsSvg"></div>
+      <span>Feedback<br>Analytics</span>
+    </a>
+    <a routerLink="/dashboard/reports" class="sidebar-nav__link" routerLinkActive="sidebar-nav__link--active" [routerLinkActiveOptions]="{exact: true}">
+      <div class="sidebar-nav__icon" [innerHTML]="reportsListSvg"></div>
+      <span>Reports List</span>
+    </a>
+  </nav>
+</aside> 

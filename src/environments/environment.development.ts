@@ -1,6 +1,8 @@
 export const environment = {
   production: false,
-  baseAPIUrl: 'https://devapi.learnupai.com/',
+  // baseAPIUrl: 'https://1wcwqpv7-3000.inc1.devtunnels.ms/',
+  baseAPIUrl: 'https://whpxdtrd-3000.inc1.devtunnels.ms/',
+  // firebaseConfig: {
   firebaseConfig: {
     projectId: 'learnupai-dev',
     appId: '1:791343064377:web:867c76975bd9baa9a7b4e8',
