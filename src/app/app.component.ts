@@ -79,7 +79,10 @@ export class AppComponent implements OnInit, OnDestroy {
             user_id: user.id,
             email: user.email,
             role: user.role,
+            org_id: orgId,
+            org_name: orgName,
             team_id: orgId,
+
           });
         }
       });
