@@ -7,38 +7,6 @@
   padding: 15px 0;
   border-bottom: 1px solid rgba(237, 237, 237, 1);
   position: relative;
-  &:hover {
-    cursor: pointer;
-    transition: all 0.3s ease-in;
-    .buttons {
-      opacity: 1;
-      transition: opacity 0.3s ease-in-out;
-    }
-    &.no-after {
-      .contents {
-        &:after {
-          display: none;
-        }
-      }
-    }
-    .contents {
-      position: relative;
-      &:after {
-        content: "";
-        position: absolute;
-        top: 0;
-        right: 5px;
-        height: 100%;
-        width: 70%;
-        background: linear-gradient(
-          90deg,
-          rgba(247, 248, 250, 0) 0%,
-          #f7f8fa 68.91%
-        );
-        pointer-events: none;
-      }
-    }
-  }
   .list-item-header {
     width: 60%;
     .index {
@@ -151,48 +119,75 @@
       border-radius: 60px;
     }
   }
-  .delete-button,
-  .share-button {
-    background: none;
-    border: none;
-    cursor: pointer;
+}
+
+::ng-deep {
+  .mat-mdc-menu-panel {
+    max-width: initial !important;
   }
-  .delete-button {
-    margin-top: 7px;
-  }
-  .buttons {
-    width: 20%;
-    height: 100%;
+  .lp-more-option-menus {
+    width: 200px !important;
+    box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.08);
+    background: #ffffff !important;
+    border-radius: 12px !important;
     display: flex;
-    align-items: center;
-    background: linear-gradient(
-      90deg,
-      rgba(247, 248, 250, 0) 0%,
-      #f7f8fa 68.91%
-    );
-    @include mixins.positioning(absolute, $right: 0, $top: 0);
-    display: flex;
-    justify-content: flex-end;
-    padding: 0 20px 0 0;
-    opacity: 0;
-    transition: opacity 0.3s ease-in-out;
-    button {
-      width: 40px;
-      height: 40px;
-      background: rgba(255, 255, 255, 1);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      @include mixins.border-radius(8px);
-      border: 0;
-      margin-right: 15px;
-      box-shadow: 0px 4px 8px 0px rgba(0, 0, 0, 0.05);
-      &:last-child {
-        margin: 0;
-      }
-      &:hover {
-        svg path {
-          fill: #083df6;
+    flex-direction: column;
+    margin-top: 10px;
+    border: 1px solid rgba(237, 237, 237, 1);
+    padding: 15px;
+    text-align: center;
+    .mat-mdc-menu-content {
+      padding: 0 !important;
+      .menu-item {
+        width: 100%;
+        background: rgba(238, 241, 250, 0);
+        border: 0;
+        color: rgba(65, 65, 65, 1);
+        font-size: 12px;
+        padding: 10px 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        transition: all 0.3s ease-in;
+        border-radius: 4px;
+        &.no-hover {
+          &:hover {
+            background: rgba(238, 241, 250, 0);
+            border: 0;
+            color: rgba(65, 65, 65, 1);
+          }
+        }
+        &:hover {
+          background: rgba(238, 241, 250, 1);
+          color: rgba(8, 61, 245, 1);
+          svg {
+            path {
+              fill: rgba(8, 61, 245, 1);
+            }
+          }
+        }
+        .toggle {
+          width: 70%;
+          height: 30px;
+          background: rgba(238, 241, 250, 1);
+          padding: 4px;
+          border-radius: 100px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          margin-top: 5px;
+          &.off {
+            .toggle-btn {
+              background: #747474;
+            }
+          }
+          .toggle-btn {
+            width: 40px;
+            height: 100%;
+            background: rgba(8, 61, 245, 1);
+            border-radius: 100px;
+          }
         }
       }
     }

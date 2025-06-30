@@ -1,5 +1,13 @@
 import { CommonModule, isPlatformBrowser } from '@angular/common';
-import { AfterViewInit, Component, ViewChild, ElementRef, OnInit, PLATFORM_ID, Inject } from '@angular/core';
+import {
+  AfterViewInit,
+  Component,
+  ViewChild,
+  ElementRef,
+  OnInit,
+  PLATFORM_ID,
+  Inject,
+} from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
@@ -18,7 +26,10 @@ import { TeamMembersCardComponent } from '../../shared/components/team-members-c
 import { QuizPassFailCardComponent } from '../../shared/components/quiz-pass-fail-card';
 import { AdoptionRateCardComponent } from '../../shared/components/adoption-rate-card';
 import { CompletedCoursesCardComponent } from '../../shared/components/completed-courses-card';
-import { TimeTrackingCardComponent, TimeTrackingType } from '../../shared/components/time-tracking-card/time-tracking-card.component';
+import {
+  TimeTrackingCardComponent,
+  TimeTrackingType,
+} from '../../shared/components/time-tracking-card/time-tracking-card.component';
 import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
 import { LearningPlanTrainingComponent } from '../../shared/components/learning-plan-training/learning-plan-training.component';
 import { LearningTeamMembersStaticsComponent } from '../../shared/components/learning-team-members-statics/learning-team-members-statics.component';
@@ -28,26 +39,28 @@ Chart.register(ChartDataLabels);
 @Component({
   selector: 'app-learning-plan-analytics',
   standalone: true,
-  imports: [CommonModule,
-     NgChartsModule, 
-     MatIconModule, 
-     MatTooltipModule, 
-     MatProgressBarModule,
-      TeamMembersCardComponent,
-       QuizPassFailCardComponent, 
-       AdoptionRateCardComponent,
-        CompletedCoursesCardComponent,
-         TimeTrackingCardComponent, 
-         NgxSkeletonLoaderModule,
-         LearningPlanTrainingComponent,
-         LearningTeamMembersStaticsComponent,
-         TeamCompletedAnalyticsComponent
-        ],
+  imports: [
+    CommonModule,
+    NgChartsModule,
+    MatIconModule,
+    MatTooltipModule,
+    MatProgressBarModule,
+    TeamMembersCardComponent,
+    QuizPassFailCardComponent,
+    AdoptionRateCardComponent,
+    CompletedCoursesCardComponent,
+    TimeTrackingCardComponent,
+    NgxSkeletonLoaderModule,
+    LearningPlanTrainingComponent,
+    LearningTeamMembersStaticsComponent,
+    TeamCompletedAnalyticsComponent,
+  ],
   templateUrl: './learning-plan-analytics.component.html',
-  styleUrl: './learning-plan-analytics.component.scss'
+  styleUrl: './learning-plan-analytics.component.scss',
 })
 export class LearningPlanAnalyticsComponent implements AfterViewInit, OnInit {
-  @ViewChild('completedBarCanvas') completedBarCanvas!: ElementRef<HTMLCanvasElement>;
+  @ViewChild('completedBarCanvas')
+  completedBarCanvas!: ElementRef<HTMLCanvasElement>;
   infoIconSvg: string;
   private analyticsService = inject(AnalyticsService);
   private userTokenSVC = inject(UsertokenService);
@@ -83,14 +96,16 @@ export class LearningPlanAnalyticsComponent implements AfterViewInit, OnInit {
   completedPercent = 0;
   quizDoughnutData: ChartData<'doughnut'> = {
     labels: ['Pass Rate', 'Fail Rate'],
-    datasets: [{
-      data: [0, 0],
-      backgroundColor: ['#2563EB', '#7894fc'],
-      borderColor: ['#fff', '#fff'],
-      borderWidth: 4,
-      borderJoinStyle: 'round',
-      borderAlign: 'center',
-    }]
+    datasets: [
+      {
+        data: [0, 0],
+        backgroundColor: ['#2563EB', '#7894fc'],
+        borderColor: ['#fff', '#fff'],
+        borderWidth: 4,
+        borderJoinStyle: 'round',
+        borderAlign: 'center',
+      },
+    ],
   };
   quizDoughnutOptions: ChartOptions<'doughnut'> = {
     cutout: '50%',
@@ -109,15 +124,15 @@ export class LearningPlanAnalyticsComponent implements AfterViewInit, OnInit {
           boxHeight: 10,
           padding: 5,
           color: '#1F2937',
-          font: { size: 12, weight: 'bold' }
-        }
+          font: { size: 12, weight: 'bold' },
+        },
       },
       tooltip: { enabled: true },
-      datalabels: { display: false }
+      datalabels: { display: false },
     },
     layout: { padding: { bottom: 0 } },
     maintainAspectRatio: false,
-    responsive: true
+    responsive: true,
   };
   completedBarData: ChartData<'bar'> = {
     labels: [],
@@ -126,15 +141,15 @@ export class LearningPlanAnalyticsComponent implements AfterViewInit, OnInit {
         label: '% of course content completed',
         data: [],
         backgroundColor: '#083DF5',
-        borderRadius: 4
+        borderRadius: 4,
       },
       {
         label: 'Progress tracking over time',
         data: [],
         backgroundColor: '#7795FF',
-        borderRadius: 4
-      }
-    ]
+        borderRadius: 4,
+      },
+    ],
   };
   completedBarOptions: ChartOptions<'bar'> = {
     plugins: {
@@ -149,11 +164,11 @@ export class LearningPlanAnalyticsComponent implements AfterViewInit, OnInit {
           boxWidth: 10,
           boxHeight: 10,
           color: '#1F2937',
-          font: { size: 12 }
-        }
+          font: { size: 12 },
+        },
       },
       tooltip: { enabled: true },
-      datalabels: { display: false }
+      datalabels: { display: false },
     },
     responsive: true,
     maintainAspectRatio: false,
@@ -161,30 +176,30 @@ export class LearningPlanAnalyticsComponent implements AfterViewInit, OnInit {
       x: {
         grid: { display: false },
         ticks: { display: true },
-        border: { display: false }
+        border: { display: false },
       },
       y: {
         grid: { display: true },
         min: 0,
         max: 100,
         ticks: {
-          callback: (value) => value + '%'
+          callback: (value) => value + '%',
         },
-        border: { display: false }
-      }
+        border: { display: false },
+      },
     },
     elements: {
       bar: {
         borderWidth: 0,
-        borderRadius: 4
-      }
+        borderRadius: 4,
+      },
     },
     datasets: {
       bar: {
         barPercentage: 0.4,
-        categoryPercentage: 0.8
-      }
-    }
+        categoryPercentage: 0.8,
+      },
+    },
   } as any;
   trackingLineData: ChartData<'line'> = {
     labels: [],
@@ -214,8 +229,8 @@ export class LearningPlanAnalyticsComponent implements AfterViewInit, OnInit {
         fill: false,
         tension: 0.4,
         borderWidth: 2,
-      }
-    ]
+      },
+    ],
   };
   trackingLineOptions: ChartOptions<'line'> = {
     plugins: {
@@ -230,18 +245,18 @@ export class LearningPlanAnalyticsComponent implements AfterViewInit, OnInit {
           boxWidth: 10,
           boxHeight: 10,
           color: '#1F2937',
-          font: { size: 12 }
-        }
+          font: { size: 12 },
+        },
       },
       tooltip: { enabled: true },
-      datalabels: { display: false }
+      datalabels: { display: false },
     },
     responsive: true,
     scales: {
       x: {
         grid: { display: false },
         ticks: { display: true },
-        border: { display: false }
+        border: { display: false },
       },
       y: {
         min: 0,
@@ -249,24 +264,24 @@ export class LearningPlanAnalyticsComponent implements AfterViewInit, OnInit {
         ticks: {
           stepSize: 5,
           color: '#6B7280',
-          font: { size: 11 }
+          font: { size: 11 },
         },
         grid: {
           drawTicks: false,
-          color: '#E5E7EB'
+          color: '#E5E7EB',
         },
-        border: { display: false }
-      }
+        border: { display: false },
+      },
     },
     elements: {
       point: {
         radius: 4,
-        hoverRadius: 5
+        hoverRadius: 5,
       },
       line: {
-        tension: 0.4
-      }
-    }
+        tension: 0.4,
+      },
+    },
   };
 
   public members: any[] = [];
@@ -279,10 +294,14 @@ export class LearningPlanAnalyticsComponent implements AfterViewInit, OnInit {
     totalPassed: 0,
     totalFailed: 0,
     averageScore: 0,
-    ratingDistribution: { '1': 0, '2': 0, '3': 0, '4': 0, '5': 0 }
+    ratingDistribution: { '1': 0, '2': 0, '3': 0, '4': 0, '5': 0 },
   };
 
-  teamMembersCompleted = { completedByTeam: 0, incompletedByTeam: 0, completionRateByTeam: 0 };
+  teamMembersCompleted = {
+    completedByTeam: 0,
+    incompletedByTeam: 0,
+    completionRateByTeam: 0,
+  };
 
   selectedTrackingType: TimeTrackingType = { period: 'daily', view: 'learner' };
 
@@ -311,18 +330,20 @@ export class LearningPlanAnalyticsComponent implements AfterViewInit, OnInit {
 
   fetchLearningPlanAnalytics() {
     this.isLoading = true;
-    const orgId = "6848444ffc59ea162fc5c585";
-    this.analyticsService.getLearningPlanAnalytics( this.learningPlanId).subscribe({
-      next: (data: any) => {
-        this.updateChartData(data);
-        this.isLoading = false;
-        this.lastUpdate = new Date();
-      },
-      error: (error) => {
-        this.isLoading = false;
-        console.error('Error fetching learning plan analytics:', error);
-      }
-    });
+    const orgId = '6848444ffc59ea162fc5c585';
+    this.analyticsService
+      .getLearningPlanAnalytics(this.learningPlanId)
+      .subscribe({
+        next: (data: any) => {
+          this.updateChartData(data);
+          this.isLoading = false;
+          this.lastUpdate = new Date();
+        },
+        error: (error) => {
+          this.isLoading = false;
+          console.error('Error fetching learning plan analytics:', error);
+        },
+      });
   }
 
   togglePeriod(newPeriod: 'daily' | 'weekly') {
@@ -346,12 +367,15 @@ export class LearningPlanAnalyticsComponent implements AfterViewInit, OnInit {
   }
 
   private updateChartData(data: any) {
-    console.log('data',data);
+    console.log('data', data);
     if (!data) return;
     this.lastApiResponse = data;
     const overview = data?.payload?.overview || {};
     // Set members for training card
-    this.members = (data.payload?.overview?.learningPlanInfo?.members || data.payload?.members || []);
+    this.members =
+      data.payload?.overview?.learningPlanInfo?.members ||
+      data.payload?.members ||
+      [];
     // Team Members
     this.startedPercent = overview.completionStats?.inProgress ?? 0;
     this.completedPercent = overview.completionStats?.completionRate ?? 0;
@@ -360,26 +384,43 @@ export class LearningPlanAnalyticsComponent implements AfterViewInit, OnInit {
     // Quiz Pass/Fail
     this.quizDoughnutData.datasets[0].data = [
       overview.quizPerformance?.passRate ?? 0,
-      overview.quizPerformance?.failRate ?? 0
+      overview.quizPerformance?.failRate ?? 0,
     ];
     // Set quizPerformance for quiz-pass-fail-card
     this.quizPerformance = overview.quizPerformance ?? this.quizPerformance;
     // Completed Courses (daily/weekly)
-    const dailyData = overview.learningPlanInfo?.members?.map((m: any) => ({
-      date: m.lastUpdated?.slice(5, 10) ?? '',
-      percentage: m.progress ?? 0,
-      completions: m.status === 'COMPLETED' ? 1 : 0
-    })) ?? [];
+    const dailyData =
+      overview.learningPlanInfo?.members?.map((m: any) => ({
+        date: m.lastUpdated?.slice(5, 10) ?? '',
+        percentage: m.progress ?? 0,
+        completions: m.status === 'COMPLETED' ? 1 : 0,
+      })) ?? [];
     this.completedBarData.labels = dailyData.map((d: any) => d.date);
     if (this.selectedPeriod === 'daily') {
-      this.completedBarData.datasets[0].data = dailyData.map((d: any) => d.percentage ?? 0);
-      this.completedBarData.datasets[1].data = dailyData.map((d: any) => d.completions ?? 0);
+      this.completedBarData.datasets[0].data = dailyData.map(
+        (d: any) => d.percentage ?? 0
+      );
+      this.completedBarData.datasets[1].data = dailyData.map(
+        (d: any) => d.completions ?? 0
+      );
     } else {
       // Weekly: average
-      const weeklyPercentage = dailyData.reduce((acc: number, curr: any) => acc + (curr.percentage ?? 0), 0) / (dailyData.length || 1);
-      const weeklyCompletions = dailyData.reduce((acc: number, curr: any) => acc + (curr.completions ?? 0), 0) / (dailyData.length || 1);
-      this.completedBarData.datasets[0].data = Array(dailyData.length).fill(weeklyPercentage);
-      this.completedBarData.datasets[1].data = Array(dailyData.length).fill(weeklyCompletions);
+      const weeklyPercentage =
+        dailyData.reduce(
+          (acc: number, curr: any) => acc + (curr.percentage ?? 0),
+          0
+        ) / (dailyData.length || 1);
+      const weeklyCompletions =
+        dailyData.reduce(
+          (acc: number, curr: any) => acc + (curr.completions ?? 0),
+          0
+        ) / (dailyData.length || 1);
+      this.completedBarData.datasets[0].data = Array(dailyData.length).fill(
+        weeklyPercentage
+      );
+      this.completedBarData.datasets[1].data = Array(dailyData.length).fill(
+        weeklyCompletions
+      );
     }
     // Time Tracking
     const timeTracking = data?.payload?.overview?.timeTracking ?? {};
@@ -391,20 +432,42 @@ export class LearningPlanAnalyticsComponent implements AfterViewInit, OnInit {
     if (this.selectedTrackingType.period === 'daily') {
       chartLabels = dailyTimeTrackingData.map((d: any) => d.day ?? '');
       chartDatasets = [
-        { ...this.trackingLineData.datasets[0], data: dailyTimeTrackingData.map((d: any) => d.hours ?? 0) },
-        { ...this.trackingLineData.datasets[1], data: dailyTimeTrackingData.map((d: any) => d.learners ?? 0) }
+        {
+          ...this.trackingLineData.datasets[0],
+          data: dailyTimeTrackingData.map((d: any) => d.hours ?? 0),
+        },
+        {
+          ...this.trackingLineData.datasets[1],
+          data: dailyTimeTrackingData.map((d: any) => d.learners ?? 0),
+        },
       ];
     } else if (this.selectedTrackingType.period === 'weekly') {
       chartLabels = weeklyTimeTrackingData.map((w: any) => w.week ?? '');
       chartDatasets = [
-        { ...this.trackingLineData.datasets[0], data: weeklyTimeTrackingData.map((w: any) => w.hours ?? 0) },
-        { ...this.trackingLineData.datasets[1], data: weeklyTimeTrackingData.map((w: any) => w.learners ?? 0) }
+        {
+          ...this.trackingLineData.datasets[0],
+          data: weeklyTimeTrackingData.map((w: any) => w.hours ?? 0),
+        },
+        {
+          ...this.trackingLineData.datasets[1],
+          data: weeklyTimeTrackingData.map((w: any) => w.learners ?? 0),
+        },
       ];
     } else if (this.selectedTrackingType.period === 'average') {
       chartLabels = ['Average'];
       chartDatasets = [
-        { ...this.trackingLineData.datasets[0], data: [averageMetrics.dailyAverageMinutes ? averageMetrics.dailyAverageMinutes / 60 : 0] },
-        { ...this.trackingLineData.datasets[1], data: [averageMetrics.averageLearnersPerDay ?? 0] }
+        {
+          ...this.trackingLineData.datasets[0],
+          data: [
+            averageMetrics.dailyAverageMinutes
+              ? averageMetrics.dailyAverageMinutes / 60
+              : 0,
+          ],
+        },
+        {
+          ...this.trackingLineData.datasets[1],
+          data: [averageMetrics.averageLearnersPerDay ?? 0],
+        },
       ];
     }
     // Filter datasets based on view
@@ -421,10 +484,14 @@ export class LearningPlanAnalyticsComponent implements AfterViewInit, OnInit {
     this.trackingLineData = {
       ...this.trackingLineData,
       labels: chartLabels,
-      datasets: chartDatasets
+      datasets: chartDatasets,
     };
     // Team Completed Analytics
-    this.teamMembersCompleted = overview.teamMembersCompleted ?? { completedByTeam: 0, incompletedByTeam: 0, completionRateByTeam: 0 };
+    this.teamMembersCompleted = overview.teamMembersCompleted ?? {
+      completedByTeam: 0,
+      incompletedByTeam: 0,
+      completionRateByTeam: 0,
+    };
   }
 
   ngAfterViewInit(): void {
@@ -440,4 +507,3 @@ export class LearningPlanAnalyticsComponent implements AfterViewInit, OnInit {
     // Add datalabels config for adoptionBarOptions if needed
   }
 }
-

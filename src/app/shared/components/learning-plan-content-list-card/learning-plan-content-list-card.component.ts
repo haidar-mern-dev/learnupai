@@ -17,10 +17,11 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatDialog } from '@angular/material/dialog';
 import { ImprovecontentdialogComponent } from '../matdialogs/improvecontentdialog/improvecontentdialog.component';
 import { DuedatedialogComponent } from '../matdialogs/duedatedialog/duedatedialog.component';
+import { MatMenuModule } from '@angular/material/menu';
 
 @Component({
   selector: 'app-learning-plan-content-list-card',
-  imports: [NgClass, DatePipe, MatTooltipModule],
+  imports: [NgClass, DatePipe, MatTooltipModule, MatMenuModule],
   templateUrl: './learning-plan-content-list-card.component.html',
   styleUrl: './learning-plan-content-list-card.component.scss',
 })
