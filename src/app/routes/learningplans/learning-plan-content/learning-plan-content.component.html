@@ -129,6 +129,44 @@
                         </svg>
                     </button>
                     <mat-menu #lpMoreOptionMenus class="lp-more-option-menus">
+                        <button class="menu-item d-flex flex-column" type="button" (click)="onToggleSummaryVisiblity()">
+                            Toggle AI Summaries
+                            <span class="toggle d-flex justify-content-between"
+                                [ngClass]="{'off': learningPlan.isSummaryEnabled}">
+                                <span class="label">{{ learningPlan.isSummaryEnabled ? 'Off' : 'On' }}</span>
+                                <span class="toggle-btn"></span>
+                            </span>
+                        </button>
+                        <button class="menu-item" type="button">
+                            Select Content
+                            <svg class="m-l-10" width="17" height="16" viewBox="0 0 17 16" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <mask id="mask0_900_41683" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="1"
+                                    y="0" width="15" height="16">
+                                    <path
+                                        d="M11.8337 1.66602H3.16699C2.90178 1.66602 2.64742 1.77137 2.45989 1.95891C2.27235 2.14645 2.16699 2.4008 2.16699 2.66602V11.3327C2.16699 11.5979 2.27235 11.8523 2.45989 12.0398C2.64742 12.2273 2.90178 12.3327 3.16699 12.3327H11.8337C12.0989 12.3327 12.3532 12.2273 12.5408 12.0398C12.7283 11.8523 12.8337 11.5979 12.8337 11.3327V2.66602C12.8337 2.4008 12.7283 2.14645 12.5408 1.95891C12.3532 1.77137 12.0989 1.66602 11.8337 1.66602Z"
+                                        fill="white" stroke="white" stroke-width="1.5" stroke-linejoin="round" />
+                                    <path
+                                        d="M15.1673 4.33398V14C15.1673 14.1768 15.0971 14.3464 14.972 14.4714C14.847 14.5964 14.6774 14.6667 14.5006 14.6667H4.83496"
+                                        stroke="white" stroke-width="1.5" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                    <path d="M4.83398 6.82728L6.83398 8.66895L10.1673 5.23828" stroke="black"
+                                        stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                </mask>
+                                <g mask="url(#mask0_900_41683)">
+                                    <path d="M0.5 0H16.5V16H0.5V0Z" fill="#414141" />
+                                </g>
+                            </svg>
+                        </button>
+                        <button class="menu-item" type="button">
+                            Edit Title
+                            <svg class="m-l-10" width="15" height="14" viewBox="0 0 15 14" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M7.0391 5.12655C7.64733 6.05378 8.44555 6.84576 9.38285 7.44881L6.0225 10.8101C5.59748 11.2352 5.38512 11.4478 5.12406 11.5875C4.86296 11.7272 4.56801 11.787 3.97855 11.9049L2.98539 12.1031C2.65278 12.1696 2.48625 12.2026 2.39164 12.108C2.29735 12.0134 2.33011 11.8473 2.39652 11.5152L2.59574 10.5211C2.71361 9.93171 2.77242 9.63665 2.91215 9.37557C3.05188 9.11459 3.26456 8.90206 3.68949 8.47713L7.0391 5.12655ZM9.25004 2.91659C9.89432 2.27262 10.9388 2.27257 11.583 2.91659C12.2274 3.56092 12.2274 4.60624 11.583 5.25057L10.8438 5.98885C9.85428 5.45136 9.04177 4.64618 8.49613 3.67049L9.25004 2.91659Z"
+                                    fill="#414141" />
+                            </svg>
+                        </button>
                         <button class="menu-item" type="button" (click)="onOpenDuplicateLPDialog()">
                             Duplicate
                             <svg class="m-l-10" width="16" height="16" viewBox="0 0 16 16" fill="none"
@@ -141,28 +179,9 @@
                                     fill="#414141" />
                             </svg>
                         </button>
-                        <button class="menu-item" type="button" (click)="exportScorm(learningPlanId)">
-                            Export SCORM
-                            <svg class="m-l-10" width="16" height="16" viewBox="0 0 16 16" fill="none"
-                                xmlns="http://www.w3.org/2000/svg">
-                                <path
-                                    d="M8 10.666L7.64645 11.0196L8 11.3731L8.35355 11.0196L8 10.666ZM8.5 2.66602C8.5 2.38987 8.27614 2.16602 8 2.16602C7.72386 2.16602 7.5 2.38987 7.5 2.66602L8.5 2.66602ZM4 6.66602L3.64645 7.01957L7.64645 11.0196L8 10.666L8.35355 10.3125L4.35355 6.31246L4 6.66602ZM8 10.666L8.35355 11.0196L12.3536 7.01957L12 6.66602L11.6464 6.31246L7.64645 10.3125L8 10.666ZM8 10.666L8.5 10.666L8.5 2.66602L8 2.66602L7.5 2.66602L7.5 10.666L8 10.666Z"
-                                    fill="#414141" />
-                                <path d="M3.33301 14L12.6663 14" stroke="#414141" />
-                            </svg>
-                        </button>
-                        <button class="menu-item" type="button" (click)="onExportPDF(learningPlanId)">
-                            Export PDF
-                            <svg class="m-l-10" width="16" height="16" viewBox="0 0 16 16" fill="none"
-                                xmlns="http://www.w3.org/2000/svg">
-                                <path
-                                    d="M8 10.666L7.64645 11.0196L8 11.3731L8.35355 11.0196L8 10.666ZM8.5 2.66602C8.5 2.38987 8.27614 2.16602 8 2.16602C7.72386 2.16602 7.5 2.38987 7.5 2.66602L8.5 2.66602ZM4 6.66602L3.64645 7.01957L7.64645 11.0196L8 10.666L8.35355 10.3125L4.35355 6.31246L4 6.66602ZM8 10.666L8.35355 11.0196L12.3536 7.01957L12 6.66602L11.6464 6.31246L7.64645 10.3125L8 10.666ZM8 10.666L8.5 10.666L8.5 2.66602L8 2.66602L7.5 2.66602L7.5 10.666L8 10.666Z"
-                                    fill="#414141" />
-                                <path d="M3.33301 14L12.6663 14" stroke="#414141" />
-                            </svg>
-                        </button>
-                        <button class="menu-item" type="button" (click)="onExportXAPI(learningPlanId)">
-                            Export xAPI
+                        <button class="menu-item" type="button" [matMenuTriggerFor]="exportOptions"
+                            (click)="$event.stopPropagation()">
+                            Export
                             <svg class="m-l-10" width="16" height="16" viewBox="0 0 16 16" fill="none"
                                 xmlns="http://www.w3.org/2000/svg">
                                 <path
@@ -183,6 +202,38 @@
                                 <path
                                     d="M7.21177 2.24706C7.28774 2.17618 7.45513 2.11355 7.68799 2.06888C7.92085 2.02421 8.20616 2 8.49967 2C8.79319 2 9.0785 2.02421 9.31136 2.06888C9.54422 2.11355 9.71161 2.17618 9.78758 2.24706"
                                     stroke="#414141" stroke-linecap="round" />
+                            </svg>
+                        </button>
+                    </mat-menu>
+                    <mat-menu #exportOptions class="lp-more-option-menus">
+                        <button class="menu-item" type="button" (click)="exportScorm(learningPlanId)">
+                            SCORM
+                            <svg class="m-l-10" width="16" height="16" viewBox="0 0 16 16" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M8 10.666L7.64645 11.0196L8 11.3731L8.35355 11.0196L8 10.666ZM8.5 2.66602C8.5 2.38987 8.27614 2.16602 8 2.16602C7.72386 2.16602 7.5 2.38987 7.5 2.66602L8.5 2.66602ZM4 6.66602L3.64645 7.01957L7.64645 11.0196L8 10.666L8.35355 10.3125L4.35355 6.31246L4 6.66602ZM8 10.666L8.35355 11.0196L12.3536 7.01957L12 6.66602L11.6464 6.31246L7.64645 10.3125L8 10.666ZM8 10.666L8.5 10.666L8.5 2.66602L8 2.66602L7.5 2.66602L7.5 10.666L8 10.666Z"
+                                    fill="#414141" />
+                                <path d="M3.33301 14L12.6663 14" stroke="#414141" />
+                            </svg>
+                        </button>
+                        <button class="menu-item" type="button" (click)="onExportPDF(learningPlanId)">
+                            PDF
+                            <svg class="m-l-10" width="16" height="16" viewBox="0 0 16 16" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M8 10.666L7.64645 11.0196L8 11.3731L8.35355 11.0196L8 10.666ZM8.5 2.66602C8.5 2.38987 8.27614 2.16602 8 2.16602C7.72386 2.16602 7.5 2.38987 7.5 2.66602L8.5 2.66602ZM4 6.66602L3.64645 7.01957L7.64645 11.0196L8 10.666L8.35355 10.3125L4.35355 6.31246L4 6.66602ZM8 10.666L8.35355 11.0196L12.3536 7.01957L12 6.66602L11.6464 6.31246L7.64645 10.3125L8 10.666ZM8 10.666L8.5 10.666L8.5 2.66602L8 2.66602L7.5 2.66602L7.5 10.666L8 10.666Z"
+                                    fill="#414141" />
+                                <path d="M3.33301 14L12.6663 14" stroke="#414141" />
+                            </svg>
+                        </button>
+                        <button class="menu-item" type="button" (click)="onExportXAPI(learningPlanId)">
+                            xAPI
+                            <svg class="m-l-10" width="16" height="16" viewBox="0 0 16 16" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M8 10.666L7.64645 11.0196L8 11.3731L8.35355 11.0196L8 10.666ZM8.5 2.66602C8.5 2.38987 8.27614 2.16602 8 2.16602C7.72386 2.16602 7.5 2.38987 7.5 2.66602L8.5 2.66602ZM4 6.66602L3.64645 7.01957L7.64645 11.0196L8 10.666L8.35355 10.3125L4.35355 6.31246L4 6.66602ZM8 10.666L8.35355 11.0196L12.3536 7.01957L12 6.66602L11.6464 6.31246L7.64645 10.3125L8 10.666ZM8 10.666L8.5 10.666L8.5 2.66602L8 2.66602L7.5 2.66602L7.5 10.666L8 10.666Z"
+                                    fill="#414141" />
+                                <path d="M3.33301 14L12.6663 14" stroke="#414141" />
                             </svg>
                         </button>
                     </mat-menu>

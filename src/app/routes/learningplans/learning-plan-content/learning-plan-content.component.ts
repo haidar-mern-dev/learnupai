@@ -7,7 +7,12 @@ import {
 } from '@angular/core';
 import { LearningPlanContentListCardComponent } from '../../../shared/components/learning-plan-content-list-card/learning-plan-content-list-card.component';
 import { LearningplanService } from '../../../shared/http/learningplan.service';
-import { DatePipe, isPlatformBrowser, Location } from '@angular/common';
+import {
+  DatePipe,
+  isPlatformBrowser,
+  Location,
+  NgClass,
+} from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { FirebaseService } from '../../../shared/http/firebase.service';
 import { UserInfo } from '../../../shared/models/userinfo';
@@ -34,6 +39,7 @@ import { DuplicatelpdialogComponent } from '../../../shared/components/matdialog
     DatePipe,
     MatMenuModule,
     RouterLink,
+    NgClass,
   ],
   templateUrl: './learning-plan-content.component.html',
   styleUrl: './learning-plan-content.component.scss',
