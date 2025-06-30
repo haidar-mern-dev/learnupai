@@ -7,7 +7,7 @@ import {
 } from '@angular/core';
 import { LearningPlanContentListCardComponent } from '../../../shared/components/learning-plan-content-list-card/learning-plan-content-list-card.component';
 import { LearningplanService } from '../../../shared/http/learningplan.service';
-import { DatePipe, isPlatformBrowser } from '@angular/common';
+import { DatePipe, isPlatformBrowser, Location } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { FirebaseService } from '../../../shared/http/firebase.service';
 import { UserInfo } from '../../../shared/models/userinfo';
@@ -21,6 +21,8 @@ import { MatMenuModule } from '@angular/material/menu';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { CommonsnackbarComponent } from '../../../shared/components/toastr/commonsnackbar/commonsnackbar.component';
 import { AddcontenttolpdialogComponent } from '../../../shared/components/matdialogs/addcontenttolpdialog/addcontenttolpdialog.component';
+import Swal from 'sweetalert2';
+import { firstValueFrom } from 'rxjs';
 
 @Component({
   selector: 'app-learning-plan-content',
@@ -39,12 +41,12 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
   private platformId = inject(PLATFORM_ID);
   private learningPlanSVC = inject(LearningplanService);
   private activatedRoute = inject(ActivatedRoute);
-  private router = inject(Router);
   private firebaseSVC = inject(FirebaseService);
   private userTokenSVC = inject(UsertokenService);
   public utilitySVC = inject(UtilityService);
   public dialog = inject(MatDialog);
   private snackBar = inject(MatSnackBar);
+  private location = inject(Location);
 
   public learningPlanId = null;
   public learningPlan = null;
@@ -366,6 +368,55 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
         this.onGetLearningPlanDetails(true);
       },
     });
+  }
+
+  async onDeleteLearningPlan(): Promise<void> {
+    try {
+      const result = await Swal.fire({
+        title: 'Are you sure?',
+        text: 'This action cannot be undone. The Learning Plan will be permanently deleted.',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#d33',
+        cancelButtonColor: '#3085d6',
+        confirmButtonText: 'Yes, delete Learning Plan',
+        cancelButtonText: 'Cancel',
+        reverseButtons: true,
+      });
+
+      if (result.isConfirmed) {
+        // Show loading state
+        Swal.fire({
+          title: 'Deleting team...',
+          allowOutsideClick: false,
+          didOpen: () => {
+            Swal.showLoading();
+          },
+        });
+
+        // Call the delete team API using firstValueFrom
+        await firstValueFrom(
+          this.learningPlanSVC.onRemoveLearningPlan(this.learningPlanId)
+        );
+
+        // Show success message
+        await Swal.fire({
+          title: 'Deleted!',
+          text: 'Learning Plan has been successfully deleted.',
+          icon: 'success',
+          confirmButtonText: 'OK',
+        });
+        this.location.back();
+      }
+    } catch (error) {
+      // Handle error
+      await Swal.fire({
+        title: 'Error!',
+        text: 'Failed to delete Learning Plan. Please try again.',
+        icon: 'error',
+        confirmButtonText: 'OK',
+      });
+    }
   }
 
   ngOnDestroy(): void {
