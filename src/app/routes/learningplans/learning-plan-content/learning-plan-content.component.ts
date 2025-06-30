@@ -23,6 +23,7 @@ import { CommonsnackbarComponent } from '../../../shared/components/toastr/commo
 import { AddcontenttolpdialogComponent } from '../../../shared/components/matdialogs/addcontenttolpdialog/addcontenttolpdialog.component';
 import Swal from 'sweetalert2';
 import { firstValueFrom } from 'rxjs';
+import { DuplicatelpdialogComponent } from '../../../shared/components/matdialogs/duplicatelpdialog/duplicatelpdialog.component';
 
 @Component({
   selector: 'app-learning-plan-content',
@@ -417,6 +418,33 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
         confirmButtonText: 'OK',
       });
     }
+  }
+
+  onOpenDuplicateLPDialog() {
+    const dialogConfig = new MatDialogConfig();
+    dialogConfig.panelClass = 'duplicate-lp-dialog';
+    dialogConfig.data = {
+      learningPlanId: this.learningPlanId,
+    };
+    const dialogRef = this.dialog.open(
+      DuplicatelpdialogComponent,
+      dialogConfig
+    );
+    dialogRef.afterClosed().subscribe((payload) => {
+      if (payload) {
+        this.snackBar.openFromComponent(CommonsnackbarComponent, {
+          duration: 3000,
+          horizontalPosition: 'center',
+          verticalPosition: 'top',
+          data: {
+            message: 'Duplicated learning plan created, please check draft',
+            type: 'success',
+          },
+          panelClass: 'll-snackbar',
+        });
+        this.location.back();
+      }
+    });
   }
 
   ngOnDestroy(): void {

@@ -129,7 +129,19 @@
                         </svg>
                     </button>
                     <mat-menu #lpMoreOptionMenus class="lp-more-option-menus">
-                        <button class="menu-item" (click)="exportScorm(learningPlanId)">
+                        <button class="menu-item" type="button" (click)="onOpenDuplicateLPDialog()">
+                            Duplicate
+                            <svg class="m-l-10" width="16" height="16" viewBox="0 0 16 16" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M3.5 2.5H12.5V1.75C12.5 1.55109 12.421 1.36032 12.2803 1.21967C12.1397 1.07902 11.9489 1 11.75 1H2.0625C1.78071 1 1.51046 1.11194 1.3112 1.3112C1.11194 1.51046 1 1.78071 1 2.0625V11.75C1 11.9489 1.07902 12.1397 1.21967 12.2803C1.36032 12.421 1.55109 12.5 1.75 12.5H2.5V3.5C2.5 3.23478 2.60536 2.98043 2.79289 2.79289C2.98043 2.60536 3.23478 2.5 3.5 2.5Z"
+                                    fill="#414141" />
+                                <path
+                                    d="M14.25 3.5H4.25C4.05109 3.5 3.86032 3.57902 3.71967 3.71967C3.57902 3.86032 3.5 4.05109 3.5 4.25V14.25C3.5 14.4489 3.57902 14.6397 3.71967 14.7803C3.86032 14.921 4.05109 15 4.25 15H14.25C14.4489 15 14.6397 14.921 14.7803 14.7803C14.921 14.6397 15 14.4489 15 14.25V4.25C15 4.05109 14.921 3.86032 14.7803 3.71967C14.6397 3.57902 14.4489 3.5 14.25 3.5ZM12.25 9.75H9.75V12.25H8.75V9.75H6.25V8.75H8.75V6.25H9.75V8.75H12.25V9.75Z"
+                                    fill="#414141" />
+                            </svg>
+                        </button>
+                        <button class="menu-item" type="button" (click)="exportScorm(learningPlanId)">
                             Export SCORM
                             <svg class="m-l-10" width="16" height="16" viewBox="0 0 16 16" fill="none"
                                 xmlns="http://www.w3.org/2000/svg">
@@ -139,7 +151,7 @@
                                 <path d="M3.33301 14L12.6663 14" stroke="#414141" />
                             </svg>
                         </button>
-                        <button class="menu-item" (click)="onExportPDF(learningPlanId)">
+                        <button class="menu-item" type="button" (click)="onExportPDF(learningPlanId)">
                             Export PDF
                             <svg class="m-l-10" width="16" height="16" viewBox="0 0 16 16" fill="none"
                                 xmlns="http://www.w3.org/2000/svg">
@@ -149,7 +161,7 @@
                                 <path d="M3.33301 14L12.6663 14" stroke="#414141" />
                             </svg>
                         </button>
-                        <button class="menu-item" (click)="onExportXAPI(learningPlanId)">
+                        <button class="menu-item" type="button" (click)="onExportXAPI(learningPlanId)">
                             Export xAPI
                             <svg class="m-l-10" width="16" height="16" viewBox="0 0 16 16" fill="none"
                                 xmlns="http://www.w3.org/2000/svg">
@@ -172,7 +184,6 @@
                                     d="M7.21177 2.24706C7.28774 2.17618 7.45513 2.11355 7.68799 2.06888C7.92085 2.02421 8.20616 2 8.49967 2C8.79319 2 9.0785 2.02421 9.31136 2.06888C9.54422 2.11355 9.71161 2.17618 9.78758 2.24706"
                                     stroke="#414141" stroke-linecap="round" />
                             </svg>
-
                         </button>
                     </mat-menu>
                     <!-- <button [matMenuTriggerFor]="learningCarmenu" class="users-button">
