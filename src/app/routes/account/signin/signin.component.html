@@ -59,6 +59,10 @@
                     <button class="learn-theme-btn primary d-flex justify-content-center w-100 m-t-20" type="submit"
                         [disabled]="!loginForm.valid">Sign
                         In</button>
+                    <p class="text-center m-t-10 m-b-10">or</p>
+                    <button class="learn-theme-btn primary d-flex justify-content-center w-100" type="button"
+                        (click)="onLoginViaSSO()">Via
+                        SSO</button>
                     }
                 </form>
                 }

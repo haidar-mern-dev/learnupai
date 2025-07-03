@@ -77,6 +77,17 @@ export class SigninComponent {
     });
   }
 
+  onLoginViaSSO() {
+    this.isLoginProgress = true;
+    this.accountSVC.onLoginViaSSO().subscribe({
+      next: (res) => {
+        console.log(res);
+        this.isLoginProgress = false;
+      },
+      error: () => (this.isLoginProgress = false),
+    });
+  }
+
   onGetMyInfo() {
     this.accountSVC.onGetMyInfo().subscribe({
       next: (data) => {

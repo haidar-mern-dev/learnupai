@@ -46,4 +46,8 @@ export class AccountService {
   onGetOrgHierarchy() {
     return this.httpClient.get('api/user/org-hierarchy');
   }
+
+  onLoginViaSSO() {
+    return this.httpClient.get('sso/login');
+  }
 }
