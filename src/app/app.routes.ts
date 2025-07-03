@@ -27,6 +27,7 @@ import { EmployeeAnalyticsComponent } from './routes/employee-analytics/employee
 import { FeedbackAnalyticsComponent } from './routes/feedback-analytics/feedback-analytics.component';
 import { ReportListComponent } from './routes/report-list/report-list.component';
 import { LearningPlanAnalyticsComponent } from './routes/learning-plan-analytics/learning-plan-analytics.component';
+import { SsovalidateComponent } from './routes/account/ssovalidate/ssovalidate.component';
 
 export const routes: Routes = [
   {
@@ -40,15 +41,15 @@ export const routes: Routes = [
     children: [
       {
         path: '',
-        component: DashboardComponent
+        component: DashboardComponent,
       },
       {
         path: 'employee',
-        component: EmployeeAnalyticsComponent
+        component: EmployeeAnalyticsComponent,
       },
       {
         path: 'feedback',
-        component: FeedbackAnalyticsComponent
+        component: FeedbackAnalyticsComponent,
       },
       {
         path: 'reports',
@@ -56,12 +57,11 @@ export const routes: Routes = [
       },
       {
         path: 'learning',
-        component: LearningPlanAnalyticsComponent
-      }
-    
-    ]
+        component: LearningPlanAnalyticsComponent,
+      },
+    ],
   },
- 
+
   {
     path: 'know-all',
     component: KnowAllComponent,
@@ -77,6 +77,10 @@ export const routes: Routes = [
   {
     path: 'signin',
     component: SigninComponent,
+  },
+  {
+    path: 'sso/validate',
+    component: SsovalidateComponent,
   },
   {
     path: 'user-onboard',

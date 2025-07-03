@@ -50,4 +50,8 @@ export class AccountService {
   onLoginViaSSO() {
     return this.httpClient.get('sso/login');
   }
+
+  onValidateSSO(payload: object) {
+    return this.httpClient.post('sso/validate', payload);
+  }
 }
