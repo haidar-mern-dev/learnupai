@@ -1,6 +1,7 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, PLATFORM_ID } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { AccountService } from '../../../shared/http/account.service';
+import { isPlatformBrowser } from '@angular/common';
 
 @Component({
   selector: 'app-ssovalidate',
@@ -16,17 +17,33 @@ export class SsovalidateComponent implements OnInit {
     code: null,
     state: null,
   };
-
+  private platformId = inject(PLATFORM_ID);
+  public apiTriggered = false;
   ngOnInit(): void {
-    this.activatedRoute.queryParams.subscribe((params: any) => {
-      this.postSSOPayload = { ...params };
-    });
+    if (isPlatformBrowser(this.platformId)) {
+      this.activatedRoute.queryParams.subscribe((params: any) => {
+        this.postSSOPayload = { ...params };
+        if (
+          this.postSSOPayload.code !== null &&
+          this.postSSOPayload.state !== null &&
+          !this.apiTriggered
+        ) {
+          this.validateSSO();
+        }
+      });
+    }
+  }
+
+  private validateSSO(): void {
+    this.apiTriggered = true;
     this.accountSVC.onValidateSSO(this.postSSOPayload).subscribe({
       next: (res) => {
         console.log(res);
+        this.isLoginProgress = false;
       },
       error: (error) => {
         console.log(error);
+        this.isLoginProgress = false;
       },
     });
   }
