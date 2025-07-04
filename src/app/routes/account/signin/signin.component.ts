@@ -12,6 +12,7 @@ import { UsertokenService } from '../../../shared/http/usertoken.service';
 import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { CommonsnackbarComponent } from '../../../shared/components/toastr/commonsnackbar/commonsnackbar.component';
+import { environment } from '../../../../environments/environment';
 
 @Component({
   selector: 'app-signin',
@@ -78,14 +79,7 @@ export class SigninComponent {
   }
 
   onLoginViaSSO() {
-    this.isLoginProgress = true;
-    this.accountSVC.onLoginViaSSO().subscribe({
-      next: (res) => {
-        console.log(res);
-        this.isLoginProgress = false;
-      },
-      error: () => (this.isLoginProgress = false),
-    });
+    window.location.href = environment.baseAPIUrl + 'sso/login';
   }
 
   onGetMyInfo() {
