@@ -310,9 +310,10 @@ location.path()==''||location.path().includes('know-all')||location.path().inclu
     </div>
     @if (currentUser !== null) {
     <div class="profile-wrapper d-flex justify-content-end">
-        <div class="d-flex align-items-center">
-            <button class="profile d-flex align-items-center justify-content-center cp"
-                [matMenuTriggerFor]="menu">{{currentUser?.payload?.user?.firstName?.substring(0, 1)||""}}</button>
+        <div class="d-flex align-items-center cp" [matMenuTriggerFor]="menu">
+            <button
+                class="profile d-flex align-items-center justify-content-center">{{currentUser?.payload?.user?.firstName?.substring(0,
+                1)||""}}</button>
             <p class="name m-b-0 d-flex flex-column align-items-start">
                 <span>{{currentUser.payload.user.firstName}}</span>
                 <span class="role">{{ utilitySVC.getRoleLabel(currentUser.payload.user.role) }}</span>
