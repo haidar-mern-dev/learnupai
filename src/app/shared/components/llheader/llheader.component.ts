@@ -50,7 +50,6 @@ export class LlheaderComponent implements OnInit {
       ],
     },
   ];
-
   column2 = [
     // Header 2
     {
