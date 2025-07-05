@@ -1,12 +1,22 @@
 @use "../../../../assets/scss/helpers/mixins" as mixins;
 
 .list-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 15px 0;
   border-bottom: 1px solid rgba(237, 237, 237, 1);
-  position: relative;
+  margin-bottom: 15px;
+  .hover-elm {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    box-shadow: 4px 4px 5.8px 0px rgba(0, 0, 0, 0);
+    padding-bottom: 15px;
+    @include mixins.transitions(all, 0.3s, ease-in);
+    cursor: pointer;
+    &:hover {
+      box-shadow: 4px 4px 5.8px 0px rgba(0, 0, 0, 0.14);
+      @include mixins.transitions(all, 0.3s, ease-in);
+    }
+  }
   .list-item-header {
     width: 60%;
     .index {
