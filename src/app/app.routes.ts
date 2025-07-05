@@ -79,7 +79,7 @@ export const routes: Routes = [
     component: SigninComponent,
   },
   {
-    path: 'sso-validate',
+    path: 'sso-session',
     component: SsovalidateComponent,
   },
   {

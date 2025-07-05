@@ -52,6 +52,6 @@ export class AccountService {
   }
 
   onValidateSSO(payload: object) {
-    return this.httpClient.post('sso/validate', payload);
+    return this.httpClient.post('sso/session', payload);
   }
 }
