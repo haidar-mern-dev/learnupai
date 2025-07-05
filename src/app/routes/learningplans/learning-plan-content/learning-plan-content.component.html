@@ -287,7 +287,8 @@
         </div>
     </div>
     }
-    <div class="list-container d-flex justify-content-end">
+    <div class="list-container d-flex"
+        [ngClass]="{'justify-content-end': contents.length > 0 || isLearningPlanContentLoading}">
         <div class="contents">
             @if(isLearningPlanContentLoading) {
             <ngx-skeleton-loader count="1"
