@@ -150,4 +150,8 @@ export class LearningplanService {
   onSetDueDateToLPContent(payload: object) {
     return this.httpClient.patch('api/learning-plan/content/due', payload);
   }
+
+  onReorderLPContents(payload: object) {
+    return this.httpClient.post('api/learning-plan/content/order', payload);
+  }
 }

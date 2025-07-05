@@ -29,7 +29,14 @@ import { AddcontenttolpdialogComponent } from '../../../shared/components/matdia
 import Swal from 'sweetalert2';
 import { firstValueFrom } from 'rxjs';
 import { DuplicatelpdialogComponent } from '../../../shared/components/matdialogs/duplicatelpdialog/duplicatelpdialog.component';
-import posthog from 'posthog-js'
+import posthog from 'posthog-js';
+import { DragDropModule } from '@angular/cdk/drag-drop';
+import {
+  CdkDragDrop,
+  CdkDropList,
+  CdkDrag,
+  moveItemInArray,
+} from '@angular/cdk/drag-drop';
 @Component({
   selector: 'app-learning-plan-content',
   imports: [
@@ -40,6 +47,9 @@ import posthog from 'posthog-js'
     MatMenuModule,
     RouterLink,
     NgClass,
+    DragDropModule,
+    CdkDropList,
+    CdkDrag,
   ],
   templateUrl: './learning-plan-content.component.html',
   styleUrl: './learning-plan-content.component.scss',
@@ -111,21 +121,21 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
           this.contents = res['payload']['contents'];
           if (isPlatformBrowser(this.platformId) && this.currentUser) {
             const orgDetails = JSON.parse(
-            localStorage.getItem('organisationDetails') || '{}'
+              localStorage.getItem('organisationDetails') || '{}'
             );
             posthog.capture('learning_plan_content_viewed', {
-            user_id: this.currentUser?.payload?.user?.id,
-            team_id: this.teamId,
-            org_id: orgDetails?.id,
-            org_name: orgDetails?.name,
-            learning_plan_id: this.learningPlanId,
-            learning_plan_title: this.learningPlan?.title,
-            learning_plan_status: this.learningPlan?.status,
-            content_count: this.contents?.length || 0,
-            estimated_duration_minutes: this.totalEstimatedDuration,
-            kind: this.learningPlan?.kind,
+              user_id: this.currentUser?.payload?.user?.id,
+              team_id: this.teamId,
+              org_id: orgDetails?.id,
+              org_name: orgDetails?.name,
+              learning_plan_id: this.learningPlanId,
+              learning_plan_title: this.learningPlan?.title,
+              learning_plan_status: this.learningPlan?.status,
+              content_count: this.contents?.length || 0,
+              estimated_duration_minutes: this.totalEstimatedDuration,
+              kind: this.learningPlan?.kind,
             });
-            }
+          }
 
           this.totalEstimatedDuration = this.contents.reduce(
             (total, content) => {
@@ -468,6 +478,21 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
         });
         this.location.back();
       }
+    });
+  }
+
+  onReorderLPContents(event: CdkDragDrop<string[]>) {
+    moveItemInArray(this.contents, event.previousIndex, event.currentIndex);
+    let payload = {
+      learningPlanId: this.learningPlanId,
+      orderedContentIds: this.contents.map(
+        (item) => item.learningPlanContentId
+      ),
+    };
+    this.learningPlanSVC.onReorderLPContents(payload).subscribe({
+      next: (res) => {
+        this.onGetLearningPlanDetails(true);
+      },
     });
   }
 

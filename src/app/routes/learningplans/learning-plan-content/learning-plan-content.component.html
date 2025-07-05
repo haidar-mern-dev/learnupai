@@ -306,11 +306,13 @@
             } @else if (isLearningPlanGenerationFailed) {
             <p>Learning plan generation failed, please contact system support!</p>
             } @else {
-            @for(content of contents; track $index){
-            <app-learning-plan-content-list-card [index]="$index+1" [learningPlanDetails]="learningPlan"
-                [content]="content"></app-learning-plan-content-list-card>
+            <div cdkDropList class="example-list" (cdkDropListDropped)="onReorderLPContents($event)">
+                @for(content of contents; track $index){
+                <app-learning-plan-content-list-card [index]="$index+1" [learningPlanDetails]="learningPlan"
+                    [content]="content" cdkDrag></app-learning-plan-content-list-card> }
+            </div>
             }
-            } }
+            }
         </div>
     </div>
 </div>
