@@ -22,10 +22,7 @@ import { UsertokenService } from '../../shared/http/usertoken.service';
 import { OrganisationsService } from '../../shared/http/organisations.service';
 import { Router } from '@angular/router';
 import { inject } from '@angular/core';
-import { TeamMembersCardComponent } from '../../shared/components/team-members-card';
 import { QuizPassFailCardComponent } from '../../shared/components/quiz-pass-fail-card';
-import { AdoptionRateCardComponent } from '../../shared/components/adoption-rate-card';
-import { CompletedCoursesCardComponent } from '../../shared/components/completed-courses-card';
 import {
   TimeTrackingCardComponent,
   TimeTrackingType,
@@ -45,10 +42,7 @@ Chart.register(ChartDataLabels);
     MatIconModule,
     MatTooltipModule,
     MatProgressBarModule,
-    TeamMembersCardComponent,
     QuizPassFailCardComponent,
-    AdoptionRateCardComponent,
-    CompletedCoursesCardComponent,
     TimeTrackingCardComponent,
     NgxSkeletonLoaderModule,
     LearningPlanTrainingComponent,

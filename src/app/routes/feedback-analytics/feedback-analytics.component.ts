@@ -1,6 +1,5 @@
 import { Component, OnInit, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FeedbackModalComponent } from '../../components/feedback-modal/feedback-modal.component';
 import { AnalyticsService } from '../../shared/http/analytics.service';
 import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
 import { FormsModule } from '@angular/forms';
@@ -12,13 +11,13 @@ import { ExportService } from '../../shared/services/export.service';
 import { MatDialog } from '@angular/material/dialog';
 import { SortDialogComponent } from '../../shared/components/matdialogs/sortdialog.component';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import { FeedbackModalComponent } from '../../components/feedback-modal/feedback-modal.component';
 
 @Component({
   selector: 'app-feedback-analytics',
   standalone: true,
   imports: [
     CommonModule,
-    FeedbackModalComponent,
     NgxSkeletonLoaderModule,
     FormsModule,
     ExportDropdownComponent,

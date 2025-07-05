@@ -373,6 +373,7 @@ location.path()==''||location.path().includes('know-all')||location.path().inclu
                 <span>Learning Plans</span>
             </li>
             }
+            @if (currentUser.payload.user.role === 'SUPER_ADMIN' || currentUser.payload.user.role === 'ACCOUNT_OWNER') {
             <li [routerLink]="['/dashboard']" [ngClass]="{'active': location.path().includes('/dashboard')}">
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path
@@ -381,6 +382,7 @@ location.path()==''||location.path().includes('know-all')||location.path().inclu
                 </svg>
                 <span>Analytics</span>
             </li>
+            }
         </ul>
     </div>
     }
