@@ -18,6 +18,9 @@ header {
     transition: background 0.3s ease-in-out;
     border-bottom: 1px solid rgba($color: #eaebf0, $alpha: 1);
   }
+  .left {
+    flex: 1;
+  }
   .logo {
     position: relative;
     border-right: 1px solid rgba(237, 237, 237, 1);
@@ -71,31 +74,29 @@ header {
     }
   }
   .navigation-wrapper {
-    width: calc(100% - 330px);
     ul {
       margin: 0;
       padding: 0;
       li {
         display: flex;
         align-items: center;
-        background: rgba(255, 255, 255, 0);
-        padding: 6px 10px;
-        @include mixins.border-radius(30px);
         cursor: pointer;
-        margin-right: 10px;
-        color: rgba(79, 91, 100, 1);
-        font-size: 1.4rem;
-        border: 1px solid rgba(230, 230, 230, 0);
+        margin-right: 25px;
+        font-weight: 600;
         &.active {
-          background: rgba(255, 255, 255, 1);
-          border: 1px solid rgba(230, 230, 230, 1);
+          svg {
+            fill: rgb(47, 83, 212);
+          }
+          span {
+            color: rgb(47, 83, 212);
+          }
         }
         svg {
           margin-right: 5px;
         }
-        .label {
+        span {
           font-size: 1.4rem;
-          color: rgba(36, 45, 52, 1);
+          color: rgba(65, 65, 65, 1);
         }
       }
     }
