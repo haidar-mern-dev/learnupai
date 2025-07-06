@@ -63,7 +63,7 @@
     }
   </div>
   <div class="card-details">
-    <div [attr.class]="'active-detail ' + status">
+    <div [attr.class]="'active-detail ' + utilitySVC.onConvertToLowerCase(status)">
       {{ utilitySVC.onGetFormattedLPStatus(status) }}
     </div>
     @if (timePerWeek) {

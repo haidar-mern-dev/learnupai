@@ -129,6 +129,8 @@
     .action-btns-holder {
       width: 185px;
       padding-right: 30px;
+      position: sticky;
+      top: 0;
     }
     .contents {
       width: calc(100% - 185px);

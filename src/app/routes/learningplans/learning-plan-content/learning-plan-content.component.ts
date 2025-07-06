@@ -485,9 +485,7 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
     moveItemInArray(this.contents, event.previousIndex, event.currentIndex);
     let payload = {
       learningPlanId: this.learningPlanId,
-      orderedContentIds: this.contents.map(
-        (item) => item.learningPlanContentId
-      ),
+      orderedContentIds: this.contents.map((item) => item.id),
     };
     this.learningPlanSVC.onReorderLPContents(payload).subscribe({
       next: (res) => {

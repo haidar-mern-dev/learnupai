@@ -47,17 +47,23 @@
       height: 21px;
       display: flex;
       align-items: center;
-      border: 1px solid rgba(184, 239, 129, 1);
       color: rgba(57, 110, 31, 1);
       background: rgba(217, 249, 186, 1);
       font-size: 12px;
       line-height: 14px;
       padding: 0 5px;
       border-radius: 4px;
-      &.OVERDUE {
+      &.overdue {
         background: rgb(255, 80, 80);
-        border-color: rgb(255, 80, 80);
         color: #fff;
+      }
+      &.active {
+        background: rgba(217, 249, 186, 0.79);
+        color: rgba(57, 110, 31, 1);
+      }
+      &.pending_approval {
+        background: rgba(254, 228, 166, 1);
+        color: rgba(175, 117, 2, 1);
       }
     }
   }

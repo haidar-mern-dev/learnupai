@@ -13,7 +13,7 @@ html {
         tertiary: mat.$blue-palette,
       ),
       // typography: Roboto,
-      // density: 0,,,,,,,,,,,,,,,,,,,
+      // density: 0,,,,,,,,,,,,,,,,,,,,,,,,,,,,
     )
   );
 }
@@ -163,6 +163,12 @@ grammarly-extension {
     background: var(--primaryColor);
     color: #fff;
     border: 0;
+    transition: background 0.3s ease-in-out;
+    &:hover {
+      background: linear-gradient(0deg, #083df5, #083df5),
+        linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2));
+      transition: background 0.3s ease-in-out;
+    }
   }
   &.round {
     border-radius: 30px;
@@ -171,9 +177,15 @@ grammarly-extension {
     padding: 0 20px;
   }
   &.outline {
-    background: none;
+    background: rgba(238, 241, 250, 0);
     color: rgba(65, 65, 65, 1);
     border: 1px solid;
+    transition: background 0.3s ease-in-out;
+    &:hover {
+      color: rgba(8, 61, 245, 1);
+      background: rgba(238, 241, 250, 1);
+      transition: background 0.3s ease-in-out;
+    }
   }
 }
 
