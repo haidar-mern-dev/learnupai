@@ -122,6 +122,10 @@
   .list-container {
     flex: 1;
     overflow-y: auto;
+    .action-btns-holder {
+      width: 185px;
+      padding-right: 30px;
+    }
     .contents {
       width: calc(100% - 185px);
       .generation-in-progress {
