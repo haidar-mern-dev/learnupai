@@ -186,6 +186,26 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
           this.canListenFirebase = false;
           this.isLearningPlanGenerationFailed = true;
         }
+        if (
+          this.firebaseLearningPlanContentData.value.event_type ===
+          'learningplan_content_added'
+        ) {
+          this.contents.push({
+            createdAt: null,
+            domain: null,
+            estimatedReadMinute:
+              this.firebaseLearningPlanContentData.value.content
+                .estimatedReadMinute,
+            hasParsed: null,
+            id: this.firebaseLearningPlanContentData.value.content.id,
+            isApproved: null,
+            kind: this.firebaseLearningPlanContentData.value.content.kind,
+            learningPlanContentId: null,
+            referenceId: null,
+            sourceUrl: null,
+            title: this.firebaseLearningPlanContentData.value.content.title,
+          });
+        }
       }
     });
     this.firebaseSVC.subscribeToData(

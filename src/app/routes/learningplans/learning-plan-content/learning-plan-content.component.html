@@ -308,13 +308,22 @@
                 <p class="text-center">You can wait or return in 2-3 minutes to view your <br>generated learning plan.
                 </p>
             </div>
+            } @else if (firebaseLearningPlanContentData && firebaseLearningPlanContentData.value.event_type ===
+            'learningplan_content_added' && canListenFirebase) {
+            @for(content of contents; track $index){
+            <app-learning-plan-content-list-card [index]="$index+1" [learningPlanDetails]="learningPlan"
+                [content]="content" cdkDrag></app-learning-plan-content-list-card>
+            }
+            <ngx-skeleton-loader count="1"
+                [theme]="{ height: '100px', 'background-color': '#c4dbfe', }"></ngx-skeleton-loader>
             } @else if (isLearningPlanGenerationFailed) {
             <p>Learning plan generation failed, please contact system support!</p>
             } @else {
             <div cdkDropList class="example-list" (cdkDropListDropped)="onReorderLPContents($event)">
                 @for(content of contents; track $index){
                 <app-learning-plan-content-list-card [index]="$index+1" [learningPlanDetails]="learningPlan"
-                    [content]="content" cdkDrag></app-learning-plan-content-list-card> }
+                    [content]="content" cdkDrag></app-learning-plan-content-list-card>
+                }
             </div>
             }
             }
