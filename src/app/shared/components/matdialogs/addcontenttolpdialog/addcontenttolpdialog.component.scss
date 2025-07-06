@@ -1,12 +1,12 @@
 ::ng-deep {
-  .add-content-to-lp-dialog {
-    width: 50%;
+  .cdk-overlay-pane.mat-mdc-dialog-panel.add-content-to-lp-dialog {
+    width: 40%;
     max-width: initial;
   }
 }
 .add-content-to-lp-form-wrapper {
   width: 100%;
-  padding: 15px;
+  padding: 25px;
   .title {
     margin-bottom: 15px;
     h2 {

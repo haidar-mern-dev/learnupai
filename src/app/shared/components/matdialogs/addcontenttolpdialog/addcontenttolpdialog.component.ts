@@ -20,6 +20,7 @@ export class AddcontenttolpdialogComponent {
   public lpAddContentInProgress = false;
   public addContentLPForm: FormGroup;
   public recieveData = null;
+  public isTitleAdded = false;
 
   constructor(
     private dialogRef: MatDialogRef<AddcontenttolpdialogComponent>,
@@ -49,5 +50,9 @@ export class AddcontenttolpdialogComponent {
       },
       error: () => (this.lpAddContentInProgress = false),
     });
+  }
+
+  onNextStep() {
+    this.isTitleAdded = true;
   }
 }
