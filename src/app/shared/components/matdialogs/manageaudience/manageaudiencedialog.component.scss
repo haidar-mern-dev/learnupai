@@ -1,7 +1,7 @@
 @use "../../../../../assets/scss/helpers/mixins" as mixins;
 
 ::ng-deep {
-  .manage-audience-dialog {
+  .cdk-overlay-pane.mat-mdc-dialog-panel.manage-audience-dialog {
     width: 50%;
     max-width: initial;
   }
@@ -11,8 +11,10 @@
   display: flex;
   align-items: center;
   width: 30%;
-  background: #fff;
+  height: 40px;
+  background: rgba(247, 248, 250, 1);
   border-radius: 4px;
+  border: 1px solid rgba(237, 237, 237, 1);
 }
 .date-input {
   flex-grow: 1;
@@ -35,26 +37,20 @@
   cursor: pointer;
   margin-left: 5px;
   font-size: 17px;
+  display: flex;
+  align-items: center;
 }
 .manage-audience-wrapper {
   width: 100%;
-  padding: 15px;
-  background: linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.1) 25.43%,
-      rgba(36, 39, 42, 0.1) 100%
-    ),
-    #16181b;
+  padding: 25px;
+  background: rgba(247, 248, 250, 1);
   .title {
     margin-bottom: 10px;
     h2 {
-      font-size: 1.4rem;
-      font-weight: 400;
+      font-size: 1.8rem;
+      font-weight: 700;
       margin: 0;
-      color: rgba(248, 248, 248, 1);
-      svg {
-        margin-right: 10px;
-      }
+      color: rgba(31, 31, 31, 1);
     }
     .close {
       width: 30px;
@@ -100,22 +96,22 @@
     position: relative;
     p {
       margin: 0;
-      color: rgba(248, 248, 248, 1);
+      color: rgba(65, 65, 65, 1);
       font-size: 1.4rem;
     }
     input {
       width: 30%;
       padding: 5px 10px;
-      background-color: #fff;
+      background-color: transparent;
       box-shadow: none;
-      border: 1px solid #fff;
+      border: 0;
       font-size: 1.4rem;
       color: #313131;
       border-radius: 4px;
     }
   }
   .accordion-users-container {
-    width: 100%;
+    width: 35%;
     max-height: 50vh;
     overflow-y: auto;
     .content {
@@ -153,13 +149,13 @@
           padding: 0 10px 10px 0;
           border-bottom: 1px solid #616161;
           .accordion-pane-title {
-            color: rgba(248, 248, 248, 1);
+            color: rgba(31, 31, 31, 1);
             font-size: 1.4rem;
           }
         }
         ::ng-deep {
           .mat-expansion-indicator svg {
-            fill: #fff;
+            fill: rgba(31, 31, 31, 1);
           }
           .mat-expansion-panel-body {
             padding: 0;
@@ -199,7 +195,7 @@
                 }
               }
               .label {
-                color: rgba(248, 248, 248, 1);
+                color: rgba(31, 31, 31, 1);
                 font-size: 1.4rem;
                 display: flex;
                 flex-direction: column;
@@ -213,26 +209,19 @@
         }
       }
     }
-    .footer {
-      margin-top: 20px;
-      span {
-        color: rgba(248, 248, 248, 1);
-        font-size: 1.2rem;
-      }
-      button {
-        height: 40px;
-        background: rgba(235, 235, 235, 1);
-        padding: 0 20px;
-        border: 0;
-        box-shadow: none;
-        @include mixins.border-radius(8px);
-        color: rgba(36, 45, 52, 1);
-        font-size: 1.4rem;
-        font-weight: 600;
-        &:disabled {
-          opacity: 0.6;
-          pointer-events: none;
-        }
+  }
+  .footer {
+    margin-top: 50px;
+    span {
+      color: rgba(248, 248, 248, 1);
+      font-size: 1.2rem;
+    }
+    button {
+      width: 35%;
+      justify-content: center;
+      &:disabled {
+        opacity: 0.6;
+        pointer-events: none;
       }
     }
   }
