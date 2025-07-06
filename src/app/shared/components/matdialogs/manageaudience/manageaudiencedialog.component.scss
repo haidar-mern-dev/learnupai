@@ -57,14 +57,14 @@
     }
     .personal-plan-holder {
       display: flex;
-      margin-top: 15px;
+      margin-top: 25px;
+      margin-bottom: 30px;
       align-items: center;
       .checkbox {
         width: 18px;
         height: 18px;
         @include mixins.border-radius(4px);
-        border: 1px solid rgba(102, 106, 112, 1);
-        background: rgba($color: #fff, $alpha: 0);
+        background: rgba(237, 237, 237, 1);
         transition: background 0.3s ease-in-out;
         display: flex;
         align-items: center;
@@ -72,22 +72,14 @@
         margin-right: 10px;
         cursor: pointer;
         &.active {
-          background: rgba($color: #fff, $alpha: 1);
+          background: rgba(119, 149, 255, 1);
           transition: background 0.3s ease-in-out;
           border-color: #fff;
-          svg {
-            opacity: 1;
-            transition: opacity 0.3s ease-in-out;
-          }
-        }
-        svg {
-          opacity: 0;
-          transition: opacity 0.3s ease-in-out;
         }
       }
       p {
         margin: 0;
-        color: #f8f8f8;
+        color: rgba(65, 65, 65, 1);
         font-size: 1.4rem;
       }
     }

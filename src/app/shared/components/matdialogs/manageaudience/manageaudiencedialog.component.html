@@ -1,5 +1,5 @@
 <div class="manage-audience-wrapper">
-    <div class="title d-flex align-items-center justify-content-between">
+    <div class="title d-flex justify-content-between">
         <div class="d-flex flex-column">
             <h2 class="d-flex align-items-center">
                 Add users
@@ -7,11 +7,6 @@
             @if (currentUser.payload.user.role !== 'SUPER_ADMIN') {
             <div class="personal-plan-holder">
                 <span class="checkbox cp" [ngClass]="{'active': isPersonalPlan}" (click)="onEnablePersonalPlan()">
-                    <svg width="10" height="8" viewBox="0 0 10 8" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path
-                            d="M3.57085 7.49993L0.24585 4.17493L1.0771 3.34368L3.57085 5.83743L8.92293 0.485352L9.75418 1.3166L3.57085 7.49993Z"
-                            fill="#2B2D30" />
-                    </svg>
                 </span>
                 <p>Personal Plan</p>
             </div>
