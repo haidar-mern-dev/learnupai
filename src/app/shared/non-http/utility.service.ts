@@ -111,4 +111,8 @@ export class UtilityService {
     }
     return selectedFreqForChat;
   }
+
+  onConvertToLowerCase(string: string) {
+    return string.toLowerCase();
+  }
 }

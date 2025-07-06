@@ -17,7 +17,7 @@
                         {{ learningPlan.title }}
                     </h2>
                     <div class="card-details">
-                        <div class="detail active-detail">
+                        <div [class]="'detail active-detail ' + utilitySVC.onConvertToLowerCase(learningPlan.status)">
                             @if (isLearningPlanGenerationFailed) {
                             Generation Failed
                             } @else {
