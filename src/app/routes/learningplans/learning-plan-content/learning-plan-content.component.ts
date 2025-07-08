@@ -434,7 +434,7 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
           <div class="custom-delete-dialog">
             <div class="dialog-header">
               <h2 class="dialog-title">Delete Learning Plan</h2>
-              <button type="button" class="close-btn" onclick="Swal.close()">
+              <button type="button" class="close-btn" id="swal-close-btn">
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <path d="M13 1L1 13M1 1L13 13" stroke="#666" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
@@ -451,7 +451,7 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
         buttonsStyling: false,
         customClass: {
           popup: 'custom-swal-popup',
-          confirmButton: 'learn-theme-btn warning custom-delete-button',
+          confirmButton: 'custom-delete-button',
           htmlContainer: 'custom-swal-html',
         },
         allowOutsideClick: true,
@@ -460,6 +460,15 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
         padding: '0',
         background: '#ffffff',
         backdrop: 'rgba(0,0,0,0.4)',
+        didOpen: () => {
+          // Add event listener for the close button after the modal opens
+          const closeBtn = document.getElementById('swal-close-btn');
+          if (closeBtn) {
+            closeBtn.addEventListener('click', () => {
+              Swal.close();
+            });
+          }
+        },
       });
 
       if (result.isConfirmed) {
