@@ -37,6 +37,7 @@ import {
   CdkDrag,
   moveItemInArray,
 } from '@angular/cdk/drag-drop';
+
 @Component({
   selector: 'app-learning-plan-content',
   imports: [
@@ -78,6 +79,7 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
   public totalEstimatedDuration: number = 0;
   public formattedDuration: string = '';
   public teamId = null;
+
   ngOnInit(): void {
     if (isPlatformBrowser(this.platformId)) {
       this.userTokenSVC.currentUser.subscribe((x) => {
@@ -428,48 +430,125 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
   async onDeleteLearningPlan(): Promise<void> {
     try {
       const result = await Swal.fire({
-        title: 'Are you sure?',
-        text: 'This action cannot be undone. The Learning Plan will be permanently deleted.',
-        icon: 'warning',
-        showCancelButton: true,
-        confirmButtonColor: '#d33',
-        cancelButtonColor: '#3085d6',
-        confirmButtonText: 'Yes, delete Learning Plan',
-        cancelButtonText: 'Cancel',
-        reverseButtons: true,
+        html: `
+          <div class="custom-delete-dialog">
+            <div class="dialog-header">
+              <h2 class="dialog-title">Delete Learning Plan</h2>
+              <button type="button" class="close-btn" onclick="Swal.close()">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M13 1L1 13M1 1L13 13" stroke="#666" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+            <div class="dialog-content">
+              <p class="confirmation-text">Are u sure u want to delete this<br>Learning Plan?</p>
+            </div>
+          </div>
+        `,
+        showConfirmButton: true,
+        showCancelButton: false,
+        confirmButtonText: 'Delete Learning Plan',
+        buttonsStyling: false,
+        customClass: {
+          popup: 'custom-swal-popup',
+          confirmButton: 'learn-theme-btn warning custom-delete-button',
+          htmlContainer: 'custom-swal-html',
+        },
+        allowOutsideClick: true,
+        allowEscapeKey: true,
+        width: '400px',
+        padding: '0',
+        background: '#ffffff',
+        backdrop: 'rgba(0,0,0,0.4)',
       });
 
       if (result.isConfirmed) {
         // Show loading state
         Swal.fire({
-          title: 'Deleting team...',
+          html: `
+            <div class="custom-loading-dialog">
+              <div class="loading-content">
+                <div class="spinner"></div>
+                <h3>Deleting Learning Plan...</h3>
+                <p>Please wait while we delete the learning plan.</p>
+              </div>
+            </div>
+          `,
+          showConfirmButton: false,
           allowOutsideClick: false,
-          didOpen: () => {
-            Swal.showLoading();
+          allowEscapeKey: false,
+          customClass: {
+            popup: 'custom-loading-popup',
+            htmlContainer: 'custom-loading-html',
           },
+          width: '350px',
+          padding: '30px',
+          background: '#ffffff',
         });
 
-        // Call the delete team API using firstValueFrom
+        // Call the delete API using firstValueFrom
         await firstValueFrom(
           this.learningPlanSVC.onRemoveLearningPlan(this.learningPlanId)
         );
 
         // Show success message
         await Swal.fire({
-          title: 'Deleted!',
-          text: 'Learning Plan has been successfully deleted.',
-          icon: 'success',
+          html: `
+            <div class="custom-success-dialog">
+              <div class="success-content">
+                <div class="success-icon">
+                  <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="24" cy="24" r="24" fill="#10B981"/>
+                    <path d="M16 24L22 30L32 18" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <h3>Deleted!</h3>
+                <p>Learning Plan has been successfully deleted.</p>
+              </div>
+            </div>
+          `,
+          showConfirmButton: true,
           confirmButtonText: 'OK',
+          buttonsStyling: false,
+          customClass: {
+            popup: 'custom-success-popup',
+            confirmButton: 'custom-success-button',
+            htmlContainer: 'custom-success-html',
+          },
+          width: '350px',
+          padding: '30px',
+          background: '#ffffff',
         });
         this.location.back();
       }
     } catch (error) {
       // Handle error
       await Swal.fire({
-        title: 'Error!',
-        text: 'Failed to delete Learning Plan. Please try again.',
-        icon: 'error',
+        html: `
+          <div class="custom-error-dialog">
+            <div class="error-content">
+              <div class="error-icon">
+                <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="24" cy="24" r="24" fill="#EF4444"/>
+                  <path d="M16 16L32 32M16 32L32 16" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <h3>Error!</h3>
+              <p>Failed to delete Learning Plan. Please try again.</p>
+            </div>
+          </div>
+        `,
+        showConfirmButton: true,
         confirmButtonText: 'OK',
+        buttonsStyling: false,
+        customClass: {
+          popup: 'custom-error-popup',
+          confirmButton: 'custom-error-button',
+          htmlContainer: 'custom-error-html',
+        },
+        width: '350px',
+        padding: '30px',
+        background: '#ffffff',
       });
     }
   }
