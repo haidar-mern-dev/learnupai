@@ -13,7 +13,7 @@ html {
         tertiary: mat.$blue-palette,
       ),
       // typography: Roboto,
-      // density: 0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+      // density: 0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
     )
   );
 }
@@ -92,9 +92,9 @@ grammarly-extension {
 .lu-form-group {
   margin-bottom: 20px;
   label {
-    font-size: 1.4rem;
+    font-size: 1.2rem;
     font-weight: 400;
-    color: #242d34;
+    color: rgba(65, 65, 65, 1);
     margin-bottom: 5px;
   }
   .lu-form-control {
