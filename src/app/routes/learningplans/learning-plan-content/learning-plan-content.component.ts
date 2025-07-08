@@ -451,7 +451,7 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
         buttonsStyling: false,
         customClass: {
           popup: 'custom-swal-popup',
-          confirmButton: 'custom-delete-button',
+          confirmButton: 'learn-theme-btn warning custom-delete-button',
           htmlContainer: 'custom-swal-html',
         },
         allowOutsideClick: true,
