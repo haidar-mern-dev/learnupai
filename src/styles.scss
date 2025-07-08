@@ -13,7 +13,7 @@ html {
         tertiary: mat.$blue-palette,
       ),
       // typography: Roboto,
-      // density: 0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+      // density: 0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
     )
   );
 }
@@ -99,9 +99,9 @@ grammarly-extension {
   }
   .lu-form-control {
     width: 100%;
-    height: 35px;
-    color: #4f5b64;
-    border: 1px solid rgba(65, 65, 65, 1);
+    height: 32px;
+    color: rgba(31, 31, 31, 1);
+    border: 1px solid rgba(237, 237, 237, 1);
     border-radius: 6px;
     padding: 0 10px;
     font-size: 1.4rem;
