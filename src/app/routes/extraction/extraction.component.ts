@@ -610,7 +610,7 @@ export class ExtractionComponent implements OnInit, OnDestroy {
   onApproveRejectLearningPlanContent(type: boolean) {
     let payload = {
       learningPlanId: this.learningPlanId,
-      contentId: this.receivedContent['id'],
+      contentIds: [this.receivedContent['id']],
       isApproved: type,
     };
     this.learningPlanSVC.onApproveRejectLearningPlanContent(payload).subscribe({
