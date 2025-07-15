@@ -37,9 +37,14 @@ export class LearningPlanContentListCardComponent implements OnInit {
   @Output() delete = new EventEmitter<void>();
   @Input() learningPlanDetails = null;
   @Input() content = null;
+  @Output() contentSelectionChanged = new EventEmitter<{
+    content: any;
+    selected: boolean;
+  }>();
 
   public currentUser: UserInfo;
-  isHovered = false;
+  public isHovered = false;
+  public isSelected = false;
 
   ngOnInit(): void {
     if (isPlatformBrowser(this.platformId)) {
@@ -184,8 +189,12 @@ export class LearningPlanContentListCardComponent implements OnInit {
     });
   }
 
-  onSelectContent(event: any, content: any) {
+  onSelectContent(event: Event) {
     event.stopPropagation();
-    debugger;
+    this.isSelected = !this.isSelected;
+    this.contentSelectionChanged.emit({
+      content: this.content,
+      selected: this.isSelected,
+    });
   }
 }

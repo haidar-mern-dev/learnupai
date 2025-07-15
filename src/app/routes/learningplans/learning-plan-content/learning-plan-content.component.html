@@ -322,7 +322,8 @@
             <div cdkDropList class="example-list" (cdkDropListDropped)="onReorderLPContents($event)">
                 @for(content of contents; track $index){
                 <app-learning-plan-content-list-card [index]="$index+1" [learningPlanDetails]="learningPlan"
-                    [content]="content" cdkDrag></app-learning-plan-content-list-card>
+                    [content]="content" cdkDrag
+                    (contentSelectionChanged)="onContentSelected($event)"></app-learning-plan-content-list-card>
                 }
             </div>
             }

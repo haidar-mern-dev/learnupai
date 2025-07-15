@@ -1,9 +1,9 @@
-<div class="list-item" (click)="onRouteToExtractionPage(content.title, content.referenceId)">
+<div class="list-item" (click)="onRouteToExtractionPage(content.title, content.referenceId)"
+    [class.selected]="isSelected">
     <div class="hover-elm">
         <div class="list-item-header d-flex justify-content-between align-items-center">
             <div class="d-flex align-items-center">
-                <div class="custom-checkbox">
-                    <input type="checkbox" (click)="onSelectContent($event, content)">
+                <div class="custom-checkbox" (click)="onSelectContent($event)">
                     <span></span>
                 </div>
                 <div class="index">{{index}}</div>

@@ -79,6 +79,7 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
   public totalEstimatedDuration: number = 0;
   public formattedDuration: string = '';
   public teamId = null;
+  public selectedContent: any[] = [];
 
   ngOnInit(): void {
     if (isPlatformBrowser(this.platformId)) {
@@ -600,6 +601,17 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
         this.onGetLearningPlanDetails(true);
       },
     });
+  }
+
+  onContentSelected(event: { content: any; selected: boolean }): void {
+    if (event.selected) {
+      this.selectedContent.push(event.content);
+    } else {
+      this.selectedContent = this.selectedContent.filter(
+        (c) => c.id !== event.content.id
+      );
+    }
+    console.log(this.selectedContent);
   }
 
   ngOnDestroy(): void {
