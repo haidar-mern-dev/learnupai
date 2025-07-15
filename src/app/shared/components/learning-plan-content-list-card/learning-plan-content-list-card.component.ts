@@ -183,4 +183,9 @@ export class LearningPlanContentListCardComponent implements OnInit {
       },
     });
   }
+
+  onSelectContent(event: any, content: any) {
+    event.stopPropagation();
+    debugger;
+  }
 }
