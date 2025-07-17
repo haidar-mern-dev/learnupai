@@ -6,6 +6,7 @@ import {
   OnInit,
   Output,
   PLATFORM_ID,
+  SimpleChanges,
 } from '@angular/core';
 import { Router } from '@angular/router';
 import { UtilityService } from '../../non-http/utility.service';
@@ -45,12 +46,19 @@ export class LearningPlanContentListCardComponent implements OnInit {
   public currentUser: UserInfo;
   public isHovered = false;
   public isSelected = false;
+  @Input() resetCounter = 0;
 
   ngOnInit(): void {
     if (isPlatformBrowser(this.platformId)) {
       this.userTokenSVC.currentUser.subscribe((x) => {
         this.currentUser = x;
       });
+    }
+  }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['resetCounter']) {
+      this.isSelected = false;
     }
   }
 
@@ -112,7 +120,7 @@ export class LearningPlanContentListCardComponent implements OnInit {
     event.stopPropagation();
     let payload = {
       learningPlanId: this.learningPlanDetails.id,
-      contentId: this.content.id,
+      contentId: [this.content.id],
       isApproved: false,
     };
     this.learningPlanSVC.onApproveRejectLearningPlanContent(payload).subscribe({

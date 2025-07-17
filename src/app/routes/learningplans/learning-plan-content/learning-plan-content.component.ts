@@ -80,6 +80,7 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
   public formattedDuration: string = '';
   public teamId = null;
   public selectedContent: any[] = [];
+  public resetCounter = 0;
 
   ngOnInit(): void {
     if (isPlatformBrowser(this.platformId)) {
@@ -101,7 +102,7 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
     event.stopPropagation();
     let payload = {
       learningPlanId: this.learningPlanId,
-      contentId: item.id,
+      contentId: [item.id],
       isApproved: false,
     };
     this.learningPlanSVC.onApproveRejectLearningPlanContent(payload).subscribe({
@@ -612,6 +613,11 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
       );
     }
     console.log(this.selectedContent);
+  }
+
+  onCloseBulkActionControls() {
+    this.resetCounter++;
+    this.selectedContent = [];
   }
 
   ngOnDestroy(): void {

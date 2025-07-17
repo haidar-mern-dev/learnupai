@@ -322,8 +322,8 @@
             <div cdkDropList (cdkDropListDropped)="onReorderLPContents($event)">
                 @for(content of contents; track $index){
                 <app-learning-plan-content-list-card [index]="$index+1" [learningPlanDetails]="learningPlan"
-                    [content]="content" cdkDrag
-                    (contentSelectionChanged)="onContentSelected($event)"></app-learning-plan-content-list-card>
+                    [content]="content" cdkDrag (contentSelectionChanged)="onContentSelected($event)"
+                    [resetCounter]="resetCounter"></app-learning-plan-content-list-card>
                 }
             </div>
             @if (selectedContent.length > 0) {
@@ -331,7 +331,7 @@
                 <div class="left d-flex align-items-center justify-content-between">
                     <p class="count m-b-0 d-flex align-items-center">
                         <svg class="cp m-r-10" width="40" height="40" viewBox="0 0 40 40" fill="none"
-                            xmlns="http://www.w3.org/2000/svg">
+                            (click)="onCloseBulkActionControls()" xmlns="http://www.w3.org/2000/svg">
                             <circle cx="20" cy="20" r="15" fill="#EDEDED" />
                             <path d="M15 15L25 25" stroke="#1F1F1F" stroke-linecap="round" />
                             <path d="M25 15L15 25" stroke="#1F1F1F" stroke-linecap="round" />
