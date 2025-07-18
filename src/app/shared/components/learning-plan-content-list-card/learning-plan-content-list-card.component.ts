@@ -15,10 +15,13 @@ import { UserInfo } from '../../models/userinfo';
 import { UsertokenService } from '../../http/usertoken.service';
 import { DatePipe, isPlatformBrowser, NgClass } from '@angular/common';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import { MatDialog } from '@angular/material/dialog';
+import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { ImprovecontentdialogComponent } from '../matdialogs/improvecontentdialog/improvecontentdialog.component';
 import { DuedatedialogComponent } from '../matdialogs/duedatedialog/duedatedialog.component';
 import { MatMenuModule } from '@angular/material/menu';
+import { DuplicatelpdialogComponent } from '../matdialogs/duplicatelpdialog/duplicatelpdialog.component';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { CommonsnackbarComponent } from '../toastr/commonsnackbar/commonsnackbar.component';
 
 @Component({
   selector: 'app-learning-plan-content-list-card',
@@ -33,6 +36,7 @@ export class LearningPlanContentListCardComponent implements OnInit {
   private userTokenSVC = inject(UsertokenService);
   private platformId = inject(PLATFORM_ID);
   private dialog = inject(MatDialog);
+  private snackBar = inject(MatSnackBar);
 
   @Input() index: number = 0;
   @Output() delete = new EventEmitter<void>();
@@ -154,6 +158,34 @@ export class LearningPlanContentListCardComponent implements OnInit {
     dialogRef.afterClosed().subscribe((result) => {
       if (result) {
         window.location.reload();
+      }
+    });
+  }
+
+  onOpenDuplicateLPDialog(contentId: string) {
+    const dialogConfig = new MatDialogConfig();
+    dialogConfig.panelClass = 'duplicate-lp-dialog';
+    dialogConfig.data = {
+      learningPlanId: this.learningPlanDetails.id,
+      contentIds: [contentId],
+    };
+    const dialogRef = this.dialog.open(
+      DuplicatelpdialogComponent,
+      dialogConfig
+    );
+    dialogRef.afterClosed().subscribe((payload) => {
+      if (payload) {
+        this.snackBar.openFromComponent(CommonsnackbarComponent, {
+          duration: 3000,
+          horizontalPosition: 'center',
+          verticalPosition: 'top',
+          data: {
+            message: 'Duplicated learning plan created, please check draft',
+            type: 'success',
+          },
+          panelClass: 'll-snackbar',
+        });
+        this.router.navigate(['/learning-plans/list']);
       }
     });
   }
