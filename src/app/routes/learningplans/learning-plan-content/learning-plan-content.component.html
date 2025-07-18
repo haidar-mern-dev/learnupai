@@ -161,7 +161,7 @@
                                     fill="#414141" />
                             </svg>
                         </button>
-                        <button class="menu-item" type="button" (click)="onOpenDuplicateLPDialog()">
+                        <button class="menu-item" type="button" (click)="onOpenDuplicateLPDialog(false)">
                             Duplicate
                             <svg class="m-l-10" width="16" height="16" viewBox="0 0 16 16" fill="none"
                                 xmlns="http://www.w3.org/2000/svg">
@@ -377,7 +377,8 @@
                                 fill="#F7F8FA" />
                         </svg>
                     </button>
-                    <button class="plain d-flex align-items-center" type="button">
+                    <button class="plain d-flex align-items-center" type="button"
+                        (click)="onOpenDuplicateLPDialog(true)">
                         Duplicate
                         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path

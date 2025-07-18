@@ -42,6 +42,9 @@ export class DuplicatelpdialogComponent {
       ...this.duplicateLPForm.value,
       learningPlanId: this.recieveData['learningPlanId'],
     };
+    if (this.recieveData.contentIds) {
+      payload['contentIds'] = this.recieveData.contentIds;
+    }
     this.learningPlanSVC.onCloneLearningPlan(payload).subscribe({
       next: (res) => {
         this.onCloseDialog(true);

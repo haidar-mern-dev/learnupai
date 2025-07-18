@@ -565,11 +565,14 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
     }
   }
 
-  onOpenDuplicateLPDialog() {
+  onOpenDuplicateLPDialog(isFromBulkAction: boolean) {
     const dialogConfig = new MatDialogConfig();
     dialogConfig.panelClass = 'duplicate-lp-dialog';
     dialogConfig.data = {
       learningPlanId: this.learningPlanId,
+      ...(isFromBulkAction && {
+        contentIds: this.selectedContent.map((item) => item.id),
+      }),
     };
     const dialogRef = this.dialog.open(
       DuplicatelpdialogComponent,
