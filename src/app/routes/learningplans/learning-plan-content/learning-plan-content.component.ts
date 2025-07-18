@@ -81,6 +81,7 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
   public teamId = null;
   public selectedContent: any[] = [];
   public resetCounter = 0;
+  public isBulkActionInProgress = false;
 
   ngOnInit(): void {
     if (isPlatformBrowser(this.platformId)) {
@@ -618,6 +619,29 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
   onCloseBulkActionControls() {
     this.resetCounter++;
     this.selectedContent = [];
+  }
+
+  onBulkApproveRejectLearningPlanContent(type: boolean) {
+    this.isBulkActionInProgress = true;
+    let payload = {
+      learningPlanId: this.learningPlanId,
+      contentIds: this.selectedContent.map((item) => item.id),
+      isApproved: type,
+    };
+    this.learningPlanSVC.onApproveRejectLearningPlanContent(payload).subscribe({
+      next: (res) => {
+        this.onCloseBulkActionControls();
+        this.onGetLearningPlanDetails(true);
+        this.isBulkActionInProgress = false;
+      },
+      error: (err) => {
+        this.isBulkActionInProgress = false;
+      },
+    });
+  }
+
+  hasApprovedContent() {
+    return this.selectedContent.some((item) => item.isApproved === true);
   }
 
   ngOnDestroy(): void {

@@ -328,6 +328,10 @@
             </div>
             @if (selectedContent.length > 0) {
             <div class="sticky-bulk-actions-holder">
+                @if (isBulkActionInProgress) {
+                <ngx-skeleton-loader style="width: 100%;" count="1"
+                    [theme]="{ width: '100%', height: '30px', 'background-color': '#c4dbfe', 'margin': '0'}"></ngx-skeleton-loader>
+                } @else {
                 <div class="left d-flex align-items-center justify-content-between">
                     <p class="count m-b-0 d-flex align-items-center">
                         <svg class="cp m-r-10" width="40" height="40" viewBox="0 0 40 40" fill="none"
@@ -339,7 +343,8 @@
                         {{selectedContent.length}} selected
                     </p>
                     <div class="btn-holder d-flex m-l-60">
-                        <button class="learn-theme-btn approve m-r-15">
+                        <button class="learn-theme-btn approve m-r-15" type="button"
+                            (click)="onBulkApproveRejectLearningPlanContent(true)" [disabled]="hasApprovedContent()">
                             Approve Content
                             <svg class="m-l-10" width="20" height="20" viewBox="0 0 20 20" fill="none"
                                 xmlns="http://www.w3.org/2000/svg">
@@ -348,7 +353,8 @@
                                     fill="#396E1F" />
                             </svg>
                         </button>
-                        <button class="learn-theme-btn warning m-r-15">
+                        <button class="learn-theme-btn warning m-r-15" type="button"
+                            (click)="onBulkApproveRejectLearningPlanContent(false)" [disabled]="hasApprovedContent()">
                             Reject Content
                             <svg class="m-l-10" width="20" height="20" viewBox="0 0 20 20" fill="none"
                                 xmlns="http://www.w3.org/2000/svg">
@@ -405,6 +411,7 @@
                         </svg>
                     </button>
                 </div>
+                }
             </div>
             }
             }
