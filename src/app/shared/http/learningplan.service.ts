@@ -154,4 +154,8 @@ export class LearningplanService {
   onReorderLPContents(payload: object) {
     return this.httpClient.post('api/learning-plan/content/order', payload);
   }
+
+  onDeleteLearningPlanContents(payload: object) {
+    return this.httpClient.patch('api/learning-plan/content/delete', payload);
+  }
 }

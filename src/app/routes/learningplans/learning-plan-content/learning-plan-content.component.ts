@@ -644,6 +644,24 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
     return this.selectedContent.some((item) => item.isApproved === true);
   }
 
+  onBulkDeleteLearningPlanContents() {
+    this.isBulkActionInProgress = true;
+    let payload = {
+      learningPlanId: this.learningPlanId,
+      contentIds: this.selectedContent.map((item) => item.id),
+    };
+    this.learningPlanSVC.onDeleteLearningPlanContents(payload).subscribe({
+      next: (res) => {
+        this.onCloseBulkActionControls();
+        this.onGetLearningPlanDetails(true);
+        this.isBulkActionInProgress = false;
+      },
+      error: (err) => {
+        this.isBulkActionInProgress = false;
+      },
+    });
+  }
+
   ngOnDestroy(): void {
     this.firebaseSVC.unsubscribeFromData(
       `users/${this.currentUser.payload.user.id}/learningplans/${this.learningPlan['id']}`
