@@ -23,14 +23,10 @@ export class ManagequizdialogComponent {
   public maxQuestions = 10;
 
   public questionTypes: QuestionType[] = [
-    { id: 'multiple-choice-single', label: 'Multiple Choice (single-answer)' },
-    { id: 'true-false', label: 'True/False Choice' },
-    { id: 'short-answers', label: 'Short Answers' },
-    {
-      id: 'multiple-choice-multiple',
-      label: 'Multiple Choice (multiple-select)',
-    },
-    { id: 'fill-blanks', label: 'Fill In the blanks' },
+    { id: 'MULTIPLE_CHOICE', label: 'Multiple Choice (single-answer)' },
+    { id: 'TRUE_OR_FALSE', label: 'True/False Choice' },
+    { id: 'SHORT_ANSWER', label: 'Short Answers' },
+    { id: 'FILL_IN_THE_BLANK', label: 'Fill In the blanks' },
   ];
 
   constructor(

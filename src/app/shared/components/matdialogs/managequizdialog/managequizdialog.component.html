@@ -78,22 +78,22 @@
     </div>
 
     <div class="footer d-flex justify-content-between align-items-center">
+        @if (currentStep === 1) {
         <div class="note-section">
-            @if (currentStep === 1) {
             <div class="note">
                 <span class="note-label">Note:</span> The type of question you choose will be added to each selected
                 content of the Learning Plan.
             </div>
-            }
         </div>
+        }
 
-        <div class="action-buttons">
+        <div class="action-buttons d-flex justify-content-between" style="flex: 1;">
             @if (currentStep === 2) {
             <button type="button" class="learn-theme-btn secondary" (click)="previousStep()">
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"
-                    class="m-r-10">
-                    <path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round" />
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
+                    <path
+                        d="M3 9.00055C3.00004 9.19945 3.07909 9.39018 3.21975 9.5308L7.71975 14.0308C7.8612 14.1674 8.05065 14.243 8.2473 14.2413C8.44395 14.2396 8.63206 14.1607 8.77111 14.0217C8.91017 13.8826 8.98905 13.6945 8.99076 13.4978C8.99246 13.3012 8.91687 13.1118 8.78025 12.9703L5.5605 9.75055L14.25 9.75055C14.4489 9.75055 14.6397 9.67153 14.7803 9.53088C14.921 9.39023 15 9.19946 15 9.00055C15 8.80164 14.921 8.61087 14.7803 8.47022C14.6397 8.32957 14.4489 8.25055 14.25 8.25055L5.5605 8.25055L8.78025 5.0308C8.91687 4.88935 8.99246 4.6999 8.99076 4.50325C8.98905 4.3066 8.91017 4.11849 8.77111 3.97944C8.63206 3.84038 8.44395 3.7615 8.2473 3.75979C8.05065 3.75808 7.8612 3.83368 7.71975 3.9703L3.21975 8.4703C3.07909 8.61092 3.00004 8.80165 3 9.00055Z"
+                        fill="#414141" />
                 </svg>
                 Choose Type of Questions
             </button>
@@ -102,17 +102,17 @@
             <button type="button" class="learn-theme-btn primary" [disabled]="!canProceed()" (click)="nextStep()">
                 @if (currentStep === 1) {
                 Chose Number of Questions
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"
-                    class="m-l-10">
-                    <path d="M6 12L10 8L6 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round" />
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
+                    <path
+                        d="M15 9.00055C15 9.19945 14.9209 9.39018 14.7802 9.5308L10.2802 14.0308C10.1388 14.1674 9.94935 14.243 9.7527 14.2413C9.55605 14.2396 9.36794 14.1607 9.22889 14.0217C9.08983 13.8826 9.01095 13.6945 9.00924 13.4978C9.00754 13.3012 9.08313 13.1118 9.21975 12.9703L12.4395 9.75055L3.75 9.75055C3.55109 9.75055 3.36032 9.67153 3.21967 9.53088C3.07902 9.39023 3 9.19946 3 9.00055C3 8.80164 3.07902 8.61087 3.21967 8.47022C3.36032 8.32957 3.55109 8.25055 3.75 8.25055L12.4395 8.25055L9.21975 5.0308C9.08313 4.88935 9.00754 4.6999 9.00924 4.50325C9.01095 4.3066 9.08983 4.11849 9.22889 3.97944C9.36794 3.84038 9.55605 3.7615 9.7527 3.75979C9.94935 3.75808 10.1388 3.83368 10.2802 3.9703L14.7802 8.4703C14.9209 8.61092 15 8.80165 15 9.00055Z"
+                        fill="#F7F8FA" />
                 </svg>
                 } @else {
-                Choose which content to add Quizzes to
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"
-                    class="m-l-10">
-                    <path d="M6 12L10 8L6 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round" />
+                Create Quiz
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
+                    <path
+                        d="M15 9.00055C15 9.19945 14.9209 9.39018 14.7802 9.5308L10.2802 14.0308C10.1388 14.1674 9.94935 14.243 9.7527 14.2413C9.55605 14.2396 9.36794 14.1607 9.22889 14.0217C9.08983 13.8826 9.01095 13.6945 9.00924 13.4978C9.00754 13.3012 9.08313 13.1118 9.21975 12.9703L12.4395 9.75055L3.75 9.75055C3.55109 9.75055 3.36032 9.67153 3.21967 9.53088C3.07902 9.39023 3 9.19946 3 9.00055C3 8.80164 3.07902 8.61087 3.21967 8.47022C3.36032 8.32957 3.55109 8.25055 3.75 8.25055L12.4395 8.25055L9.21975 5.0308C9.08313 4.88935 9.00754 4.6999 9.00924 4.50325C9.01095 4.3066 9.08983 4.11849 9.22889 3.97944C9.36794 3.84038 9.55605 3.7615 9.7527 3.75979C9.94935 3.75808 10.1388 3.83368 10.2802 3.9703L14.7802 8.4703C14.9209 8.61092 15 8.80165 15 9.00055Z"
+                        fill="#F7F8FA" />
                 </svg>
                 }
             </button>

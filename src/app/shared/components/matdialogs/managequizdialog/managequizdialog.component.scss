@@ -56,14 +56,15 @@
         .question-types-grid {
           display: grid;
           grid-template-columns: 1fr 1fr;
-          gap: 15px;
+          gap: 30px 100px;
 
           .question-type-option {
+            height: 34px;
             display: flex;
             align-items: center;
-            padding: 15px;
-            border: 2px solid #e6e6e6;
-            border-radius: 8px;
+            padding: 0 8px;
+            border: 1px solid #414141;
+            border-radius: 6px;
             cursor: pointer;
             transition: all 0.3s ease;
             background: white;
@@ -74,8 +75,6 @@
 
             &.selected {
               border-color: var(--primaryColor, #007bff);
-              background: rgba(0, 123, 255, 0.05);
-
               .radio-circle {
                 border-color: var(--primaryColor, #007bff);
 
@@ -93,13 +92,12 @@
               margin-right: 12px;
 
               .radio-circle {
-                width: 20px;
-                height: 20px;
-                border: 2px solid #e6e6e6;
+                width: 12px;
+                height: 12px;
+                border: 3px solid #eaeaea;
                 border-radius: 50%;
                 position: relative;
                 transition: all 0.3s ease;
-
                 &:after {
                   content: "";
                   position: absolute;
@@ -117,9 +115,9 @@
             }
 
             .option-label {
-              font-size: 1.3rem;
-              color: #242d34;
-              font-weight: 500;
+              font-size: 1.4rem;
+              color: #414141;
+              font-weight: 400;
             }
           }
         }
@@ -130,7 +128,6 @@
         display: flex;
         justify-content: center;
         margin: 30px 0;
-
         .number-controls {
           display: flex;
           align-items: center;
@@ -194,18 +191,15 @@
   }
 
   .footer {
-    border-top: 1px solid #e6e6e6;
-    padding-top: 20px;
-
+    padding-top: 120px;
     .note-section {
+      width: 45%;
       .note {
-        color: #242d34;
+        color: #1f1f1f;
         font-size: 1.2rem;
         max-width: 400px;
-
         .note-label {
-          color: var(--primaryColor, #007bff);
-          font-weight: 500;
+          color: #083df5;
         }
       }
     }
