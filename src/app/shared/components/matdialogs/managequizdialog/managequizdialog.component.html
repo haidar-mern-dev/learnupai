@@ -54,19 +54,23 @@
                 <div class="number-controls">
                     <button type="button" class="control-btn" (click)="decreaseQuestions()"
                         [disabled]="numberOfQuestions <= minQuestions">
-                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M4 8H12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="18" viewBox="0 0 20 18" fill="none">
+                            <rect width="20" height="18" rx="2" fill="#EAEAEA" />
+                            <path d="M6 9H14.1667" stroke="#414141" stroke-width="1.5" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                    <button type="button" class="control-btn" (click)="increaseQuestions()"
+                        [disabled]="numberOfQuestions >= maxQuestions">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="18" viewBox="0 0 20 18" fill="none">
+                            <rect width="20" height="18" rx="2" fill="#EEF1FA" />
+                            <path d="M6 9.08333H14.1667M10.0833 5V13.1667" stroke="black" stroke-linecap="round"
+                                stroke-linejoin="round" />
                         </svg>
                     </button>
                     <div class="number-display">
                         {{ numberOfQuestions }} Questions
                     </div>
-                    <button type="button" class="control-btn" (click)="increaseQuestions()"
-                        [disabled]="numberOfQuestions >= maxQuestions">
-                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M8 4V12M4 8H12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-                        </svg>
-                    </button>
                 </div>
             </div>
 
