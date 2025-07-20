@@ -21,6 +21,7 @@ import { DuedatedialogComponent } from '../matdialogs/duedatedialog/duedatedialo
 import { MatMenuModule } from '@angular/material/menu';
 import { DuplicatelpdialogComponent } from '../matdialogs/duplicatelpdialog/duplicatelpdialog.component';
 import { ManagequizdialogComponent } from '../matdialogs/managequizdialog/managequizdialog.component';
+import { QuizpreviewdialogComponent } from '../matdialogs/quizpreviewdialog/quizpreviewdialog.component';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { CommonsnackbarComponent } from '../toastr/commonsnackbar/commonsnackbar.component';
 
@@ -196,14 +197,31 @@ export class LearningPlanContentListCardComponent implements OnInit {
     const dialogRef = this.dialog.open(ManagequizdialogComponent, {
       panelClass: 'manage-quiz-dialog',
       data: {
-        contentId: this.content.id,
+        contentId: this.content.learningPlanContentId,
       },
     });
 
     dialogRef.afterClosed().subscribe((result) => {
       if (result) {
-        // Quiz management was completed successfully
-        console.log('Quiz management completed successfully');
+        window.location.reload();
+      }
+    });
+  }
+
+  onPreviewQuiz(event) {
+    event.stopPropagation();
+    const dialogRef = this.dialog.open(QuizpreviewdialogComponent, {
+      panelClass: 'quiz-preview-dialog',
+      data: {
+        contentId: this.content.learningPlanContentId,
+        contentTitle: this.content.title,
+      },
+    });
+
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result) {
+        // Quiz preview was closed successfully
+        console.log('Quiz preview closed');
       }
     });
   }

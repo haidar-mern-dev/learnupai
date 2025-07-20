@@ -2,6 +2,7 @@ import { Component, inject, Inject } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { NgClass } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { LearningplanService } from '../../../http/learningplan.service';
 
 interface QuestionType {
   id: string;
@@ -16,12 +17,15 @@ interface QuestionType {
   styleUrl: './managequizdialog.component.scss',
 })
 export class ManagequizdialogComponent {
+  private learningPlanSVC = inject(LearningplanService);
+
   public receivedData = null;
   public currentStep = 1;
   public selectedQuestionType: string = '';
   public numberOfQuestions = 5;
   public minQuestions = 1;
   public passScore: number = 3;
+  public isLoading = false;
 
   public questionTypes: QuestionType[] = [
     { id: 'MULTIPLE_CHOICE', label: 'Multiple Choice (single-answer)' },
@@ -82,9 +86,37 @@ export class ManagequizdialogComponent {
     if (this.currentStep === 1 && this.selectedQuestionType) {
       this.currentStep = 2;
     } else if (this.currentStep === 2) {
-      // Proceed to content selection or final step
-      this.onCloseDialog(true);
+      // Generate quiz with API call
+      this.generateQuiz();
     }
+  }
+
+  private generateQuiz() {
+    this.isLoading = true;
+
+    // Calculate pass percentage from pass score and number of questions
+    const passPercentage = Math.round(
+      (this.passScore / this.numberOfQuestions) * 100
+    );
+
+    const payload = {
+      learningPlanContentId: this.receivedData?.contentId,
+      quizKind: this.selectedQuestionType,
+      numberOfQuestions: this.numberOfQuestions,
+      passPercentage: passPercentage,
+      llmModelName: 'Gemini 2.5 Flash',
+    };
+
+    this.learningPlanSVC.onGenerateQuiz(payload).subscribe({
+      next: (response) => {
+        this.isLoading = false;
+        this.onCloseDialog(true);
+      },
+      error: (error) => {
+        this.isLoading = false;
+        console.error('Error generating quiz:', error);
+      },
+    });
   }
 
   previousStep() {

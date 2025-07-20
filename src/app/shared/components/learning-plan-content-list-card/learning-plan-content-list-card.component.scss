@@ -165,6 +165,16 @@
       color: rgba(65, 65, 65, 1);
       font-size: 14px;
     }
+
+    .quiz-added-pill {
+      transition: all 0.3s ease;
+
+      &:hover {
+        background-color: rgba(119, 149, 255, 0.1);
+        transform: translateY(-1px);
+        box-shadow: 0 2px 8px rgba(119, 149, 255, 0.2);
+      }
+    }
     .content-type {
       border: 1px solid #e6e6e6;
       background: #ffffff;

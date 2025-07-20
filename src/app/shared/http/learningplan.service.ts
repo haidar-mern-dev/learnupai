@@ -78,7 +78,13 @@ export class LearningplanService {
   }
 
   onGenerateQuiz(payload: object) {
-    return this.httpClient.post('api/quiz/content-mcq', payload);
+    return this.httpClient.post('api/quiz/learning-plan-content', payload);
+  }
+
+  onPreviewQuiz(learningPlanContentId: string) {
+    return this.httpClient.get(
+      `api/quiz/learning-plan-content/id/${learningPlanContentId}/quiz`
+    );
   }
 
   onSubmitQuiz(payload: object) {
