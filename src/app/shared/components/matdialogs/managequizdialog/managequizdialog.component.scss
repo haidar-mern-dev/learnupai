@@ -171,6 +171,64 @@
         }
       }
 
+      // Pass Score Selector
+      .pass-score-selector {
+        display: flex;
+        justify-content: center;
+        margin: 30px 0;
+
+        .pass-score-controls {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+
+          .pass-score-label {
+            font-size: 1.4rem;
+            color: #1f1f1f;
+            margin: 0;
+          }
+
+          .pass-score-input-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+
+            .pass-score-input {
+              width: 80px;
+              height: 30px;
+              padding: 0 10px;
+              border: 1px solid #eaeaea;
+              border-radius: 4px;
+              background: white;
+              text-align: center;
+              font-size: 1.4rem;
+              color: #1f1f1f;
+              outline: none;
+
+              &:focus {
+                border-color: var(--primaryColor, #007bff);
+              }
+
+              &::-webkit-outer-spin-button,
+              &::-webkit-inner-spin-button {
+                -webkit-appearance: none;
+                margin: 0;
+              }
+
+              &[type="number"] {
+                -moz-appearance: textfield;
+              }
+            }
+
+            .pass-score-suffix {
+              font-size: 1.4rem;
+              color: #1f1f1f;
+              font-weight: 400;
+            }
+          }
+        }
+      }
+
       .note {
         text-align: center;
         margin-top: 20px;

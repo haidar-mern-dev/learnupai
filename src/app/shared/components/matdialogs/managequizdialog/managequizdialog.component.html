@@ -60,8 +60,7 @@
                                 stroke-linejoin="round" />
                         </svg>
                     </button>
-                    <button type="button" class="control-btn" (click)="increaseQuestions()"
-                        [disabled]="numberOfQuestions >= maxQuestions">
+                    <button type="button" class="control-btn" (click)="increaseQuestions()">
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="18" viewBox="0 0 20 18" fill="none">
                             <rect width="20" height="18" rx="2" fill="#EEF1FA" />
                             <path d="M6 9.08333H14.1667M10.0833 5V13.1667" stroke="black" stroke-linecap="round"
@@ -70,6 +69,18 @@
                     </button>
                     <div class="number-display">
                         {{ numberOfQuestions }} Questions
+                    </div>
+                </div>
+            </div>
+
+            <div class="pass-score-selector">
+                <div class="pass-score-controls">
+                    <label for="passScore" class="pass-score-label">Pass Score</label>
+                    <div class="pass-score-input-wrapper">
+                        <input type="number" id="passScore" class="pass-score-input" [(ngModel)]="passScore" [min]="1"
+                            [max]="numberOfQuestions" (input)="onPassScoreChange($event)"
+                            placeholder="Enter pass score">
+                        <span class="pass-score-suffix">/ {{ numberOfQuestions }}</span>
                     </div>
                 </div>
             </div>

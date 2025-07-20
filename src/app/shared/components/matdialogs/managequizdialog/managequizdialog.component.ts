@@ -1,6 +1,7 @@
 import { Component, inject, Inject } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { NgClass } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 
 interface QuestionType {
   id: string;
@@ -10,7 +11,7 @@ interface QuestionType {
 
 @Component({
   selector: 'app-managequizdialog',
-  imports: [NgClass],
+  imports: [NgClass, FormsModule],
   templateUrl: './managequizdialog.component.html',
   styleUrl: './managequizdialog.component.scss',
 })
@@ -19,8 +20,8 @@ export class ManagequizdialogComponent {
   public currentStep = 1;
   public selectedQuestionType: string = '';
   public numberOfQuestions = 5;
-  public minQuestions = 2;
-  public maxQuestions = 10;
+  public minQuestions = 1;
+  public passScore: number = 3;
 
   public questionTypes: QuestionType[] = [
     { id: 'MULTIPLE_CHOICE', label: 'Multiple Choice (single-answer)' },
@@ -49,12 +50,31 @@ export class ManagequizdialogComponent {
   decreaseQuestions() {
     if (this.numberOfQuestions > this.minQuestions) {
       this.numberOfQuestions--;
+      // Adjust pass score if it exceeds the new number of questions
+      if (this.passScore > this.numberOfQuestions) {
+        this.passScore = this.numberOfQuestions;
+      }
     }
   }
 
   increaseQuestions() {
-    if (this.numberOfQuestions < this.maxQuestions) {
-      this.numberOfQuestions++;
+    this.numberOfQuestions++;
+    // Adjust pass score if it exceeds the new number of questions
+    if (this.passScore > this.numberOfQuestions) {
+      this.passScore = this.numberOfQuestions;
+    }
+  }
+
+  onPassScoreChange(event: any) {
+    const value = parseInt(event.target.value);
+
+    // Ensure the value is within valid range
+    if (value < 1) {
+      this.passScore = 1;
+    } else if (value > this.numberOfQuestions) {
+      this.passScore = this.numberOfQuestions;
+    } else {
+      this.passScore = value;
     }
   }
 
