@@ -1,0 +1,290 @@
+@use "../../../../../assets/scss/helpers/mixins" as mixins;
+
+::ng-deep {
+  .cdk-overlay-pane.mat-mdc-dialog-panel.manage-quiz-dialog {
+    width: 48%;
+    max-width: initial;
+  }
+}
+
+.manage-quiz-wrapper {
+  width: 100%;
+  padding: 20px;
+
+  .title {
+    margin-bottom: 30px;
+
+    h2 {
+      font-size: 1.8rem;
+      font-weight: 500;
+      margin: 0;
+      color: #242d34;
+    }
+
+    .cp {
+      cursor: pointer;
+      transition: opacity 0.3s ease;
+
+      &:hover {
+        opacity: 0.7;
+      }
+    }
+  }
+
+  .content {
+    min-height: 300px;
+    margin-bottom: 30px;
+
+    .step-content {
+      .description {
+        width: 30%;
+        text-align: center;
+        margin: 0 auto 50px;
+        p {
+          color: #1f1f1f;
+          font-size: 1.2rem;
+          margin: 0 0 5px 0;
+        }
+        .instruction {
+          color: #083df5;
+          font-size: 1.2rem;
+        }
+      }
+
+      // Question Types Grid
+      .question-types {
+        .question-types-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 15px;
+
+          .question-type-option {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border: 2px solid #e6e6e6;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+
+            &:hover {
+              border-color: var(--primaryColor, #007bff);
+            }
+
+            &.selected {
+              border-color: var(--primaryColor, #007bff);
+              background: rgba(0, 123, 255, 0.05);
+
+              .radio-circle {
+                border-color: var(--primaryColor, #007bff);
+
+                &.selected {
+                  background: var(--primaryColor, #007bff);
+
+                  &:after {
+                    opacity: 1;
+                  }
+                }
+              }
+            }
+
+            .radio-button {
+              margin-right: 12px;
+
+              .radio-circle {
+                width: 20px;
+                height: 20px;
+                border: 2px solid #e6e6e6;
+                border-radius: 50%;
+                position: relative;
+                transition: all 0.3s ease;
+
+                &:after {
+                  content: "";
+                  position: absolute;
+                  top: 50%;
+                  left: 50%;
+                  transform: translate(-50%, -50%);
+                  width: 8px;
+                  height: 8px;
+                  background: white;
+                  border-radius: 50%;
+                  opacity: 0;
+                  transition: opacity 0.3s ease;
+                }
+              }
+            }
+
+            .option-label {
+              font-size: 1.3rem;
+              color: #242d34;
+              font-weight: 500;
+            }
+          }
+        }
+      }
+
+      // Number Selector
+      .number-selector {
+        display: flex;
+        justify-content: center;
+        margin: 30px 0;
+
+        .number-controls {
+          display: flex;
+          align-items: center;
+          gap: 15px;
+
+          .control-btn {
+            width: 40px;
+            height: 40px;
+            border: 1px solid #e6e6e6;
+            background: #f5f5f5;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #242d34;
+
+            &:hover:not(:disabled) {
+              background: #e8e8e8;
+              border-color: #d0d0d0;
+            }
+
+            &:disabled {
+              opacity: 0.5;
+              cursor: not-allowed;
+            }
+
+            svg {
+              width: 16px;
+              height: 16px;
+            }
+          }
+
+          .number-display {
+            min-width: 120px;
+            padding: 12px 20px;
+            border: 1px solid #e6e6e6;
+            border-radius: 6px;
+            background: white;
+            text-align: center;
+            font-size: 1.4rem;
+            font-weight: 500;
+            color: #242d34;
+          }
+        }
+      }
+
+      .note {
+        text-align: center;
+        margin-top: 20px;
+        color: #242d34;
+        font-size: 1.2rem;
+
+        .note-label {
+          color: var(--primaryColor, #007bff);
+          font-weight: 500;
+        }
+      }
+    }
+  }
+
+  .footer {
+    border-top: 1px solid #e6e6e6;
+    padding-top: 20px;
+
+    .note-section {
+      .note {
+        color: #242d34;
+        font-size: 1.2rem;
+        max-width: 400px;
+
+        .note-label {
+          color: var(--primaryColor, #007bff);
+          font-weight: 500;
+        }
+      }
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+    }
+
+    .learn-theme-btn {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 6px;
+      font-size: 1.2rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+
+      &.secondary {
+        background-color: #f5f5f5;
+        color: #4f5b64;
+
+        &:hover {
+          background-color: #e8e8e8;
+        }
+
+        &:disabled {
+          opacity: 0.5;
+          cursor: not-allowed;
+        }
+      }
+
+      &.primary {
+        background-color: var(--primaryColor, #007bff);
+        color: white;
+
+        &:hover:not(:disabled) {
+          background-color: var(--primaryColorDark, #0056b3);
+        }
+
+        &:disabled {
+          opacity: 0.5;
+          cursor: not-allowed;
+        }
+      }
+
+      svg {
+        width: 16px;
+        height: 16px;
+      }
+    }
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .manage-quiz-wrapper {
+    .content {
+      .step-content {
+        .question-types {
+          .question-types-grid {
+            grid-template-columns: 1fr;
+          }
+        }
+      }
+    }
+
+    .footer {
+      flex-direction: column;
+      gap: 15px;
+      align-items: stretch;
+
+      .action-buttons {
+        justify-content: center;
+      }
+    }
+  }
+}

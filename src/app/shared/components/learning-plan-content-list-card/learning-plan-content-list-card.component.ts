@@ -20,6 +20,7 @@ import { ImprovecontentdialogComponent } from '../matdialogs/improvecontentdialo
 import { DuedatedialogComponent } from '../matdialogs/duedatedialog/duedatedialog.component';
 import { MatMenuModule } from '@angular/material/menu';
 import { DuplicatelpdialogComponent } from '../matdialogs/duplicatelpdialog/duplicatelpdialog.component';
+import { ManagequizdialogComponent } from '../matdialogs/managequizdialog/managequizdialog.component';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { CommonsnackbarComponent } from '../toastr/commonsnackbar/commonsnackbar.component';
 
@@ -186,6 +187,23 @@ export class LearningPlanContentListCardComponent implements OnInit {
           panelClass: 'll-snackbar',
         });
         this.router.navigate(['/learning-plans/list']);
+      }
+    });
+  }
+
+  onAddQuiz(event) {
+    event.stopPropagation();
+    const dialogRef = this.dialog.open(ManagequizdialogComponent, {
+      panelClass: 'manage-quiz-dialog',
+      data: {
+        contentId: this.content.id,
+      },
+    });
+
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result) {
+        // Quiz management was completed successfully
+        console.log('Quiz management completed successfully');
       }
     });
   }
