@@ -54,7 +54,7 @@
                     </div>
                 </div>
                 <div class="answer-options">
-                    @if (quizData.kind === 'MULTIPLE_CHOICE') {
+                    @if (quizData.kind === 'MULTIPLE_CHOICE' || quizData.kind === 'FILL_IN_THE_BLANK') {
                     @for (option of question.options; track option.id) {
                     <div class="answer-option">
                         <div class="radio-button">
@@ -77,6 +77,11 @@
                         </div>
                         <input type="text" [value]="'False'" readonly class="answer-input">
                     </div>
+                    } @else if (quizData.kind === 'SHORT_ANSWER') {
+                    <div class="answer-option">
+                        <textarea type="text" readonly class="answer-input"
+                            [placeholder]="'Type the answer here'"></textarea>
+                    </div>
                     }
                 </div>
             </div>
@@ -90,10 +95,10 @@
             <button type="button" class="delete-quiz-btn" (click)="onDeleteQuiz()" [disabled]="isLoading">
                 Delete Quiz
             </button>
-            <button type="button" class="change-questions-type-btn" (click)="onChangeQuestionsType()"
+            <!-- <button type="button" class="change-questions-type-btn" (click)="onChangeQuestionsType()"
                 [disabled]="isLoading">
                 Change Questions Type
-            </button>
+            </button> -->
         </div>
     </div>
     }
