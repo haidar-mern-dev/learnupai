@@ -17,22 +17,16 @@
 
   .header-section {
     flex-shrink: 0;
-    padding: 20px 20px 0 20px;
-    border-bottom: 1px solid #f0f0f0;
+    padding: 20px 20px 10px 20px;
     background: white;
     z-index: 10;
-
     .title {
-      margin-bottom: 20px;
-      padding-bottom: 15px;
-
       h2 {
         font-size: 1.8rem;
-        font-weight: 500;
+        font-weight: 700;
         margin: 0;
-        color: #242d34;
+        color: #1f1f1f;
       }
-
       .success-notification {
         display: flex;
         align-items: center;
@@ -89,25 +83,21 @@
 
     .content-title-section {
       margin-bottom: 25px;
-
       label {
         display: block;
-        font-size: 0.9rem;
-        color: #666;
-        margin-bottom: 8px;
-        font-weight: 500;
+        font-size: 1.2rem;
+        margin-bottom: 4px;
+        color: #414141;
       }
-
       .content-title-input {
         width: 100%;
-        padding: 12px 16px;
-        border: 1px solid #e0e0e0;
-        border-radius: 8px;
-        font-size: 1rem;
-        background-color: #fafafa;
-        color: #333;
+        height: 35px;
+        padding: 0 16px;
+        border: 1px solid #eaeaea;
+        border-radius: 6px;
+        color: #414141;
         cursor: not-allowed;
-
+        font-size: 1.4rem;
         &:focus {
           outline: none;
           border-color: #3498db;
@@ -117,39 +107,17 @@
 
     .quiz-questions-section {
       .question-block {
-        background: #f8f9fa;
-        border-radius: 12px;
-        padding: 20px;
         margin-bottom: 20px;
-        border: 1px solid #e9ecef;
-
         .question-header {
-          margin-bottom: 16px;
-
+          margin-bottom: 25px;
+          background: #eef1fa;
+          padding: 10px 16px;
+          border-radius: 6px;
           .question-text {
-            font-size: 1.1rem;
-            font-weight: 500;
-            color: #242d34;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #414141;
             flex: 1;
-            margin-right: 12px;
-          }
-
-          .edit-question-btn {
-            background: none;
-            border: none;
-            padding: 8px;
-            border-radius: 6px;
-            cursor: pointer;
-            transition: background-color 0.2s ease;
-
-            &:hover {
-              background-color: #e9ecef;
-            }
-
-            svg {
-              width: 16px;
-              height: 16px;
-            }
           }
         }
 
@@ -168,9 +136,9 @@
               flex-shrink: 0;
 
               .radio-circle {
-                width: 20px;
-                height: 20px;
-                border: 2px solid #d0d0d0;
+                width: 15px;
+                height: 15px;
+                border: 4px solid #d0d0d0;
                 border-radius: 50%;
                 background: white;
                 position: relative;
@@ -199,8 +167,8 @@
               flex: 1;
               border: none;
               background: transparent;
-              font-size: 1rem;
-              color: #333;
+              font-size: 1.2rem;
+              color: #414141;
               padding: 0;
 
               &:focus {
