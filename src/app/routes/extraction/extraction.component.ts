@@ -34,7 +34,6 @@ import { CommonsnackbarComponent } from '../../shared/components/toastr/commonsn
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
-import { QuizdialogComponent } from '../../shared/components/matdialogs/quizdialog/quizdialog.component';
 import { NgxEditorComponent, NgxEditorMenuComponent, Editor } from 'ngx-editor';
 import { FormsModule } from '@angular/forms';
 import { FeedbackdialogComponent } from '../../shared/components/matdialogs/feedbackdialog/feedbackdialog.component';
@@ -639,31 +638,6 @@ export class ExtractionComponent implements OnInit, OnDestroy {
           }
         );
       },
-    });
-  }
-
-  onOpenQuizDialog() {
-    const dialogConfig = new MatDialogConfig();
-    dialogConfig.panelClass = 'quiz-dialog';
-    dialogConfig.data = {
-      contentId: this.receivedContent['id'],
-    };
-    const dialogRef = this.dialog.open(QuizdialogComponent, dialogConfig);
-    dialogRef.afterClosed().subscribe((status) => {
-      if (status) {
-        this.snackBar.openFromComponent(CommonsnackbarComponent, {
-          duration: 3000,
-          horizontalPosition: 'center',
-          verticalPosition: 'top',
-          data: {
-            message:
-              'You have passed the quiz, please proceed to the next content',
-            type: 'success',
-          },
-          panelClass: 'll-snackbar',
-        });
-        this.onGetExtractedContent(this.referenceId);
-      }
     });
   }
 
