@@ -43,7 +43,7 @@
         </div>
         <div class="meta">
             <div class="contents d-flex">
-                @if (content.isQuizLinked) {
+                @if (content.isQuizLinked && currentUser.payload.user.role !== 'EMPLOYEE') {
                 <span class="data-pills d-flex align-items-center m-r-10 quiz-added-pill"
                     style="border-color: #7795FF; cursor: pointer;" (click)="onPreviewQuiz($event)">
                     <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none"

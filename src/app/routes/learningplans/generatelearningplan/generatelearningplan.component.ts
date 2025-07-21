@@ -120,7 +120,6 @@ export class GeneratelearningplanComponent implements OnInit, AfterViewInit {
     kind: 'IMMEDIATE', // Set default to 'IMMEDIATE'
     frequency: null,
     duration: null,
-    isQuizRequired: false, // Set default to false since we're not asking
     approvalType: '',
     contentKind: ['LEARNUP_AI_GENERATED_CONTENT'],
     planType: '',
@@ -134,7 +133,6 @@ export class GeneratelearningplanComponent implements OnInit, AfterViewInit {
     kind: 'IMMEDIATE', // Set default to 'IMMEDIATE'
     frequency: null,
     duration: null,
-    isQuizRequired: false, // Set default to false since we're not asking
     approvalType: '',
     contentKind: [],
     planType: '',

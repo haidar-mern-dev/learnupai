@@ -51,6 +51,7 @@ export class LearningPlanCardComponent implements OnInit {
   ngOnInit(): void {
     this.title = this.planDetails.title;
     this.status = this.planDetails.status;
+    console.log(this.planDetails);
     this.timePerWeek = this.planDetails.timePerWeek;
     this.userCount = this.planDetails.userCount;
     this.dueDate = this.planDetails.dueDate;
@@ -68,7 +69,6 @@ export class LearningPlanCardComponent implements OnInit {
           learning_plan_id: this.planDetails.learningPlanId,
           course_title: this.planDetails.title,
           status: this.planDetails.status,
-          
         });
         // If course is completed, track course_completed event
         if (this.planDetails.status === 'COMPLETED') {
@@ -80,7 +80,7 @@ export class LearningPlanCardComponent implements OnInit {
             completed: true,
             learning_plan_id: this.planDetails.learningPlanId,
             org_name: orgDetails?.name,
-            org_id: orgDetails?.id
+            org_id: orgDetails?.id,
           });
         }
       });
@@ -192,7 +192,10 @@ export class LearningPlanCardComponent implements OnInit {
       },
       error: (error) => {
         console.error('Error exporting xAPI:', error);
-        this.showSnackbar('Error exporting xAPI package. Please try again.', 'error');
+        this.showSnackbar(
+          'Error exporting xAPI package. Please try again.',
+          'error'
+        );
       },
     });
   }
