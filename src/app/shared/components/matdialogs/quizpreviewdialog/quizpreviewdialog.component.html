@@ -52,20 +52,9 @@
                     <div class="question-text">
                         {{ i + 1 }}. {{ question.question }}
                     </div>
-                    <!-- <button type="button" class="edit-question-btn" (click)="onEditQuestion(i)">
-                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path
-                                d="M8.5 2.5H5.5C4.67157 2.5 4 3.17157 4 4V11.5C4 12.3284 4.67157 13 5.5 13H11C11.8284 13 12.5 12.3284 12.5 11.5V8.5"
-                                stroke="#414141" stroke-width="1.5" stroke-linecap="round" />
-                            <path d="M10.5 1.5L13.5 4.5L10.5 7.5" stroke="#414141" stroke-width="1.5"
-                                stroke-linecap="round" stroke-linejoin="round" />
-                            <path d="M13.5 4.5H10.5V1.5" stroke="#414141" stroke-width="1.5" stroke-linecap="round"
-                                stroke-linejoin="round" />
-                        </svg>
-                    </button> -->
                 </div>
-
                 <div class="answer-options">
+                    @if (quizData.kind === 'MULTIPLE_CHOICE') {
                     @for (option of question.options; track option.id) {
                     <div class="answer-option">
                         <div class="radio-button">
@@ -73,6 +62,20 @@
                         </div>
                         <input type="text" [value]="option.text" readonly class="answer-input"
                             [placeholder]="question.questionType === 'SHORT_ANSWER' ? 'Type your answer here...' : 'Type the answer here'">
+                    </div>
+                    }
+                    } @else if (quizData.kind === 'TRUE_OR_FALSE') {
+                    <div class="answer-option">
+                        <div class="radio-button">
+                            <div class="radio-circle"></div>
+                        </div>
+                        <input type="text" [value]="'True'" readonly class="answer-input">
+                    </div>
+                    <div class="answer-option">
+                        <div class="radio-button">
+                            <div class="radio-circle"></div>
+                        </div>
+                        <input type="text" [value]="'False'" readonly class="answer-input">
                     </div>
                     }
                 </div>
