@@ -13,8 +13,6 @@ import {
   FormGroup,
   Validators,
 } from '@angular/forms';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatInputModule } from '@angular/material/input';
 
 @Component({
   selector: 'app-generatelpdialog',
@@ -25,8 +23,6 @@ import { MatInputModule } from '@angular/material/input';
     MatRadioModule,
     FormsModule,
     ReactiveFormsModule,
-    MatFormFieldModule,
-    MatInputModule,
   ],
   templateUrl: './generatelpdialog.component.html',
   styleUrl: './generatelpdialog.component.scss',
@@ -35,6 +31,8 @@ export class GeneratelpdialogComponent {
   currentStep: number = 1;
   selectedOption: string = 'new';
   detailsForm: FormGroup;
+  descriptionForm: FormGroup;
+  uploadedFiles: File[] = [];
 
   constructor(
     public dialogRef: MatDialogRef<GeneratelpdialogComponent>,
@@ -44,6 +42,14 @@ export class GeneratelpdialogComponent {
     this.detailsForm = this.fb.group({
       title: ['', [Validators.required]],
       description: [''],
+    });
+
+    this.descriptionForm = this.fb.group({
+      title: ['', [Validators.required]],
+      about: ['', [Validators.required]],
+      targetAudience: [''],
+      keyObjectives: [''],
+      externalLink: [''],
     });
 
     // Update dialog width when step changes
@@ -60,12 +66,20 @@ export class GeneratelpdialogComponent {
       this.updateDialogWidth();
     } else if (this.currentStep === 2) {
       if (this.detailsForm.valid) {
-        this.dialogRef.close({
-          step: this.currentStep,
-          option: this.selectedOption,
-          details: this.detailsForm.value,
+        this.currentStep = 3;
+        this.updateDialogWidth();
+        // Pre-fill the title in step 3
+        this.descriptionForm.patchValue({
+          title: this.detailsForm.get('title')?.value,
         });
       }
+    }
+  }
+
+  onBack(): void {
+    if (this.currentStep > 1) {
+      this.currentStep--;
+      this.updateDialogWidth();
     }
   }
 
@@ -79,6 +93,42 @@ export class GeneratelpdialogComponent {
     }
   }
 
+  onGenerateOutline(): void {
+    if (this.descriptionForm.valid) {
+      this.dialogRef.close({
+        step: this.currentStep,
+        option: 'ai',
+        details: {
+          ...this.detailsForm.value,
+          ...this.descriptionForm.value,
+          files: this.uploadedFiles,
+        },
+      });
+    }
+  }
+
+  onFileSelected(event: any): void {
+    const files = event.target.files;
+    if (files) {
+      this.uploadedFiles = [
+        ...this.uploadedFiles,
+        ...Array.from(files as FileList),
+      ];
+    }
+  }
+
+  onFileDrop(event: DragEvent): void {
+    event.preventDefault();
+    const files = event.dataTransfer?.files;
+    if (files) {
+      this.uploadedFiles = [...this.uploadedFiles, ...Array.from(files)];
+    }
+  }
+
+  onDragOver(event: DragEvent): void {
+    event.preventDefault();
+  }
+
   private updateDialogWidth(): void {
     // Update dialog width based on current step
     const width = this.currentStep === 1 ? '460px' : '700px';
@@ -86,6 +136,8 @@ export class GeneratelpdialogComponent {
   }
 
   get isFormValid(): boolean {
-    return this.detailsForm.valid;
+    return this.currentStep === 2
+      ? this.detailsForm.valid
+      : this.descriptionForm.valid;
   }
 }

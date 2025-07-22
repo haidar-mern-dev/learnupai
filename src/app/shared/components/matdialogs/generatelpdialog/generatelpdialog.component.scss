@@ -256,6 +256,194 @@
         }
       }
     }
+
+    // Step Three Styles
+    .step-three {
+      .description-form {
+        .lu-form-group {
+          margin-bottom: 24px;
+          position: relative;
+
+          label {
+            display: block;
+            font-size: 12px;
+            color: #1f1f1f;
+            margin-bottom: 8px;
+          }
+
+          .lu-form-control {
+            width: 100%;
+            background: #ffffff;
+            border: 1.5px solid #eaeaea;
+            border-radius: 6px;
+            padding: 12px;
+            font-size: 14px;
+            color: #1f1f1f;
+            outline: none;
+            transition: border-color 0.3s ease;
+
+            &::placeholder {
+              color: #414141;
+              opacity: 0.5;
+            }
+
+            &:focus {
+              border-color: #083df5;
+            }
+
+            &.ng-invalid.ng-touched {
+              border-color: #ff4d4f;
+            }
+          }
+
+          textarea.lu-form-control {
+            min-height: 85px;
+            resize: none;
+          }
+
+          .edit-btn {
+            position: absolute;
+            right: 12px;
+            top: 32px;
+            background: none;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            &:hover {
+              opacity: 0.8;
+            }
+          }
+
+          .error {
+            color: #ff4d4f;
+            font-size: 12px;
+            margin-top: 4px;
+            display: block;
+          }
+        }
+
+        .two-columns {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 24px;
+          margin-bottom: 24px;
+        }
+
+        h3 {
+          font-family: "Sora", sans-serif;
+          font-weight: 600;
+          font-size: 16px;
+          color: #1f1f1f;
+          margin: 24px 0 16px;
+        }
+
+        .upload-section {
+          margin-top: 16px;
+
+          .upload-area {
+            border: 1.5px dashed #eaeaea;
+            border-radius: 8px;
+            padding: 24px;
+            margin-top: 8px;
+
+            .upload-content {
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+              gap: 16px;
+
+              .drag-text {
+                font-size: 10px;
+                color: #1f1f1f;
+              }
+
+              .file-input {
+                display: none;
+              }
+
+              .upload-btn {
+                background: transparent;
+                color: #414141;
+                border: 1px solid #414141;
+                border-radius: 6px;
+                padding: 8px 16px;
+                font-size: 12px;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                transition: all 0.3s ease;
+
+                &:hover {
+                  background: #f7f8fa;
+                }
+
+                svg {
+                  width: 18px;
+                  height: 18px;
+                }
+              }
+            }
+
+            &.drag-over {
+              border-color: #083df5;
+              background: rgba(8, 61, 245, 0.05);
+            }
+          }
+        }
+      }
+
+      .action-buttons {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 32px;
+
+        .back-btn {
+          background: transparent;
+          color: #1f1f1f;
+          border: none;
+          padding: 8px 12px;
+          font-size: 12px;
+          cursor: pointer;
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          transition: opacity 0.3s ease;
+
+          &:hover {
+            opacity: 0.8;
+          }
+        }
+
+        .generate-btn {
+          background: #083df5;
+          color: #ffffff;
+          border: none;
+          border-radius: 6px;
+          padding: 8px 16px;
+          font-size: 12px;
+          cursor: pointer;
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          transition: opacity 0.3s ease;
+
+          &:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+          }
+
+          svg {
+            margin-left: 4px;
+          }
+        }
+      }
+    }
   }
 }
 

@@ -1,6 +1,7 @@
 <div class="generate-lp-dialog">
     <div class="dialog-header">
-        <h2>{{ currentStep === 1 ? 'Create Learning Plan' : 'Details' }}</h2>
+        <h2>{{ currentStep === 1 ? 'Create Learning Plan' : (currentStep === 2 ? 'Details' : 'Describe your Learning
+            Plan') }}</h2>
         <button class="close-btn" (click)="onClose()">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M18 6L6 18M6 6L18 18" stroke="#1F1F1F" stroke-width="2" stroke-linecap="round"
@@ -36,7 +37,7 @@
                 Start Creating
             </button>
         </div>
-        } @else {
+        } @else if (currentStep === 2) {
         <div class="step-two">
             <form [formGroup]="detailsForm" class="details-form">
                 <div class="lu-form-group">
@@ -68,6 +69,88 @@
 
                 <button class="manual-btn" [disabled]="!isFormValid" (click)="onAddContentManually()">
                     Add Content Manually
+                </button>
+            </div>
+        </div>
+        } @else {
+        <div class="step-three">
+            <form [formGroup]="descriptionForm" class="description-form">
+                <div class="lu-form-group">
+                    <label>Learning Plan Title</label>
+                    <input type="text" formControlName="title" class="lu-form-control"
+                        placeholder="Learning Plan Title Here">
+                </div>
+
+                <div class="lu-form-group">
+                    <label>What is your course about?*</label>
+                    <textarea formControlName="about" class="lu-form-control" rows="4"
+                        placeholder="Describe your course content"></textarea>
+                    @if (descriptionForm.get('about')?.invalid && descriptionForm.get('about')?.touched) {
+                    <span class="error">Please describe what your course is about</span>
+                    }
+                </div>
+
+                <div class="two-columns">
+                    <div class="lu-form-group">
+                        <label>Who is the target audience?</label>
+                        <input type="text" formControlName="targetAudience" class="lu-form-control"
+                            placeholder="Enter target audience">
+                    </div>
+
+                    <div class="lu-form-group">
+                        <label>What are the key objectives?</label>
+                        <input type="text" formControlName="keyObjectives" class="lu-form-control"
+                            placeholder="Enter key objectives">
+                    </div>
+                </div>
+
+                <h3>Add external context</h3>
+
+                <div class="lu-form-group">
+                    <label>Add link</label>
+                    <input type="text" formControlName="externalLink" class="lu-form-control"
+                        placeholder="Enter external link">
+                </div>
+
+                <div class="upload-section">
+                    <label>Upload documents</label>
+                    <div class="upload-area" (dragover)="onDragOver($event)" (drop)="onFileDrop($event)">
+                        <div class="upload-content">
+                            <svg width="30" height="30" viewBox="0 0 30 30" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M15 7.5V22.5M7.5 15H22.5" stroke="#414141" stroke-width="2"
+                                    stroke-linecap="round" />
+                            </svg>
+                            <p class="drag-text">Drag and Drop files here</p>
+                            <input type="file" multiple (change)="onFileSelected($event)" class="file-input" #fileInput>
+                            <button class="upload-btn" (click)="fileInput.click()">
+                                Upload Documents
+                                <svg width="18" height="18" viewBox="0 0 18 18" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M9 3.75V14.25M3.75 9H14.25" stroke="currentColor" stroke-width="1.5"
+                                        stroke-linecap="round" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+
+            <div class="action-buttons">
+                <button class="back-btn" (click)="onBack()">
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M15.25 9H2.75M2.75 9L8 3.75M2.75 9L8 14.25" stroke="currentColor" stroke-width="1.5"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    Back
+                </button>
+
+                <button class="generate-btn" [disabled]="!isFormValid" (click)="onGenerateOutline()">
+                    Generate Outline
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9 3.75L15.25 9L9 14.25M2.75 9H15.25" stroke="currentColor" stroke-width="1.5"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
                 </button>
             </div>
         </div>
