@@ -25,7 +25,6 @@ import { GeneratelpdialogComponent } from '../../../shared/components/matdialogs
 @Component({
   selector: 'app-learningplanslist',
   imports: [
-    RouterLink,
     LearningPlanCardComponent,
     CommonModule,
     NgxSkeletonLoaderModule,
