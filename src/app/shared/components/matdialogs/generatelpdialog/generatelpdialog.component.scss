@@ -1,0 +1,109 @@
+.generate-lp-dialog {
+  background: #f7f8fa;
+  border-radius: 14px;
+  padding: 24px;
+  width: 460px;
+  position: relative;
+  font-family: "Inter", sans-serif;
+
+  .dialog-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+
+    h2 {
+      font-family: "Sora", sans-serif;
+      font-weight: 600;
+      font-size: 16px;
+      color: #1f1f1f;
+      margin: 0;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      &:hover {
+        opacity: 0.8;
+      }
+    }
+  }
+
+  .dialog-content {
+    .subtitle {
+      font-size: 14px;
+      color: #1f1f1f;
+      margin-bottom: 24px;
+    }
+
+    .options-group {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+
+      .option-item {
+        background: #ffffff;
+        border: 1px solid #eaeaea;
+        border-radius: 8px;
+        padding: 16px;
+        width: 100%;
+
+        ::ng-deep {
+          .mdc-form-field {
+            width: 100%;
+          }
+
+          .mdc-radio {
+            margin-right: 12px;
+          }
+
+          .mdc-form-field > label {
+            font-size: 14px;
+            color: #1f1f1f;
+          }
+        }
+      }
+
+      .divider {
+        height: 1px;
+        background: #eaeaea;
+        margin: 0 auto;
+        width: 290px;
+      }
+    }
+
+    .start-creating-btn {
+      background: #083df5;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 12px 24px;
+      font-size: 12px;
+      cursor: pointer;
+      width: 274px;
+      margin: 24px auto 0;
+      display: block;
+      opacity: 0.6;
+      transition: opacity 0.3s ease;
+
+      &:hover {
+        opacity: 1;
+      }
+    }
+  }
+}
+
+::ng-deep .mat-mdc-dialog-container {
+  padding: 0 !important;
+
+  .mdc-dialog__surface {
+    background: none !important;
+    box-shadow: none !important;
+  }
+}

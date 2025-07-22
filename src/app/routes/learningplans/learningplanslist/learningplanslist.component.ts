@@ -20,6 +20,7 @@ import { FormsModule } from '@angular/forms';
 import { DuplicatelpdialogComponent } from '../../../shared/components/matdialogs/duplicatelpdialog/duplicatelpdialog.component';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { CommonsnackbarComponent } from '../../../shared/components/toastr/commonsnackbar/commonsnackbar.component';
+import { GeneratelpdialogComponent } from '../../../shared/components/matdialogs/generatelpdialog/generatelpdialog.component';
 
 @Component({
   selector: 'app-learningplanslist',
@@ -229,6 +230,29 @@ export class LearningplanslistComponent implements OnInit, OnDestroy {
           panelClass: 'll-snackbar',
         });
         this.onGetLearningPlans();
+      }
+    });
+  }
+
+  openNewLearningPlanDialog(): void {
+    const dialogRef = this.dialog.open(GeneratelpdialogComponent, {
+      width: '460px',
+      panelClass: 'generate-lp-dialog-container',
+    });
+
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result) {
+        switch (result) {
+          case 'new':
+            this.router.navigate(['/learning-plans/generate']);
+            break;
+          case 'existing':
+            // Handle existing plan selection
+            break;
+          case 'library':
+            // Handle content library selection
+            break;
+        }
       }
     });
   }
