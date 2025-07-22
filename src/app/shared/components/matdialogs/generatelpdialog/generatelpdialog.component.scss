@@ -2,9 +2,11 @@
   background: #f7f8fa;
   border-radius: 14px;
   padding: 24px;
-  width: 460px;
   position: relative;
   font-family: "Inter", sans-serif;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
 
   .dialog-header {
     display: flex;
@@ -36,100 +38,243 @@
   }
 
   .dialog-content {
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 4px;
+
+    &::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: #eaeaea;
+      border-radius: 4px;
+    }
+
     .subtitle {
       font-size: 14px;
       color: #1f1f1f;
       margin-bottom: 24px;
     }
 
-    .options-group {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
+    // Step One Styles
+    .step-one {
+      .options-group {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        margin-bottom: 24px;
 
-      .option-item {
-        background: #ffffff;
-        border: 1px solid #eaeaea;
-        border-radius: 8px;
-        padding: 3px 15px;
-        width: 100%;
-        transition: all 0.3s ease;
+        .option-item {
+          background: #ffffff;
+          border: 1px solid #eaeaea;
+          border-radius: 8px;
+          padding: 3px 15px;
+          width: 100%;
+          transition: all 0.3s ease;
 
-        ::ng-deep {
-          .mdc-form-field {
-            width: 100%;
-          }
-
-          .mdc-radio {
-            margin-right: 12px;
-
-            .mdc-radio__background {
-              border-color: #eaeaea;
+          ::ng-deep {
+            .mdc-form-field {
+              width: 100%;
             }
 
-            .mdc-radio__inner-circle {
-              background-color: #7795ff;
+            .mdc-radio {
+              .mdc-radio__background {
+                border-color: #eaeaea;
+              }
+
+              .mdc-radio__inner-circle {
+                background-color: #7795ff;
+              }
+            }
+
+            .mdc-radio__native-control:checked + .mdc-radio__background {
+              .mdc-radio__outer-circle {
+                border-color: #7795ff;
+              }
+            }
+
+            .mdc-form-field > label {
+              font-size: 14px;
+              color: #1f1f1f;
             }
           }
 
-          .mdc-radio__native-control:checked + .mdc-radio__background {
-            .mdc-radio__outer-circle {
-              border-color: #7795ff;
-            }
-          }
+          &.mat-mdc-radio-checked {
+            background: #eef1fa;
+            border-color: #083df5;
 
-          .mdc-form-field > label {
-            font-size: 14px;
-            color: #1f1f1f;
+            ::ng-deep {
+              .mdc-radio__background {
+                border-color: #7795ff;
+              }
+            }
           }
         }
 
-        &.mat-mdc-radio-checked {
-          background: #eef1fa;
-          border-color: #083df5;
-
-          ::ng-deep {
-            .mdc-radio__background {
-              border-color: #7795ff;
-            }
-          }
+        .divider {
+          height: 1px;
+          background: #eaeaea;
+          margin: 0 auto;
+          width: 290px;
         }
       }
 
-      .divider {
-        height: 1px;
-        background: #eaeaea;
-        margin: 0 auto;
-        width: 290px;
+      .start-creating-btn {
+        background: #083df5;
+        color: #ffffff;
+        border: none;
+        border-radius: 6px;
+        padding: 12px 24px;
+        font-size: 12px;
+        cursor: pointer;
+        width: 274px;
+        margin: 24px auto 0;
+        display: block;
+        opacity: 0.6;
+        transition: opacity 0.3s ease;
+
+        &:hover {
+          opacity: 1;
+        }
       }
     }
 
-    .start-creating-btn {
-      background: #083df5;
-      color: #ffffff;
-      border: none;
-      border-radius: 6px;
-      padding: 12px 24px;
-      font-size: 12px;
-      cursor: pointer;
-      width: 274px;
-      margin: 24px auto 0;
-      display: block;
-      opacity: 0.6;
-      transition: opacity 0.3s ease;
+    // Step Two Styles
+    .step-two {
+      .details-form {
+        .lu-form-group {
+          margin-bottom: 24px;
 
-      &:hover {
-        opacity: 1;
+          label {
+            display: block;
+            font-size: 12px;
+            color: #1f1f1f;
+            margin-bottom: 8px;
+          }
+
+          .lu-form-control {
+            width: 100%;
+            background: #ffffff;
+            border: 1px solid #414141;
+            border-radius: 6px;
+            padding: 12px;
+            font-size: 14px;
+            color: #1f1f1f;
+            outline: none;
+            transition: border-color 0.3s ease;
+
+            &::placeholder {
+              color: #414141;
+              opacity: 0.5;
+            }
+
+            &:focus {
+              border-color: #083df5;
+            }
+
+            &.ng-invalid.ng-touched {
+              border-color: #ff4d4f;
+            }
+          }
+
+          textarea.lu-form-control {
+            min-height: 141px;
+            resize: none;
+            border: 1.5px solid #eaeaea;
+          }
+
+          .error {
+            color: #ff4d4f;
+            font-size: 12px;
+            margin-top: 4px;
+            display: block;
+          }
+        }
+      }
+
+      .action-buttons {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-top: 32px;
+
+        .continue-btn {
+          background: #083df5;
+          color: #ffffff;
+          border: none;
+          border-radius: 6px;
+          padding: 8px 16px;
+          font-size: 12px;
+          cursor: pointer;
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          transition: opacity 0.3s ease;
+          min-width: 180px;
+
+          &:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+          }
+
+          svg {
+            margin-left: 4px;
+          }
+        }
+
+        .divider-text {
+          margin: 16px 0;
+          font-size: 12px;
+          color: #414141;
+        }
+
+        .manual-btn {
+          background: transparent;
+          color: #414141;
+          border: 1px solid #414141;
+          border-radius: 6px;
+          padding: 8px 16px;
+          font-size: 12px;
+          cursor: pointer;
+          transition: all 0.3s ease;
+          min-width: 180px;
+          text-align: center;
+
+          &:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+          }
+
+          &:hover:not(:disabled) {
+            background: #f7f8fa;
+          }
+        }
       }
     }
   }
 }
 
-::ng-deep .mat-mdc-dialog-container {
-  padding: 0 !important;
+::ng-deep {
+  .cdk-overlay-pane.mat-mdc-dialog-panel.generate-lp-dialog-container {
+    max-width: initial;
+  }
+  .mat-mdc-dialog-container {
+    padding: 0 !important;
 
-  .mdc-dialog__surface {
-    background: none !important;
-    box-shadow: none !important;
+    .mdc-dialog__surface {
+      background: none !important;
+      box-shadow: none !important;
+      overflow: hidden !important;
+    }
+
+    .mdc-dialog__content {
+      padding: 0 !important;
+      margin: 0 !important;
+    }
   }
 }

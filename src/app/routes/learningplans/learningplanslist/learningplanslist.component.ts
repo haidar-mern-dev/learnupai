@@ -236,21 +236,27 @@ export class LearningplanslistComponent implements OnInit, OnDestroy {
   openNewLearningPlanDialog(): void {
     const dialogRef = this.dialog.open(GeneratelpdialogComponent, {
       width: '460px',
-      panelClass: 'generate-lp-dialog-container',
+      panelClass: ['generate-lp-dialog-container', 'mat-dialog-no-padding'],
+      maxHeight: '90vh',
+      autoFocus: false,
     });
 
     dialogRef.afterClosed().subscribe((result) => {
       if (result) {
-        switch (result) {
-          case 'new':
-            this.router.navigate(['/learning-plans/generate']);
-            break;
-          case 'existing':
-            // Handle existing plan selection
-            break;
-          case 'library':
-            // Handle content library selection
-            break;
+        if (result.option === 'manual') {
+          // Handle manual content creation
+        } else {
+          switch (result.option) {
+            case 'new':
+              this.router.navigate(['/learning-plans/generate']);
+              break;
+            case 'existing':
+              // Handle existing plan selection
+              break;
+            case 'library':
+              // Handle content library selection
+              break;
+          }
         }
       }
     });
