@@ -156,44 +156,6 @@
             color: #1f1f1f;
             margin-bottom: 8px;
           }
-
-          .lu-form-control {
-            width: 100%;
-            background: #ffffff;
-            border: 1px solid #414141;
-            border-radius: 6px;
-            padding: 12px;
-            font-size: 14px;
-            color: #1f1f1f;
-            outline: none;
-            transition: border-color 0.3s ease;
-
-            &::placeholder {
-              color: #414141;
-              opacity: 0.5;
-            }
-
-            &:focus {
-              border-color: #083df5;
-            }
-
-            &.ng-invalid.ng-touched {
-              border-color: #ff4d4f;
-            }
-          }
-
-          textarea.lu-form-control {
-            min-height: 141px;
-            resize: none;
-            border: 1.5px solid #eaeaea;
-          }
-
-          .error {
-            color: #ff4d4f;
-            font-size: 12px;
-            margin-top: 4px;
-            display: block;
-          }
         }
       }
 
@@ -263,44 +225,6 @@
         .lu-form-group {
           margin-bottom: 24px;
           position: relative;
-
-          label {
-            display: block;
-            font-size: 12px;
-            color: #1f1f1f;
-            margin-bottom: 8px;
-          }
-
-          .lu-form-control {
-            width: 100%;
-            background: #ffffff;
-            border: 1.5px solid #eaeaea;
-            border-radius: 6px;
-            padding: 12px;
-            font-size: 14px;
-            color: #1f1f1f;
-            outline: none;
-            transition: border-color 0.3s ease;
-
-            &::placeholder {
-              color: #414141;
-              opacity: 0.5;
-            }
-
-            &:focus {
-              border-color: #083df5;
-            }
-
-            &.ng-invalid.ng-touched {
-              border-color: #ff4d4f;
-            }
-          }
-
-          textarea.lu-form-control {
-            min-height: 85px;
-            resize: none;
-          }
-
           .edit-btn {
             position: absolute;
             right: 12px;
