@@ -333,7 +333,7 @@
             'learningplan_content_added' && canListenFirebase) {
             @for(content of contents; track $index){
             <app-learning-plan-content-list-card [index]="$index+1" [learningPlanDetails]="learningPlan"
-                [content]="content" cdkDrag></app-learning-plan-content-list-card>
+                [content]="content"></app-learning-plan-content-list-card>
             }
             <ngx-skeleton-loader count="1"
                 [theme]="{ height: '100px', 'background-color': '#c4dbfe', }"></ngx-skeleton-loader>
