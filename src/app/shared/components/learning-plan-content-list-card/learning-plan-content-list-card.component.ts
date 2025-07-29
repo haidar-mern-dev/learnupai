@@ -48,11 +48,11 @@ export class LearningPlanContentListCardComponent implements OnInit {
     content: any;
     selected: boolean;
   }>();
-
   public currentUser: UserInfo;
   public isHovered = false;
   public isSelected = false;
   @Input() resetCounter = 0;
+  @Input() creationType = 'outline';
 
   ngOnInit(): void {
     if (isPlatformBrowser(this.platformId)) {

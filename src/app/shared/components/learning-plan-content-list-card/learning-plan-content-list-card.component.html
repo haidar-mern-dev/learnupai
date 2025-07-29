@@ -36,10 +36,12 @@
                     </div>
                 </div>
             </div>
+            @if (currentUser.payload.user.role !== 'EMPLOYEE') {
             <span class="approval-status"
                 [ngClass]="{'approved' : content.isApproved, 'pending' : !content.isApproved}">{{
                 content.isApproved ?
                 'Approved' : 'Pending Approval' }}</span>
+            }
         </div>
         <div class="meta">
             <div class="contents d-flex">
@@ -55,19 +57,9 @@
                     Added
                 </span>
                 }
-                <span class="data-pills m-r-10">v1.0</span>
                 @if (content.estimatedReadMinute !== null) {
                 <span class="data-pills m-r-10">{{ content.estimatedReadMinute }} min read</span>
                 }
-                <!-- <span class="content-type">{{ utilitySVC.onGetFormattedContentType(content.kind) }}</span> -->
-                <button type="button" class="export-options m-r-10">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path
-                            d="M12 16L11.2929 16.7071L12 17.4142L12.7071 16.7071L12 16ZM13 4C13 3.44772 12.5523 3 12 3C11.4477 3 11 3.44772 11 4L13 4ZM6 10L5.29289 10.7071L11.2929 16.7071L12 16L12.7071 15.2929L6.70711 9.29289L6 10ZM12 16L12.7071 16.7071L18.7071 10.7071L18 10L17.2929 9.29289L11.2929 15.2929L12 16ZM12 16L13 16L13 4L12 4L11 4L11 16L12 16Z"
-                            fill="#1F1F1F" />
-                        <path d="M5 21L19 21" stroke="#1F1F1F" stroke-width="2" />
-                    </svg>
-                </button>
                 @if (currentUser.payload.user.role !== 'EMPLOYEE' || learningPlanDetails.isPersonalPlan) {
                 <button type="button" class="more-options" [matMenuTriggerFor]="lpContentMoreOption"
                     (click)="$event.stopPropagation()">
