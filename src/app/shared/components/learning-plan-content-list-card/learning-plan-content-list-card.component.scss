@@ -2,7 +2,6 @@
 
 .list-item {
   border-bottom: 1px solid rgba(237, 237, 237, 1);
-  margin-bottom: 15px;
   &.selected {
     .hover-elm {
       background: rgba(238, 241, 250, 1);
@@ -32,6 +31,19 @@
     background: rgba(238, 241, 250, 0);
     @include mixins.transitions(all, 0.3s, ease-in);
     cursor: pointer;
+    &.no-hover {
+      &:hover {
+        box-shadow: 4px 4px 5.8px 0px rgba(0, 0, 0, 0);
+        .list-item-header {
+          .custom-checkbox {
+            display: none;
+          }
+          .index {
+            display: flex;
+          }
+        }
+      }
+    }
     &:hover {
       box-shadow: 4px 4px 5.8px 0px rgba(0, 0, 0, 0.14);
       @include mixins.transitions(all, 0.3s, ease-in);
@@ -146,15 +158,6 @@
     color: #666;
     position: relative;
     flex-grow: 1;
-    span {
-      margin-right: 10px;
-      padding: 8px 12px;
-      border-radius: 20px;
-      transition: opacity 0.3s, filter 0.3s ease-in-out;
-      svg {
-        margin-bottom: 3px;
-      }
-    }
     .data-pills {
       height: 30px;
       padding: 0 8px;
@@ -176,9 +179,47 @@
       }
     }
     .content-type {
-      border: 1px solid #e6e6e6;
-      background: #ffffff;
-      border-radius: 60px;
+      padding: 0 15px 0 0;
+      font-size: 1.2rem;
+      color: #414141;
+      display: flex;
+      align-items: center;
+      border-right: 1px solid #eaeaea;
+      &:before {
+        content: "";
+        width: 3px;
+        height: 3px;
+        border-radius: 3px;
+        background: #414141;
+        margin-right: 5px;
+      }
+    }
+    .quiz-status {
+      height: 25px;
+      padding: 0 8px;
+      background: #eaeaea;
+      border-radius: 100px;
+      font-size: 1.2rem;
+      color: #414141;
+      display: flex;
+      align-items: center;
+      border-right: 1px solid #eaeaea;
+      margin-right: 15px;
+      &:before {
+        content: "";
+        width: 3px;
+        height: 3px;
+        border-radius: 3px;
+        background: #414141;
+        margin-right: 5px;
+      }
+    }
+    .content-status {
+      @extend .quiz-status;
+      background: #d9f9ba;
+      &:before {
+        background: #396e1f;
+      }
     }
   }
 }
