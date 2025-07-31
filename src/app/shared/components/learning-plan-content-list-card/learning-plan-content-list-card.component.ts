@@ -53,6 +53,43 @@ export class LearningPlanContentListCardComponent implements OnInit {
   public isSelected = false;
   @Input() resetCounter = 0;
   @Input() creationType = 'outline';
+  public contentTypes = [
+    {
+      label: 'Text',
+      value: 'text',
+      isSelected: true,
+    },
+    {
+      label: 'Flashcard',
+      value: 'flashcard',
+      isSelected: false,
+    },
+    {
+      label: 'Slide Deck',
+      value: 'slide_deck',
+      isSelected: false,
+    },
+    {
+      label: 'Video',
+      value: 'video',
+      isSelected: false,
+    },
+    {
+      label: 'Audio',
+      value: 'audio',
+      isSelected: false,
+    },
+    {
+      label: 'Pasted Link',
+      value: 'pasted_link',
+      isSelected: false,
+    },
+    {
+      label: 'Blank Canvas',
+      value: 'blank_canvas',
+      isSelected: false,
+    },
+  ];
 
   ngOnInit(): void {
     if (isPlatformBrowser(this.platformId)) {

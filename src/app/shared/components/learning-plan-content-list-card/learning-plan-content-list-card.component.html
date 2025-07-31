@@ -65,23 +65,32 @@
             </div>
             @if (currentUser.payload.user.role !== 'EMPLOYEE') {
             <div class="d-flex align-items-center">
-                <button type="button" class="more-options" [matMenuTriggerFor]="lpContentMoreOption"
+                <button type="button" class="content-card-menus-trigger" [matMenuTriggerFor]="contentTypeMenus"
                     (click)="$event.stopPropagation()">
-                    <svg width="50" height="28" viewBox="0 0 50 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <rect x="0.5" y="1" width="49" height="26" rx="13" stroke="#EDEDED" />
-                        <circle cx="17" cy="14" r="2" fill="#414141" />
-                        <circle cx="25" cy="14" r="2" fill="#414141" />
-                        <circle cx="33" cy="14" r="2" fill="#414141" />
+                    Text
+                    <svg class="m-l-5" xmlns="http://www.w3.org/2000/svg" width="10" height="6" viewBox="0 0 10 6"
+                        fill="none">
+                        <path d="M1 1L5 5L9 1" stroke="#414141" stroke-linecap="round" />
                     </svg>
                 </button>
-                <mat-menu #lpContentMoreOption class="lp-more-option-menus">
-                    <button class="menu-item d-flex flex-column no-hover" type="button">
-                        Toggle AI Summaries
-                        <span class="toggle d-flex justify-content-between">
-                            <span class="label">On</span>
-                            <span class="toggle-btn"></span>
-                        </span>
-                    </button>
+                <mat-menu #contentTypeMenus class="content-card-menus ">
+                    <ul class="content-options">
+                        @for (option of contentTypes; track option.value) {
+                        <li class="content-option">
+                            <div class="custom-checkbox" [ngClass]="{'selected' : option.isSelected}">
+                                <span class="check-icon m-r-10">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12"
+                                        fill="none">
+                                        <path
+                                            d="M4.49995 8.08492L2.76495 6.34992C2.67146 6.25643 2.54466 6.20391 2.41245 6.20391C2.28024 6.20391 2.15344 6.25643 2.05995 6.34992C1.96646 6.44341 1.91394 6.5702 1.91394 6.70242C1.91394 6.76788 1.92683 6.83271 1.95189 6.89319C1.97694 6.95367 2.01366 7.00863 2.05995 7.05492L4.14995 9.14492C4.34495 9.33992 4.65995 9.33992 4.85495 9.14492L10.145 3.85492C10.2384 3.76143 10.291 3.63463 10.291 3.50242C10.291 3.3702 10.2384 3.24341 10.145 3.14992C10.0515 3.05643 9.92466 3.00391 9.79245 3.00391C9.66024 3.00391 9.53344 3.05643 9.43995 3.14992L4.49995 8.08492Z"
+                                            fill="#F7F8FA" />
+                                    </svg>
+                                </span>
+                                <span class="label">{{ option.label }}</span>
+                            </div>
+                        </li>
+                        }
+                    </ul>
                 </mat-menu>
                 <span class="approval-status"
                     [ngClass]="{'approved' : content.isApproved, 'pending' : !content.isApproved}">{{
