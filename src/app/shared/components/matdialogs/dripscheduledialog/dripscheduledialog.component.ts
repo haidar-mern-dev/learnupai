@@ -19,6 +19,9 @@ interface SectionSchedule {
   daysAfterPublished?: number;
   releaseTime?: string;
   timeFormat?: 'AM' | 'PM';
+  specificDate?: string;
+  specificTime?: string;
+  specificTimeFormat?: 'AM' | 'PM';
 }
 
 @Component({
@@ -58,6 +61,9 @@ export class DripscheduledialogComponent {
           daysAfterPublished: 0,
           releaseTime: '08:00',
           timeFormat: 'AM' as 'AM' | 'PM',
+          specificDate: '',
+          specificTime: '08:00',
+          specificTimeFormat: 'AM' as 'AM' | 'PM',
         })
       );
     } else {
@@ -69,6 +75,9 @@ export class DripscheduledialogComponent {
           daysAfterPublished: 0,
           releaseTime: '08:00',
           timeFormat: 'AM' as 'AM' | 'PM',
+          specificDate: '',
+          specificTime: '08:00',
+          specificTimeFormat: 'AM' as 'AM' | 'PM',
         },
       ];
     }
@@ -141,5 +150,32 @@ export class DripscheduledialogComponent {
     return (
       this.sectionSchedules[sectionIndex]?.selectedOption === 'after_published'
     );
+  }
+
+  isSpecificDateSelected(sectionIndex: number): boolean {
+    return (
+      this.sectionSchedules[sectionIndex]?.selectedOption === 'specific_date'
+    );
+  }
+
+  updateSpecificDate(sectionIndex: number, date: string): void {
+    if (this.sectionSchedules[sectionIndex]) {
+      this.sectionSchedules[sectionIndex].specificDate = date;
+    }
+  }
+
+  updateSpecificTime(sectionIndex: number, time: string): void {
+    if (this.sectionSchedules[sectionIndex]) {
+      this.sectionSchedules[sectionIndex].specificTime = time;
+    }
+  }
+
+  toggleSpecificTimeFormat(sectionIndex: number): void {
+    if (this.sectionSchedules[sectionIndex]) {
+      this.sectionSchedules[sectionIndex].specificTimeFormat =
+        this.sectionSchedules[sectionIndex].specificTimeFormat === 'AM'
+          ? 'PM'
+          : 'AM';
+    }
   }
 }

@@ -260,6 +260,7 @@
               }
 
               &[type="number"] {
+                appearance: textfield;
                 -moz-appearance: textfield;
               }
             }
@@ -310,6 +311,130 @@
               font-weight: 400;
               font-size: 12px;
               color: #1f1f1f;
+            }
+          }
+        }
+      }
+
+      .specific-date-options {
+        margin-top: 24px;
+
+        .separator-line {
+          width: 100%;
+          height: 1px;
+          background-color: #414141;
+          margin-bottom: 24px;
+        }
+
+        .release-timing-row {
+          display: flex;
+          align-items: center;
+          gap: 18px;
+          margin-bottom: 16px;
+          flex-wrap: wrap;
+
+          &:last-child {
+            margin-bottom: 0;
+          }
+
+          .timing-label {
+            font-family: "Inter", sans-serif;
+            font-weight: 400;
+            font-size: 14px;
+            color: #414141;
+            white-space: nowrap;
+          }
+
+          .date-input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+
+            .date-input {
+              width: 204px;
+              height: 32px;
+              border: 1px solid #eaeaea;
+              border-radius: 6px;
+              padding: 8px 12px;
+              padding-right: 40px;
+              font-family: "Inter", sans-serif;
+              font-size: 12px;
+              color: #414141;
+              background: #f7f8fa;
+
+              &:focus {
+                outline: none;
+                border-color: #083df5;
+              }
+
+              &::placeholder {
+                color: #414141;
+              }
+
+              // Hide default date picker icon
+              &::-webkit-calendar-picker-indicator {
+                opacity: 0;
+                position: absolute;
+                right: 8px;
+                width: 24px;
+                height: 24px;
+                cursor: pointer;
+              }
+            }
+
+            .calendar-icon {
+              position: absolute;
+              right: 8px;
+              width: 24px;
+              height: 24px;
+              pointer-events: none;
+            }
+          }
+
+          .timing-input-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+
+            .time-input {
+              width: 60px;
+              height: 29px;
+              border: 1px solid #eaeaea;
+              border-radius: 4px;
+              padding: 6px 10px;
+              font-family: "Inter", sans-serif;
+              font-size: 14px;
+              color: #1f1f1f;
+              text-align: center;
+              background: #f7f8fa;
+
+              &:focus {
+                outline: none;
+                border-color: #083df5;
+              }
+            }
+
+            .time-format-btn {
+              width: 51px;
+              height: 29px;
+              border: 1px solid #eaeaea;
+              border-radius: 4px;
+              background: #f7f8fa;
+              font-family: "Inter", sans-serif;
+              font-size: 14px;
+              color: #1f1f1f;
+              cursor: pointer;
+              transition: all 0.2s ease;
+
+              &:hover {
+                border-color: #083df5;
+                background: #ffffff;
+              }
+
+              &:focus {
+                outline: none;
+                border-color: #083df5;
+              }
             }
           }
         }

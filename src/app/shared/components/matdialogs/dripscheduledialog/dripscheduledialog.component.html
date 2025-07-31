@@ -72,6 +72,43 @@
                     <div class="separator-line"></div>
                 </div>
                 }
+                <!-- Additional fields for "Set up content on specific date" -->
+                @if (isSpecificDateSelected(i)) {
+                <div class="specific-date-options">
+                    <!-- Choose a Date -->
+                    <div class="release-timing-row">
+                        <span class="timing-label">Choose a Date</span>
+                        <div class="date-input-wrapper">
+                            <input type="date" class="date-input" [ngModel]="schedule.specificDate"
+                                (ngModelChange)="updateSpecificDate(i, $event)" placeholder="Month Day, Year">
+                            <svg class="calendar-icon" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <rect x="3" y="6" width="18" height="12" rx="2" stroke="#083DF5" stroke-width="1.5" />
+                                <rect x="3" y="6" width="18" height="4" rx="2" fill="#083DF5" />
+                                <path d="M7 3V6" stroke="#083DF5" stroke-width="1.5" stroke-linecap="round" />
+                                <path d="M17 3V6" stroke="#083DF5" stroke-width="1.5" stroke-linecap="round" />
+                                <rect x="7" y="12" width="2" height="2" rx="0.5" fill="#083DF5" />
+                                <rect x="7" y="16" width="2" height="2" rx="0.5" fill="#083DF5" />
+                                <rect x="13" y="12" width="2" height="2" rx="0.5" fill="#083DF5" />
+                                <rect x="13" y="16" width="2" height="2" rx="0.5" fill="#083DF5" />
+                            </svg>
+                        </div>
+                    </div>
+                    <!-- Select time -->
+                    <div class="release-timing-row">
+                        <span class="timing-label">Select time</span>
+                        <div class="timing-input-group">
+                            <input type="text" class="time-input" [ngModel]="schedule.specificTime"
+                                (ngModelChange)="updateSpecificTime(i, $event)" placeholder="08:00">
+                            <button type="button" class="time-format-btn" (click)="toggleSpecificTimeFormat(i)">
+                                {{ schedule.specificTimeFormat }}
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Separator line -->
+                    <div class="separator-line"></div>
+                </div>
+                }
             </div>
             }
         </div>
