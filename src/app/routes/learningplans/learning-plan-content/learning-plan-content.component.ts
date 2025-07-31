@@ -629,6 +629,13 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
           console.log('Link Extraction selected for section:', payload.title);
           console.log('Selected content method:', payload.method);
           console.log('Link URL:', payload.linkUrl);
+        } else if (payload.action === 'document-upload') {
+          // TODO: Handle document upload action
+          console.log('Document Upload selected for section:', payload.title);
+          console.log('Selected content method:', payload.method);
+          console.log('Uploaded file:', payload.uploadedFile?.name);
+          console.log('File size:', payload.uploadedFile?.size, 'bytes');
+          console.log('File type:', payload.uploadedFile?.type);
         } else if (payload.action === 'see-learning-plans') {
           // TODO: Handle see learning plans action
           console.log(

@@ -40,6 +40,10 @@ export class AddsectiondialogComponent {
   // Step 3 - Extract Link specific properties
   linkUrl: string = '';
 
+  // Step 3 - Upload Document specific properties
+  uploadedFile: File | null = null;
+  isDragOver: boolean = false;
+
   contentMethods = [
     { id: 'generate-ai', label: 'Generate Section with AI' },
     { id: 'extract-link', label: 'Extract Content from a link' },
@@ -95,10 +99,11 @@ export class AddsectiondialogComponent {
 
   onContinue(): void {
     if (this.currentStep === 2) {
-      // Check if Generate AI or Extract Link is selected to go to Step 3
+      // Check if Generate AI, Extract Link, or Upload Document is selected to go to Step 3
       if (
         this.selectedContentMethod === 'generate-ai' ||
-        this.selectedContentMethod === 'extract-link'
+        this.selectedContentMethod === 'extract-link' ||
+        this.selectedContentMethod === 'upload-document'
       ) {
         this.currentStep = 3;
       } else {
@@ -130,6 +135,14 @@ export class AddsectiondialogComponent {
           title: this.sectionTitle.trim(),
           method: this.selectedContentMethod,
           linkUrl: this.linkUrl.trim(),
+        });
+      } else if (this.selectedContentMethod === 'upload-document') {
+        // Step 3 - Continue to Document Upload
+        this.dialogRef.close({
+          action: 'document-upload',
+          title: this.sectionTitle.trim(),
+          method: this.selectedContentMethod,
+          uploadedFile: this.uploadedFile,
         });
       }
     }
@@ -197,6 +210,41 @@ export class AddsectiondialogComponent {
       (m) => m.id === this.selectedContentMethod
     );
     return method ? method.label : '';
+  }
+
+  // File Upload Methods
+  onFileSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    if (input.files && input.files[0]) {
+      this.uploadedFile = input.files[0];
+    }
+  }
+
+  onFileDropped(event: DragEvent): void {
+    event.preventDefault();
+    this.isDragOver = false;
+
+    if (event.dataTransfer?.files && event.dataTransfer.files[0]) {
+      this.uploadedFile = event.dataTransfer.files[0];
+    }
+  }
+
+  onDragOver(event: DragEvent): void {
+    event.preventDefault();
+    this.isDragOver = true;
+  }
+
+  onDragLeave(event: DragEvent): void {
+    event.preventDefault();
+    this.isDragOver = false;
+  }
+
+  hasUploadedFile(): boolean {
+    return this.uploadedFile !== null;
+  }
+
+  getUploadedFileName(): string {
+    return this.uploadedFile ? this.uploadedFile.name : '';
   }
 
   @HostListener('document:click', ['$event'])
