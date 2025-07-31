@@ -37,6 +37,9 @@ export class AddsectiondialogComponent {
   showContentFormatDropdown: boolean = false;
   showTargetLengthDropdown: boolean = false;
 
+  // Step 3 - Extract Link specific properties
+  linkUrl: string = '';
+
   contentMethods = [
     { id: 'generate-ai', label: 'Generate Section with AI' },
     { id: 'extract-link', label: 'Extract Content from a link' },
@@ -92,8 +95,11 @@ export class AddsectiondialogComponent {
 
   onContinue(): void {
     if (this.currentStep === 2) {
-      // Check if Generate AI is selected to go to Step 3
-      if (this.selectedContentMethod === 'generate-ai') {
+      // Check if Generate AI or Extract Link is selected to go to Step 3
+      if (
+        this.selectedContentMethod === 'generate-ai' ||
+        this.selectedContentMethod === 'extract-link'
+      ) {
         this.currentStep = 3;
       } else {
         // For other methods, close dialog directly
@@ -104,18 +110,28 @@ export class AddsectiondialogComponent {
         });
       }
     } else if (this.currentStep === 3) {
-      // Step 3 - Continue to AI Generation
-      this.dialogRef.close({
-        action: 'ai-generation',
-        title: this.sectionTitle.trim(),
-        method: this.selectedContentMethod,
-        contentFormat: this.selectedContentFormat,
-        targetLength: this.selectedTargetLength,
-        customTargetLength:
-          this.selectedTargetLength === 'custom'
-            ? this.customTargetLength
-            : null,
-      });
+      if (this.selectedContentMethod === 'generate-ai') {
+        // Step 3 - Continue to AI Generation
+        this.dialogRef.close({
+          action: 'ai-generation',
+          title: this.sectionTitle.trim(),
+          method: this.selectedContentMethod,
+          contentFormat: this.selectedContentFormat,
+          targetLength: this.selectedTargetLength,
+          customTargetLength:
+            this.selectedTargetLength === 'custom'
+              ? this.customTargetLength
+              : null,
+        });
+      } else if (this.selectedContentMethod === 'extract-link') {
+        // Step 3 - Continue to Link Extraction
+        this.dialogRef.close({
+          action: 'link-extraction',
+          title: this.sectionTitle.trim(),
+          method: this.selectedContentMethod,
+          linkUrl: this.linkUrl.trim(),
+        });
+      }
     }
   }
 
@@ -164,6 +180,23 @@ export class AddsectiondialogComponent {
 
   isCustomTargetLength(): boolean {
     return this.selectedTargetLength === 'custom';
+  }
+
+  isValidUrl(): boolean {
+    if (!this.linkUrl.trim()) return false;
+    try {
+      new URL(this.linkUrl.trim());
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  getSelectedMethodLabel(): string {
+    const method = this.contentMethods.find(
+      (m) => m.id === this.selectedContentMethod
+    );
+    return method ? method.label : '';
   }
 
   @HostListener('document:click', ['$event'])

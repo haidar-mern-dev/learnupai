@@ -655,6 +655,11 @@
     }
   }
 
+  .link-extraction-form {
+    margin-bottom: 32px;
+    grid-template-columns: auto;
+  }
+
   .step-3-actions {
     display: flex;
     justify-content: space-between;
@@ -701,8 +706,15 @@
       border-radius: 6px;
       transition: all 0.2s ease;
 
-      &:hover {
+      &:hover:not(:disabled) {
         background: #0629c7;
+      }
+
+      &:disabled,
+      &.disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        pointer-events: none;
       }
 
       svg {

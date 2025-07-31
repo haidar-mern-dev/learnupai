@@ -624,6 +624,11 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
               'minutes'
             );
           }
+        } else if (payload.action === 'link-extraction') {
+          // TODO: Handle link extraction action
+          console.log('Link Extraction selected for section:', payload.title);
+          console.log('Selected content method:', payload.method);
+          console.log('Link URL:', payload.linkUrl);
         } else if (payload.action === 'see-learning-plans') {
           // TODO: Handle see learning plans action
           console.log(
