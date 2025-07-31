@@ -61,7 +61,8 @@
     }
   }
   .list-item-header {
-    width: 60%;
+    flex: 1;
+    padding-right: 10%;
     .custom-checkbox {
       position: relative;
       margin-right: 40px;
@@ -137,7 +138,7 @@
         height: 80%;
         background: rgba(237, 237, 237, 1);
         position: absolute;
-        right: -15px;
+        left: -15px;
       }
       &.approved {
         color: rgba(57, 110, 31, 1);
@@ -171,14 +172,17 @@
       color: rgba(65, 65, 65, 1);
       font-size: 14px;
     }
-
     .quiz-added-pill {
       transition: all 0.3s ease;
-
-      &:hover {
-        background-color: rgba(119, 149, 255, 0.1);
-        transform: translateY(-1px);
-        box-shadow: 0 2px 8px rgba(119, 149, 255, 0.2);
+      background: #eef1fa;
+      font-size: 1.2rem;
+      color: #1f1f1f;
+      border: 0;
+    }
+    .generate {
+      @extend .quiz-added-pill;
+      svg {
+        margin-left: 10px;
       }
     }
     .content-type {
