@@ -636,6 +636,10 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
           console.log('Uploaded file:', payload.uploadedFile?.name);
           console.log('File size:', payload.uploadedFile?.size, 'bytes');
           console.log('File type:', payload.uploadedFile?.type);
+        } else if (payload.action === 'blank-canvas') {
+          // TODO: Handle blank canvas action
+          console.log('Blank Canvas selected for section:', payload.title);
+          console.log('Selected content method:', payload.method);
         } else if (payload.action === 'see-learning-plans') {
           // TODO: Handle see learning plans action
           console.log(

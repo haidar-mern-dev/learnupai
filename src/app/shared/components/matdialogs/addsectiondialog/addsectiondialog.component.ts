@@ -106,6 +106,13 @@ export class AddsectiondialogComponent {
         this.selectedContentMethod === 'upload-document'
       ) {
         this.currentStep = 3;
+      } else if (this.selectedContentMethod === 'blank-canvas') {
+        // Blank Canvas - close dialog directly with specific action
+        this.dialogRef.close({
+          action: 'blank-canvas',
+          title: this.sectionTitle.trim(),
+          method: this.selectedContentMethod,
+        });
       } else {
         // For other methods, close dialog directly
         this.dialogRef.close({
@@ -245,6 +252,13 @@ export class AddsectiondialogComponent {
 
   getUploadedFileName(): string {
     return this.uploadedFile ? this.uploadedFile.name : '';
+  }
+
+  // Helper method to get Step 2 button text
+  getStep2ButtonText(): string {
+    return this.selectedContentMethod === 'blank-canvas'
+      ? 'Add New Section'
+      : 'Continue';
   }
 
   @HostListener('document:click', ['$event'])
