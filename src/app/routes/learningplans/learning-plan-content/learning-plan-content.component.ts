@@ -31,6 +31,7 @@ import { firstValueFrom } from 'rxjs';
 import { DuplicatelpdialogComponent } from '../../../shared/components/matdialogs/duplicatelpdialog/duplicatelpdialog.component';
 import { AddsectiondialogComponent } from '../../../shared/components/matdialogs/addsectiondialog/addsectiondialog.component';
 import { DripscheduledialogComponent } from '../../../shared/components/matdialogs/dripscheduledialog/dripscheduledialog.component';
+import { AutogeneratecontentdialogComponent } from '../../../shared/components/matdialogs/autogeneratecontentdialog/autogeneratecontentdialog.component';
 import posthog from 'posthog-js';
 import { DragDropModule } from '@angular/cdk/drag-drop';
 import {
@@ -614,6 +615,27 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
         console.log('Drip Schedule Dialog Result:', result);
         // TODO: Handle the drip schedule result
         // You can implement the logic to save the schedule here
+      }
+    });
+  }
+
+  onOpenAutoGenerateContentDialog() {
+    const dialogConfig = new MatDialogConfig();
+    dialogConfig.panelClass = 'auto-generate-content-dialog-overlay';
+    dialogConfig.autoFocus = false;
+    dialogConfig.data = {
+      learningPlanId: this.learningPlanId,
+      contents: this.contents,
+    };
+    const dialogRef = this.dialog.open(
+      AutogeneratecontentdialogComponent,
+      dialogConfig
+    );
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result) {
+        console.log('Auto-generate Content confirmed');
+        // TODO: Handle the auto-generation process
+        // You can implement the logic to auto-generate content here
       }
     });
   }
