@@ -13,6 +13,7 @@
                 <div class="title-holder d-flex flex-column">
                     <div class="title">{{ content.title }}</div>
                     <div class="d-flex dates align-items-center">
+                        @if (currentUser.payload.user.role === 'EMPLOYEE') {
                         @if (content.createdAt) {
                         <span class="date due-date">
                             <svg width="16" height="16" viewBox="0 0 16 16" fill="none"
@@ -36,11 +37,52 @@
                             Created on {{ content.createdAt | date:'mediumDate' }}
                         </span>
                         }
+                        } @else {
+                        <span class="date due-date">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <rect x="2" y="4" width="12" height="10" rx="2.28571" stroke="#1F1F1F"
+                                    stroke-width="1.14286" />
+                                <path
+                                    d="M2 6.66667C2 6.31282 2 6.1359 2.01955 5.98737C2.15459 4.96169 2.96169 4.15459 3.98737 4.01955C4.1359 4 4.31282 4 4.66667 4H11.3333C11.6872 4 11.8641 4 12.0126 4.01955C13.0383 4.15459 13.8454 4.96169 13.9804 5.98737C14 6.1359 14 6.31282 14 6.66667H2Z"
+                                    fill="#1F1F1F" />
+                                <path d="M4.66699 2L4.66699 4" stroke="#1F1F1F" stroke-width="1.14286"
+                                    stroke-linecap="round" />
+                                <path d="M11.333 2L11.333 4" stroke="#1F1F1F" stroke-width="1.14286"
+                                    stroke-linecap="round" />
+                                <rect x="4.66699" y="8" width="2.66667" height="1.33333" rx="0.571429" fill="#1F1F1F" />
+                                <rect x="4.66699" y="10.666" width="2.66667" height="1.33333" rx="0.571429"
+                                    fill="#1F1F1F" />
+                                <rect x="8.66699" y="8" width="2.66667" height="1.33333" rx="0.571429" fill="#1F1F1F" />
+                                <rect x="8.66699" y="10.666" width="2.66667" height="1.33333" rx="0.571429"
+                                    fill="#1F1F1F" />
+                            </svg>
+                            Release on Immediately
+                        </span>
+                        }
                     </div>
                 </div>
             </div>
             @if (currentUser.payload.user.role !== 'EMPLOYEE') {
             <div class="d-flex align-items-center">
+                <button type="button" class="more-options" [matMenuTriggerFor]="lpContentMoreOption"
+                    (click)="$event.stopPropagation()">
+                    <svg width="50" height="28" viewBox="0 0 50 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="0.5" y="1" width="49" height="26" rx="13" stroke="#EDEDED" />
+                        <circle cx="17" cy="14" r="2" fill="#414141" />
+                        <circle cx="25" cy="14" r="2" fill="#414141" />
+                        <circle cx="33" cy="14" r="2" fill="#414141" />
+                    </svg>
+                </button>
+                <mat-menu #lpContentMoreOption class="lp-more-option-menus">
+                    <button class="menu-item d-flex flex-column no-hover" type="button">
+                        Toggle AI Summaries
+                        <span class="toggle d-flex justify-content-between">
+                            <span class="label">On</span>
+                            <span class="toggle-btn"></span>
+                        </span>
+                    </button>
+                </mat-menu>
                 <span class="approval-status"
                     [ngClass]="{'approved' : content.isApproved, 'pending' : !content.isApproved}">{{
                     content.isApproved ?
