@@ -1,4 +1,4 @@
-<div class="add-section-dialog" [class.step-2]="currentStep === 2">
+<div class="add-section-dialog" [class.step-2]="currentStep === 2" [class.step-3]="currentStep === 3">
     <div class="dialog-header">
         <h2 class="dialog-title">Add Section</h2>
         <button mat-icon-button class="close-button" (click)="onCancel()">
@@ -91,6 +91,114 @@
 
                 <button class="continue-btn" type="button" (click)="onContinue()">
                     <span>Continue</span>
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M15 9.00055C15 9.19945 14.9209 9.39018 14.7802 9.5308L10.2802 14.0308C10.1388 14.1674 9.94935 14.243 9.7527 14.2413C9.55605 14.2396 9.36794 14.1607 9.22889 14.0217C9.08983 13.8826 9.01095 13.6945 9.00924 13.4979C9.00754 13.3012 9.08313 13.1118 9.21975 12.9703L12.4395 9.75055L3.75 9.75055C3.55109 9.75055 3.36032 9.67153 3.21967 9.53088C3.07902 9.39023 3 9.19946 3 9.00055C3 8.80164 3.07902 8.61087 3.21967 8.47022C3.36032 8.32957 3.55109 8.25055 3.75 8.25055L12.4395 8.25055L9.21975 5.0308C9.08313 4.88935 9.00754 4.6999 9.00924 4.50325C9.01095 4.3066 9.08983 4.11849 9.22889 3.97944C9.36794 3.84038 9.55605 3.7615 9.7527 3.75979C9.94935 3.75808 10.1388 3.83368 10.2802 3.9703L14.7802 8.4703C14.9209 8.61092 15 8.80165 15 9.00055Z"
+                            fill="#F7F8FA" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+        }
+
+        <!-- Step 3: AI Generation Options (only for Generate AI method) -->
+        @if (currentStep === 3) {
+        <div class="step-3-content">
+            <div class="section-title-display">
+                <label>Add the title of the New Section</label>
+                <div class="title-display-box">
+                    <span class="title-text">{{ sectionTitle }}</span>
+                    <svg class="edit-icon" width="12" height="12" viewBox="0 0 12 12" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path d="M6.5 2.5L9.5 5.5L4 11H1V8L6.5 2.5Z" stroke="#1F1F1F" stroke-width="1"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </div>
+            </div>
+
+            <div class="selected-method-display">
+                <div class="method-option selected">
+                    <div class="radio-button active"></div>
+                    <span class="method-label">Generate Section with AI</span>
+                </div>
+            </div>
+
+            <div class="step-3-form">
+                <!-- Content Format Dropdown -->
+                <div class="dropdown-group">
+                    <label class="dropdown-label">Choose Content Format</label>
+                    <div class="custom-dropdown" [class.open]="showContentFormatDropdown">
+                        <div class="dropdown-trigger" (click)="toggleContentFormatDropdown()">
+                            <span class="selected-value">{{ getSelectedContentFormatLabel() }}</span>
+                            <svg class="dropdown-arrow" width="8" height="4" viewBox="0 0 8 4" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M1 1L4 3L7 1" stroke="#33363F" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                        @if (showContentFormatDropdown) {
+                        <div class="dropdown-menu">
+                            @for (format of contentFormats; track format.id) {
+                            <div class="dropdown-item" [class.selected]="selectedContentFormat === format.id"
+                                (click)="selectContentFormat(format.id)">
+                                @if (selectedContentFormat === format.id) {
+                                <div class="checkbox checked">
+                                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M10 3L4.5 8.5L2 6" stroke="#F7F8FA" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                </div>
+                                } @else {
+                                <div class="checkbox"></div>
+                                }
+                                <span>{{ format.label }}</span>
+                            </div>
+                            }
+                        </div>
+                        }
+                    </div>
+                </div>
+
+                <!-- Target Length Dropdown -->
+                <div class="dropdown-group">
+                    <label class="dropdown-label">Choose Target length</label>
+                    <div class="custom-dropdown" [class.open]="showTargetLengthDropdown">
+                        <div class="dropdown-trigger" (click)="toggleTargetLengthDropdown()">
+                            <span class="selected-value">{{ getSelectedTargetLengthLabel() }}</span>
+                            <svg class="dropdown-arrow" width="8" height="4" viewBox="0 0 8 4" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M1 1L4 3L7 1" stroke="#33363F" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                        @if (showTargetLengthDropdown) {
+                        <div class="dropdown-menu">
+                            @for (length of targetLengths; track length.id) {
+                            <div class="dropdown-item" [class.selected]="selectedTargetLength === length.id"
+                                (click)="selectTargetLength(length.id)">
+                                <span>{{ length.label }}</span>
+                            </div>
+                            }
+                        </div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-3-actions">
+                <button class="back-btn" type="button" (click)="onBack()">
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg"
+                        style="transform: rotate(180deg);">
+                        <path
+                            d="M15 9.00055C15 9.19945 14.9209 9.39018 14.7802 9.5308L10.2802 14.0308C10.1388 14.1674 9.94935 14.243 9.7527 14.2413C9.55605 14.2396 9.36794 14.1607 9.22889 14.0217C9.08983 13.8826 9.01095 13.6945 9.00924 13.4979C9.00754 13.3012 9.08313 13.1118 9.21975 12.9703L12.4395 9.75055L3.75 9.75055C3.55109 9.75055 3.36032 9.67153 3.21967 9.53088C3.07902 9.39023 3 9.19946 3 9.00055C3 8.80164 3.07902 8.61087 3.21967 8.47022C3.36032 8.32957 3.55109 8.25055 3.75 8.25055L12.4395 8.25055L9.21975 5.0308C9.08313 4.88935 9.00754 4.6999 9.00924 4.50325C9.01095 4.3066 9.08983 4.11849 9.22889 3.97944C9.36794 3.84038 9.55605 3.7615 9.7527 3.75979C9.94935 3.75808 10.1388 3.83368 10.2802 3.9703L14.7802 8.4703C14.9209 8.61092 15 8.80165 15 9.00055Z"
+                            fill="#1F1F1F" />
+                    </svg>
+                    <span>Back</span>
+                </button>
+
+                <button class="continue-ai-btn" type="button" (click)="onContinue()">
+                    <span>Continue to AI Generation</span>
                     <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path
                             d="M15 9.00055C15 9.19945 14.9209 9.39018 14.7802 9.5308L10.2802 14.0308C10.1388 14.1674 9.94935 14.243 9.7527 14.2413C9.55605 14.2396 9.36794 14.1607 9.22889 14.0217C9.08983 13.8826 9.01095 13.6945 9.00924 13.4979C9.00754 13.3012 9.08313 13.1118 9.21975 12.9703L12.4395 9.75055L3.75 9.75055C3.55109 9.75055 3.36032 9.67153 3.21967 9.53088C3.07902 9.39023 3 9.19946 3 9.00055C3 8.80164 3.07902 8.61087 3.21967 8.47022C3.36032 8.32957 3.55109 8.25055 3.75 8.25055L12.4395 8.25055L9.21975 5.0308C9.08313 4.88935 9.00754 4.6999 9.00924 4.50325C9.01095 4.3066 9.08983 4.11849 9.22889 3.97944C9.36794 3.84038 9.55605 3.7615 9.7527 3.75979C9.94935 3.75808 10.1388 3.83368 10.2802 3.9703L14.7802 8.4703C14.9209 8.61092 15 8.80165 15 9.00055Z"

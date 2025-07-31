@@ -612,6 +612,11 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
           // TODO: Handle content options action
           console.log('Content Options selected for section:', payload.title);
           console.log('Selected content method:', payload.method);
+        } else if (payload.action === 'ai-generation') {
+          // TODO: Handle AI generation action
+          console.log('AI Generation selected for section:', payload.title);
+          console.log('Content format:', payload.contentFormat);
+          console.log('Target length:', payload.targetLength);
         } else if (payload.action === 'see-learning-plans') {
           // TODO: Handle see learning plans action
           console.log(

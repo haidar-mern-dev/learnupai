@@ -30,11 +30,30 @@ export class AddsectiondialogComponent {
   currentStep: number = 1;
   selectedContentMethod: string = 'generate-ai';
 
+  // Step 3 - AI Generation specific properties
+  selectedContentFormat: string = 'text';
+  selectedTargetLength: string = 'very-short';
+  showContentFormatDropdown: boolean = false;
+  showTargetLengthDropdown: boolean = false;
+
   contentMethods = [
     { id: 'generate-ai', label: 'Generate Section with AI' },
     { id: 'extract-link', label: 'Extract Content from a link' },
     { id: 'upload-document', label: 'Upload a document' },
     { id: 'blank-canvas', label: 'Blank canvas' },
+  ];
+
+  contentFormats = [
+    { id: 'text', label: 'Text' },
+    { id: 'flashcard', label: 'Flashcard' },
+    { id: 'slide-deck', label: 'Slide Deck' },
+  ];
+
+  targetLengths = [
+    { id: 'very-short', label: 'Default - Very Short (1-2min)' },
+    { id: 'short', label: 'Short (3-4min)' },
+    { id: 'medium', label: 'Medium (2-10min)' },
+    { id: 'custom', label: 'Custom' },
   ];
 
   constructor(
@@ -63,21 +82,78 @@ export class AddsectiondialogComponent {
 
   onBack(): void {
     if (this.currentStep > 1) {
-      this.currentStep = 1;
+      this.currentStep--;
+      // Close any open dropdowns when going back
+      this.showContentFormatDropdown = false;
+      this.showTargetLengthDropdown = false;
     }
   }
 
   onContinue(): void {
     if (this.currentStep === 2) {
+      // Check if Generate AI is selected to go to Step 3
+      if (this.selectedContentMethod === 'generate-ai') {
+        this.currentStep = 3;
+      } else {
+        // For other methods, close dialog directly
+        this.dialogRef.close({
+          action: 'content-options',
+          title: this.sectionTitle.trim(),
+          method: this.selectedContentMethod,
+        });
+      }
+    } else if (this.currentStep === 3) {
+      // Step 3 - Continue to AI Generation
       this.dialogRef.close({
-        action: 'content-options',
+        action: 'ai-generation',
         title: this.sectionTitle.trim(),
         method: this.selectedContentMethod,
+        contentFormat: this.selectedContentFormat,
+        targetLength: this.selectedTargetLength,
       });
     }
   }
 
   onSelectContentMethod(methodId: string): void {
     this.selectedContentMethod = methodId;
+  }
+
+  // Step 3 - Dropdown methods
+  toggleContentFormatDropdown(): void {
+    this.showContentFormatDropdown = !this.showContentFormatDropdown;
+    if (this.showContentFormatDropdown) {
+      this.showTargetLengthDropdown = false;
+    }
+  }
+
+  toggleTargetLengthDropdown(): void {
+    this.showTargetLengthDropdown = !this.showTargetLengthDropdown;
+    if (this.showTargetLengthDropdown) {
+      this.showContentFormatDropdown = false;
+    }
+  }
+
+  selectContentFormat(formatId: string): void {
+    this.selectedContentFormat = formatId;
+    this.showContentFormatDropdown = false;
+  }
+
+  selectTargetLength(lengthId: string): void {
+    this.selectedTargetLength = lengthId;
+    this.showTargetLengthDropdown = false;
+  }
+
+  getSelectedContentFormatLabel(): string {
+    const format = this.contentFormats.find(
+      (f) => f.id === this.selectedContentFormat
+    );
+    return format ? format.label : 'Text';
+  }
+
+  getSelectedTargetLengthLabel(): string {
+    const length = this.targetLengths.find(
+      (l) => l.id === this.selectedTargetLength
+    );
+    return length ? length.label : 'Default: Very Short (1-2min)';
   }
 }
