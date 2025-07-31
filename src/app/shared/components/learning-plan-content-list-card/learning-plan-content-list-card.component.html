@@ -1,5 +1,5 @@
 <div class="list-item" (click)="onRouteToExtractionPage(content.title, content.referenceId)"
-    [class.selected]="isSelected">
+    [class.selected]="isSelected" [ngClass]="{'outline-content': creationType === 'outline'}">
     <div class="hover-elm" [ngClass]="{'no-hover' : currentUser.payload.user.role === 'EMPLOYEE'}">
         <div class="list-item-header d-flex justify-content-between align-items-center">
             <div class="d-flex align-items-center">
