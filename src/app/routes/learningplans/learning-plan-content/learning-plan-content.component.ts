@@ -640,6 +640,11 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
           // TODO: Handle blank canvas action
           console.log('Blank Canvas selected for section:', payload.title);
           console.log('Selected content method:', payload.method);
+        } else if (payload.action === 'duplicate-content') {
+          // TODO: Handle duplicate content action
+          console.log('Duplicate Content selected for section:', payload.title);
+          console.log('Selected learning plan:', payload.selectedLearningPlan);
+          console.log('Selected content:', payload.selectedContent);
         } else if (payload.action === 'see-learning-plans') {
           // TODO: Handle see learning plans action
           console.log(

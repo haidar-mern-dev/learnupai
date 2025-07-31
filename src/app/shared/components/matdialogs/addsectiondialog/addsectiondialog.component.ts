@@ -44,6 +44,45 @@ export class AddsectiondialogComponent {
   uploadedFile: File | null = null;
   isDragOver: boolean = false;
 
+  // Learning Plan Selection specific properties
+  selectedLearningPlan: string = '';
+  selectedLearningPlanContent: string = '';
+  showLearningPlanDropdown: boolean = false;
+  showLearningPlanContentDropdown: boolean = false;
+
+  // Mock data for learning plans (replace with actual API data)
+  learningPlans = [
+    { id: 'lp-1', title: 'JavaScript Fundamentals', contentCount: 5 },
+    { id: 'lp-2', title: 'React Development', contentCount: 8 },
+    { id: 'lp-3', title: 'Node.js Backend', contentCount: 6 },
+    { id: 'lp-4', title: 'Database Design', contentCount: 4 },
+  ];
+
+  learningPlanContents: {
+    [key: string]: Array<{ id: string; title: string; type: string }>;
+  } = {
+    'lp-1': [
+      { id: 'content-1', title: 'Variables and Data Types', type: 'Video' },
+      { id: 'content-2', title: 'Functions and Scope', type: 'Article' },
+      { id: 'content-3', title: 'DOM Manipulation', type: 'Interactive' },
+      { id: 'content-4', title: 'Event Handling', type: 'Video' },
+      { id: 'content-5', title: 'Async Programming', type: 'Quiz' },
+    ],
+    'lp-2': [
+      { id: 'content-6', title: 'Components and JSX', type: 'Video' },
+      { id: 'content-7', title: 'State Management', type: 'Article' },
+      { id: 'content-8', title: 'Hooks Deep Dive', type: 'Interactive' },
+    ],
+    'lp-3': [
+      { id: 'content-9', title: 'Express Server Setup', type: 'Video' },
+      { id: 'content-10', title: 'API Development', type: 'Article' },
+    ],
+    'lp-4': [
+      { id: 'content-11', title: 'SQL Basics', type: 'Video' },
+      { id: 'content-12', title: 'Database Relationships', type: 'Article' },
+    ],
+  };
+
   contentMethods = [
     { id: 'generate-ai', label: 'Generate Section with AI' },
     { id: 'extract-link', label: 'Extract Content from a link' },
@@ -81,10 +120,8 @@ export class AddsectiondialogComponent {
 
   onSeeLearningPlanList(): void {
     if (this.sectionTitle.trim()) {
-      this.dialogRef.close({
-        action: 'see-learning-plans',
-        title: this.sectionTitle.trim(),
-      });
+      // Navigate to learning plan selection step instead of closing
+      this.currentStep = 4; // Special step for learning plan selection
     }
   }
 
@@ -94,6 +131,8 @@ export class AddsectiondialogComponent {
       // Close any open dropdowns when going back
       this.showContentFormatDropdown = false;
       this.showTargetLengthDropdown = false;
+      this.showLearningPlanDropdown = false;
+      this.showLearningPlanContentDropdown = false;
     }
   }
 
@@ -261,6 +300,77 @@ export class AddsectiondialogComponent {
       : 'Continue';
   }
 
+  // Learning Plan Selection Methods
+  toggleLearningPlanDropdown(): void {
+    this.showLearningPlanDropdown = !this.showLearningPlanDropdown;
+    if (this.showLearningPlanDropdown) {
+      this.showLearningPlanContentDropdown = false;
+    }
+  }
+
+  toggleLearningPlanContentDropdown(): void {
+    if (this.selectedLearningPlan) {
+      this.showLearningPlanContentDropdown =
+        !this.showLearningPlanContentDropdown;
+      if (this.showLearningPlanContentDropdown) {
+        this.showLearningPlanDropdown = false;
+      }
+    }
+  }
+
+  selectLearningPlan(planId: string): void {
+    this.selectedLearningPlan = planId;
+    this.selectedLearningPlanContent = ''; // Reset content selection
+    this.showLearningPlanDropdown = false;
+  }
+
+  selectLearningPlanContent(contentId: string): void {
+    this.selectedLearningPlanContent = contentId;
+    this.showLearningPlanContentDropdown = false;
+  }
+
+  getSelectedLearningPlanLabel(): string {
+    const plan = this.learningPlans.find(
+      (p) => p.id === this.selectedLearningPlan
+    );
+    return plan ? plan.title : 'Learning Plan List Here';
+  }
+
+  getSelectedLearningPlanContentLabel(): string {
+    if (!this.selectedLearningPlan) return 'Learning Plan Content List';
+
+    const contents = this.learningPlanContents[this.selectedLearningPlan];
+    const content = contents?.find(
+      (c) => c.id === this.selectedLearningPlanContent
+    );
+    return content ? content.title : 'Learning Plan Content List';
+  }
+
+  getCurrentLearningPlanContents(): Array<{
+    id: string;
+    title: string;
+    type: string;
+  }> {
+    return this.selectedLearningPlan
+      ? this.learningPlanContents[this.selectedLearningPlan] || []
+      : [];
+  }
+
+  canDuplicateContent(): boolean {
+    return !!(this.selectedLearningPlan && this.selectedLearningPlanContent);
+  }
+
+  onDuplicateContent(): void {
+    if (this.canDuplicateContent()) {
+      this.dialogRef.close({
+        action: 'duplicate-content',
+        title: this.sectionTitle.trim(),
+        selectedLearningPlan: this.selectedLearningPlan,
+        selectedContent: this.selectedLearningPlanContent,
+      });
+    }
+  }
+
   @HostListener('document:click', ['$event'])
   onDocumentClick(event: MouseEvent): void {
     const target = event.target as HTMLElement;
@@ -269,6 +379,8 @@ export class AddsectiondialogComponent {
     if (!selectWrapper) {
       this.showContentFormatDropdown = false;
       this.showTargetLengthDropdown = false;
+      this.showLearningPlanDropdown = false;
+      this.showLearningPlanContentDropdown = false;
     }
   }
 }

@@ -847,3 +847,209 @@
     }
   }
 }
+
+// Step 4: Learning Plan Selection - Figma Design Match
+.learning-plan-selection {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  background: #f7f8fa;
+  width: 100%;
+  min-height: 300px;
+
+  .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+
+    .field-label {
+      font-family: "Inter", sans-serif;
+      font-weight: 400;
+      font-size: 12px;
+      line-height: 100%;
+      color: #1f1f1f;
+      margin: 0;
+    }
+
+    .select-wrapper {
+      position: relative;
+      width: 100%;
+
+      &.disabled {
+        .select-trigger {
+          border-color: #eaeaea;
+          opacity: 0.6;
+          cursor: not-allowed;
+
+          .trigger-text {
+            color: #999999;
+          }
+        }
+      }
+
+      .select-trigger {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        height: 32px;
+        padding: 8px 10px;
+        background: #ffffff;
+        border: 1px solid #414141;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: border-color 0.2s ease;
+
+        &:hover:not(.disabled) {
+          border-color: #083df5;
+        }
+
+        &.disabled {
+          border-color: #eaeaea;
+          cursor: not-allowed;
+        }
+
+        .trigger-text {
+          font-family: "Inter", sans-serif;
+          font-weight: 400;
+          font-size: 12px;
+          line-height: 100%;
+          color: #1f1f1f;
+          flex: 1;
+          text-align: left;
+
+          &.disabled {
+            color: #999999;
+          }
+        }
+
+        .arrow-icon {
+          width: 8px;
+          height: 4px;
+          flex-shrink: 0;
+          transition: transform 0.2s ease;
+
+          &.rotated {
+            transform: rotate(180deg);
+          }
+
+          path {
+            stroke: #33363f;
+          }
+        }
+      }
+
+      .options-list {
+        position: absolute;
+        top: calc(100% + 4px);
+        left: 0;
+        right: 0;
+        background: #ffffff;
+        border: 1px solid #eaeaea;
+        border-radius: 6px;
+        box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.1);
+        max-height: 200px;
+        overflow-y: auto;
+        z-index: 1000;
+        padding: 4px 0;
+
+        .option-item {
+          display: flex;
+          align-items: center;
+          padding: 10px 12px;
+          margin: 0 4px;
+          border-radius: 4px;
+          cursor: pointer;
+          transition: background-color 0.2s ease;
+
+          &:hover {
+            background: #eef1fa;
+          }
+
+          &.active {
+            background: #eef1fa;
+          }
+
+          .option-text {
+            font-family: "Inter", sans-serif;
+            font-weight: 400;
+            font-size: 12px;
+            line-height: 140%;
+            color: #1f1f1f;
+            flex: 1;
+
+            .content-type {
+              color: #666666;
+              font-size: 11px;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .learning-plan-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-top: auto;
+
+    .back-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      background: transparent;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: "Inter", sans-serif;
+      font-weight: 400;
+      font-size: 12px;
+      line-height: 100%;
+      color: #414141;
+      transition: background-color 0.2s ease;
+
+      &:hover {
+        background: rgba(65, 65, 65, 0.1);
+      }
+
+      svg {
+        width: 18px;
+        height: 18px;
+      }
+    }
+
+    .duplicate-content-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 16px;
+      height: 34px;
+      background: #083df5;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: "Inter", sans-serif;
+      font-weight: 400;
+      font-size: 12px;
+      line-height: 100%;
+      color: #f7f8fa;
+      transition: background-color 0.2s ease;
+
+      &:hover:not(:disabled) {
+        background: #0629c7;
+      }
+
+      &:disabled,
+      &.disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        background: #083df5;
+      }
+    }
+  }
+}
