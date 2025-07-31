@@ -1,4 +1,4 @@
-import { Component, Inject } from '@angular/core';
+import { Component, Inject, HostListener } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import {
   MatDialogRef,
@@ -33,6 +33,7 @@ export class AddsectiondialogComponent {
   // Step 3 - AI Generation specific properties
   selectedContentFormat: string = 'text';
   selectedTargetLength: string = 'very-short';
+  customTargetLength: number = 13;
   showContentFormatDropdown: boolean = false;
   showTargetLengthDropdown: boolean = false;
 
@@ -110,6 +111,10 @@ export class AddsectiondialogComponent {
         method: this.selectedContentMethod,
         contentFormat: this.selectedContentFormat,
         targetLength: this.selectedTargetLength,
+        customTargetLength:
+          this.selectedTargetLength === 'custom'
+            ? this.customTargetLength
+            : null,
       });
     }
   }
@@ -155,5 +160,20 @@ export class AddsectiondialogComponent {
       (l) => l.id === this.selectedTargetLength
     );
     return length ? length.label : 'Default: Very Short (1-2min)';
+  }
+
+  isCustomTargetLength(): boolean {
+    return this.selectedTargetLength === 'custom';
+  }
+
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: MouseEvent): void {
+    const target = event.target as HTMLElement;
+    const selectWrapper = target.closest('.select-wrapper');
+
+    if (!selectWrapper) {
+      this.showContentFormatDropdown = false;
+      this.showTargetLengthDropdown = false;
+    }
   }
 }

@@ -125,24 +125,24 @@
 
             <div class="step-3-form">
                 <!-- Content Format Dropdown -->
-                <div class="dropdown-group">
-                    <label class="dropdown-label">Choose Content Format</label>
-                    <div class="custom-dropdown" [class.open]="showContentFormatDropdown">
-                        <div class="dropdown-trigger" (click)="toggleContentFormatDropdown()">
-                            <span class="selected-value">{{ getSelectedContentFormatLabel() }}</span>
-                            <svg class="dropdown-arrow" width="8" height="4" viewBox="0 0 8 4" fill="none"
-                                xmlns="http://www.w3.org/2000/svg">
+                <div class="form-field">
+                    <label class="field-label">Choose Content Format</label>
+                    <div class="select-wrapper">
+                        <div class="select-trigger" (click)="toggleContentFormatDropdown()">
+                            <span class="trigger-text">{{ getSelectedContentFormatLabel() }}</span>
+                            <svg class="arrow-icon" [class.rotated]="showContentFormatDropdown" width="8" height="4"
+                                viewBox="0 0 8 4" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <path d="M1 1L4 3L7 1" stroke="#33363F" stroke-linecap="round"
                                     stroke-linejoin="round" />
                             </svg>
                         </div>
                         @if (showContentFormatDropdown) {
-                        <div class="dropdown-menu">
+                        <div class="options-list">
                             @for (format of contentFormats; track format.id) {
-                            <div class="dropdown-item" [class.selected]="selectedContentFormat === format.id"
+                            <div class="option-item" [class.active]="selectedContentFormat === format.id"
                                 (click)="selectContentFormat(format.id)">
                                 @if (selectedContentFormat === format.id) {
-                                <div class="checkbox checked">
+                                <div class="check-box selected">
                                     <svg width="12" height="12" viewBox="0 0 12 12" fill="none"
                                         xmlns="http://www.w3.org/2000/svg">
                                         <path d="M10 3L4.5 8.5L2 6" stroke="#F7F8FA" stroke-width="2"
@@ -150,9 +150,9 @@
                                     </svg>
                                 </div>
                                 } @else {
-                                <div class="checkbox"></div>
+                                <div class="check-box"></div>
                                 }
-                                <span>{{ format.label }}</span>
+                                <span class="option-text">{{ format.label }}</span>
                             </div>
                             }
                         </div>
@@ -161,28 +161,39 @@
                 </div>
 
                 <!-- Target Length Dropdown -->
-                <div class="dropdown-group">
-                    <label class="dropdown-label">Choose Target length</label>
-                    <div class="custom-dropdown" [class.open]="showTargetLengthDropdown">
-                        <div class="dropdown-trigger" (click)="toggleTargetLengthDropdown()">
-                            <span class="selected-value">{{ getSelectedTargetLengthLabel() }}</span>
-                            <svg class="dropdown-arrow" width="8" height="4" viewBox="0 0 8 4" fill="none"
-                                xmlns="http://www.w3.org/2000/svg">
+                <div class="form-field">
+                    <label class="field-label">Choose Target length</label>
+                    <div class="select-wrapper">
+                        <div class="select-trigger" (click)="toggleTargetLengthDropdown()">
+                            <span class="trigger-text">{{ getSelectedTargetLengthLabel() }}</span>
+                            <svg class="arrow-icon" [class.rotated]="showTargetLengthDropdown" width="8" height="4"
+                                viewBox="0 0 8 4" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <path d="M1 1L4 3L7 1" stroke="#33363F" stroke-linecap="round"
                                     stroke-linejoin="round" />
                             </svg>
                         </div>
                         @if (showTargetLengthDropdown) {
-                        <div class="dropdown-menu">
+                        <div class="options-list">
                             @for (length of targetLengths; track length.id) {
-                            <div class="dropdown-item" [class.selected]="selectedTargetLength === length.id"
+                            <div class="option-item" [class.active]="selectedTargetLength === length.id"
                                 (click)="selectTargetLength(length.id)">
-                                <span>{{ length.label }}</span>
+                                <span class="option-text">{{ length.label }}</span>
                             </div>
                             }
                         </div>
                         }
                     </div>
+                    <!-- Custom Target Length Input (only show when Custom is selected) -->
+                    @if (isCustomTargetLength()) {
+                    <div class="custom-length-section m-t-15">
+                        <label class="custom-label">Type Custom Target length</label>
+                        <div class="custom-input-group">
+                            <input type="number" class="custom-input" [(ngModel)]="customTargetLength" min="1" max="999"
+                                placeholder="13">
+                            <span class="minutes-text">minutes</span>
+                        </div>
+                    </div>
+                    }
                 </div>
             </div>
 
