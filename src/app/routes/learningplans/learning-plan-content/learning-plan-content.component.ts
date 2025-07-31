@@ -611,6 +611,7 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
         if (payload.action === 'content-options') {
           // TODO: Handle content options action
           console.log('Content Options selected for section:', payload.title);
+          console.log('Selected content method:', payload.method);
         } else if (payload.action === 'see-learning-plans') {
           // TODO: Handle see learning plans action
           console.log(

@@ -27,6 +27,15 @@ import { CommonModule } from '@angular/common';
 })
 export class AddsectiondialogComponent {
   sectionTitle: string = '';
+  currentStep: number = 1;
+  selectedContentMethod: string = 'generate-ai';
+
+  contentMethods = [
+    { id: 'generate-ai', label: 'Generate Section with AI' },
+    { id: 'extract-link', label: 'Extract Content from a link' },
+    { id: 'upload-document', label: 'Upload a document' },
+    { id: 'blank-canvas', label: 'Blank canvas' },
+  ];
 
   constructor(
     public dialogRef: MatDialogRef<AddsectiondialogComponent>,
@@ -39,10 +48,7 @@ export class AddsectiondialogComponent {
 
   onContentOptions(): void {
     if (this.sectionTitle.trim()) {
-      this.dialogRef.close({
-        action: 'content-options',
-        title: this.sectionTitle.trim(),
-      });
+      this.currentStep = 2;
     }
   }
 
@@ -53,5 +59,25 @@ export class AddsectiondialogComponent {
         title: this.sectionTitle.trim(),
       });
     }
+  }
+
+  onBack(): void {
+    if (this.currentStep > 1) {
+      this.currentStep = 1;
+    }
+  }
+
+  onContinue(): void {
+    if (this.currentStep === 2) {
+      this.dialogRef.close({
+        action: 'content-options',
+        title: this.sectionTitle.trim(),
+        method: this.selectedContentMethod,
+      });
+    }
+  }
+
+  onSelectContentMethod(methodId: string): void {
+    this.selectedContentMethod = methodId;
   }
 }

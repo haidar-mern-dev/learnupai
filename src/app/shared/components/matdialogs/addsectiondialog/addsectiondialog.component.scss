@@ -7,6 +7,10 @@
   box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
   overflow: hidden;
 
+  &.step-2 {
+    width: 563px;
+  }
+
   .dialog-header {
     display: flex;
     justify-content: space-between;
@@ -203,6 +207,193 @@
     .mat-mdc-dialog-container {
       max-width: none !important;
       width: auto !important;
+    }
+  }
+}
+
+// Step 2 specific styles
+.step-2-content {
+  .section-title-display {
+    margin-bottom: 24px;
+
+    label {
+      font-family: "Inter", sans-serif;
+      font-weight: 400;
+      font-size: 12px;
+      line-height: 1;
+      color: #1f1f1f;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .title-display-box {
+      width: 100%;
+      height: 32px;
+      border: 1.5px solid #eaeaea;
+      border-radius: 6px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #f7f8fa;
+
+      .title-text {
+        font-family: "Inter", sans-serif;
+        font-size: 12px;
+        color: #414141;
+        flex: 1;
+      }
+
+      .edit-icon {
+        width: 12px;
+        height: 12px;
+        cursor: pointer;
+        opacity: 0.7;
+
+        &:hover {
+          opacity: 1;
+        }
+      }
+    }
+  }
+
+  .content-selection-section {
+    margin-bottom: 32px;
+
+    .selection-title {
+      font-family: "Inter", sans-serif;
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 1;
+      color: #1f1f1f;
+      margin: 0 0 16px 0;
+    }
+
+    .content-methods {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+
+      .method-option {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 16px;
+        border: 1px solid #eaeaea;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        background: #f7f8fa;
+        position: relative;
+        margin-bottom: 40px;
+        &:last-child {
+          margin: 0;
+          &:after {
+            display: none;
+          }
+        }
+        &:after {
+          content: "";
+          width: 100%;
+          height: 0.5px;
+          background: #414141;
+          position: absolute;
+          left: 50%;
+          bottom: -23px;
+          transform: translateX(-50%);
+          width: 50%;
+        }
+        &:hover {
+          background: #f0f3ff;
+        }
+
+        &.selected {
+          background: #eef1fa;
+          border-color: #083df5;
+
+          .radio-button {
+            background: #7795ff;
+          }
+        }
+
+        .radio-button {
+          width: 16px;
+          height: 16px;
+          border-radius: 50%;
+          background: #eaeaea;
+          flex-shrink: 0;
+          transition: background-color 0.2s ease;
+
+          &.active {
+            background: #7795ff;
+          }
+        }
+
+        .method-label {
+          font-family: "Inter", sans-serif;
+          font-weight: 400;
+          font-size: 14px;
+          color: #1f1f1f;
+          line-height: 1;
+        }
+      }
+    }
+  }
+
+  .step-2-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .back-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      border: none;
+      padding: 8px 12px;
+      cursor: pointer;
+      font-family: "Inter", sans-serif;
+      font-weight: 400;
+      font-size: 12px;
+      color: #1f1f1f;
+      border-radius: 6px;
+      transition: all 0.2s ease;
+
+      &:hover {
+        background: #f0f0f0;
+      }
+
+      svg {
+        width: 18px;
+        height: 18px;
+      }
+    }
+
+    .continue-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #083df5;
+      border: none;
+      padding: 8px 16px;
+      height: 34px;
+      cursor: pointer;
+      font-family: "Inter", sans-serif;
+      font-weight: 400;
+      font-size: 12px;
+      color: #f7f8fa;
+      border-radius: 6px;
+      transition: all 0.2s ease;
+
+      &:hover {
+        background: #0629c7;
+      }
+
+      svg {
+        width: 18px;
+        height: 18px;
+      }
     }
   }
 }
