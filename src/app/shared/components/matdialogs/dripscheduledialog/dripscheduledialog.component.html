@@ -20,10 +20,8 @@
             @for (schedule of sectionSchedules; track schedule; let i = $index) {
             <div class="section-schedule">
                 <h3 class="section-title">{{ schedule.sectionTitle }}</h3>
-
                 <div class="release-options-container">
                     <label class="release-label">Release Options</label>
-
                     <div class="select-wrapper" (click)="$event.stopPropagation()">
                         <div class="select-trigger" (click)="toggleDropdown(i)">
                             <span class="trigger-text">{{ getSelectedOptionLabel(schedule.selectedOption) }}</span>
@@ -46,6 +44,34 @@
                         }
                     </div>
                 </div>
+                <!-- Additional fields for "Set up content after published" -->
+                @if (isAfterPublishedSelected(i)) {
+                <div class="after-published-options">
+                    <!-- Days after published -->
+                    <div class="release-timing-row">
+                        <span class="timing-label">Will be released</span>
+                        <div class="timing-input-group">
+                            <input type="number" class="days-input" [ngModel]="schedule.daysAfterPublished"
+                                (ngModelChange)="updateDaysAfterPublished(i, $event)" min="0">
+                            <span class="timing-unit">Days</span>
+                        </div>
+                        <span class="timing-label">after published</span>
+                    </div>
+                    <!-- Select time -->
+                    <div class="release-timing-row">
+                        <span class="timing-label">Select time</span>
+                        <div class="timing-input-group">
+                            <input type="text" class="time-input" [ngModel]="schedule.releaseTime"
+                                (ngModelChange)="updateReleaseTime(i, $event)" placeholder="08:00">
+                            <button type="button" class="time-format-btn" (click)="toggleTimeFormat(i)">
+                                {{ schedule.timeFormat }}
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Separator line -->
+                    <div class="separator-line"></div>
+                </div>
+                }
             </div>
             }
         </div>

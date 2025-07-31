@@ -16,6 +16,9 @@ interface SectionSchedule {
   sectionTitle: string;
   selectedOption: string;
   customDate?: Date;
+  daysAfterPublished?: number;
+  releaseTime?: string;
+  timeFormat?: 'AM' | 'PM';
 }
 
 @Component({
@@ -52,6 +55,9 @@ export class DripscheduledialogComponent {
             content.title || 'Untitled Section'
           }`,
           selectedOption: 'immediately',
+          daysAfterPublished: 0,
+          releaseTime: '08:00',
+          timeFormat: 'AM' as 'AM' | 'PM',
         })
       );
     } else {
@@ -60,6 +66,9 @@ export class DripscheduledialogComponent {
         {
           sectionTitle: 'Section 1: Name of the Section',
           selectedOption: 'immediately',
+          daysAfterPublished: 0,
+          releaseTime: '08:00',
+          timeFormat: 'AM' as 'AM' | 'PM',
         },
       ];
     }
@@ -107,5 +116,30 @@ export class DripscheduledialogComponent {
     for (let i = 0; i < this.showDropdown.length; i++) {
       this.showDropdown[i] = false;
     }
+  }
+
+  updateDaysAfterPublished(sectionIndex: number, days: number): void {
+    if (this.sectionSchedules[sectionIndex]) {
+      this.sectionSchedules[sectionIndex].daysAfterPublished = days;
+    }
+  }
+
+  updateReleaseTime(sectionIndex: number, time: string): void {
+    if (this.sectionSchedules[sectionIndex]) {
+      this.sectionSchedules[sectionIndex].releaseTime = time;
+    }
+  }
+
+  toggleTimeFormat(sectionIndex: number): void {
+    if (this.sectionSchedules[sectionIndex]) {
+      this.sectionSchedules[sectionIndex].timeFormat =
+        this.sectionSchedules[sectionIndex].timeFormat === 'AM' ? 'PM' : 'AM';
+    }
+  }
+
+  isAfterPublishedSelected(sectionIndex: number): boolean {
+    return (
+      this.sectionSchedules[sectionIndex]?.selectedOption === 'after_published'
+    );
   }
 }
