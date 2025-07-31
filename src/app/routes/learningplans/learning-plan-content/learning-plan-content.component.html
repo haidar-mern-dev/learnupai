@@ -348,7 +348,7 @@
                     [resetCounter]="resetCounter"></app-learning-plan-content-list-card>
                 }
             </div>
-            <div class="add-section-trigger d-flex justify-content-center">
+            <button class="add-section-trigger d-flex justify-content-center">
                 <p class="d-flex m-b-0 align-items-center">
                     Add Section
                     <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 19 19" fill="none">
@@ -356,7 +356,7 @@
                         <path d="M14 9.5L5 9.5" stroke="#1F1F1F" stroke-linecap="round" />
                     </svg>
                 </p>
-            </div>
+            </button>
             } @else {
             @for(content of contents; track $index){
             <app-learning-plan-content-list-card [index]="$index+1" [learningPlanDetails]="learningPlan"
