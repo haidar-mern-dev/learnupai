@@ -1,0 +1,60 @@
+<div class="drip-schedule-dialog">
+    <!-- Header -->
+    <div class="dialog-header">
+        <h2>Drip Schedule</h2>
+        <button type="button" class="close-btn" (click)="onClose()">
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="20" cy="20" r="15" stroke="#EAEAEA" stroke-width="1" />
+                <path d="M15 15L25 25" stroke="#414141" stroke-linecap="round" />
+                <path d="M25 15L15 25" stroke="#414141" stroke-linecap="round" />
+            </svg>
+        </button>
+    </div>
+
+    <!-- Scrollable Content -->
+    <div class="dialog-content-wrapper">
+        <div class="dialog-content" (click)="closeAllDropdowns()">
+            <p class="description">When will be the Learning Plan Content be released?</p>
+
+            <!-- Sections -->
+            @for (schedule of sectionSchedules; track schedule; let i = $index) {
+            <div class="section-schedule">
+                <h3 class="section-title">{{ schedule.sectionTitle }}</h3>
+
+                <div class="release-options-container">
+                    <label class="release-label">Release Options</label>
+
+                    <div class="select-wrapper" (click)="$event.stopPropagation()">
+                        <div class="select-trigger" (click)="toggleDropdown(i)">
+                            <span class="trigger-text">{{ getSelectedOptionLabel(schedule.selectedOption) }}</span>
+                            <svg class="arrow-icon" [class.rotated]="showDropdown[i]" width="8" height="4"
+                                viewBox="0 0 8 4" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M1 1L4 3L7 1" stroke="#33363F" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                        </div>
+
+                        @if (showDropdown[i]) {
+                        <div class="options-list">
+                            @for (option of releaseOptions; track option.value) {
+                            <div class="option-item" [class.active]="schedule.selectedOption === option.value"
+                                (click)="selectOption(option, i)">
+                                <span class="option-text">{{ option.label }}</span>
+                            </div>
+                            }
+                        </div>
+                        }
+                    </div>
+                </div>
+            </div>
+            }
+        </div>
+    </div>
+
+    <!-- Sticky Footer -->
+    <div class="dialog-footer">
+        <button type="button" class="save-btn" (click)="onSaveSchedule()">
+            Save Schedule
+        </button>
+    </div>
+</div>

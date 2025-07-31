@@ -30,6 +30,7 @@ import Swal from 'sweetalert2';
 import { firstValueFrom } from 'rxjs';
 import { DuplicatelpdialogComponent } from '../../../shared/components/matdialogs/duplicatelpdialog/duplicatelpdialog.component';
 import { AddsectiondialogComponent } from '../../../shared/components/matdialogs/addsectiondialog/addsectiondialog.component';
+import { DripscheduledialogComponent } from '../../../shared/components/matdialogs/dripscheduledialog/dripscheduledialog.component';
 import posthog from 'posthog-js';
 import { DragDropModule } from '@angular/cdk/drag-drop';
 import {
@@ -592,6 +593,27 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
           panelClass: 'll-snackbar',
         });
         this.location.back();
+      }
+    });
+  }
+
+  onOpenDripScheduleDialog() {
+    const dialogConfig = new MatDialogConfig();
+    dialogConfig.panelClass = 'drip-schedule-dialog-overlay';
+    dialogConfig.autoFocus = false;
+    dialogConfig.data = {
+      learningPlanId: this.learningPlanId,
+      contents: this.contents,
+    };
+    const dialogRef = this.dialog.open(
+      DripscheduledialogComponent,
+      dialogConfig
+    );
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result) {
+        console.log('Drip Schedule Dialog Result:', result);
+        // TODO: Handle the drip schedule result
+        // You can implement the logic to save the schedule here
       }
     });
   }

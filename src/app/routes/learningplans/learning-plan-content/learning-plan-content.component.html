@@ -74,7 +74,8 @@
                 @if (!isLearningPlanGenerationFailed && !isLearningPlanContentLoading && contents.length > 0) {
                 @if (currentUser.payload.user.role !== 'EMPLOYEE' && !learningPlan?.isPersonalPlan) {
                 <div class="button-wrapper d-flex align-items-start">
-                    <button class="learn-theme-btn secondary d-flex align-items-center m-r-15" type="button" disabled>
+                    <button class="learn-theme-btn secondary d-flex align-items-center m-r-15" type="button"
+                        (click)="onOpenDripScheduleDialog()">
                         Drip Schedule
                         <svg class="m-l-10" xmlns="http://www.w3.org/2000/svg" width="19" height="18"
                             viewBox="0 0 19 18" fill="none">
