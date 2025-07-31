@@ -29,6 +29,7 @@ import { AddcontenttolpdialogComponent } from '../../../shared/components/matdia
 import Swal from 'sweetalert2';
 import { firstValueFrom } from 'rxjs';
 import { DuplicatelpdialogComponent } from '../../../shared/components/matdialogs/duplicatelpdialog/duplicatelpdialog.component';
+import { AddsectiondialogComponent } from '../../../shared/components/matdialogs/addsectiondialog/addsectiondialog.component';
 import posthog from 'posthog-js';
 import { DragDropModule } from '@angular/cdk/drag-drop';
 import {
@@ -591,6 +592,32 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
           panelClass: 'll-snackbar',
         });
         this.location.back();
+      }
+    });
+  }
+
+  onOpenAddSectionDialog() {
+    const dialogConfig = new MatDialogConfig();
+    dialogConfig.panelClass = 'add-section-dialog-overlay';
+    dialogConfig.autoFocus = false;
+    dialogConfig.data = {
+      learningPlanId: this.learningPlanId,
+    };
+    const dialogRef = this.dialog.open(AddsectiondialogComponent, dialogConfig);
+    dialogRef.afterClosed().subscribe((payload) => {
+      if (payload) {
+        console.log('Add Section Dialog Result:', payload);
+        // Handle the dialog result based on the action
+        if (payload.action === 'content-options') {
+          // TODO: Handle content options action
+          console.log('Content Options selected for section:', payload.title);
+        } else if (payload.action === 'see-learning-plans') {
+          // TODO: Handle see learning plans action
+          console.log(
+            'See Learning Plans selected for section:',
+            payload.title
+          );
+        }
       }
     });
   }
