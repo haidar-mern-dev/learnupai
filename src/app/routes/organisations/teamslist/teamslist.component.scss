@@ -19,6 +19,37 @@
       .sidebar {
         width: 185px;
       }
+      .content-wrapper {
+        width: calc(100% - 185px);
+        padding-right: 20px;
+        padding-bottom: 20px;
+        .title-search-holder {
+          h2 {
+            color: #1f1f1f;
+            font-size: 1.8rem;
+            font-weight: 700;
+            font-family: var(--secondaryFont);
+            span {
+              color: #1f1f1f;
+              font-size: 1.2rem;
+              font-weight: 400;
+              font-family: var(--primaryFont);
+              margin-left: 15px;
+            }
+          }
+        }
+        .no-team-holder {
+          position: fixed;
+          top: 250px;
+          left: 50%;
+          transform: translateX(-50%);
+          p {
+            font-size: 1.4rem;
+            color: #1f1f1f;
+            margin-bottom: 25px;
+          }
+        }
+      }
     }
   }
 }
