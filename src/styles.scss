@@ -13,7 +13,7 @@ html {
         tertiary: mat.$blue-palette,
       ),
       // typography: Roboto,
-      // density: 0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+      // density: 0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
     )
   );
 }
@@ -253,7 +253,6 @@ grammarly-extension {
 .lu-listing-holder {
   .list-header {
     padding: 25px 0;
-    border-bottom: 1px solid #e6e6e6;
     h2 {
       color: #1f1f1f;
       font-size: 1.6rem;
@@ -265,7 +264,7 @@ grammarly-extension {
   .list-body {
     .list {
       padding: 25px 0;
-      border-bottom: 1px solid #e6e6e6;
+      border-bottom: 1px solid #7795ff;
       position: relative;
       &:hover {
         .action-wrapper {
@@ -275,15 +274,15 @@ grammarly-extension {
       }
       p {
         margin: 0;
-        color: #242d34;
-        font-size: 1.4rem;
+        color: #1f1f1f;
+        font-size: 1.2rem;
       }
       ul {
         margin: 0;
         li {
           margin-bottom: 5px;
-          color: #242d34;
-          font-size: 1.4rem;
+          color: #1f1f1f;
+          font-size: 1.2rem;
           &:last-child {
             margin: 0;
           }
