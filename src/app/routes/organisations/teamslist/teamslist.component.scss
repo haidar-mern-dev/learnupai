@@ -1,11 +1,49 @@
+@use "../../../../assets/scss/helpers/mixins" as mixins;
+
 .teamslist-wrapper {
-  padding: 20px 0 0 0;
-  .title {
-    margin-bottom: 10px;
-    h1 {
-      font-size: 2.4rem;
-      font-weight: 600;
-      color: rgba(36, 45, 52, 1);
+  height: 100%;
+  padding: 25px 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  .teamlist-content-holder {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 9;
+    margin-bottom: 20px;
+    .holder {
+      width: 100%;
+      .sidebar {
+        width: 185px;
+        button {
+          background: none;
+          padding: 0;
+          border: 0;
+          color: rgba(65, 65, 65, 1);
+          font-size: 12px;
+          font-weight: 600;
+          font-family: var(--secondaryFont);
+          margin-bottom: 25px;
+          svg {
+            width: 5px;
+          }
+        }
+        h2 {
+          font-size: 1.4rem;
+          color: #414141;
+          font-weight: 700;
+          font-family: var(--secondaryFont);
+          margin-bottom: 8px;
+        }
+        p {
+          color: #1f1f1f;
+          font-size: 1.4rem;
+          font-weight: 600;
+        }
+      }
     }
   }
 }

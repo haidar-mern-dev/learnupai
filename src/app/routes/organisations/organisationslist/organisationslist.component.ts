@@ -77,6 +77,6 @@ export class OrganisationsListComponent implements OnInit {
     };
     localStorage.setItem('organisationDetails', JSON.stringify(orgDetails));
     this.utilitySVC.organisationDetailsSubject.next(orgDetails);
-    this.router.navigate(['/manage-organisation/teams']);
+    this.router.navigate(['/manage-organisation/users']);
   }
 }
