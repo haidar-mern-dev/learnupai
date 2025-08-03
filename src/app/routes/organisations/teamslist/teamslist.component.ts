@@ -7,10 +7,11 @@ import { RouterLink } from '@angular/router';
 import Swal from 'sweetalert2';
 import { firstValueFrom } from 'rxjs';
 import { OrganisationsService } from '../../../shared/http/organisations.service';
+import { OrgsidebarComponent } from '../common/orgsidebar/orgsidebar.component';
 
 @Component({
   selector: 'app-teamslist',
-  imports: [NgxSkeletonLoaderModule, RouterLink],
+  imports: [NgxSkeletonLoaderModule, OrgsidebarComponent, OrgsidebarComponent],
   templateUrl: './teamslist.component.html',
   styleUrl: './teamslist.component.scss',
 })

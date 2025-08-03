@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { OrgdashboardComponent } from './orgdashboard.component';
+import { OrgsidebarComponent } from './orgsidebar.component';
 
-describe('OrgdashboardComponent', () => {
-  let component: OrgdashboardComponent;
-  let fixture: ComponentFixture<OrgdashboardComponent>;
+describe('OrgsidebarComponent', () => {
+  let component: OrgsidebarComponent;
+  let fixture: ComponentFixture<OrgsidebarComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [OrgdashboardComponent]
+      imports: [OrgsidebarComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(OrgdashboardComponent);
+    fixture = TestBed.createComponent(OrgsidebarComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

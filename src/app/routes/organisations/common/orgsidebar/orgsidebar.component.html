@@ -1,0 +1,12 @@
+@if (organisationDetails !== null) {
+<div class="org-sidebar">
+    <button class="d-flex align-items-center" type="button" [routerLink]="['/manage-organisation/list']">
+        <svg class="m-r-15" width="8" height="14" viewBox="0 0 8 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M7 1L1 7L7 13" stroke="#414141" stroke-linecap="round" />
+        </svg>
+        Back
+    </button>
+    <h2>Organization</h2>
+    <p>{{ organisationDetails.name }}</p>
+</div>
+}
