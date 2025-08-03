@@ -13,7 +13,7 @@ html {
         tertiary: mat.$blue-palette,
       ),
       // typography: Roboto,
-      // density: 0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+      // density: 0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
     )
   );
 }
@@ -255,10 +255,11 @@ grammarly-extension {
     padding: 25px 0;
     border-bottom: 1px solid #e6e6e6;
     h2 {
-      color: #242d34;
-      font-size: 1.4rem;
+      color: #1f1f1f;
+      font-size: 1.6rem;
       margin: 0;
       font-weight: 600;
+      font-family: var(--secondaryFont);
     }
   }
   .list-body {
@@ -288,30 +289,15 @@ grammarly-extension {
           }
         }
       }
-      .action-wrapper {
-        width: 30%;
-        height: 100%;
-        position: absolute;
-        right: 0;
-        top: 0;
-        border-radius: 8px;
-        background: linear-gradient(
-          90deg,
-          rgba(247, 248, 250, 0) 0%,
-          #f7f8fa 68.91%
-        );
-        padding: 0 20px 0 0;
-        opacity: 0;
-        transition: opacity 0.3s ease-in-out;
-        .edit {
-          width: 40px;
-          height: 40px;
-          border-radius: 8px;
-          background: #fff;
-          box-shadow: 0px 4px 8px 0px rgba(0, 0, 0, 0.05);
-          border: 0;
-          cursor: pointer;
-        }
+      .action-btn {
+        width: 26px;
+        height: 26px;
+        border-radius: 4px;
+        background: #eef1fa;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
       }
     }
   }

@@ -31,4 +31,11 @@
     flex: 1;
     overflow-y: auto;
   }
+  .no-org-wrapper {
+    margin-top: 200px;
+    p {
+      color: #1f1f1f;
+      font-size: 1.4rem;
+    }
+  }
 }

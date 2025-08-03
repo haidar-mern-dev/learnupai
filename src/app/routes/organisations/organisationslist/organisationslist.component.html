@@ -1,6 +1,7 @@
 <div class="organisations-wrapper">
     <div class="title d-flex justify-content-between align-items-center">
         <h1 class="m-b-0">Organizations</h1>
+        @if (organisationList.length > 0) {
         <button class="learn-theme-btn primary d-flex align-items-center" type="button"
             (click)="onOpenManageOrgDialog(null)">
             <svg class="m-r-10" width="12" height="12" viewBox="0 0 12 12" fill="none"
@@ -9,11 +10,27 @@
             </svg>
             New Organization
         </button>
+        }
     </div>
     <div class="lu-listing-holder">
         @if (isListLoading) {
         <ngx-skeleton-loader count="5"
             [theme]="{ height: '30px', 'background-color': '#c4dbfe', }"></ngx-skeleton-loader>
+        } @else {
+        @if (organisationList.length === 0) {
+        <div class="no-org-wrapper d-flex flex-column align-items-center justify-content-center">
+            <p class="m-b-0">No organizations found</p>
+            <p>You can create a new organization by clicking the button below.</p>
+            <button class="learn-theme-btn primary d-flex align-items-center" type="button"
+                (click)="onOpenManageOrgDialog(null)">
+                New Organization
+                <svg class="m-l-10" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18"
+                    fill="none">
+                    <path d="M9 4.5L9 13.5" stroke="#F7F8FA" stroke-linecap="round" />
+                    <path d="M13.5 9L4.5 9" stroke="#F7F8FA" stroke-linecap="round" />
+                </svg>
+            </button>
+        </div>
         } @else {
         <div class="list-header">
             <div class="row">
@@ -30,8 +47,9 @@
                     <h2>Seats</h2>
                 </div>
                 <div class="col-lg">
-                    <h2>status</h2>
+                    <h2>Status</h2>
                 </div>
+                <div class="col-lg-1"></div>
             </div>
         </div>
         <div class="list-body">
@@ -59,14 +77,14 @@
                     <div class="col-lg">
                         <p>{{ org.isActive ? 'Active' : 'Inactive' }}</p>
                     </div>
-                    <div class="action-wrapper d-flex align-items-center justify-content-end">
-                        <button class="edit cp d-flex align-items-center justify-content-center" type="button"
+                    <div class="col-lg-1">
+                        <button class="action-btn cp d-flex align-items-center justify-content-center" type="button"
                             (click)="onEditOrg(org)">
-                            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"
-                                xmlns="http://www.w3.org/2000/svg">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22"
+                                fill="none">
                                 <path
-                                    d="M3 15.75C2.7875 15.75 2.6095 15.678 2.466 15.534C2.3225 15.39 2.2505 15.212 2.25 15V13.1813C2.25 12.9813 2.2875 12.7905 2.3625 12.609C2.4375 12.4275 2.54375 12.2682 2.68125 12.1312L12.15 2.68125C12.3 2.54375 12.4658 2.4375 12.6473 2.3625C12.8288 2.2875 13.0192 2.25 13.2188 2.25C13.4183 2.25 13.612 2.2875 13.8 2.3625C13.988 2.4375 14.1505 2.55 14.2875 2.7L15.3187 3.75C15.4687 3.8875 15.578 4.05 15.6465 4.2375C15.715 4.425 15.7495 4.6125 15.75 4.8C15.75 5 15.7155 5.19075 15.6465 5.37225C15.5775 5.55375 15.4682 5.71925 15.3187 5.86875L5.86875 15.3187C5.73125 15.4562 5.57175 15.5625 5.39025 15.6375C5.20875 15.7125 5.01825 15.75 4.81875 15.75H3ZM13.2 5.85L14.25 4.8L13.2 3.75L12.15 4.8L13.2 5.85Z"
-                                    fill="#4F5B64" />
+                                    d="M10.9796 7.35272C11.9114 8.82898 13.1705 10.0788 14.6642 11.0012L7.8468 17.8195C7.59186 18.0745 7.46436 18.2025 7.30773 18.2863C7.15114 18.37 6.97369 18.4051 6.62023 18.4758L3.19152 19.1613C2.99218 19.2012 2.89187 19.2217 2.83508 19.1652C2.77832 19.1085 2.7981 19.0083 2.83801 18.8088L3.52453 15.3791C3.59524 15.0256 3.63016 14.8482 3.71398 14.6916C3.79783 14.5351 3.92593 14.4074 4.18078 14.1525L10.9796 7.35272ZM15.5831 3.24725C16.0802 3.24725 16.4804 3.64745 17.2804 4.44745L17.5529 4.71991C18.3525 5.51957 18.7528 5.91938 18.753 6.4162C18.753 6.91323 18.3528 7.31354 17.5529 8.11346L15.5382 10.1271C14.0142 9.24307 12.7474 7.98444 11.8527 6.47968L13.8859 4.44745C14.6858 3.64752 15.0861 3.24732 15.5831 3.24725Z"
+                                    fill="#414141" />
                             </svg>
                         </button>
                     </div>
@@ -74,6 +92,7 @@
             </div>
             }
         </div>
+        }
         }
     </div>
 </div>
