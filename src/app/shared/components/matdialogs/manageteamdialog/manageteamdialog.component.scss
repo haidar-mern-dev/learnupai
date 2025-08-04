@@ -124,17 +124,6 @@
       justify-content: center;
       margin-top: 32px;
       gap: 16px;
-      .learn-theme-btn {
-        &.secondary {
-          background: transparent;
-          border: 1.5px solid #083df5;
-          color: #083df5;
-
-          &:hover {
-            background: rgba(8, 61, 245, 0.1);
-          }
-        }
-      }
     }
   }
 

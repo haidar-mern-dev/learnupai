@@ -54,7 +54,6 @@ export class ManageteamdialogComponent {
         description: this.recieveData['description'],
         managerId: this.recieveData['manager']['id'],
       });
-      this.onGetTeamDetailsById(this.recieveData['id']);
     }
   }
 
@@ -62,14 +61,23 @@ export class ManageteamdialogComponent {
     this.dialogRef.close(status);
   }
 
-  onSubmitForm() {
-    if (this.recieveData === null) {
-      // New team creation flow
-      this.onCreateNewTeam();
-    } else {
-      // Edit team flow
-      this.onUpdateExistingTeam();
-    }
+  onUpdateTeam() {
+    let payload = {
+      id: this.recieveData['id'],
+      name: this.manageTeamForm.get('name')?.value?.trim(),
+      description: this.manageTeamForm.get('description')?.value?.trim(),
+      managerId: this.manageTeamForm.get('managerId')?.value,
+      organizationId: this.organisationDetails['id'],
+    };
+
+    this.organisationSVC.onManageTeam(payload).subscribe({
+      next: (data) => {
+        this.onCloseDialog(true);
+      },
+      error: (error) => {
+        console.error('Error updating team:', error);
+      },
+    });
   }
 
   private onCreateNewTeam() {
@@ -146,17 +154,20 @@ export class ManageteamdialogComponent {
         if (this.currentStep === 2) {
           this.filteredEmployees = [...this.availableEmployees];
         }
-      },
-    });
-  }
-
-  onGetTeamDetailsById(teamId: string) {
-    this.organisationSVC.onGetTeamDetailsById(teamId).subscribe({
-      next: (res) => {
-        let users = res['payload']['users'].map((user) => user.id);
-        this.manageTeamForm.patchValue({
-          employees: users,
-        });
+        if (this.recieveData != null) {
+          // Get team details and initialize selected users
+          this.organisationSVC
+            .onGetTeamDetailsById(this.recieveData['id'])
+            .subscribe({
+              next: (res) => {
+                const users = res['payload']['users'].map((user) => user.id);
+                this.selectedUsers = [...users];
+                this.manageTeamForm.patchValue({
+                  employees: users,
+                });
+              },
+            });
+        }
       },
     });
   }
@@ -250,7 +261,16 @@ export class ManageteamdialogComponent {
       return;
     }
 
-    this.onCreateNewTeam();
+    if (this.recieveData === null) {
+      this.onCreateNewTeam();
+    } else {
+      // Update users for existing team
+      const payload = {
+        teamId: this.recieveData['id'],
+        userIds: this.selectedUsers,
+      };
+      this.onAddUsersToTeam(payload);
+    }
   }
 
   getSelectedUsersCount(): string {

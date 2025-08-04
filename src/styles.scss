@@ -13,7 +13,7 @@ html {
         tertiary: mat.$blue-palette,
       ),
       // typography: Roboto,
-      // density: 0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+      // density: 0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
     )
   );
 }
@@ -252,7 +252,7 @@ grammarly-extension {
 
 .lu-listing-holder {
   .list-header {
-    padding: 25px 0;
+    padding: 35px 0 10px;
     h2 {
       color: #1f1f1f;
       font-size: 1.6rem;
