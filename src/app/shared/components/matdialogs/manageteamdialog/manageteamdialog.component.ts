@@ -24,6 +24,10 @@ export class ManageteamdialogComponent {
   public availableManagers = [];
   public availableEmployees = [];
   public isManagerListLoading = true;
+  public currentStep = 1;
+  public searchQuery = '';
+  public selectedUsers: string[] = [];
+  public filteredEmployees = [];
 
   constructor(
     private dialogRef: MatDialogRef<ManageteamdialogComponent>,
@@ -138,6 +142,10 @@ export class ManageteamdialogComponent {
     this.organisationSVC.onGetUserListForDropdown(payload).subscribe({
       next: (data) => {
         this.availableEmployees = [...data['payload']];
+        // Initialize filteredEmployees when we get the employee list
+        if (this.currentStep === 2) {
+          this.filteredEmployees = [...this.availableEmployees];
+        }
       },
     });
   }
@@ -184,5 +192,68 @@ export class ManageteamdialogComponent {
       descriptionControl?.value?.trim() &&
       managerIdControl?.value
     );
+  }
+
+  onNextStep() {
+    if (this.currentStep === 1 && this.isFormValidForFirstStep()) {
+      this.currentStep = 2;
+      // Initialize filteredEmployees with all available employees
+      this.filteredEmployees = [...this.availableEmployees];
+    }
+  }
+
+  onPreviousStep() {
+    if (this.currentStep === 2) {
+      this.currentStep = 1;
+    }
+  }
+
+  onSearchUsers(event: any) {
+    this.searchQuery = event.target.value;
+    this.filterEmployees();
+  }
+
+  filterEmployees() {
+    if (!this.searchQuery) {
+      this.filteredEmployees = [...this.availableEmployees];
+      return;
+    }
+
+    const query = this.searchQuery.toLowerCase();
+    this.filteredEmployees = this.availableEmployees.filter(
+      (employee) =>
+        employee.firstName.toLowerCase().includes(query) ||
+        employee.lastName.toLowerCase().includes(query) ||
+        employee.email.toLowerCase().includes(query)
+    );
+  }
+
+  toggleUserSelection(userId: string) {
+    const index = this.selectedUsers.indexOf(userId);
+    if (index === -1) {
+      this.selectedUsers.push(userId);
+    } else {
+      this.selectedUsers.splice(index, 1);
+    }
+  }
+
+  isUserSelected(userId: string): boolean {
+    return this.selectedUsers.includes(userId);
+  }
+
+  unselectAll() {
+    this.selectedUsers = [];
+  }
+
+  onCreateTeamWithUsers() {
+    if (this.selectedUsers.length === 0) {
+      return;
+    }
+
+    this.onCreateNewTeam();
+  }
+
+  getSelectedUsersCount(): string {
+    return `${this.selectedUsers.length} users selected`;
   }
 }
