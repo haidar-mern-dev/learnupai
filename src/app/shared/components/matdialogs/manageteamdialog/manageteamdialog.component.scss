@@ -1,23 +1,145 @@
 ::ng-deep {
   .manage-team-dialog {
-    width: 50%;
-    max-width: initial;
+    width: 563px;
+    max-width: 90vw;
+    .mat-mdc-dialog-container {
+      padding: 0;
+      .mdc-dialog__surface {
+        border-radius: 14px;
+        box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+      }
+    }
   }
 }
+
 .manage-team-form-wrapper {
   width: 100%;
-  padding: 15px;
-  .title {
-    margin-bottom: 30px;
-    h2 {
-      font-size: 1.8rem;
-      font-weight: 600;
-      margin: 0 0 5px 0;
+  padding: 24px;
+  background: #f7f8fa;
+  border-radius: 14px;
+  position: relative;
+
+  // Header Section
+  .dialog-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 32px;
+
+    .header-content {
+      flex: 1;
+
+      .dialog-title {
+        font-family: "Sora", sans-serif;
+        font-weight: 600;
+        font-size: 16px;
+        line-height: 100%;
+        color: #1f1f1f;
+        margin: 0 0 8px 0;
+      }
+
+      .dialog-subtitle {
+        font-family: "Inter", sans-serif;
+        font-weight: 400;
+        font-size: 12px;
+        line-height: 100%;
+        color: #414141;
+        margin: 0;
+      }
     }
-    p {
-      color: #4f5b64;
-      font-size: 1.2rem;
-      margin: 0;
+
+    .close-button {
+      width: 40px;
+      height: 40px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 20px;
+      transition: background-color 0.2s ease;
+
+      &:hover {
+        background-color: rgba(65, 65, 65, 0.1);
+      }
+
+      svg {
+        width: 24px;
+        height: 24px;
+      }
+    }
+  }
+
+  // Form Section
+  .team-form {
+    .lu-form-group {
+      margin-bottom: 16px;
+
+      .form-label {
+        font-family: "Inter", sans-serif;
+        font-weight: 400;
+        font-size: 12px;
+        line-height: 100%;
+        color: #1f1f1f;
+        margin-bottom: 4px;
+        display: block;
+      }
+
+      .lu-form-control {
+        height: 32px;
+        border: 1.5px solid #eaeaea;
+        border-radius: 6px;
+        font-family: "Inter", sans-serif;
+        font-weight: 400;
+        font-size: 12px;
+        color: #1f1f1f;
+        padding: 0 10px;
+
+        &:focus {
+          outline: none;
+          border-color: #083df5;
+          box-shadow: none;
+        }
+
+        &::placeholder {
+          color: #1f1f1f;
+          opacity: 1;
+        }
+
+        &.description-textarea {
+          height: 153px;
+          padding: 12px 10px;
+          resize: none;
+          font-family: "Inter", sans-serif;
+        }
+
+        &.manager-select {
+          background-image: url('data:image/svg+xml;charset=UTF-8,<svg width="8" height="4" viewBox="0 0 8 4" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L4 3L7 1" stroke="%23414141" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+          background-repeat: no-repeat;
+          background-position: right 10px center;
+          background-size: 8px 4px;
+          appearance: none;
+          -webkit-appearance: none;
+          -moz-appearance: none;
+          padding-right: 30px;
+        }
+      }
+
+      .error {
+        font-family: "Inter", sans-serif;
+        font-size: 12px;
+        color: #dc3545;
+        margin-top: 4px;
+        display: block;
+      }
+    }
+
+    // Action Button Section
+    .form-actions {
+      display: flex;
+      justify-content: center;
+      margin-top: 32px;
     }
   }
 }

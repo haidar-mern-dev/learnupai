@@ -35,9 +35,12 @@ export class ManageteamdialogComponent {
     this.onGetManagerListForDropdown();
     this.recieveData = ReceivedData;
     this.manageTeamForm = new FormGroup({
-      name: new FormControl(null, Validators.required),
-      description: new FormControl(null, Validators.required),
-      managerId: new FormControl(null, Validators.required),
+      name: new FormControl('', [Validators.required, Validators.minLength(2)]),
+      description: new FormControl('', [
+        Validators.required,
+        Validators.minLength(10),
+      ]),
+      managerId: new FormControl('', Validators.required),
       organizationId: new FormControl(this.organisationDetails['id']),
       employees: new FormControl([]),
     });
@@ -56,25 +59,57 @@ export class ManageteamdialogComponent {
   }
 
   onSubmitForm() {
-    let payload = this.manageTeamForm.value;
-    delete payload['employees'];
-    if (this.recieveData !== null) {
-      payload['id'] = this.recieveData['id'];
-      delete payload['organizationId'];
+    if (this.recieveData === null) {
+      // New team creation flow
+      this.onCreateNewTeam();
+    } else {
+      // Edit team flow
+      this.onUpdateExistingTeam();
     }
+  }
+
+  private onCreateNewTeam() {
+    const payload = {
+      name: this.manageTeamForm.get('name')?.value?.trim(),
+      description: this.manageTeamForm.get('description')?.value?.trim(),
+      managerId: this.manageTeamForm.get('managerId')?.value,
+      organizationId: this.organisationDetails['id'],
+    };
+
     this.organisationSVC.onManageTeam(payload).subscribe({
       next: (data) => {
-        let teamId = null;
-        if (this.recieveData !== null) {
-          teamId = data['payload']['team']['id'];
-        } else {
-          teamId = data['payload']['id'];
-        }
-        let payload = {
-          teamId,
-          userIds: this.manageTeamForm.get('employees').value,
+        // Team created successfully, return the team data for further processing
+        // The parent component can handle opening a learner selection dialog
+        const newTeam = {
+          ...data['payload'],
+          needsLearnerSelection: true,
         };
-        this.onAddUsersToTeam(payload);
+        this.onCloseDialog(newTeam);
+      },
+      error: (error) => {
+        console.error('Error creating team:', error);
+        // Handle error (could show toast or keep dialog open with error message)
+      },
+    });
+  }
+
+  private onUpdateExistingTeam() {
+    let payload = this.manageTeamForm.value;
+    delete payload['employees'];
+    payload['id'] = this.recieveData['id'];
+    delete payload['organizationId'];
+
+    this.organisationSVC.onManageTeam(payload).subscribe({
+      next: (data) => {
+        let teamId = data['payload']['team']['id'];
+        let addUsersPayload = {
+          teamId,
+          userIds: this.manageTeamForm.get('employees')?.value || [],
+        };
+        this.onAddUsersToTeam(addUsersPayload);
+      },
+      error: (error) => {
+        console.error('Error updating team:', error);
       },
     });
   }
@@ -124,5 +159,30 @@ export class ManageteamdialogComponent {
         this.onCloseDialog(true);
       },
     });
+  }
+
+  /**
+   * Validates if the form is valid for the first step (team creation)
+   * Only checks name, description, and managerId for initial creation
+   */
+  isFormValidForFirstStep(): boolean {
+    if (this.recieveData !== null) {
+      // If editing, use the full form validation
+      return this.manageTeamForm.valid;
+    }
+
+    // For new team creation, only validate the first step fields
+    const nameControl = this.manageTeamForm.get('name');
+    const descriptionControl = this.manageTeamForm.get('description');
+    const managerIdControl = this.manageTeamForm.get('managerId');
+
+    return !!(
+      nameControl?.valid &&
+      descriptionControl?.valid &&
+      managerIdControl?.valid &&
+      nameControl?.value?.trim() &&
+      descriptionControl?.value?.trim() &&
+      managerIdControl?.value
+    );
   }
 }

@@ -13,7 +13,7 @@
                         </h2>
                     </div>
                     @if (teamList.length > 0) {
-                    <button class="learn-theme-btn primary">
+                    <button class="learn-theme-btn primary" (click)="onOpenManageTeamDialog(null)">
                         Add New Team
                         <svg class="m-l-10" xmlns="http://www.w3.org/2000/svg" width="18" height="18"
                             viewBox="0 0 18 18" fill="none">
@@ -26,7 +26,7 @@
                 @if (teamList.length === 0) {
                 <div class="no-team-holder d-flex align-items-center flex-column justify-content-center">
                     <p>No team added yet</p>
-                    <button class="learn-theme-btn primary">
+                    <button class="learn-theme-btn primary" (click)="onOpenManageTeamDialog(null)">
                         Add New Team
                         <svg class="m-l-10" xmlns="http://www.w3.org/2000/svg" width="18" height="18"
                             viewBox="0 0 18 18" fill="none">

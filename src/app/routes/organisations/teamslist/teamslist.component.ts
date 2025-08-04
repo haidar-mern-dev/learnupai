@@ -45,12 +45,36 @@ export class TeamslistComponent implements OnInit {
       dialogConfig.data = data;
     }
     const dialogRef = this.dialog.open(ManageteamdialogComponent, dialogConfig);
-    dialogRef.afterClosed().subscribe((status) => {
-      if (status) {
-        this.teamList = [];
-        this.onGetTeamList();
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result) {
+        if (typeof result === 'object' && result.needsLearnerSelection) {
+          // New team was created, now open learner selection dialog
+          this.onOpenLearnerSelectionDialog(result);
+        } else {
+          // Team was updated or dialog was closed with success
+          this.teamList = [];
+          this.onGetTeamList();
+        }
       }
     });
+  }
+
+  /**
+   * Opens a dialog or interface for selecting learners for the newly created team
+   * TODO: Implement learner selection dialog
+   */
+  private onOpenLearnerSelectionDialog(teamData: any) {
+    // For now, just refresh the team list and show a success message
+    // In the future, this could open another dialog for learner selection
+    console.log('Team created successfully:', teamData);
+
+    // Refresh the team list to show the new team
+    this.teamList = [];
+    this.onGetTeamList();
+
+    // TODO: Open learner selection dialog here
+    // This could be a new dialog component for adding learners to the team
+    // Example: this.onOpenLearnerSelectionDialog(teamData.id);
   }
 
   onGetTeamList() {
