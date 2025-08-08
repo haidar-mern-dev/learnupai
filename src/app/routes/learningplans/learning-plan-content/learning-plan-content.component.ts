@@ -125,7 +125,12 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
       .onGetLearningPlanDetails(this.learningPlanId)
       .subscribe({
         next: (res) => {
-          this.learningPlan = res['payload']['learningPlan'];
+          this.learningPlan = {};
+          for (let key in res['payload']) {
+            if (key !== 'contents') {
+              this.learningPlan[key] = res['payload'][key];
+            }
+          }
           this.contents = res['payload']['contents'];
           if (isPlatformBrowser(this.platformId) && this.currentUser) {
             const orgDetails = JSON.parse(

@@ -45,7 +45,7 @@ export class LearningplanslistComponent implements OnInit, OnDestroy {
   public activeTab: string = 'active';
   public filteredLearningPlans = [];
   public learningPlanListPayload = {
-    status: ['APPROVED', 'OVERDUE'],
+    status: ['PUBLISHED'],
     searchKey: null,
     organizationId: null,
   };
@@ -76,19 +76,19 @@ export class LearningplanslistComponent implements OnInit, OnDestroy {
     switch (tab) {
       case 'active':
         this.learningPlanListPayload.status = [];
-        this.learningPlanListPayload.status.push('APPROVED', 'OVERDUE');
+        this.learningPlanListPayload.status.push('PUBLISHED');
         break;
-      case 'paused':
-        this.learningPlanListPayload.status = [];
-        this.learningPlanListPayload.status.push('PAUSED');
+        // case 'paused':
+        //   this.learningPlanListPayload.status = [];
+        //   this.learningPlanListPayload.status.push('PAUSED');
         break;
-      case 'completed':
-        this.learningPlanListPayload.status = [];
-        this.learningPlanListPayload.status.push('COMPLETED');
-        break;
+      // case 'completed':
+      //   this.learningPlanListPayload.status = [];
+      //   this.learningPlanListPayload.status.push('COMPLETED');
+      //   break;
       case 'draft':
         this.learningPlanListPayload.status = [];
-        this.learningPlanListPayload.status.push('DRAFT', 'PENDING_APPROVAL');
+        this.learningPlanListPayload.status.push('DRAFT', 'PUBLISH_PENDING');
         break;
       default:
         break;
@@ -122,9 +122,39 @@ export class LearningplanslistComponent implements OnInit, OnDestroy {
     });
   }
 
+  /**
+   * Helper method to build query parameters from learningPlanListPayload
+   * @param payload - The payload object containing status array and other parameters
+   * @returns Constructed query string
+   */
+  private buildQueryParams(payload: any): string {
+    const params = new URLSearchParams();
+
+    // Add organizationId if present
+    if (payload.organizationId) {
+      params.append('organizationId', payload.organizationId);
+    }
+
+    // Add status parameters - multiple values for the same key
+    if (payload.status && Array.isArray(payload.status)) {
+      payload.status.forEach((status: string) => {
+        params.append('status', status);
+      });
+    }
+
+    // Add searchKey if present
+    if (payload.searchKey) {
+      params.append('searchKey', payload.searchKey);
+    }
+
+    // Return query string with '?' prefix if there are parameters
+    return params.toString() ? `?${params.toString()}` : '';
+  }
+
   onGetLearningPlans() {
     this.isLearningPlanListingLoading = true;
-    let payload = this.learningPlanListPayload;
+    let payload = { ...this.learningPlanListPayload };
+
     if (
       this.currentUser.payload.user.role === 'SUPER_ADMIN' ||
       this.currentUser.payload.user.role === 'ACCOUNT_OWNER' ||
@@ -132,8 +162,10 @@ export class LearningplanslistComponent implements OnInit, OnDestroy {
     ) {
       payload['organizationId'] = this.organisationDetails.id;
     }
+
     if (!this.isPersonalPlan) {
-      this.learningSVC.onGetLearningPlans(payload).subscribe({
+      const queryStrings = this.buildQueryParams(payload);
+      this.learningSVC.onGetLearningPlans(queryStrings).subscribe({
         next: (res) => {
           this.filteredLearningPlans = res['payload']['rows'];
           this.isLearningPlanListingLoading = false;

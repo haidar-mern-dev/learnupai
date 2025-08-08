@@ -22,8 +22,8 @@ export class LearningplanService {
     return this.httpClient.post('api/learning-plan/doc', formData);
   }
 
-  onGetLearningPlans(payload: object) {
-    return this.httpClient.post('api/learning-plan/list/paginated', payload);
+  onGetLearningPlans(queryStrings: string) {
+    return this.httpClient.get('api/learning-plan/list' + queryStrings);
   }
 
   onGetPersonalLearningPlans(payload: object) {
@@ -163,5 +163,9 @@ export class LearningplanService {
 
   onDeleteLearningPlanContents(payload: object) {
     return this.httpClient.patch('api/learning-plan/content/delete', payload);
+  }
+
+  onGenerateLearningPlanContent(payload: object) {
+    return this.httpClient.post('api/learning-plan/content', payload);
   }
 }

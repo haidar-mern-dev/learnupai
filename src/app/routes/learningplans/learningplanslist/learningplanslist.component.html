@@ -26,12 +26,12 @@
       <button [class.active]="activeTab === 'active'" (click)="onSwitchLPList('active')">
         Active
       </button>
-      <button [class.active]="activeTab === 'paused'" (click)="onSwitchLPList('paused')">
+      <!-- <button [class.active]="activeTab === 'paused'" (click)="onSwitchLPList('paused')">
         Paused
-      </button>
-      <button [class.active]="activeTab === 'completed'" (click)="onSwitchLPList('completed')">
+      </button> -->
+      <!-- <button [class.active]="activeTab === 'completed'" (click)="onSwitchLPList('completed')">
         Completed
-      </button>
+      </button> -->
       @if (currentUser.payload.user.role !== 'EMPLOYEE') {
       <button [class.active]="activeTab === 'draft'" (click)="onSwitchLPList('draft')">
         Draft

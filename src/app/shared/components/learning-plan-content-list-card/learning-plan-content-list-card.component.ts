@@ -309,4 +309,16 @@ export class LearningPlanContentListCardComponent implements OnInit {
       selected: this.isSelected,
     });
   }
+
+  onGenerateLearningPlanContent(event: any) {
+    event.stopPropagation();
+    const payload = {
+      id: this.content.id,
+    };
+    this.learningPlanSVC.onGenerateLearningPlanContent(payload).subscribe({
+      next: (res) => {
+        window.location.reload();
+      },
+    });
+  }
 }
