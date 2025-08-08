@@ -239,6 +239,9 @@ export class LearningplanslistComponent implements OnInit, OnDestroy {
       panelClass: ['generate-lp-dialog-container', 'mat-dialog-no-padding'],
       maxHeight: '90vh',
       autoFocus: false,
+      data: {
+        organisationId: this.organisationDetails.id,
+      },
     });
 
     dialogRef.afterClosed().subscribe((result) => {

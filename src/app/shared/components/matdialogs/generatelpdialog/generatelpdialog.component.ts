@@ -1,4 +1,4 @@
-import { Component, Inject } from '@angular/core';
+import { Component, inject, Inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
   MatDialogModule,
@@ -13,6 +13,7 @@ import {
   FormGroup,
   Validators,
 } from '@angular/forms';
+import { LearningplanService } from '../../../http/learningplan.service';
 
 @Component({
   selector: 'app-generatelpdialog',
@@ -28,11 +29,27 @@ import {
   styleUrl: './generatelpdialog.component.scss',
 })
 export class GeneratelpdialogComponent {
+  private learningPlanSVC = inject(LearningplanService);
+
   currentStep: number = 1;
-  selectedOption: string = 'new';
+  selectedOption: string = 'FROM_SCRATCH';
   detailsForm: FormGroup;
   descriptionForm: FormGroup;
   uploadedFiles: File[] = [];
+  isGenerating: boolean = false;
+  lpCreationPayload = {
+    title: null,
+    description: null,
+    kind: 'REGULAR',
+    creationMethod: 'FROM_SCRATCH',
+    duration: '4 weeks',
+    organizationId: null,
+    dueDate: '2025-09-01',
+    isPersonalPlan: false,
+    externalLinks: [],
+    uploadedDocuments: [],
+    llm: 'Gemini 2.5 Flash',
+  };
 
   constructor(
     public dialogRef: MatDialogRef<GeneratelpdialogComponent>,
@@ -54,6 +71,11 @@ export class GeneratelpdialogComponent {
 
     // Update dialog width when step changes
     this.updateDialogWidth();
+
+    if (this.data !== null) {
+      this.lpCreationPayload.organizationId = this.data.organisationId;
+    }
+    console.log(this.lpCreationPayload);
   }
 
   onClose(): void {
@@ -61,6 +83,7 @@ export class GeneratelpdialogComponent {
   }
 
   onStartCreating(): void {
+    this.lpCreationPayload.creationMethod = this.selectedOption;
     if (this.currentStep === 1) {
       this.currentStep = 2;
       this.updateDialogWidth();
@@ -72,6 +95,7 @@ export class GeneratelpdialogComponent {
         this.descriptionForm.patchValue({
           title: this.detailsForm.get('title')?.value,
         });
+        this.lpCreationPayload.title = this.detailsForm.get('title')?.value;
       }
     }
   }
@@ -94,16 +118,22 @@ export class GeneratelpdialogComponent {
   }
 
   onGenerateOutline(): void {
-    if (this.descriptionForm.valid) {
-      this.dialogRef.close({
-        step: this.currentStep,
-        option: 'ai',
-        details: {
-          ...this.detailsForm.value,
-          ...this.descriptionForm.value,
-          files: this.uploadedFiles,
-        },
-      });
+    if (this.descriptionForm.valid && !this.isGenerating) {
+      this.isGenerating = true;
+      this.lpCreationPayload.description =
+        this.descriptionForm.get('about').value;
+      this.learningPlanSVC
+        .onCreateLearningPlan(this.lpCreationPayload)
+        .subscribe({
+          next: (res) => {
+            this.isGenerating = false;
+            this.dialogRef.close();
+          },
+          error: (err) => {
+            this.isGenerating = false;
+            console.log(err);
+          },
+        });
     }
   }
 
