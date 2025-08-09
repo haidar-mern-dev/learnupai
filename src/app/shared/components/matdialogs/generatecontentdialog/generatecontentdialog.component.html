@@ -17,6 +17,7 @@
                 placeholder="Section 1:Name of Section">
         </div>
 
+        @if (!showDetailedView) {
         <div class="form-row">
             <!-- Content Format -->
             <div class="form-column">
@@ -108,5 +109,85 @@
                 </svg>
             </button>
         </div>
+        }
+
+        @if (showDetailedView) {
+        <!-- About Section -->
+        <div class="lu-form-group">
+            <label>What is this section about?<span class="required">*</span></label>
+            <textarea class="lu-form-control" formControlName="aboutSection" rows="4"
+                placeholder="Describe what this section covers...">
+            </textarea>
+        </div>
+
+        <!-- Target Audience and Key Objectives Row -->
+        <div class="form-row">
+            <div class="form-column lu-form-group">
+                <label>Who is the target audience for this section?</label>
+                <input type="text" class="lu-form-control" formControlName="targetAudience"
+                    placeholder="e.g., Beginners, Advanced users...">
+            </div>
+            <div class="form-column lu-form-group">
+                <label>What are the key objectives for this section?</label>
+                <input type="text" class="lu-form-control" formControlName="keyObjectives"
+                    placeholder="e.g., Learn basics, Master concepts...">
+            </div>
+        </div>
+
+        <!-- Add More Context Section -->
+        <div class="add-more-context-section">
+            <h3 class="section-title">Add more context</h3>
+            <!-- Add Link -->
+            <div class="lu-form-group">
+                <label class="form-label">Add link</label>
+                <input type="url" class="lu-form-control" formControlName="externalLink"
+                    placeholder="https://example.com">
+            </div>
+
+            <!-- Upload Documents -->
+            <div class="upload-section">
+                <label class="form-label">Upload documents</label>
+                <div class="upload-area" (dragover)="onDragOver($event)" (drop)="onFileDrop($event)">
+                    <div class="upload-icon">
+                        <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
+                            <path d="M15 2V18M8 11L15 4L22 11" stroke="#414141" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                            <path d="M4 20V24C4 25.1046 4.89543 26 6 26H24C25.1046 26 26 25.1046 26 24V20"
+                                stroke="#414141" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <p class="upload-text">Drag and Drop files here</p>
+                    <button type="button" class="upload-button" (click)="onUploadClick()">
+                        Upload Documents
+                        <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                            <path d="M9 2V14M4 9L9 4L14 9" stroke="#414141" stroke-width="1.5" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        }
+
+        <!-- Hidden file input -->
+        <input type="file" #fileInput style="display: none" multiple (change)="onFileSelected($event)">
     </form>
+
+    <!-- Actions for Detailed View - Outside scrollable area -->
+    @if (showDetailedView) {
+    <div class="dialog-actions detailed-actions">
+        <button type="button" class="btn-back" (click)="onBack()">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                <path d="M3 9H15M8 4L3 9L8 14" stroke="#1F1F1F" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+            </svg>
+            Back
+        </button>
+        <button type="button" class="btn-primary" [disabled]="!generateForm.valid || isGenerating"
+            (click)="onGenerateNow()">
+            {{ isGenerating ? 'Generating...' : 'Generate Now' }}
+        </button>
+    </div>
+    }
 </div>

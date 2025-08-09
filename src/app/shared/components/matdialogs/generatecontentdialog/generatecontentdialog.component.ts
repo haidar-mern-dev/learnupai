@@ -1,4 +1,11 @@
-import { Component, inject, Inject, HostListener } from '@angular/core';
+import {
+  Component,
+  inject,
+  Inject,
+  HostListener,
+  ViewChild,
+  ElementRef,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
   MatDialogModule,
@@ -28,6 +35,10 @@ export class GeneratecontentdialogComponent {
   isGenerating: boolean = false;
   isContentFormatDropdownOpen: boolean = false;
   isTargetLengthDropdownOpen: boolean = false;
+  showDetailedView: boolean = false;
+  uploadedFiles: File[] = [];
+
+  @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
 
   contentFormats = [
     { label: 'Text', value: 'TEXT', selected: true },
@@ -56,7 +67,16 @@ export class GeneratecontentdialogComponent {
       contentFormat: ['TEXT'],
       targetLength: ['very_short'],
       customTime: [''],
+      // Detailed view fields
+      aboutSection: [''],
+      targetAudience: [''],
+      keyObjectives: [''],
+      externalLink: [''],
+      uploadedDocuments: [''],
     });
+
+    // Set initial dialog width
+    this.updateDialogWidth();
   }
 
   onClose(): void {
@@ -102,16 +122,34 @@ export class GeneratecontentdialogComponent {
     if (this.generateForm.valid && !this.isGenerating) {
       this.isGenerating = true;
       if (this.data.content.kind === 'TEXT') {
-        const payload = {
+        let payload: any = {
           id: this.data.content.id,
           title: this.generateForm.get('sectionTitle')?.value,
-          description: this.data.content.description,
+          description: this.showDetailedView
+            ? this.generateForm.get('aboutSection')?.value
+            : this.data.content.description,
           kind: 'TEXT',
           estimatedDurationInMinutes: !this.isCustomTimeSelected
             ? this.generateForm.get('targetLength')?.value
             : this.generateForm.get('customTime')?.value,
           externalLinks: [],
         };
+
+        // Add detailed view fields if available
+        if (this.showDetailedView) {
+          payload = {
+            ...payload,
+            targetAudience:
+              this.generateForm.get('targetAudience')?.value || '',
+            keyObjectives: this.generateForm.get('keyObjectives')?.value || '',
+            externalLinks: this.generateForm.get('externalLink')?.value
+              ? [this.generateForm.get('externalLink')?.value]
+              : [],
+            uploadedDocuments:
+              this.generateForm.get('uploadedDocuments')?.value || [],
+          };
+        }
+
         this.learningPlanSVC.onGenerateLearningPlanContent(payload).subscribe({
           next: (res) => {
             this.isGenerating = false;
@@ -127,7 +165,25 @@ export class GeneratecontentdialogComponent {
   }
 
   onAddMoreContext(): void {
-    this.dialogRef.close({ addMoreContext: true });
+    this.showDetailedView = true;
+    this.updateDialogWidth();
+    // Update validation for detailed view
+    this.generateForm.get('aboutSection')?.setValidators([Validators.required]);
+    this.generateForm.get('aboutSection')?.updateValueAndValidity();
+  }
+
+  onBack(): void {
+    this.showDetailedView = false;
+    this.updateDialogWidth();
+    // Clear detailed view validation
+    this.generateForm.get('aboutSection')?.clearValidators();
+    this.generateForm.get('aboutSection')?.updateValueAndValidity();
+  }
+
+  private updateDialogWidth(): void {
+    // Update dialog width based on current view
+    const width = this.showDetailedView ? '701px' : '559px';
+    this.dialogRef.updateSize(width);
   }
 
   get selectedContentFormat() {
@@ -140,6 +196,34 @@ export class GeneratecontentdialogComponent {
 
   get isCustomTimeSelected(): boolean {
     return this.selectedTargetLength?.value === 'custom';
+  }
+
+  onFileSelected(event: any): void {
+    const files = event.target.files;
+    if (files) {
+      this.uploadedFiles = [
+        ...this.uploadedFiles,
+        ...Array.from(files as FileList),
+      ];
+      this.generateForm.patchValue({ uploadedDocuments: this.uploadedFiles });
+    }
+  }
+
+  onFileDrop(event: DragEvent): void {
+    event.preventDefault();
+    const files = event.dataTransfer?.files;
+    if (files) {
+      this.uploadedFiles = [...this.uploadedFiles, ...Array.from(files)];
+      this.generateForm.patchValue({ uploadedDocuments: this.uploadedFiles });
+    }
+  }
+
+  onDragOver(event: DragEvent): void {
+    event.preventDefault();
+  }
+
+  onUploadClick(): void {
+    this.fileInput.nativeElement.click();
   }
 
   @HostListener('document:click', ['$event'])
