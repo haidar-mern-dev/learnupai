@@ -47,7 +47,6 @@
     padding: 24px;
     display: flex;
     flex-direction: column;
-    gap: 24px;
     flex: 1;
     overflow-y: auto;
     overflow-x: hidden;
@@ -330,68 +329,6 @@
         }
       }
     }
-
-    // Detailed actions positioned outside scrollable content
-    .detailed-actions {
-      background: #f7f8fa;
-      padding: 32px 24px 24px 24px;
-      display: flex;
-      flex-direction: row;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom-left-radius: 14px;
-      border-bottom-right-radius: 14px;
-      flex-shrink: 0;
-      box-sizing: border-box;
-
-      .btn-back {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        background: transparent;
-        border: none;
-        color: #1f1f1f;
-        font-family: var(--primaryFont);
-        font-size: 12px;
-        cursor: pointer;
-        padding: 7px 12px;
-        transition: all 0.2s ease;
-        border-radius: 6px;
-
-        &:hover {
-          background: rgba(31, 31, 31, 0.05);
-        }
-
-        svg {
-          width: 18px;
-          height: 18px;
-        }
-      }
-
-      .btn-primary {
-        background: var(--primaryColor);
-        color: #f7f8fa;
-        border: none;
-        border-radius: 6px;
-        padding: 9px 16px;
-        font-family: var(--primaryFont);
-        font-size: 12px;
-        cursor: pointer;
-        height: 34px;
-        min-width: 120px;
-        transition: background-color 0.2s ease;
-
-        &:hover:not(:disabled) {
-          background: #0632d9;
-        }
-
-        &:disabled {
-          opacity: 0.6;
-          cursor: not-allowed;
-        }
-      }
-    }
-
     .dialog-actions {
       display: flex;
       flex-direction: column;
@@ -449,6 +386,19 @@
         }
       }
     }
+  }
+  // Detailed actions positioned outside scrollable content
+  .detailed-actions {
+    background: #f7f8fa;
+    padding: 32px 24px 24px 24px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom-left-radius: 14px;
+    border-bottom-right-radius: 14px;
+    flex-shrink: 0;
+    box-sizing: border-box;
   }
 }
 

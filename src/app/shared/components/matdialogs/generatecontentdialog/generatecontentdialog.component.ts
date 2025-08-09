@@ -68,14 +68,17 @@ export class GeneratecontentdialogComponent {
       targetLength: ['very_short'],
       customTime: [''],
       // Detailed view fields
-      aboutSection: [''],
+      description: [
+        this.stripHtmlTags(this.data?.content?.description || ''),
+        [Validators.required],
+      ],
       targetAudience: [''],
       keyObjectives: [''],
       externalLink: [''],
       uploadedDocuments: [''],
     });
 
-    // Set initial dialog width
+    // Update dialog width when view changes
     this.updateDialogWidth();
   }
 
@@ -126,7 +129,7 @@ export class GeneratecontentdialogComponent {
           id: this.data.content.id,
           title: this.generateForm.get('sectionTitle')?.value,
           description: this.showDetailedView
-            ? this.generateForm.get('aboutSection')?.value
+            ? this.generateForm.get('description')?.value
             : this.data.content.description,
           kind: 'TEXT',
           estimatedDurationInMinutes: !this.isCustomTimeSelected
@@ -168,22 +171,36 @@ export class GeneratecontentdialogComponent {
     this.showDetailedView = true;
     this.updateDialogWidth();
     // Update validation for detailed view
-    this.generateForm.get('aboutSection')?.setValidators([Validators.required]);
-    this.generateForm.get('aboutSection')?.updateValueAndValidity();
+    this.generateForm.get('description')?.setValidators([Validators.required]);
+    this.generateForm.get('description')?.updateValueAndValidity();
   }
 
   onBack(): void {
     this.showDetailedView = false;
     this.updateDialogWidth();
     // Clear detailed view validation
-    this.generateForm.get('aboutSection')?.clearValidators();
-    this.generateForm.get('aboutSection')?.updateValueAndValidity();
+    this.generateForm.get('description')?.clearValidators();
+    this.generateForm.get('description')?.updateValueAndValidity();
   }
 
   private updateDialogWidth(): void {
     // Update dialog width based on current view
     const width = this.showDetailedView ? '701px' : '559px';
     this.dialogRef.updateSize(width);
+  }
+
+  private stripHtmlTags(html: string): string {
+    if (!html) return '';
+
+    // Create a temporary div element to parse HTML
+    const tempDiv = document.createElement('div');
+    tempDiv.innerHTML = html;
+
+    // Get text content without HTML tags
+    const textContent = tempDiv.textContent || tempDiv.innerText || '';
+
+    // Clean up extra whitespace and line breaks
+    return textContent.replace(/\s+/g, ' ').trim();
   }
 
   get selectedContentFormat() {
