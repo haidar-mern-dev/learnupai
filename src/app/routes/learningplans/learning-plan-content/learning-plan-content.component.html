@@ -26,33 +26,6 @@
                         </div>
                         @if (!isLearningPlanContentLoading && contents.length > 0) {
                         @if (learningPlan.kind !== null) {
-                        <div class="detail">
-                            @switch (learningPlan.kind) {
-                            @case ('ONGOING') {
-                            <span class="m-l-0">Ongoing</span>
-                            }
-                            @case ('IMMEDIATE') {
-                            <span class="m-l-0">Immediate</span>
-                            }
-                            }
-                        </div>
-                        <div class="detail">
-                            <svg width="14" height="15" viewBox="0 0 14 15" fill="none"
-                                xmlns="http://www.w3.org/2000/svg">
-                                <circle cx="6.99967" cy="7.50065" r="4.95833" stroke="#414141"
-                                    stroke-width="0.583333" />
-                                <path d="M9.625 7.50065H7.14583C7.06529 7.50065 7 7.43536 7 7.35482V5.45898"
-                                    stroke="#414141" stroke-width="0.583333" stroke-linecap="round" />
-                            </svg>
-                            <span>
-                                @if (learningPlan.kind === 'ONGOING') {
-                                {{ learningPlan.duration }} / {{
-                                utilitySVC.onGetFormattedLPFrequency(learningPlan.frequency) }}
-                                } @else {
-                                {{ formattedDuration }}
-                                }
-                            </span>
-                        </div>
                         @if (learningPlan?.dueDate) {
                         <div class="learning-card-footer">
                             <svg width="14" height="15" viewBox="0 0 14 15" fill="none"

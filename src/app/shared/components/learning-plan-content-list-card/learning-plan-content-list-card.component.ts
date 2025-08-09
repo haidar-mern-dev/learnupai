@@ -25,6 +25,7 @@ import { QuizpreviewdialogComponent } from '../matdialogs/quizpreviewdialog/quiz
 import { GeneratecontentdialogComponent } from '../matdialogs/generatecontentdialog/generatecontentdialog.component';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { CommonsnackbarComponent } from '../toastr/commonsnackbar/commonsnackbar.component';
+import { LPCONTENTKIND } from '../../constants/lpContentKind';
 
 @Component({
   selector: 'app-learning-plan-content-list-card',
@@ -54,43 +55,10 @@ export class LearningPlanContentListCardComponent implements OnInit {
   public isSelected = false;
   @Input() resetCounter = 0;
   @Input() creationType = 'outline';
-  public contentTypes = [
-    {
-      label: 'Text',
-      value: 'text',
-      isSelected: true,
-    },
-    {
-      label: 'Flashcard',
-      value: 'flashcard',
-      isSelected: false,
-    },
-    {
-      label: 'Slide Deck',
-      value: 'slide_deck',
-      isSelected: false,
-    },
-    {
-      label: 'Video',
-      value: 'video',
-      isSelected: false,
-    },
-    {
-      label: 'Audio',
-      value: 'audio',
-      isSelected: false,
-    },
-    {
-      label: 'Pasted Link',
-      value: 'pasted_link',
-      isSelected: false,
-    },
-    {
-      label: 'Blank Canvas',
-      value: 'blank_canvas',
-      isSelected: false,
-    },
-  ];
+  public contentTypes = LPCONTENTKIND.map((item) => ({
+    ...item,
+    isSelected: item.value === 'TEXT',
+  }));
 
   ngOnInit(): void {
     if (isPlatformBrowser(this.platformId)) {

@@ -92,7 +92,7 @@
                         }
                     </ul>
                 </mat-menu>
-                <span class="approval-status"
+                <span [ngStyle]="{'opacity' : content.contentId === null ? 0 : 1}" class="approval-status"
                     [ngClass]="{'approved' : content.isApproved, 'pending' : !content.isApproved}">{{
                     content.isApproved ?
                     'Approved' : 'Pending Approval' }}</span>

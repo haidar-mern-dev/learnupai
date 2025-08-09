@@ -65,7 +65,7 @@ export class GeneratecontentdialogComponent {
     this.generateForm = this.fb.group({
       sectionTitle: [this.data?.content?.title || '', [Validators.required]],
       contentFormat: ['TEXT'],
-      targetLength: ['very_short'],
+      targetLength: ['1'],
       customTime: [''],
       // Detailed view fields
       description: [
@@ -142,14 +142,14 @@ export class GeneratecontentdialogComponent {
         if (this.showDetailedView) {
           payload = {
             ...payload,
-            targetAudience:
-              this.generateForm.get('targetAudience')?.value || '',
-            keyObjectives: this.generateForm.get('keyObjectives')?.value || '',
+            // targetAudience:
+            //   this.generateForm.get('targetAudience')?.value || '',
+            // keyObjectives: this.generateForm.get('keyObjectives')?.value || '',
             externalLinks: this.generateForm.get('externalLink')?.value
               ? [this.generateForm.get('externalLink')?.value]
               : [],
-            uploadedDocuments:
-              this.generateForm.get('uploadedDocuments')?.value || [],
+            // uploadedDocuments:
+            //   this.generateForm.get('uploadedDocuments')?.value || [],
           };
         }
 
