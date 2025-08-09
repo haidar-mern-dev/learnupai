@@ -1,0 +1,272 @@
+.generate-content-dialog {
+  background: #f7f8fa;
+  border-radius: 14px;
+  box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+  width: 563px;
+  max-width: 90vw;
+  max-height: 90vh;
+  overflow: hidden;
+  position: relative;
+
+  .dialog-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 24px 0 24px;
+
+    .dialog-title {
+      font-family: var(--secondaryFont);
+      font-weight: 600;
+      font-size: 16px;
+      color: #1f1f1f;
+      margin: 0;
+    }
+
+    .close-button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s ease;
+
+      &:hover {
+        background-color: rgba(0, 0, 0, 0.1);
+      }
+    }
+  }
+
+  .dialog-content {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    .lu-form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+
+      .form-label {
+        font-family: var(--primaryFont);
+        font-size: 12px;
+        color: #1f1f1f;
+        font-weight: 400;
+      }
+
+      .lu-form-control {
+        height: 32px;
+        border: 1.5px solid #eaeaea;
+        border-radius: 6px;
+        padding: 0 10px;
+        font-family: var(--primaryFont);
+        font-size: 12px;
+        color: #414141;
+        background: #f7f8fa;
+
+        &::placeholder {
+          color: #414141;
+        }
+
+        &:focus {
+          outline: none;
+          border-color: var(--primaryColor);
+        }
+      }
+    }
+
+    .form-row {
+      display: flex;
+      gap: 24px;
+
+      .form-column {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+
+        .form-label {
+          font-family: var(--primaryFont);
+          font-size: 12px;
+          color: #1f1f1f;
+          font-weight: 400;
+        }
+
+        .dropdown-container {
+          position: relative;
+
+          .dropdown-selected {
+            height: 32px;
+            border: 1px solid #414141;
+            border-radius: 6px;
+            padding: 0 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            background: #f7f8fa;
+            transition: all 0.2s ease;
+
+            &:hover {
+              border-color: var(--primaryColor);
+            }
+
+            span {
+              font-family: var(--primaryFont);
+              font-size: 12px;
+              color: #1f1f1f;
+            }
+
+            svg {
+              transition: transform 0.2s ease;
+            }
+          }
+
+          .dropdown-options {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: #f7f8fa;
+            border: 1px solid #eaeaea;
+            border-radius: 6px;
+            margin-top: 4px;
+            padding: 16px 24px;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+
+            .dropdown-option {
+              display: flex;
+              align-items: center;
+              gap: 8px;
+              padding: 4px 8px;
+              border-radius: 4px;
+              cursor: pointer;
+
+              &:hover {
+                background-color: rgba(0, 0, 0, 0.05);
+              }
+
+              &.selected {
+                background-color: #eef1fa;
+              }
+
+              .checkbox {
+                width: 16px;
+                height: 16px;
+                border: 1px solid #1f1f1f;
+                border-radius: 2px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+
+                &.checked {
+                  background-color: #7795ff;
+                  border-color: #7795ff;
+                }
+              }
+
+              span {
+                font-family: var(--primaryFont);
+                font-size: 12px;
+                color: #1f1f1f;
+              }
+            }
+          }
+
+          // Special styling for target length dropdown
+          .target-length-dropdown {
+            .dropdown-option {
+              .checkbox {
+                display: none;
+              }
+
+              &.selected {
+                background-color: #eef1fa;
+              }
+
+              span {
+                color: #414141;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    .dialog-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      margin-top: 40px;
+
+      .btn-primary {
+        background: var(--primaryColor);
+        color: #f7f8fa;
+        border: none;
+        border-radius: 6px;
+        padding: 9px 16px;
+        font-family: var(--primaryFont);
+        font-size: 12px;
+        cursor: pointer;
+        height: 34px;
+        min-width: 120px;
+        transition: background-color 0.2s ease;
+
+        &:hover:not(:disabled) {
+          background: #0632d9;
+        }
+
+        &:disabled {
+          opacity: 0.6;
+          cursor: not-allowed;
+        }
+      }
+
+      .divider {
+        font-family: var(--primaryFont);
+        font-size: 12px;
+        color: #414141;
+      }
+
+      .btn-secondary {
+        background: transparent;
+        color: #414141;
+        border: 1px solid #414141;
+        border-radius: 6px;
+        padding: 9px 16px;
+        font-family: var(--primaryFont);
+        font-size: 12px;
+        cursor: pointer;
+        height: 34px;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        transition: all 0.2s ease;
+
+        &:hover {
+          background: rgba(65, 65, 65, 0.05);
+        }
+      }
+    }
+  }
+}
+
+// Dialog overlay styles
+::ng-deep .generate-content-dialog-overlay {
+  .mat-mdc-dialog-container {
+    .mdc-dialog__surface {
+      padding: 0 !important;
+      border-radius: 14px !important;
+      background: transparent !important;
+    }
+  }
+}

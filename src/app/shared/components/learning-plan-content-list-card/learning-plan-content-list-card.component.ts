@@ -13,7 +13,7 @@ import { UtilityService } from '../../non-http/utility.service';
 import { LearningplanService } from '../../http/learningplan.service';
 import { UserInfo } from '../../models/userinfo';
 import { UsertokenService } from '../../http/usertoken.service';
-import { DatePipe, isPlatformBrowser, NgClass } from '@angular/common';
+import { DatePipe, isPlatformBrowser, NgClass, NgStyle } from '@angular/common';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { ImprovecontentdialogComponent } from '../matdialogs/improvecontentdialog/improvecontentdialog.component';
@@ -22,12 +22,13 @@ import { MatMenuModule } from '@angular/material/menu';
 import { DuplicatelpdialogComponent } from '../matdialogs/duplicatelpdialog/duplicatelpdialog.component';
 import { ManagequizdialogComponent } from '../matdialogs/managequizdialog/managequizdialog.component';
 import { QuizpreviewdialogComponent } from '../matdialogs/quizpreviewdialog/quizpreviewdialog.component';
+import { GeneratecontentdialogComponent } from '../matdialogs/generatecontentdialog/generatecontentdialog.component';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { CommonsnackbarComponent } from '../toastr/commonsnackbar/commonsnackbar.component';
 
 @Component({
   selector: 'app-learning-plan-content-list-card',
-  imports: [NgClass, DatePipe, MatTooltipModule, MatMenuModule],
+  imports: [NgClass, DatePipe, MatTooltipModule, MatMenuModule, NgStyle],
   templateUrl: './learning-plan-content-list-card.component.html',
   styleUrl: './learning-plan-content-list-card.component.scss',
 })
@@ -312,13 +313,22 @@ export class LearningPlanContentListCardComponent implements OnInit {
 
   onGenerateLearningPlanContent(event: any) {
     event.stopPropagation();
-    const payload = {
-      id: this.content.id,
-    };
-    this.learningPlanSVC.onGenerateLearningPlanContent(payload).subscribe({
-      next: (res) => {
-        window.location.reload();
+    const dialogRef = this.dialog.open(GeneratecontentdialogComponent, {
+      panelClass: 'generate-content-dialog-overlay',
+      data: {
+        content: this.content,
+        learningPlanId: this.learningPlanDetails?.id,
       },
+    });
+
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result === true) {
+        // Content generated successfully
+        window.location.reload();
+      } else if (result?.addMoreContext) {
+        // Handle add more context flow if needed
+        console.log('Add more context requested');
+      }
     });
   }
 }

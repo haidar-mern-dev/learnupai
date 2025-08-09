@@ -103,7 +103,8 @@
             <div class="contents d-flex align-items-center">
                 @if (currentUser.payload.user.role !== 'EMPLOYEE') {
                 <span class="data-pills d-flex align-items-center m-r-15 generate cp"
-                    (click)="onGenerateLearningPlanContent($event)">
+                    (click)="onGenerateLearningPlanContent($event)"
+                    [ngStyle]="{opacity: content.contentId === null ? 1 : 0}">
                     Generate Content
                     <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
                         <path d="M3.75 6H14.25M3.75 9H14.25M3.75 12H8.25" stroke="#1F1F1F" stroke-width="1.5"
