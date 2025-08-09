@@ -206,6 +206,66 @@
       }
     }
 
+    .custom-time-section {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+      width: 47%;
+      .form-label {
+        font-family: var(--primaryFont);
+        font-size: 12px;
+        color: #1f1f1f;
+        font-weight: 400;
+      }
+
+      .custom-time-input {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        .custom-time-field {
+          width: 55px;
+          height: 26px;
+          border: 1px solid #414141;
+          border-radius: 6px;
+          padding: 0 10px;
+          font-family: var(--primaryFont);
+          font-size: 12px;
+          color: #1f1f1f;
+          background: #f7f8fa;
+          text-align: center;
+
+          &::placeholder {
+            color: #1f1f1f;
+          }
+
+          &:focus {
+            outline: none;
+            border-color: var(--primaryColor);
+          }
+
+          // Remove default number input arrows
+          &::-webkit-outer-spin-button,
+          &::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+          }
+
+          &[type="number"] {
+            -moz-appearance: textfield;
+          }
+        }
+
+        .time-unit {
+          font-family: var(--primaryFont);
+          font-size: 12px;
+          color: #1f1f1f;
+          font-weight: 400;
+        }
+      }
+    }
+
     .dialog-actions {
       display: flex;
       flex-direction: column;
@@ -234,6 +294,13 @@
           opacity: 0.6;
           cursor: not-allowed;
         }
+      }
+
+      .or-text {
+        font-size: 12px;
+        color: #414141;
+        font-weight: 400;
+        margin: 0;
       }
 
       .btn-secondary {

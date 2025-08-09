@@ -30,7 +30,7 @@ export class GeneratecontentdialogComponent {
   isTargetLengthDropdownOpen: boolean = false;
 
   contentFormats = [
-    { label: 'Text', value: 'text', selected: true },
+    { label: 'Text', value: 'TEXT', selected: true },
     { label: 'Flashcard', value: 'flashcard', selected: false },
     { label: 'Slide Deck', value: 'slide_deck', selected: false },
   ];
@@ -38,11 +38,11 @@ export class GeneratecontentdialogComponent {
   targetLengths = [
     {
       label: 'Default - Very Short (1-2min)',
-      value: 'very_short',
+      value: '1',
       selected: true,
     },
-    { label: 'Short (3-4min)', value: 'short', selected: false },
-    { label: 'Medium (2-10min)', value: 'medium', selected: false },
+    { label: 'Short (3-4min)', value: '4', selected: false },
+    { label: 'Medium (2-10min)', value: '7', selected: false },
     { label: 'Custom', value: 'custom', selected: false },
   ];
 
@@ -53,8 +53,9 @@ export class GeneratecontentdialogComponent {
   ) {
     this.generateForm = this.fb.group({
       sectionTitle: [this.data?.content?.title || '', [Validators.required]],
-      contentFormat: ['text'],
+      contentFormat: ['TEXT'],
       targetLength: ['very_short'],
+      customTime: [''],
     });
   }
 
@@ -84,28 +85,44 @@ export class GeneratecontentdialogComponent {
     length.selected = true;
     this.generateForm.patchValue({ targetLength: length.value });
     this.isTargetLengthDropdownOpen = false;
+
+    // Update custom time field validation based on selection
+    if (length.value === 'custom') {
+      this.generateForm
+        .get('customTime')
+        ?.setValidators([Validators.required, Validators.min(1)]);
+    } else {
+      this.generateForm.get('customTime')?.clearValidators();
+      this.generateForm.get('customTime')?.setValue('');
+    }
+    this.generateForm.get('customTime')?.updateValueAndValidity();
   }
 
   onGenerateNow(): void {
     if (this.generateForm.valid && !this.isGenerating) {
       this.isGenerating = true;
-      const payload = {
-        id: this.data.content.id,
-        contentFormat: this.generateForm.get('contentFormat')?.value,
-        targetLength: this.generateForm.get('targetLength')?.value,
-        sectionTitle: this.generateForm.get('sectionTitle')?.value,
-      };
-
-      this.learningPlanSVC.onGenerateLearningPlanContent(payload).subscribe({
-        next: (res) => {
-          this.isGenerating = false;
-          this.dialogRef.close(true);
-        },
-        error: (err) => {
-          this.isGenerating = false;
-          console.error('Error generating content:', err);
-        },
-      });
+      if (this.data.content.kind === 'TEXT') {
+        const payload = {
+          id: this.data.content.id,
+          title: this.generateForm.get('sectionTitle')?.value,
+          description: this.data.content.description,
+          kind: 'TEXT',
+          estimatedDurationInMinutes: !this.isCustomTimeSelected
+            ? this.generateForm.get('targetLength')?.value
+            : this.generateForm.get('customTime')?.value,
+          externalLinks: [],
+        };
+        this.learningPlanSVC.onGenerateLearningPlanContent(payload).subscribe({
+          next: (res) => {
+            this.isGenerating = false;
+            this.dialogRef.close(true);
+          },
+          error: (err) => {
+            this.isGenerating = false;
+            console.error('Error generating content:', err);
+          },
+        });
+      }
     }
   }
 
@@ -119,6 +136,10 @@ export class GeneratecontentdialogComponent {
 
   get selectedTargetLength() {
     return this.targetLengths.find((l) => l.selected);
+  }
+
+  get isCustomTimeSelected(): boolean {
+    return this.selectedTargetLength?.value === 'custom';
   }
 
   @HostListener('document:click', ['$event'])
