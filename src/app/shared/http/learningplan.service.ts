@@ -165,7 +165,16 @@ export class LearningplanService {
     return this.httpClient.patch('api/learning-plan/content/delete', payload);
   }
 
-  onGenerateLearningPlanContent(payload: object) {
-    return this.httpClient.post('api/learning-plan/content', payload);
+  onGenerateLearningPlanContent(payload: object, kind: string) {
+    if (kind === 'TEXT') {
+      return this.httpClient.post('api/learning-plan/content/text', payload);
+    } else if (kind === 'FLASH_CARD') {
+      return this.httpClient.post(
+        'api/learning-plan/content/flashcard',
+        payload
+      );
+    } else {
+      return this.httpClient.post('api/learning-plan/content/text', payload);
+    }
   }
 }

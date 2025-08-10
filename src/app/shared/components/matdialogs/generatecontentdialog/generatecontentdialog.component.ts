@@ -42,7 +42,7 @@ export class GeneratecontentdialogComponent {
 
   contentFormats = [
     { label: 'Text', value: 'TEXT', selected: true },
-    { label: 'Flashcard', value: 'flashcard', selected: false },
+    { label: 'Flashcard', value: 'FLASH_CARD', selected: false },
     { label: 'Slide Deck', value: 'slide_deck', selected: false },
   ];
 
@@ -57,6 +57,14 @@ export class GeneratecontentdialogComponent {
     { label: 'Custom', value: 'custom', selected: false },
   ];
 
+  // Flashcard specific properties
+  isFlashcardCountDropdownOpen: boolean = false;
+  flashcardCounts = [
+    { label: '3 cards', value: '3', selected: true },
+    { label: 'Custom', value: 'custom', selected: false },
+  ];
+  customFlashcardCount: string = '';
+
   constructor(
     public dialogRef: MatDialogRef<GeneratecontentdialogComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
@@ -67,6 +75,9 @@ export class GeneratecontentdialogComponent {
       contentFormat: ['TEXT'],
       targetLength: ['1'],
       customTime: [''],
+      // Flashcard specific field
+      flashcardCount: ['3'],
+      customFlashcardCount: [''],
       // Detailed view fields
       description: [
         this.stripHtmlTags(this.data?.content?.description || ''),
@@ -101,6 +112,24 @@ export class GeneratecontentdialogComponent {
     format.selected = true;
     this.generateForm.patchValue({ contentFormat: format.value });
     this.isContentFormatDropdownOpen = false;
+
+    // Reset flashcard count if switching away from flashcard format
+    if (format.value !== 'FLASH_CARD') {
+      this.generateForm.patchValue({ flashcardCount: '3' });
+      this.generateForm.patchValue({ customFlashcardCount: '' });
+      this.flashcardCounts.forEach((c) => (c.selected = false));
+      this.flashcardCounts[0].selected = true; // Reset to default 3 cards
+      this.isFlashcardCountDropdownOpen = false;
+    }
+
+    // Reset target length if switching to flashcard format
+    if (format.value === 'FLASH_CARD') {
+      this.generateForm.patchValue({ targetLength: '1' });
+      this.generateForm.patchValue({ customTime: '' });
+      this.targetLengths.forEach((l) => (l.selected = false));
+      this.targetLengths[0].selected = true; // Reset to default
+      this.isTargetLengthDropdownOpen = false;
+    }
   }
 
   onTargetLengthChange(length: any): void {
@@ -121,11 +150,76 @@ export class GeneratecontentdialogComponent {
     this.generateForm.get('customTime')?.updateValueAndValidity();
   }
 
+  // Flashcard count dropdown methods
+  toggleFlashcardCountDropdown(): void {
+    this.isFlashcardCountDropdownOpen = !this.isFlashcardCountDropdownOpen;
+    this.isContentFormatDropdownOpen = false;
+    this.isTargetLengthDropdownOpen = false;
+  }
+
+  onFlashcardCountChange(count: any): void {
+    this.flashcardCounts.forEach((c) => (c.selected = false));
+    count.selected = true;
+    this.generateForm.patchValue({ flashcardCount: count.value });
+    this.isFlashcardCountDropdownOpen = false;
+
+    // Update custom flashcard count field validation based on selection
+    if (count.value === 'custom') {
+      this.generateForm
+        .get('customFlashcardCount')
+        ?.setValidators([Validators.required, Validators.min(1)]);
+    } else {
+      this.generateForm.get('customFlashcardCount')?.clearValidators();
+      this.generateForm.get('customFlashcardCount')?.setValue('');
+    }
+    this.generateForm.get('customFlashcardCount')?.updateValueAndValidity();
+  }
+
   onGenerateNow(): void {
-    if (this.generateForm.valid && !this.isGenerating) {
+    if (this.isFormValidForFormat() && !this.isGenerating) {
       this.isGenerating = true;
-      if (this.data.content.kind === 'TEXT') {
-        let payload: any = {
+      const contentFormat = this.generateForm.get('contentFormat')?.value;
+      if (contentFormat === 'FLASH_CARD') {
+        // Flashcard payload
+        const flashcardCount = !this.isCustomFlashcardCountSelected
+          ? this.generateForm.get('flashcardCount')?.value
+          : this.generateForm.get('customFlashcardCount')?.value;
+
+        if (!flashcardCount) {
+          this.isGenerating = false;
+          console.error('Flashcard count is required for flashcard format');
+          return;
+        }
+
+        const flashcardPayload = {
+          id: this.data.content.id,
+          numberOfFlashCards: parseInt(flashcardCount),
+          targetLanguage: 'en', // Assuming a default target language for flashcards
+          complexityLevel: 'BEGINNER', // Hardcoded for now
+          generateImages: true, // Hardcoded for now
+          kind: 'FLASH_CARD',
+          externalLinks:
+            this.showDetailedView &&
+            this.generateForm.get('externalLink')?.value
+              ? [this.generateForm.get('externalLink')?.value]
+              : [],
+        };
+
+        this.learningPlanSVC
+          .onGenerateLearningPlanContent(flashcardPayload, 'FLASH_CARD')
+          .subscribe({
+            next: (res) => {
+              this.isGenerating = false;
+              this.dialogRef.close(true);
+            },
+            error: (err) => {
+              this.isGenerating = false;
+              console.error('Error generating flashcard content:', err);
+            },
+          });
+      } else {
+        // Text payload
+        const textPayload = {
           id: this.data.content.id,
           title: this.generateForm.get('sectionTitle')?.value,
           description: this.showDetailedView
@@ -135,34 +229,25 @@ export class GeneratecontentdialogComponent {
           estimatedDurationInMinutes: !this.isCustomTimeSelected
             ? this.generateForm.get('targetLength')?.value
             : this.generateForm.get('customTime')?.value,
-          externalLinks: [],
-        };
-
-        // Add detailed view fields if available
-        if (this.showDetailedView) {
-          payload = {
-            ...payload,
-            // targetAudience:
-            //   this.generateForm.get('targetAudience')?.value || '',
-            // keyObjectives: this.generateForm.get('keyObjectives')?.value || '',
-            externalLinks: this.generateForm.get('externalLink')?.value
+          externalLinks:
+            this.showDetailedView &&
+            this.generateForm.get('externalLink')?.value
               ? [this.generateForm.get('externalLink')?.value]
               : [],
-            // uploadedDocuments:
-            //   this.generateForm.get('uploadedDocuments')?.value || [],
-          };
-        }
+        };
 
-        this.learningPlanSVC.onGenerateLearningPlanContent(payload).subscribe({
-          next: (res) => {
-            this.isGenerating = false;
-            this.dialogRef.close(true);
-          },
-          error: (err) => {
-            this.isGenerating = false;
-            console.error('Error generating content:', err);
-          },
-        });
+        this.learningPlanSVC
+          .onGenerateLearningPlanContent(textPayload, 'TEXT')
+          .subscribe({
+            next: (res) => {
+              this.isGenerating = false;
+              this.dialogRef.close(true);
+            },
+            error: (err) => {
+              this.isGenerating = false;
+              console.error('Error generating text content:', err);
+            },
+          });
       }
     }
   }
@@ -211,8 +296,38 @@ export class GeneratecontentdialogComponent {
     return this.targetLengths.find((l) => l.selected);
   }
 
+  get selectedFlashcardCount() {
+    return this.flashcardCounts.find((c) => c.selected);
+  }
+
   get isCustomTimeSelected(): boolean {
     return this.selectedTargetLength?.value === 'custom';
+  }
+
+  get isCustomFlashcardCountSelected(): boolean {
+    return this.selectedFlashcardCount?.value === 'custom';
+  }
+
+  // Check if form is valid for current content format
+  isFormValidForFormat(): boolean {
+    const baseValid =
+      this.generateForm.get('sectionTitle')?.valid &&
+      this.generateForm.get('description')?.valid;
+
+    if (this.generateForm.get('contentFormat')?.value === 'FLASH_CARD') {
+      const flashcardCountValid = this.isCustomFlashcardCountSelected
+        ? this.generateForm.get('customFlashcardCount')?.valid
+        : this.generateForm.get('flashcardCount')?.valid;
+
+      return baseValid && flashcardCountValid;
+    } else {
+      // For non-flashcard formats, check target length validation
+      const targetLengthValid = this.isCustomTimeSelected
+        ? this.generateForm.get('customTime')?.valid
+        : this.generateForm.get('targetLength')?.valid;
+
+      return baseValid && targetLengthValid;
+    }
   }
 
   onFileSelected(event: any): void {
@@ -258,6 +373,7 @@ export class GeneratecontentdialogComponent {
     if (!clickedInsideDropdown) {
       this.isContentFormatDropdownOpen = false;
       this.isTargetLengthDropdownOpen = false;
+      this.isFlashcardCountDropdownOpen = false;
     }
   }
 }

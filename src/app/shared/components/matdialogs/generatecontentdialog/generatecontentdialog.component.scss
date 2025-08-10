@@ -63,6 +63,7 @@
       gap: 24px;
       align-items: flex-start;
       box-sizing: border-box;
+      transition: all 0.3s ease;
 
       .form-column {
         flex: 1;
@@ -70,6 +71,7 @@
         display: flex;
         flex-direction: column;
         gap: 8px;
+        transition: all 0.3s ease;
 
         .form-label {
           font-family: var(--primaryFont);
@@ -183,6 +185,26 @@
           }
         }
       }
+
+      // Special styling for flashcard count row
+      &.flashcard-count-row {
+        margin-top: 16px;
+        border-top: 1px solid #eaeaea;
+        padding-top: 16px;
+      }
+    }
+
+    // Smooth transitions for conditional sections
+    .form-column {
+      opacity: 1;
+      transform: translateY(0);
+      transition: all 0.3s ease;
+
+      &.hidden {
+        opacity: 0;
+        transform: translateY(-10px);
+        pointer-events: none;
+      }
     }
 
     .custom-time-section {
@@ -245,6 +267,89 @@
           color: #1f1f1f;
           font-weight: 400;
         }
+      }
+    }
+
+    // Custom flashcard count section styles
+    .custom-flashcard-count-section {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+      width: fit-content;
+      max-width: 50%;
+      box-sizing: border-box;
+
+      .form-label {
+        font-family: var(--primaryFont);
+        font-size: 12px;
+        color: #1f1f1f;
+        font-weight: 400;
+      }
+
+      .custom-flashcard-count-input {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        .custom-flashcard-count-field {
+          width: 55px;
+          height: 26px;
+          border: 1px solid #414141;
+          border-radius: 6px;
+          padding: 0 10px;
+          font-family: var(--primaryFont);
+          font-size: 12px;
+          color: #1f1f1f;
+          background: #f7f8fa;
+          text-align: center;
+
+          &::placeholder {
+            color: #1f1f1f;
+          }
+
+          &:focus {
+            outline: none;
+            border-color: var(--primaryColor);
+          }
+
+          // Remove default number input arrows
+          &::-webkit-outer-spin-button,
+          &::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+          }
+
+          &[type="number"] {
+            appearance: textfield;
+            -moz-appearance: textfield;
+          }
+        }
+
+        .cards-unit {
+          font-family: var(--primaryFont);
+          font-size: 12px;
+          color: #1f1f1f;
+          font-weight: 400;
+        }
+      }
+    }
+
+    // Responsive styling for flashcard section
+    @media (max-width: 768px) {
+      .custom-flashcard-count-section {
+        max-width: 100%;
+
+        .custom-flashcard-count-input {
+          .custom-flashcard-count-field {
+            width: 80px;
+          }
+        }
+      }
+
+      .form-row.flashcard-count-row {
+        flex-direction: column;
+        gap: 16px;
       }
     }
 

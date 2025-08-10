@@ -52,7 +52,8 @@
                 </div>
             </div>
 
-            <!-- Target Length -->
+            <!-- Target Length - Only show when NOT flashcard format -->
+            @if (selectedContentFormat?.value !== 'FLASH_CARD') {
             <div class="form-column">
                 <label class="form-label">Choose Target length</label>
                 <div class="dropdown-container">
@@ -76,6 +77,34 @@
                     }
                 </div>
             </div>
+            }
+
+            <!-- Flashcard Count - Only show when flashcard format is selected -->
+            @if (selectedContentFormat?.value === 'FLASH_CARD') {
+            <div class="form-column">
+                <label class="form-label">Choose Number of Flashcards</label>
+                <div class="dropdown-container">
+                    <div class="dropdown-selected" (click)="toggleFlashcardCountDropdown()">
+                        <span>{{ selectedFlashcardCount?.label }}</span>
+                        <svg width="8" height="4" viewBox="0 0 8 4" fill="none"
+                            [style.transform]="isFlashcardCountDropdownOpen ? 'rotate(180deg)' : 'rotate(0deg)'">
+                            <path d="M1 1L4 3L7 1" stroke="#414141" stroke-width="1" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    @if (isFlashcardCountDropdownOpen) {
+                    <div class="dropdown-options">
+                        @for (count of flashcardCounts; track count.value) {
+                        <div class="dropdown-option" [class.selected]="count.selected"
+                            (click)="onFlashcardCountChange(count)">
+                            <span>{{ count.label }}</span>
+                        </div>
+                        }
+                    </div>
+                    }
+                </div>
+            </div>
+            }
         </div>
 
         <!-- Custom Time Input -->
@@ -92,9 +121,23 @@
         </div>
         }
 
+        <!-- Custom Flashcard Count Input -->
+        @if (isCustomFlashcardCountSelected) {
+        <div class="d-flex flex-column align-items-end">
+            <div class="custom-flashcard-count-section">
+                <label class="form-label">Type Custom Number of Cards</label>
+                <div class="custom-flashcard-count-input">
+                    <input type="number" class="lu-form-control custom-flashcard-count-field"
+                        formControlName="customFlashcardCount" placeholder="15" min="1">
+                    <span class="cards-unit">cards</span>
+                </div>
+            </div>
+        </div>
+        }
+
         <!-- Actions -->
         <div class="dialog-actions">
-            <button type="button" class="btn-primary" [disabled]="!generateForm.valid || isGenerating"
+            <button type="button" class="btn-primary" [disabled]="!isFormValidForFormat() || isGenerating"
                 (click)="onGenerateNow()">
                 {{ isGenerating ? 'Generating...' : 'Generate Now' }}
             </button>
@@ -184,7 +227,7 @@
             </svg>
             Back
         </button>
-        <button type="button" class="learn-theme-btn primary" [disabled]="!generateForm.valid || isGenerating"
+        <button type="button" class="learn-theme-btn primary" [disabled]="!isFormValidForFormat() || isGenerating"
             (click)="onGenerateNow()">
             {{ isGenerating ? 'Generating...' : 'Generate Now' }}
         </button>

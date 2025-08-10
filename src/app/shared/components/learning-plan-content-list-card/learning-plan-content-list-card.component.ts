@@ -55,16 +55,27 @@ export class LearningPlanContentListCardComponent implements OnInit {
   public isSelected = false;
   @Input() resetCounter = 0;
   @Input() creationType = 'outline';
-  public contentTypes = LPCONTENTKIND.map((item) => ({
-    ...item,
-    isSelected: item.value === 'TEXT',
-  }));
+  public contentTypes = [];
+
+  public selectedContentType = 'TEXT';
+  public flashcardCount = 3;
+  public flashcardOptions = [
+    { value: 3, label: 'Default: 3 cards' },
+    { value: 5, label: '5 cards' },
+    { value: 10, label: '10 cards' },
+    { value: 15, label: '15 cards' },
+    { value: 20, label: '20 cards' },
+  ];
 
   ngOnInit(): void {
     if (isPlatformBrowser(this.platformId)) {
       this.userTokenSVC.currentUser.subscribe((x) => {
         this.currentUser = x;
       });
+      this.contentTypes = LPCONTENTKIND.map((item) => ({
+        ...item,
+        isSelected: this.content.kind === item.value,
+      }));
     }
   }
 
@@ -298,5 +309,27 @@ export class LearningPlanContentListCardComponent implements OnInit {
         console.log('Add more context requested');
       }
     });
+  }
+
+  onContentTypeSelect(contentType: any, event: Event) {
+    event.stopPropagation();
+
+    // Update all content types selection state
+    this.contentTypes.forEach((type) => {
+      type.isSelected = type.value === contentType.value;
+    });
+
+    // Update selected content type
+    this.selectedContentType = contentType.value;
+
+    // Reset flashcard count if switching away from flashcard
+    if (contentType.value !== 'FLASHCARD') {
+      this.flashcardCount = 3;
+    }
+  }
+
+  onFlashcardCountSelect(count: number, event: Event) {
+    event.stopPropagation();
+    this.flashcardCount = count;
   }
 }

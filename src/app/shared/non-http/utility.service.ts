@@ -74,17 +74,11 @@ export class UtilityService {
   onGetFormattedLPStatus(status: string) {
     switch (status) {
       case 'DRAFT':
-        return 'Processing';
+        return 'Draft';
       case 'PENDING_APPROVAL':
         return 'Publish Pending';
-      case 'APPROVED':
-        return 'Active';
-      case 'PAUSED':
-        return 'Paused';
-      case 'COMPLETED':
-        return 'Completed';
-      case 'OVERDUE':
-        return 'Overdue';
+      case 'PUBLISHED':
+        return 'PUBLISHED';
       default:
         return 'Draft';
     }
