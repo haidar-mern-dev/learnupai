@@ -1,6 +1,11 @@
 <div class="generate-content-dialog">
     <div class="dialog-header">
-        <h2 class="dialog-title">Generate Content</h2>
+        <div class="header-content">
+            <h2 class="dialog-title">Generate Content</h2>
+            @if (data?.isContentKindChange) {
+            <p class="dialog-subtitle">Content type changed to: {{ getContentKindLabel(data.content.kind) }}</p>
+            }
+        </div>
         <button class="close-button" (click)="onClose()">
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                 <path d="M12 4L4 12M4 4L12 12" stroke="#1F1F1F" stroke-width="1.5" stroke-linecap="round"

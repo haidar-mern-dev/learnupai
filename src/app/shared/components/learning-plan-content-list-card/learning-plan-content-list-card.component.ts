@@ -57,7 +57,7 @@ export class LearningPlanContentListCardComponent implements OnInit {
   @Input() creationType = 'outline';
   public contentTypes = [];
 
-  public selectedContentType = 'TEXT';
+  public selectedContentType: string;
   public flashcardCount = 3;
   public flashcardOptions = [
     { value: 3, label: 'Default: 3 cards' },
@@ -90,6 +90,9 @@ export class LearningPlanContentListCardComponent implements OnInit {
       ...item,
       isSelected: this.content?.kind === item.value,
     }));
+
+    // Set the selected content type based on current content kind
+    this.selectedContentType = this.content?.kind || 'TEXT';
   }
 
   getContentKindLabel(kind: string): string {
@@ -302,13 +305,20 @@ export class LearningPlanContentListCardComponent implements OnInit {
     });
   }
 
-  onGenerateLearningPlanContent(event: any) {
+  onGenerateLearningPlanContent(event: any, newContentKind?: string) {
     event.stopPropagation();
+
+    // Create a copy of the content with the new kind if provided
+    const contentData = newContentKind
+      ? { ...this.content, kind: newContentKind }
+      : this.content;
+
     const dialogRef = this.dialog.open(GeneratecontentdialogComponent, {
       panelClass: 'generate-content-dialog-overlay',
       data: {
-        content: this.content,
+        content: contentData,
         learningPlanId: this.learningPlanDetails?.id,
+        isContentKindChange: !!newContentKind, // Flag to indicate this is a content kind change
       },
     });
 
@@ -323,6 +333,30 @@ export class LearningPlanContentListCardComponent implements OnInit {
     });
   }
 
+  onContentTypeChange(contentType: any) {
+    // Update all content types selection state
+    this.contentTypes.forEach((type) => {
+      type.isSelected = type.value === contentType.value;
+    });
+
+    // Update selected content type
+    this.selectedContentType = contentType.value;
+
+    // Reset flashcard count if switching away from flashcard
+    if (contentType.value !== 'FLASH_CARD') {
+      this.flashcardCount = 3;
+    }
+
+    // If the content type is different from the current content kind, trigger generation
+    if (contentType.value !== this.content.kind) {
+      // Open the generate content dialog with the new content type
+      this.onGenerateLearningPlanContent(
+        { stopPropagation: () => {} },
+        contentType.value
+      );
+    }
+  }
+
   onContentTypeSelect(contentType: any, event: Event) {
     event.stopPropagation();
 
@@ -335,7 +369,7 @@ export class LearningPlanContentListCardComponent implements OnInit {
     this.selectedContentType = contentType.value;
 
     // Reset flashcard count if switching away from flashcard
-    if (contentType.value !== 'FLASHCARD') {
+    if (contentType.value !== 'FLASH_CARD') {
       this.flashcardCount = 3;
     }
   }

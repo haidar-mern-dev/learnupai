@@ -72,9 +72,15 @@ export class GeneratecontentdialogComponent {
     @Inject(MAT_DIALOG_DATA) public data: any,
     private fb: FormBuilder
   ) {
+    // Determine the initial content format based on data
+    let initialContentFormat = 'TEXT';
+    if (this.data?.isContentKindChange && this.data?.content?.kind) {
+      initialContentFormat = this.data.content.kind;
+    }
+
     this.generateForm = this.fb.group({
       sectionTitle: [this.data?.content?.title || '', [Validators.required]],
-      contentFormat: ['TEXT'],
+      contentFormat: [initialContentFormat],
       targetLength: ['1'],
       customTime: [''],
       // Flashcard specific field
@@ -90,6 +96,13 @@ export class GeneratecontentdialogComponent {
       externalLink: [''],
       uploadedDocuments: [''],
     });
+
+    // Update content format selection state if it's a content kind change
+    if (this.data?.isContentKindChange && this.data?.content?.kind) {
+      this.contentFormats.forEach((format) => {
+        format.selected = format.value === this.data.content.kind;
+      });
+    }
 
     // Update dialog width when view changes
     this.updateDialogWidth();
@@ -197,7 +210,7 @@ export class GeneratecontentdialogComponent {
           id: this.data.content.id,
           numberOfFlashCards: parseInt(flashcardCount),
           targetLanguage: 'en', // Assuming a default target language for flashcards
-          complexityLevel: 'BEGINNER', // Hardcoded for now
+          complexityLevel: 'Intermediate', // Hardcoded for now
           generateImages: true, // Hardcoded for now
           kind: 'FLASH_CARD',
           externalLinks:
@@ -377,5 +390,10 @@ export class GeneratecontentdialogComponent {
       this.isTargetLengthDropdownOpen = false;
       this.isFlashcardCountDropdownOpen = false;
     }
+  }
+
+  getContentKindLabel(kind: string): string {
+    const contentType = LPCONTENTKIND.find((item) => item.value === kind);
+    return contentType ? contentType.label : kind;
   }
 }

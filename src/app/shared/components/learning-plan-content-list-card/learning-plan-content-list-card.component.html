@@ -76,7 +76,7 @@
                 <mat-menu #contentTypeMenus class="content-card-menus ">
                     <ul class="content-options">
                         @for (option of contentTypes; track option.value) {
-                        <li class="content-option">
+                        <li class="content-option" (click)="onContentTypeChange(option)">
                             <div class="custom-checkbox" [ngClass]="{'selected' : option.isSelected}">
                                 <span class="check-icon m-r-10">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12"
@@ -92,7 +92,9 @@
                         }
                     </ul>
                 </mat-menu>
-                <span [ngStyle]="{'opacity' : content.contentId === null ? 0 : 1}" class="approval-status"
+                <span
+                    [ngStyle]="{'opacity' : content.contentId !== null || content.flashCardCatalogueId !== null ? 1 : 0}"
+                    class="approval-status"
                     [ngClass]="{'approved' : content.isApproved, 'pending' : !content.isApproved}">{{
                     content.isApproved ?
                     'Approved' : 'Pending Approval' }}</span>

@@ -13,8 +13,13 @@
   .dialog-header {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: flex-start;
     padding: 24px 24px 0 24px;
+
+    .header-content {
+      flex: 1;
+      margin-right: 16px;
+    }
 
     .dialog-title {
       font-family: var(--secondaryFont);
@@ -22,6 +27,14 @@
       font-size: 16px;
       color: #1f1f1f;
       margin: 0;
+    }
+
+    .dialog-subtitle {
+      font-family: var(--primaryFont);
+      font-size: 12px;
+      color: #64748b;
+      margin: 4px 0 0 0;
+      font-weight: 400;
     }
 
     .close-button {
