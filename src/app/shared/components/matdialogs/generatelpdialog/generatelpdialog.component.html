@@ -68,8 +68,17 @@
 
                 <div class="divider-text">or</div>
 
-                <button class="manual-btn" [disabled]="!isFormValid" (click)="onAddContentManually()">
-                    Add Content Manually
+                <button class="manual-btn" [disabled]="!isFormValid || isGenerating" (click)="onAddContentManually()">
+                    @if (isGenerating) {
+                    <div class="loading-spinner"></div>
+                    }
+                    <span class="button-text">
+                        @if (isGenerating) {
+                        Adding Content...
+                        } @else {
+                        Add Content Manually
+                        }
+                    </span>
                 </button>
             </div>
         </div>

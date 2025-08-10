@@ -46,6 +46,9 @@ export class GeneratelpdialogComponent {
     externalLinks: [],
     uploadedDocuments: [],
     llm: 'Gemini 2.5 Flash',
+    generateOutline: true,
+    // targetAudience: null,
+    // keyObjectives: null,
   };
 
   constructor(
@@ -106,19 +109,50 @@ export class GeneratelpdialogComponent {
 
   onAddContentManually(): void {
     if (this.detailsForm.valid) {
-      this.dialogRef.close({
-        step: this.currentStep,
-        option: 'manual',
-        details: this.detailsForm.value,
-      });
+      // Set title and description from details form
+      this.lpCreationPayload.title = this.detailsForm.get('title')?.value;
+      this.lpCreationPayload.description =
+        this.detailsForm.get('description')?.value;
+
+      // Set generateOutline to false for manual content addition
+      this.lpCreationPayload.generateOutline = false;
+
+      // Call the service to create learning plan with manual content
+      this.isGenerating = true;
+      this.learningPlanSVC
+        .onCreateLearningPlan(this.lpCreationPayload)
+        .subscribe({
+          next: (res) => {
+            this.isGenerating = false;
+            this.dialogRef.close();
+          },
+          error: (err) => {
+            this.isGenerating = false;
+            console.log(err);
+          },
+        });
     }
   }
 
-  onGenerateOutline(): void {
+  onGenerateOutline(isgenerateOutline = true): void {
     if (this.descriptionForm.valid && !this.isGenerating) {
+      this.lpCreationPayload.generateOutline = isgenerateOutline;
       this.isGenerating = true;
+
+      // Set all form values when generating outline
+      this.lpCreationPayload.title = this.descriptionForm.get('title')?.value;
       this.lpCreationPayload.description =
-        this.descriptionForm.get('about').value;
+        this.descriptionForm.get('about')?.value;
+      // this.lpCreationPayload.targetAudience =
+      //   this.descriptionForm.get('targetAudience')?.value;
+      // this.lpCreationPayload.keyObjectives =
+      //   this.descriptionForm.get('keyObjectives')?.value;
+      this.lpCreationPayload.externalLinks = this.descriptionForm.get(
+        'externalLink'
+      )?.value
+        ? [this.descriptionForm.get('externalLink')?.value]
+        : [];
+
       this.learningPlanSVC
         .onCreateLearningPlan(this.lpCreationPayload)
         .subscribe({
