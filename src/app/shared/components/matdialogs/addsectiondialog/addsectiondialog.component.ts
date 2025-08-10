@@ -27,6 +27,7 @@ import { CommonModule } from '@angular/common';
 })
 export class AddsectiondialogComponent {
   sectionTitle: string = '';
+  sectionDescription: string = '';
   currentStep: number = 1;
   selectedContentMethod: string = 'generate-ai';
 

@@ -20,7 +20,6 @@
     justify-content: space-between;
     align-items: center;
     padding: 24px 24px 0 24px;
-    margin-bottom: 36px;
 
     .dialog-title {
       font-family: "Sora", sans-serif;
@@ -259,6 +258,40 @@
     }
   }
 
+  .section-description-display {
+    margin-bottom: 24px;
+
+    label {
+      font-family: "Inter", sans-serif;
+      font-weight: 400;
+      font-size: 12px;
+      line-height: 1;
+      color: #1f1f1f;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .description-display-box {
+      width: 100%;
+      min-height: 32px;
+      border: 1.5px solid #eaeaea;
+      border-radius: 6px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: flex-start;
+      background: #f7f8fa;
+
+      .description-text {
+        font-family: "Inter", sans-serif;
+        font-size: 12px;
+        color: #414141;
+        flex: 1;
+        line-height: 1.4;
+        word-wrap: break-word;
+      }
+    }
+  }
+
   .content-selection-section {
     margin-bottom: 32px;
 
@@ -442,6 +475,40 @@
         &:hover {
           opacity: 1;
         }
+      }
+    }
+  }
+
+  .section-description-display {
+    margin-bottom: 24px;
+
+    label {
+      font-family: "Inter", sans-serif;
+      font-weight: 400;
+      font-size: 12px;
+      line-height: 1;
+      color: #1f1f1f;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .description-display-box {
+      width: 100%;
+      min-height: 32px;
+      border: 1.5px solid #eaeaea;
+      border-radius: 6px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: flex-start;
+      background: #f7f8fa;
+
+      .description-text {
+        font-family: "Inter", sans-serif;
+        font-size: 12px;
+        color: #414141;
+        flex: 1;
+        line-height: 1.4;
+        word-wrap: break-word;
       }
     }
   }

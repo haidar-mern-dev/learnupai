@@ -18,8 +18,15 @@
             <input type="text" class="lu-form-control" [(ngModel)]="sectionTitle" placeholder="" maxlength="100">
         </div>
 
+        <div class="lu-form-group text-center">
+            <label>Add a description for the New Section</label>
+            <textarea class="lu-form-control" [(ngModel)]="sectionDescription"
+                placeholder="Enter section description..." rows="3" maxlength="500"></textarea>
+        </div>
+
         <div class="actions-section">
-            <button class="content-options-btn" [disabled]="!sectionTitle.trim()" (click)="onContentOptions()">
+            <button class="content-options-btn" [disabled]="!sectionTitle.trim() || !sectionDescription.trim()"
+                (click)="onContentOptions()">
                 <span>Content Options</span>
                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
                     <path
@@ -37,7 +44,8 @@
                     Duplicate an individual piece of content from another Learning Plan
                 </p>
 
-                <button class="see-plans-btn" [disabled]="!sectionTitle.trim()" (click)="onSeeLearningPlanList()">
+                <button class="see-plans-btn" [disabled]="!sectionTitle.trim() || !sectionDescription.trim()"
+                    (click)="onSeeLearningPlanList()">
                     <span>See Learning Plan list</span>
                     <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
                         <path
@@ -52,16 +60,15 @@
         <!-- Step 2: Content Options Selection -->
         @if (currentStep === 2) {
         <div class="step-2-content">
-            <div class="section-title-display">
+            <div class="lu-form-group">
                 <label>Add the title of the New Section</label>
-                <div class="title-display-box">
-                    <span class="title-text">{{ sectionTitle }}</span>
-                    <svg class="edit-icon" width="12" height="12" viewBox="0 0 12 12" fill="none"
-                        xmlns="http://www.w3.org/2000/svg">
-                        <path d="M6.5 2.5L9.5 5.5L4 11H1V8L6.5 2.5Z" stroke="#1F1F1F" stroke-width="1"
-                            stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
-                </div>
+                <input type="text" class="lu-form-control" [(ngModel)]="sectionTitle" placeholder="" maxlength="100">
+            </div>
+
+            <div class="lu-form-group">
+                <label>Add a description for the New Section</label>
+                <textarea class="lu-form-control" [(ngModel)]="sectionDescription"
+                    placeholder="Enter section description..." rows="3" maxlength="500"></textarea>
             </div>
 
             <div class="content-selection-section">
@@ -104,16 +111,15 @@
         <!-- Step 3: Content Generation Options -->
         @if (currentStep === 3) {
         <div class="step-3-content">
-            <div class="section-title-display">
+            <div class="lu-form-group">
                 <label>Add the title of the New Section</label>
-                <div class="title-display-box">
-                    <span class="title-text">{{ sectionTitle }}</span>
-                    <svg class="edit-icon" width="12" height="12" viewBox="0 0 12 12" fill="none"
-                        xmlns="http://www.w3.org/2000/svg">
-                        <path d="M6.5 2.5L9.5 5.5L4 11H1V8L6.5 2.5Z" stroke="#1F1F1F" stroke-width="1"
-                            stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
-                </div>
+                <input type="text" class="lu-form-control" [(ngModel)]="sectionTitle" placeholder="" maxlength="100">
+            </div>
+
+            <div class="lu-form-group">
+                <label>Add a description for the New Section</label>
+                <textarea class="lu-form-control" [(ngModel)]="sectionDescription"
+                    placeholder="Enter section description..." rows="3" maxlength="500"></textarea>
             </div>
 
             <div class="selected-method-display">
