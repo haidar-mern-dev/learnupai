@@ -192,6 +192,8 @@ export class GeneratelpdialogComponent {
 
   private updateDialogWidth(): void {
     // Update dialog width based on current step
+    // Step 1: Narrow dialog for selection (460px)
+    // Steps 2-5 and beyond: Wide dialog for forms and content (700px)
     const width = this.currentStep === 1 ? '460px' : '700px';
     this.dialogRef.updateSize(width);
   }

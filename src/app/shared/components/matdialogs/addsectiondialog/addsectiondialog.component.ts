@@ -10,6 +10,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { CommonModule } from '@angular/common';
+import { LPCONTENTKIND } from '../../../constants/lpContentKind';
 
 @Component({
   selector: 'app-addsectiondialog',
@@ -32,11 +33,19 @@ export class AddsectiondialogComponent {
   selectedContentMethod: string = 'generate-ai';
 
   // Step 3 - AI Generation specific properties
-  selectedContentFormat: string = 'text';
+  selectedContentFormat: string = 'TEXT';
   selectedTargetLength: string = 'very-short';
   customTargetLength: number = 13;
   showContentFormatDropdown: boolean = false;
   showTargetLengthDropdown: boolean = false;
+
+  // Flashcard specific properties
+  isFlashcardCountDropdownOpen: boolean = false;
+  flashcardCounts = [
+    { label: '3 cards', value: '3', selected: true },
+    { label: 'Custom', value: 'custom', selected: false },
+  ];
+  customFlashcardCount: string = '';
 
   // Step 3 - Extract Link specific properties
   linkUrl: string = '';
@@ -91,11 +100,10 @@ export class AddsectiondialogComponent {
     { id: 'blank-canvas', label: 'Blank canvas' },
   ];
 
-  contentFormats = [
-    { id: 'text', label: 'Text' },
-    { id: 'flashcard', label: 'Flashcard' },
-    { id: 'slide-deck', label: 'Slide Deck' },
-  ];
+  contentFormats = LPCONTENTKIND.map((item) => ({
+    id: item.value,
+    label: item.label,
+  }));
 
   targetLengths = [
     { id: 'very-short', label: 'Default - Very Short (1-2min)' },
@@ -116,6 +124,7 @@ export class AddsectiondialogComponent {
   onContentOptions(): void {
     if (this.sectionTitle.trim()) {
       this.currentStep = 2;
+      this.updateDialogWidth();
     }
   }
 
@@ -123,12 +132,14 @@ export class AddsectiondialogComponent {
     if (this.sectionTitle.trim()) {
       // Navigate to learning plan selection step instead of closing
       this.currentStep = 4; // Special step for learning plan selection
+      this.updateDialogWidth();
     }
   }
 
   onBack(): void {
     if (this.currentStep > 1) {
       this.currentStep--;
+      this.updateDialogWidth();
       // Close any open dropdowns when going back
       this.showContentFormatDropdown = false;
       this.showTargetLengthDropdown = false;
@@ -146,6 +157,7 @@ export class AddsectiondialogComponent {
         this.selectedContentMethod === 'upload-document'
       ) {
         this.currentStep = 3;
+        this.updateDialogWidth();
       } else if (this.selectedContentMethod === 'blank-canvas') {
         // Blank Canvas - close dialog directly with specific action
         this.dialogRef.close({
@@ -163,7 +175,7 @@ export class AddsectiondialogComponent {
       }
     } else if (this.currentStep === 3) {
       if (this.selectedContentMethod === 'generate-ai') {
-        // Step 3 - Continue to AI Generation
+        // Step 3 - Close dialog for AI Generation
         this.dialogRef.close({
           action: 'ai-generation',
           title: this.sectionTitle.trim(),
@@ -173,6 +185,12 @@ export class AddsectiondialogComponent {
           customTargetLength:
             this.selectedTargetLength === 'custom'
               ? this.customTargetLength
+              : null,
+          flashcardCount:
+            this.selectedContentFormat === 'FLASH_CARD'
+              ? this.isCustomFlashcardCountSelected
+                ? this.customFlashcardCount
+                : this.selectedFlashcardCount?.value
               : null,
         });
       } else if (this.selectedContentMethod === 'extract-link') {
@@ -217,11 +235,45 @@ export class AddsectiondialogComponent {
   selectContentFormat(formatId: string): void {
     this.selectedContentFormat = formatId;
     this.showContentFormatDropdown = false;
+
+    // Reset flashcard count if switching away from flashcard format
+    if (formatId !== 'FLASH_CARD') {
+      this.flashcardCounts.forEach((c) => (c.selected = false));
+      this.flashcardCounts[0].selected = true; // Reset to default 3 cards
+      this.isFlashcardCountDropdownOpen = false;
+      this.customFlashcardCount = '';
+    }
+
+    // Reset target length if switching to flashcard format
+    if (formatId === 'FLASH_CARD') {
+      this.selectedTargetLength = 'very-short';
+      this.customTargetLength = 13;
+      this.showTargetLengthDropdown = false;
+    }
   }
 
   selectTargetLength(lengthId: string): void {
     this.selectedTargetLength = lengthId;
     this.showTargetLengthDropdown = false;
+  }
+
+  // Flashcard count dropdown methods
+  toggleFlashcardCountDropdown(): void {
+    this.isFlashcardCountDropdownOpen = !this.isFlashcardCountDropdownOpen;
+    this.showContentFormatDropdown = false;
+    this.showTargetLengthDropdown = false;
+  }
+
+  onFlashcardCountChange(count: any): void {
+    this.flashcardCounts.forEach((c) => (c.selected = false));
+    count.selected = true;
+    this.isFlashcardCountDropdownOpen = false;
+
+    // Update custom flashcard count field validation based on selection
+    if (count.value === 'custom') {
+      // For now, just clear the custom value when switching to custom
+      this.customFlashcardCount = '';
+    }
   }
 
   getSelectedContentFormatLabel(): string {
@@ -240,6 +292,22 @@ export class AddsectiondialogComponent {
 
   isCustomTargetLength(): boolean {
     return this.selectedTargetLength === 'custom';
+  }
+
+  isTextContentFormat(): boolean {
+    return this.selectedContentFormat === 'TEXT';
+  }
+
+  isFlashcardContentFormat(): boolean {
+    return this.selectedContentFormat === 'FLASH_CARD';
+  }
+
+  get selectedFlashcardCount() {
+    return this.flashcardCounts.find((c) => c.selected);
+  }
+
+  get isCustomFlashcardCountSelected(): boolean {
+    return this.selectedFlashcardCount?.value === 'custom';
   }
 
   isValidUrl(): boolean {
@@ -380,8 +448,17 @@ export class AddsectiondialogComponent {
     if (!selectWrapper) {
       this.showContentFormatDropdown = false;
       this.showTargetLengthDropdown = false;
+      this.isFlashcardCountDropdownOpen = false;
       this.showLearningPlanDropdown = false;
       this.showLearningPlanContentDropdown = false;
     }
+  }
+
+  private updateDialogWidth(): void {
+    // Update dialog width based on current step
+    // Step 1: Narrow dialog for title input (460px)
+    // Steps 2-5 and beyond: Wide dialog for forms and content (700px)
+    const width = this.currentStep === 1 ? '460px' : '700px';
+    this.dialogRef.updateSize(width);
   }
 }

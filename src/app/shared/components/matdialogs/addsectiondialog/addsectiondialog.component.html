@@ -168,7 +168,8 @@
                     </div>
                 </div>
 
-                <!-- Target Length Dropdown -->
+                <!-- Target Length Dropdown - Only show for TEXT content format -->
+                @if (isTextContentFormat()) {
                 <div class="form-field">
                     <label class="field-label">Choose Target length</label>
                     <div class="select-wrapper">
@@ -203,6 +204,47 @@
                     </div>
                     }
                 </div>
+                }
+
+                <!-- Flashcard Count Dropdown - Only show for FLASH_CARD content format -->
+                @if (isFlashcardContentFormat()) {
+                <div class="form-field">
+                    <label class="field-label">Choose Flashcard Count</label>
+                    <div class="select-wrapper">
+                        <div class="select-trigger" (click)="toggleFlashcardCountDropdown()">
+                            <span class="trigger-text">{{ selectedFlashcardCount?.label || '3 cards' }}</span>
+                            <svg class="arrow-icon" [class.rotated]="isFlashcardCountDropdownOpen" width="8" height="4"
+                                viewBox="0 0 8 4" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M1 1L4 3L7 1" stroke="#33363F" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                        @if (isFlashcardCountDropdownOpen) {
+                        <div class="options-list">
+                            @for (count of flashcardCounts; track count.value) {
+                            <div class="option-item" [class.active]="count.selected"
+                                (click)="onFlashcardCountChange(count)">
+                                <span class="option-text">{{ count.label }}</span>
+                            </div>
+                            }
+                        </div>
+                        }
+                    </div>
+                    <!-- Custom Flashcard Count Input (only show when Custom is selected) -->
+                    @if (isCustomFlashcardCountSelected) {
+                    <div class="custom-length-section m-t-15">
+                        <label class="custom-label">Type Custom Flashcard Count</label>
+                        <div class="custom-input-group">
+                            <input type="number" class="custom-input" [(ngModel)]="customFlashcardCount" min="1"
+                                max="999" placeholder="5">
+                            <span class="minutes-text">cards</span>
+                        </div>
+                    </div>
+                    }
+                </div>
+                }
+
+
             </div>
             }
 
@@ -376,5 +418,6 @@
             </div>
         </div>
         }
+
     </div>
 </div>

@@ -12,6 +12,7 @@ import { ContentService } from '../../../http/content.service';
 
 @Component({
   selector: 'app-feedbackdialog',
+  standalone: true,
   imports: [ReactiveFormsModule, NgxSkeletonLoaderModule, BarRatingModule],
   templateUrl: './feedbackdialog.component.html',
   styleUrl: './feedbackdialog.component.scss',

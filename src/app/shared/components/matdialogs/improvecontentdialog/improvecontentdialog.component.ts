@@ -11,6 +11,7 @@ import { ContentService } from '../../../http/content.service';
 
 @Component({
   selector: 'app-improvecontentdialog',
+  standalone: true,
   imports: [ReactiveFormsModule, NgxSkeletonLoaderModule],
   templateUrl: './improvecontentdialog.component.html',
   styleUrl: './improvecontentdialog.component.scss',
