@@ -1,19 +1,10 @@
 .add-section-dialog {
   background: #f7f8fa;
   border-radius: 14px;
-  width: 453px;
   padding: 0;
   position: relative;
   box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
   overflow: hidden;
-
-  &.step-2 {
-    width: 563px;
-  }
-
-  &.step-3 {
-    width: 563px;
-  }
 
   .dialog-header {
     display: flex;
@@ -201,13 +192,6 @@
       background: transparent !important;
       box-shadow: none !important;
       border-radius: 14px !important;
-    }
-  }
-
-  .add-section-dialog-overlay {
-    .mat-mdc-dialog-container {
-      max-width: none !important;
-      width: auto !important;
     }
   }
 }
@@ -1163,7 +1147,7 @@
       margin: 0;
 
       .required-asterisk {
-        color: #ff4444;
+        color: #d72b00;
         margin-left: 2px;
       }
     }

@@ -60,6 +60,13 @@ export class AddsectiondialogComponent {
   showLearningPlanDropdown: boolean = false;
   showLearningPlanContentDropdown: boolean = false;
 
+  // Step 5: AI Generation Form specific properties
+  step5CourseDescription: string = '';
+  step5TargetAudience: string = '';
+  step5KeyObjectives: string = '';
+  step5ExternalLink: string = '';
+  step5UploadedFiles: File[] = [];
+
   // Mock data for learning plans (replace with actual API data)
   learningPlans = [
     { id: 'lp-1', title: 'JavaScript Fundamentals', contentCount: 5 },
@@ -115,7 +122,9 @@ export class AddsectiondialogComponent {
   constructor(
     public dialogRef: MatDialogRef<AddsectiondialogComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any
-  ) {}
+  ) {
+    this.updateDialogWidth();
+  }
 
   onCancel(): void {
     this.dialogRef.close();
@@ -175,24 +184,9 @@ export class AddsectiondialogComponent {
       }
     } else if (this.currentStep === 3) {
       if (this.selectedContentMethod === 'generate-ai') {
-        // Step 3 - Close dialog for AI Generation
-        this.dialogRef.close({
-          action: 'ai-generation',
-          title: this.sectionTitle.trim(),
-          method: this.selectedContentMethod,
-          contentFormat: this.selectedContentFormat,
-          targetLength: this.selectedTargetLength,
-          customTargetLength:
-            this.selectedTargetLength === 'custom'
-              ? this.customTargetLength
-              : null,
-          flashcardCount:
-            this.selectedContentFormat === 'FLASH_CARD'
-              ? this.isCustomFlashcardCountSelected
-                ? this.customFlashcardCount
-                : this.selectedFlashcardCount?.value
-              : null,
-        });
+        // Step 3 - Go to Step 5 for AI Generation
+        this.currentStep = 5;
+        this.updateDialogWidth();
       } else if (this.selectedContentMethod === 'extract-link') {
         // Step 3 - Continue to Link Extraction
         this.dialogRef.close({
@@ -440,6 +434,75 @@ export class AddsectiondialogComponent {
     }
   }
 
+  // Step 5: AI Generation Form Methods
+  hasStep5UploadedFiles(): boolean {
+    return this.step5UploadedFiles.length > 0;
+  }
+
+  onStep5FileSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    if (input.files && input.files.length > 0) {
+      for (let i = 0; i < input.files.length; i++) {
+        const file = input.files[i];
+        if (!this.step5UploadedFiles.find((f) => f.name === file.name)) {
+          this.step5UploadedFiles.push(file);
+        }
+      }
+    }
+  }
+
+  onStep5FileDropped(event: DragEvent): void {
+    event.preventDefault();
+    this.isDragOver = false;
+
+    if (event.dataTransfer?.files && event.dataTransfer.files.length > 0) {
+      for (let i = 0; i < event.dataTransfer.files.length; i++) {
+        const file = event.dataTransfer.files[i];
+        if (!this.step5UploadedFiles.find((f) => f.name === file.name)) {
+          this.step5UploadedFiles.push(file);
+        }
+      }
+    }
+  }
+
+  removeStep5File(fileToRemove: File): void {
+    this.step5UploadedFiles = this.step5UploadedFiles.filter(
+      (file) => file !== fileToRemove
+    );
+  }
+
+  isStep5FormValid(): boolean {
+    return !!(this.sectionTitle.trim() && this.step5CourseDescription.trim());
+  }
+
+  onGenerateAI(): void {
+    if (this.isStep5FormValid()) {
+      this.dialogRef.close({
+        action: 'ai-generation-advanced',
+        title: this.sectionTitle.trim(),
+        method: this.selectedContentMethod,
+        contentFormat: this.selectedContentFormat,
+        targetLength: this.selectedTargetLength,
+        customTargetLength:
+          this.selectedTargetLength === 'custom'
+            ? this.customTargetLength
+            : null,
+        flashcardCount:
+          this.selectedContentFormat === 'FLASH_CARD'
+            ? this.isCustomFlashcardCountSelected
+              ? this.customFlashcardCount
+              : this.selectedFlashcardCount?.value
+            : null,
+        // Step 5 specific data
+        courseDescription: this.step5CourseDescription.trim(),
+        targetAudience: this.step5TargetAudience.trim(),
+        keyObjectives: this.step5KeyObjectives.trim(),
+        externalLink: this.step5ExternalLink.trim(),
+        uploadedFiles: this.step5UploadedFiles,
+      });
+    }
+  }
+
   @HostListener('document:click', ['$event'])
   onDocumentClick(event: MouseEvent): void {
     const target = event.target as HTMLElement;
@@ -457,8 +520,18 @@ export class AddsectiondialogComponent {
   private updateDialogWidth(): void {
     // Update dialog width based on current step
     // Step 1: Narrow dialog for title input (460px)
-    // Steps 2-5 and beyond: Wide dialog for forms and content (700px)
-    const width = this.currentStep === 1 ? '460px' : '700px';
+    // Steps 2-4: Standard wide dialog for forms and content (700px)
+    // Step 5: Extra wide dialog for AI generation form (900px)
+    let width = '460px';
+    if (this.currentStep === 1) {
+      width = '460px';
+    } else if (this.currentStep === 2 || this.currentStep === 3) {
+      width = '560px';
+    } else if (this.currentStep === 3) {
+      width = '600px';
+    } else if (this.currentStep === 5) {
+      width = '700px';
+    }
     this.dialogRef.updateSize(width);
   }
 }
