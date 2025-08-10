@@ -72,10 +72,7 @@ export class LearningPlanContentListCardComponent implements OnInit {
       this.userTokenSVC.currentUser.subscribe((x) => {
         this.currentUser = x;
       });
-      this.contentTypes = LPCONTENTKIND.map((item) => ({
-        ...item,
-        isSelected: this.content.kind === item.value,
-      }));
+      this.updateContentTypes();
     }
   }
 
@@ -83,6 +80,21 @@ export class LearningPlanContentListCardComponent implements OnInit {
     if (changes['resetCounter']) {
       this.isSelected = false;
     }
+    if (changes['content']) {
+      this.updateContentTypes();
+    }
+  }
+
+  private updateContentTypes(): void {
+    this.contentTypes = LPCONTENTKIND.map((item) => ({
+      ...item,
+      isSelected: this.content?.kind === item.value,
+    }));
+  }
+
+  getContentKindLabel(kind: string): string {
+    const contentType = LPCONTENTKIND.find((item) => item.value === kind);
+    return contentType ? contentType.label : kind;
   }
 
   toggleHover(state: boolean) {

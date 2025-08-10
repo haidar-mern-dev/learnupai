@@ -3,6 +3,7 @@ import { ROLES } from '../constants/roles';
 import { BehaviorSubject, Observable, Subject } from 'rxjs';
 import { isPlatformBrowser } from '@angular/common';
 import { CapitalizePipe } from '../pipes/capitalize.pipe';
+import { LPCONTENTKIND } from '../constants/lpContentKind';
 
 @Injectable({
   providedIn: 'root',
@@ -36,39 +37,30 @@ export class UtilityService {
   }
 
   onGetFormattedContentType(type: string) {
-    switch (type) {
-      case 'ARTICLE':
-        return 'Article';
-      case 'YOUTUBE_VIDEO':
-        return 'Youtube Video';
-      case 'X_THREAD':
-        return 'Twitter Thread';
-      case 'LEARNUP_AI_GENERATED_CONTENT':
-        return 'LearnUp AI Content';
-      default:
-        return 'Article';
-    }
+    const contentType = LPCONTENTKIND.find((item) => item.value === type);
+    return contentType ? contentType.label : type;
   }
 
   onGetFormattedContentTypeForLPChat(type: string) {
-    switch (type) {
-      case 'ARTICLE':
-        return 'Articles';
-      case 'PDF':
-        return 'PDFs';
-      case 'VIDEO':
-        return 'Youtube Videos';
-      case 'X_POST':
-        return 'X Posts';
-      case 'PODCAST':
-        return 'Podcasts';
-      case 'BLOG':
-        return 'Blogs';
-      case 'LEARNUP_AI_GENERATED_CONTENT':
-        return 'LearnUp AI Generated Content';
-      default:
-        return this.capitalize.transform(type);
+    const contentType = LPCONTENTKIND.find((item) => item.value === type);
+    if (contentType) {
+      // For chat context, we might want to pluralize some types
+      switch (type) {
+        case 'ARTICLE':
+          return 'Articles';
+        case 'PDF':
+          return 'PDFs';
+        case 'YOUTUBE_VIDEO':
+          return 'Youtube Videos';
+        case 'X_THREAD':
+          return 'X Posts';
+        case 'LEARNUP_AI_GENERATED_CONTENT':
+          return 'LearnUp AI Generated Content';
+        default:
+          return contentType.label;
+      }
     }
+    return this.capitalize.transform(type);
   }
 
   onGetFormattedLPStatus(status: string) {

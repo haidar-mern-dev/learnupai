@@ -20,6 +20,7 @@ import {
   Validators,
 } from '@angular/forms';
 import { LearningplanService } from '../../../http/learningplan.service';
+import { LPCONTENTKIND } from '../../../constants/lpContentKind';
 
 @Component({
   selector: 'app-generatecontentdialog',
@@ -40,11 +41,12 @@ export class GeneratecontentdialogComponent {
 
   @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
 
-  contentFormats = [
-    { label: 'Text', value: 'TEXT', selected: true },
-    { label: 'Flashcard', value: 'FLASH_CARD', selected: false },
-    { label: 'Slide Deck', value: 'slide_deck', selected: false },
-  ];
+  contentFormats = LPCONTENTKIND.filter((item) =>
+    ['TEXT', 'FLASH_CARD', 'SLIDE_DECK'].includes(item.value)
+  ).map((item, index) => ({
+    ...item,
+    selected: index === 0, // First item (TEXT) is selected by default
+  }));
 
   targetLengths = [
     {

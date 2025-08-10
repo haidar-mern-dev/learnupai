@@ -67,7 +67,7 @@
             <div class="d-flex align-items-center">
                 <button type="button" class="content-card-menus-trigger" [matMenuTriggerFor]="contentTypeMenus"
                     (click)="$event.stopPropagation()">
-                    {{ content.kind}}
+                    {{ getContentKindLabel(content.kind) }}
                     <svg class="m-l-5" xmlns="http://www.w3.org/2000/svg" width="10" height="6" viewBox="0 0 10 6"
                         fill="none">
                         <path d="M1 1L5 5L9 1" stroke="#414141" stroke-linecap="round" />
@@ -128,7 +128,7 @@
                 } @else {
                 <span class="quiz-status content-status">Content: Completed</span>
                 <span class="quiz-status">Quiz: Not Started</span>
-                <span class="content-type m-r-15">Text</span>
+                <span class="content-type m-r-15">{{ getContentKindLabel(content.kind) }}</span>
                 }
                 @if (content.estimatedReadMinute !== null && currentUser.payload.user.role === 'EMPLOYEE') {
                 <span class="data-pills m-r-10">{{ content.estimatedReadMinute }} min read</span>
