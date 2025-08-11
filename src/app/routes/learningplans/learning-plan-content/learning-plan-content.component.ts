@@ -797,6 +797,10 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
     });
   }
 
+  hasContentWithNullContentId(): boolean {
+    return this.contents.some((content) => content.contentId === null);
+  }
+
   ngOnDestroy(): void {
     this.firebaseSVC.unsubscribeFromData(
       `users/${this.currentUser.payload.user.id}/learningplans/${this.learningPlan['id']}`

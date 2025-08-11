@@ -62,6 +62,7 @@
                                 stroke-linecap="round" />
                         </svg>
                     </button>
+                    @if (hasContentWithNullContentId()) {
                     <button class="learn-theme-btn secondary d-flex align-items-center m-r-15" type="button"
                         (click)="onOpenAutoGenerateContentDialog()">
                         Auto-generate Content
@@ -72,6 +73,7 @@
                                 fill="#1F1F1F" />
                         </svg>
                     </button>
+                    }
                     @if (learningPlan.status === 'PENDING_APPROVAL' && !isAnyoneContentApproved) {
                     <div class="d-flex flex-column m-r-15">
                         <button class="learn-theme-btn primary d-flex align-items-center m-b-10"
