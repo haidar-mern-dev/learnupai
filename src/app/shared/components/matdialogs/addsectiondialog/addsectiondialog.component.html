@@ -79,9 +79,12 @@
                 <div class="content-methods">
                     @for (method of contentMethods; track method.id) {
                     <div class="method-option" [class.selected]="selectedContentMethod === method.id"
-                        (click)="onSelectContentMethod(method.id)">
-                        <div class="radio-button" [class.active]="selectedContentMethod === method.id"></div>
-                        <span class="method-label">{{ method.label }}</span>
+                        [class.disabled]="method.disabled"
+                        (click)="!method.disabled && onSelectContentMethod(method.id)">
+                        <div class="radio-button"
+                            [class.active]="selectedContentMethod === method.id && !method.disabled"
+                            [class.disabled]="method.disabled"></div>
+                        <span class="method-label" [class.disabled]="method.disabled">{{ method.label }}</span>
                     </div>
                     }
                 </div>

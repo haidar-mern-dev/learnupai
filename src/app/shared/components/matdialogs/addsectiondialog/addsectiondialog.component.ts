@@ -111,10 +111,14 @@ export class AddsectiondialogComponent {
   };
 
   contentMethods = [
-    { id: 'generate-ai', label: 'Generate Section with AI' },
-    { id: 'extract-link', label: 'Extract Content from a link' },
-    { id: 'upload-document', label: 'Upload a document' },
-    { id: 'blank-canvas', label: 'Blank canvas' },
+    { id: 'generate-ai', label: 'Generate Section with AI', disabled: false },
+    {
+      id: 'extract-link',
+      label: 'Extract Content from a link',
+      disabled: false,
+    },
+    { id: 'upload-document', label: 'Upload a document', disabled: true },
+    { id: 'blank-canvas', label: 'Blank canvas', disabled: true },
   ];
 
   contentFormats = LPCONTENTKIND.map((item) => ({
@@ -140,6 +144,25 @@ export class AddsectiondialogComponent {
     // Initialize learningPlanId from data if provided
     if (this.data?.learningPlanId) {
       this.learningPlanId = this.data.learningPlanId;
+    }
+    // Ensure selected method is not disabled
+    this.ensureValidSelectedMethod();
+  }
+
+  /**
+   * Ensures that the selected content method is not disabled
+   * If it is disabled, select the first available non-disabled method
+   */
+  private ensureValidSelectedMethod(): void {
+    const currentMethod = this.contentMethods.find(
+      (m) => m.id === this.selectedContentMethod
+    );
+    if (!currentMethod || currentMethod.disabled) {
+      // Find the first non-disabled method
+      const firstValidMethod = this.contentMethods.find((m) => !m.disabled);
+      if (firstValidMethod) {
+        this.selectedContentMethod = firstValidMethod.id;
+      }
     }
   }
 
@@ -361,7 +384,11 @@ export class AddsectiondialogComponent {
   }
 
   onSelectContentMethod(methodId: string): void {
-    this.selectedContentMethod = methodId;
+    // Check if the method is disabled before allowing selection
+    const method = this.contentMethods.find((m) => m.id === methodId);
+    if (method && !method.disabled) {
+      this.selectedContentMethod = methodId;
+    }
   }
 
   // Step 3 - Dropdown methods

@@ -341,6 +341,33 @@
           }
         }
 
+        &.disabled {
+          opacity: 0.5;
+          cursor: not-allowed !important;
+          background: #f5f5f5 !important;
+          border-color: #d0d0d0 !important;
+
+          &:hover {
+            background: #f5f5f5 !important;
+          }
+
+          .radio-button {
+            background: #d0d0d0 !important;
+
+            &.disabled {
+              background: #d0d0d0 !important;
+            }
+          }
+
+          .method-label {
+            color: #999999 !important;
+
+            &.disabled {
+              color: #999999 !important;
+            }
+          }
+        }
+
         .radio-button {
           width: 16px;
           height: 16px;
@@ -352,6 +379,10 @@
           &.active {
             background: #7795ff;
           }
+
+          &.disabled {
+            background: #d0d0d0;
+          }
         }
 
         .method-label {
@@ -360,6 +391,10 @@
           font-size: 14px;
           color: #1f1f1f;
           line-height: 1;
+
+          &.disabled {
+            color: #999999;
+          }
         }
       }
     }
