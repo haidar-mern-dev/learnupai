@@ -1,4 +1,4 @@
-import { Component, Inject, HostListener } from '@angular/core';
+import { Component, Inject, HostListener, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import {
   MatDialogRef,
@@ -11,6 +11,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { CommonModule } from '@angular/common';
 import { LPCONTENTKIND } from '../../../constants/lpContentKind';
+import { LearningplanService } from '../../../http/learningplan.service';
 
 @Component({
   selector: 'app-addsectiondialog',
@@ -27,6 +28,8 @@ import { LPCONTENTKIND } from '../../../constants/lpContentKind';
   styleUrl: './addsectiondialog.component.scss',
 })
 export class AddsectiondialogComponent {
+  private learningPlanService = inject(LearningplanService);
+
   sectionTitle: string = '';
   sectionDescription: string = '';
   currentStep: number = 1;
@@ -170,39 +173,104 @@ export class AddsectiondialogComponent {
   }
 
   /**
-   * Creates the payload for the second API call
+   * Gets estimated duration in minutes based on selected target length
+   */
+  private getEstimatedDurationInMinutes(): number {
+    switch (this.selectedTargetLength) {
+      case '1': // Default - Very Short (1-2min)
+        return 2;
+      case '4': // Short (3-4min)
+        return 4;
+      case '7': // Medium (2-10min)
+        return 7;
+      case 'custom':
+        return this.customTargetLength || 15;
+      default:
+        return 15; // Default fallback
+    }
+  }
+
+  /**
+   * Gets number of flash cards based on selected flashcard count
+   */
+  private getNumberOfFlashCards(): number {
+    if (this.selectedContentFormat !== 'FLASH_CARD') {
+      return 3; // Default fallback
+    }
+
+    const selectedCount = this.selectedFlashcardCount;
+    if (selectedCount?.value === 'custom') {
+      return parseInt(this.customFlashcardCount) || 3;
+    } else if (selectedCount?.value) {
+      return parseInt(selectedCount.value) || 3;
+    }
+
+    return 3; // Default fallback
+  }
+
+  /**
+   * Creates the payload for the second API call (Generate Learning Plan Content)
    * This will be called after the first API call is successful
    */
   createSecondApiPayload(): any {
-    const basePayload: any = {
-      sectionId: this.firstApiResponse?.id || this.firstApiResponse?.sectionId, // From first API response
-      method: this.selectedContentMethod,
-      contentFormat: this.selectedContentFormat,
-    };
+    const sectionId =
+      this.firstApiResponse?.id || this.firstApiResponse?.sectionId;
 
-    // Add method-specific properties
-    if (this.selectedContentMethod === 'generate-ai') {
-      basePayload.targetLength = this.selectedTargetLength;
-      basePayload.customTargetLength =
-        this.selectedTargetLength === 'custom' ? this.customTargetLength : null;
-      basePayload.flashcardCount =
-        this.selectedContentFormat === 'FLASH_CARD'
-          ? this.isCustomFlashcardCountSelected
-            ? this.customFlashcardCount
-            : this.selectedFlashcardCount?.value
-          : null;
-      basePayload.courseDescription = this.step5CourseDescription.trim();
-      basePayload.targetAudience = this.step5TargetAudience.trim();
-      basePayload.keyObjectives = this.step5KeyObjectives.trim();
-      basePayload.externalLink = this.step5ExternalLink.trim();
-      basePayload.uploadedFiles = this.step5UploadedFiles;
-    } else if (this.selectedContentMethod === 'extract-link') {
-      basePayload.linkUrl = this.linkUrl.trim();
-    } else if (this.selectedContentMethod === 'upload-document') {
-      basePayload.uploadedFile = this.uploadedFile;
+    // Build external links array
+    const externalLinks: string[] = [];
+    if (this.step5ExternalLink && this.step5ExternalLink.trim()) {
+      externalLinks.push(this.step5ExternalLink.trim());
+    }
+    if (
+      this.selectedContentMethod === 'extract-link' &&
+      this.linkUrl &&
+      this.linkUrl.trim()
+    ) {
+      externalLinks.push(this.linkUrl.trim());
     }
 
-    return basePayload;
+    if (this.selectedContentFormat === 'TEXT') {
+      // TEXT payload structure
+      return {
+        id: sectionId,
+        title: this.sectionTitle,
+        description: this.step5CourseDescription || this.sectionDescription,
+        kind: 'TEXT',
+        estimatedDurationInMinutes: this.getEstimatedDurationInMinutes(),
+        externalLinks: externalLinks,
+      };
+    } else if (this.selectedContentFormat === 'FLASH_CARD') {
+      // FLASH_CARD payload structure
+      return {
+        id: sectionId,
+        numberOfFlashCards: this.getNumberOfFlashCards(),
+        targetLanguage: 'en', // Hardcoded as requested
+        complexityLevel: 'Intermediate', // Hardcoded as requested
+        generateImages: true, // Hardcoded as requested
+        kind: 'FLASH_CARD',
+        externalLinks: externalLinks,
+      };
+    } else if (this.selectedContentFormat === 'SLIDE_DECK') {
+      // SLIDE_DECK payload structure (assuming similar to TEXT for now)
+      return {
+        id: sectionId,
+        title: this.sectionTitle,
+        description: this.step5CourseDescription || this.sectionDescription,
+        kind: 'SLIDE_DECK',
+        estimatedDurationInMinutes: this.getEstimatedDurationInMinutes(),
+        externalLinks: externalLinks,
+      };
+    }
+
+    // Fallback for other content types
+    return {
+      id: sectionId,
+      title: this.sectionTitle,
+      description: this.step5CourseDescription || this.sectionDescription,
+      kind: this.selectedContentFormat,
+      estimatedDurationInMinutes: this.getEstimatedDurationInMinutes(),
+      externalLinks: externalLinks,
+    };
   }
 
   onCancel(): void {
@@ -582,6 +650,25 @@ export class AddsectiondialogComponent {
     return '';
   }
 
+  /**
+   * Gets the appropriate button text based on current state
+   */
+  getGenerateButtonText(): string {
+    if (this.isFirstApiCallInProgress) {
+      return 'Creating Section...';
+    } else if (this.isSecondApiCallInProgress) {
+      return 'Generating Content...';
+    }
+    return 'Add New Section';
+  }
+
+  /**
+   * Checks if the generate button should be disabled
+   */
+  isGenerateButtonDisabled(): boolean {
+    return !this.isStep5FormValid() || this.isApiCallInProgress();
+  }
+
   onGenerateAI(): void {
     if (this.isStep5FormValid() && this.isFirstApiPayloadValid()) {
       // Prepare to make API calls sequentially
@@ -595,34 +682,45 @@ export class AddsectiondialogComponent {
   private onCreateLPContentSectionOutline(): void {
     this.isFirstApiCallInProgress = true;
     const firstPayload = this.createAddSectionApiPayload();
-    console.log(firstPayload);
-    this.onGenerateLearningPlanContent();
+    this.learningPlanService
+      .onCreateLearningPlanContentSectionOutline({
+        ...firstPayload,
+        estimatedDurationInMinutes: 15,
+      })
+      .subscribe({
+        next: (res) => {
+          this.firstApiResponse = res;
+          this.isFirstApiCallInProgress = false;
+          this.firstApiCallCompleted = true;
+          this.onGenerateLearningPlanContent(res['payload']['id']);
+        },
+        error: (err) => {
+          console.log(err);
+          this.isFirstApiCallInProgress = false;
+          // Handle error state - could show error message or close dialog
+        },
+      });
   }
 
   /**
    * Makes the second API call after first API call is successful
    */
-  private onGenerateLearningPlanContent(): void {
+  private onGenerateLearningPlanContent(outlineId: string): void {
     this.isSecondApiCallInProgress = true;
     const secondPayload = this.createSecondApiPayload();
-
-    console.log('Making second API call with payload:', secondPayload);
-
-    // TODO: Replace with actual API service call
-    // Example: this.yourApiService.generateContent(secondPayload).subscribe(...)
-
-    // Simulate API call for now
-    setTimeout(() => {
-      this.isSecondApiCallInProgress = false;
-
-      // Close dialog with success result
-      this.dialogRef.close({
-        action: 'api-calls-completed',
-        success: true,
-        firstApiResponse: this.firstApiResponse,
-        method: this.selectedContentMethod,
+    this.learningPlanService
+      .onGenerateLearningPlanContent(
+        { ...secondPayload, id: outlineId },
+        this.selectedContentFormat
+      )
+      .subscribe({
+        next: (res) => {
+          window.location.reload();
+        },
+        error: (err) => {
+          console.log(err);
+        },
       });
-    }, 3000);
   }
 
   @HostListener('document:click', ['$event'])

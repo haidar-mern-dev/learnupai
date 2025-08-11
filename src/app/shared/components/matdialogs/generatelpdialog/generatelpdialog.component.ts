@@ -124,7 +124,7 @@ export class GeneratelpdialogComponent {
         .subscribe({
           next: (res) => {
             this.isGenerating = false;
-            this.dialogRef.close();
+            window.location.reload();
           },
           error: (err) => {
             this.isGenerating = false;
@@ -158,7 +158,7 @@ export class GeneratelpdialogComponent {
         .subscribe({
           next: (res) => {
             this.isGenerating = false;
-            this.dialogRef.close();
+            window.location.reload();
           },
           error: (err) => {
             this.isGenerating = false;
