@@ -115,7 +115,7 @@ export class AddsectiondialogComponent {
     {
       id: 'extract-link',
       label: 'Extract Content from a link',
-      disabled: false,
+      disabled: true,
     },
     { id: 'upload-document', label: 'Upload a document', disabled: true },
     { id: 'blank-canvas', label: 'Blank canvas', disabled: true },
