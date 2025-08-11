@@ -628,19 +628,41 @@ export class LearningPlanContentComponent implements OnInit, OnDestroy {
     const dialogConfig = new MatDialogConfig();
     dialogConfig.panelClass = 'auto-generate-content-dialog-overlay';
     dialogConfig.autoFocus = false;
+
+    // Filter contents to only include those where contentId is null
+    const filteredContents = this.contents.filter(
+      (content) => content.contentId === null
+    );
+
     dialogConfig.data = {
       learningPlanId: this.learningPlanId,
-      contents: this.contents,
+      contents: filteredContents,
     };
     const dialogRef = this.dialog.open(
       AutogeneratecontentdialogComponent,
       dialogConfig
     );
     dialogRef.afterClosed().subscribe((result) => {
-      if (result) {
-        console.log('Auto-generate Content confirmed');
-        // TODO: Handle the auto-generation process
-        // You can implement the logic to auto-generate content here
+      if (result && result.success) {
+        console.log('Auto-generate Content completed:', result);
+
+        // Show completion message
+        if (result.successfulGenerations > 0) {
+          this.showSnackbar(
+            `Successfully generated ${result.successfulGenerations} of ${result.totalContents} content sections.`,
+            'success'
+          );
+        }
+
+        if (result.failedGenerations > 0) {
+          this.showSnackbar(
+            `${result.failedGenerations} content sections failed to generate.`,
+            'error'
+          );
+        }
+
+        // Refresh the learning plan content to show newly generated content
+        this.onGetLearningPlanDetails(true);
       }
     });
   }

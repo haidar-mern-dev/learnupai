@@ -2,7 +2,7 @@
     <!-- Header -->
     <div class="dialog-header">
         <h2>Auto-generate Content</h2>
-        <button type="button" class="close-btn" (click)="onClose()">
+        <button type="button" class="close-btn" (click)="onClose()" [disabled]="isGenerating">
             <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <circle cx="20" cy="20" r="15" stroke="#EAEAEA" stroke-width="1" />
                 <path d="M15 15L25 25" stroke="#414141" stroke-linecap="round" />
@@ -13,9 +13,16 @@
 
     <!-- Content -->
     <div class="dialog-content">
+        @if (!isGenerating) {
         <p class="main-message">
             If you choose Auto-generate Content, AI will generate content for all sections automatically.
         </p>
+
+        <div class="content-count">
+            <p class="count-text">
+                <strong>{{totalContents}}</strong> content sections will be generated.
+            </p>
+        </div>
 
         <div class="note-section">
             <p class="note-text">
@@ -23,12 +30,46 @@
                 You can review, edit, add sections, delete or change content format after this process.
             </p>
         </div>
+        } @else {
+        <!-- Loading State -->
+        <div class="generation-progress">
+            <div class="progress-header">
+                <h3>Generating Content...</h3>
+                <p class="progress-text">{{processedContents}} of {{totalContents}} completed</p>
+            </div>
+
+            <div class="progress-bar-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" [style.width.%]="getProgressPercentage()"></div>
+                </div>
+                <span class="progress-percentage">{{getProgressPercentage()}}%</span>
+            </div>
+
+            <div class="generation-stats">
+                <div class="stat-item">
+                    <span class="stat-label">Successful:</span>
+                    <span class="stat-value success">{{successfulGenerations}}</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Failed:</span>
+                    <span class="stat-value error">{{failedGenerations}}</span>
+                </div>
+            </div>
+
+            <div class="loading-spinner">
+                <div class="spinner"></div>
+                <p>Please wait while we generate your content...</p>
+            </div>
+        </div>
+        }
     </div>
 
     <!-- Footer -->
     <div class="dialog-footer">
-        <button type="button" class="confirm-btn" (click)="onConfirmAutoGeneration()">
+        @if (!isGenerating) {
+        <button type="button" class="confirm-btn" (click)="onConfirmAutoGeneration()" [disabled]="totalContents === 0">
             Confirm Auto-generation
         </button>
+        }
     </div>
 </div>
