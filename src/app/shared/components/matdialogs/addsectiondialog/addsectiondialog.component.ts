@@ -31,10 +31,11 @@ export class AddsectiondialogComponent {
   sectionDescription: string = '';
   currentStep: number = 1;
   selectedContentMethod: string = 'generate-ai';
+  learningPlanId: string = '';
 
   // Step 3 - AI Generation specific properties
   selectedContentFormat: string = 'TEXT';
-  selectedTargetLength: string = 'very-short';
+  selectedTargetLength: string = '1';
   customTargetLength: number = 13;
   showContentFormatDropdown: boolean = false;
   showTargetLengthDropdown: boolean = false;
@@ -66,6 +67,12 @@ export class AddsectiondialogComponent {
   step5KeyObjectives: string = '';
   step5ExternalLink: string = '';
   step5UploadedFiles: File[] = [];
+
+  // API call state management
+  isFirstApiCallInProgress: boolean = false;
+  isSecondApiCallInProgress: boolean = false;
+  firstApiCallCompleted: boolean = false;
+  firstApiResponse: any = null;
 
   // Mock data for learning plans (replace with actual API data)
   learningPlans = [
@@ -113,10 +120,13 @@ export class AddsectiondialogComponent {
   }));
 
   targetLengths = [
-    { id: 'very-short', label: 'Default - Very Short (1-2min)' },
-    { id: 'short', label: 'Short (3-4min)' },
-    { id: 'medium', label: 'Medium (2-10min)' },
-    { id: 'custom', label: 'Custom' },
+    {
+      label: 'Default - Very Short (1-2min)',
+      id: '1',
+    },
+    { label: 'Short (3-4min)', id: '4' },
+    { label: 'Medium (2-10min)', id: '7' },
+    { label: 'Custom', id: 'custom' },
   ];
 
   constructor(
@@ -124,6 +134,75 @@ export class AddsectiondialogComponent {
     @Inject(MAT_DIALOG_DATA) public data: any
   ) {
     this.updateDialogWidth();
+    // Initialize learningPlanId from data if provided
+    if (this.data?.learningPlanId) {
+      this.learningPlanId = this.data.learningPlanId;
+    }
+  }
+
+  /**
+   * Creates the payload for the first API call
+   */
+  createAddSectionApiPayload(): {
+    title: string;
+    description: string;
+    learningPlanId: string;
+    kind: string;
+  } {
+    return {
+      title: this.sectionTitle,
+      description: this.sectionDescription,
+      learningPlanId: this.learningPlanId,
+      kind: this.selectedContentFormat,
+    };
+  }
+
+  /**
+   * Validates if the first API payload has all required fields
+   */
+  isFirstApiPayloadValid(): boolean {
+    return !!(
+      this.sectionTitle &&
+      this.sectionDescription &&
+      this.learningPlanId &&
+      this.selectedContentFormat
+    );
+  }
+
+  /**
+   * Creates the payload for the second API call
+   * This will be called after the first API call is successful
+   */
+  createSecondApiPayload(): any {
+    const basePayload: any = {
+      sectionId: this.firstApiResponse?.id || this.firstApiResponse?.sectionId, // From first API response
+      method: this.selectedContentMethod,
+      contentFormat: this.selectedContentFormat,
+    };
+
+    // Add method-specific properties
+    if (this.selectedContentMethod === 'generate-ai') {
+      basePayload.targetLength = this.selectedTargetLength;
+      basePayload.customTargetLength =
+        this.selectedTargetLength === 'custom' ? this.customTargetLength : null;
+      basePayload.flashcardCount =
+        this.selectedContentFormat === 'FLASH_CARD'
+          ? this.isCustomFlashcardCountSelected
+            ? this.customFlashcardCount
+            : this.selectedFlashcardCount?.value
+          : null;
+      basePayload.courseDescription = this.step5CourseDescription.trim();
+      basePayload.targetAudience = this.step5TargetAudience.trim();
+      basePayload.keyObjectives = this.step5KeyObjectives.trim();
+      basePayload.externalLink = this.step5ExternalLink.trim();
+      basePayload.uploadedFiles = this.step5UploadedFiles;
+    } else if (this.selectedContentMethod === 'extract-link') {
+      basePayload.linkUrl = this.linkUrl.trim();
+    } else if (this.selectedContentMethod === 'upload-document') {
+      basePayload.uploadedFile = this.uploadedFile;
+    }
+
+    return basePayload;
   }
 
   onCancel(): void {
@@ -131,14 +210,14 @@ export class AddsectiondialogComponent {
   }
 
   onContentOptions(): void {
-    if (this.sectionTitle.trim()) {
+    if (this.sectionTitle) {
       this.currentStep = 2;
       this.updateDialogWidth();
     }
   }
 
   onSeeLearningPlanList(): void {
-    if (this.sectionTitle.trim()) {
+    if (this.sectionTitle) {
       // Navigate to learning plan selection step instead of closing
       this.currentStep = 4; // Special step for learning plan selection
       this.updateDialogWidth();
@@ -147,7 +226,18 @@ export class AddsectiondialogComponent {
 
   onBack(): void {
     if (this.currentStep > 1) {
-      this.currentStep--;
+      // Handle specific back navigation based on current step and flow
+      if (this.currentStep === 5) {
+        // From Step 5 (AI Generation Form) go back to Step 3 (Content Options)
+        this.currentStep = 3;
+      } else if (this.currentStep === 4) {
+        // From Step 4 (Learning Plan Selection) go back to Step 1 (Initial)
+        this.currentStep = 1;
+      } else {
+        // For other steps, go back one step
+        this.currentStep--;
+      }
+
       this.updateDialogWidth();
       // Close any open dropdowns when going back
       this.showContentFormatDropdown = false;
@@ -169,11 +259,14 @@ export class AddsectiondialogComponent {
         this.updateDialogWidth();
       } else if (this.selectedContentMethod === 'blank-canvas') {
         // Blank Canvas - close dialog directly with specific action
-        this.dialogRef.close({
-          action: 'blank-canvas',
-          title: this.sectionTitle.trim(),
-          method: this.selectedContentMethod,
-        });
+        if (this.isFirstApiPayloadValid()) {
+          this.dialogRef.close({
+            action: 'blank-canvas',
+            firstApiPayload: this.createAddSectionApiPayload(),
+            title: this.sectionTitle.trim(),
+            method: this.selectedContentMethod,
+          });
+        }
       } else {
         // For other methods, close dialog directly
         this.dialogRef.close({
@@ -188,21 +281,13 @@ export class AddsectiondialogComponent {
         this.currentStep = 5;
         this.updateDialogWidth();
       } else if (this.selectedContentMethod === 'extract-link') {
-        // Step 3 - Continue to Link Extraction
-        this.dialogRef.close({
-          action: 'link-extraction',
-          title: this.sectionTitle.trim(),
-          method: this.selectedContentMethod,
-          linkUrl: this.linkUrl.trim(),
-        });
+        // Step 3 - Go to Step 5 for Link Extraction (API calls will be made there)
+        this.currentStep = 5;
+        this.updateDialogWidth();
       } else if (this.selectedContentMethod === 'upload-document') {
-        // Step 3 - Continue to Document Upload
-        this.dialogRef.close({
-          action: 'document-upload',
-          title: this.sectionTitle.trim(),
-          method: this.selectedContentMethod,
-          uploadedFile: this.uploadedFile,
-        });
+        // Step 3 - Go to Step 5 for Document Upload (API calls will be made there)
+        this.currentStep = 5;
+        this.updateDialogWidth();
       }
     }
   }
@@ -240,7 +325,7 @@ export class AddsectiondialogComponent {
 
     // Reset target length if switching to flashcard format
     if (formatId === 'FLASH_CARD') {
-      this.selectedTargetLength = 'very-short';
+      this.selectedTargetLength = '1';
       this.customTargetLength = 13;
       this.showTargetLengthDropdown = false;
     }
@@ -424,9 +509,10 @@ export class AddsectiondialogComponent {
   }
 
   onDuplicateContent(): void {
-    if (this.canDuplicateContent()) {
+    if (this.canDuplicateContent() && this.isFirstApiPayloadValid()) {
       this.dialogRef.close({
         action: 'duplicate-content',
+        firstApiPayload: this.createAddSectionApiPayload(),
         title: this.sectionTitle.trim(),
         selectedLearningPlan: this.selectedLearningPlan,
         selectedContent: this.selectedLearningPlanContent,
@@ -475,32 +561,68 @@ export class AddsectiondialogComponent {
     return !!(this.sectionTitle.trim() && this.step5CourseDescription.trim());
   }
 
-  onGenerateAI(): void {
-    if (this.isStep5FormValid()) {
-      this.dialogRef.close({
-        action: 'ai-generation-advanced',
-        title: this.sectionTitle.trim(),
-        method: this.selectedContentMethod,
-        contentFormat: this.selectedContentFormat,
-        targetLength: this.selectedTargetLength,
-        customTargetLength:
-          this.selectedTargetLength === 'custom'
-            ? this.customTargetLength
-            : null,
-        flashcardCount:
-          this.selectedContentFormat === 'FLASH_CARD'
-            ? this.isCustomFlashcardCountSelected
-              ? this.customFlashcardCount
-              : this.selectedFlashcardCount?.value
-            : null,
-        // Step 5 specific data
-        courseDescription: this.step5CourseDescription.trim(),
-        targetAudience: this.step5TargetAudience.trim(),
-        keyObjectives: this.step5KeyObjectives.trim(),
-        externalLink: this.step5ExternalLink.trim(),
-        uploadedFiles: this.step5UploadedFiles,
-      });
+  /**
+   * Checks if any API call is in progress
+   */
+  isApiCallInProgress(): boolean {
+    return this.isFirstApiCallInProgress || this.isSecondApiCallInProgress;
+  }
+
+  /**
+   * Gets the current API call status message
+   */
+  getApiCallStatusMessage(): string {
+    if (this.isFirstApiCallInProgress) {
+      return 'Creating section...';
+    } else if (this.isSecondApiCallInProgress) {
+      return 'Generating content...';
+    } else if (this.firstApiCallCompleted && !this.isSecondApiCallInProgress) {
+      return 'Section created successfully. Generating content...';
     }
+    return '';
+  }
+
+  onGenerateAI(): void {
+    if (this.isStep5FormValid() && this.isFirstApiPayloadValid()) {
+      // Prepare to make API calls sequentially
+      this.onCreateLPContentSectionOutline();
+    }
+  }
+
+  /**
+   * Creates learning plan content section outline (First API call)
+   */
+  private onCreateLPContentSectionOutline(): void {
+    this.isFirstApiCallInProgress = true;
+    const firstPayload = this.createAddSectionApiPayload();
+    console.log(firstPayload);
+    this.onGenerateLearningPlanContent();
+  }
+
+  /**
+   * Makes the second API call after first API call is successful
+   */
+  private onGenerateLearningPlanContent(): void {
+    this.isSecondApiCallInProgress = true;
+    const secondPayload = this.createSecondApiPayload();
+
+    console.log('Making second API call with payload:', secondPayload);
+
+    // TODO: Replace with actual API service call
+    // Example: this.yourApiService.generateContent(secondPayload).subscribe(...)
+
+    // Simulate API call for now
+    setTimeout(() => {
+      this.isSecondApiCallInProgress = false;
+
+      // Close dialog with success result
+      this.dialogRef.close({
+        action: 'api-calls-completed',
+        success: true,
+        firstApiResponse: this.firstApiResponse,
+        method: this.selectedContentMethod,
+      });
+    }, 3000);
   }
 
   @HostListener('document:click', ['$event'])

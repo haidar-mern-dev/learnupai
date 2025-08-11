@@ -177,4 +177,8 @@ export class LearningplanService {
       return this.httpClient.post('api/learning-plan/content/text', payload);
     }
   }
+
+  onCreateLearningPlanContentSectionOutline(payload: object) {
+    return this.httpClient.post('api/learning-plan/content', payload);
+  }
 }

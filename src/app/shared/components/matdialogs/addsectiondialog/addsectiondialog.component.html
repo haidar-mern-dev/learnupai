@@ -15,7 +15,8 @@
         @if (currentStep === 1) {
         <div class="lu-form-group text-center">
             <label>Add the title of the New Section</label>
-            <input type="text" class="lu-form-control" [(ngModel)]="sectionTitle" placeholder="" maxlength="100">
+            <input type="text" class="lu-form-control" [(ngModel)]="sectionTitle" placeholder="Enter section title..."
+                maxlength="100">
         </div>
 
         <div class="lu-form-group text-center">
@@ -62,7 +63,8 @@
         <div class="step-2-content">
             <div class="lu-form-group">
                 <label>Add the title of the New Section</label>
-                <input type="text" class="lu-form-control" [(ngModel)]="sectionTitle" placeholder="" maxlength="100">
+                <input type="text" class="lu-form-control" [(ngModel)]="sectionTitle"
+                    placeholder="Enter section title..." maxlength="100">
             </div>
 
             <div class="lu-form-group">
@@ -113,7 +115,8 @@
         <div class="step-3-content">
             <div class="lu-form-group">
                 <label>Add the title of the New Section</label>
-                <input type="text" class="lu-form-control" [(ngModel)]="sectionTitle" placeholder="" maxlength="100">
+                <input type="text" class="lu-form-control" [(ngModel)]="sectionTitle"
+                    placeholder="Enter section title..." maxlength="100">
             </div>
 
             <div class="lu-form-group">
@@ -427,8 +430,8 @@
                 <!-- Section Title (Editable) -->
                 <div class="lu-form-group">
                     <label>Add the title of the New Section</label>
-                    <input type="text" class="lu-form-control" [(ngModel)]="sectionTitle" placeholder=""
-                        maxlength="100">
+                    <input type="text" class="lu-form-control" [(ngModel)]="sectionTitle"
+                        placeholder="Enter section title..." maxlength="100">
                 </div>
 
                 <div class="lu-form-group">
@@ -523,12 +526,12 @@
                         }
 
                         <input #step5FileInput type="file" class="file-input" (change)="onStep5FileSelected($event)"
-                            accept=".pdf,.doc,.docx,.txt" multiple>
+                            accept=".pdf,.doc,.docx,.txt">
                     </div>
 
                     <div class="upload-note">
                         <span class="note-label">Note:</span>
-                        <span class="note-text">Multiple documents can be uploaded for AI context</span>
+                        <span class="note-text">Only one document can be uploaded for AI context</span>
                     </div>
                 </div>
             </div>
